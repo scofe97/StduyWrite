@@ -49,9 +49,9 @@ for i, (name, sub) in enumerate(rest):
     d.t(x + BW / 2, y + 34, name, 13, INK, KR, "middle", 600)
     d.t(x + BW / 2, y + 56, sub, 12, MUTED, KR)
 
-d.t(RX, 412, "직접 말아 쓸 수도 있습니다. 원서는 그 길을 택할 사람에게 Arch Linux 를 권합니다.",
+d.t(RX, 412, "직접 말아 쓰는 길 — 원서가 권하는 것은 Arch Linux",
     12, MUTED, KR, "start")
-d.t(RX, 434, "전통 배포판(Ubuntu · RHEL · CentOS)은 원서 6장이, 모던 배포판(Bottlerocket · Flatcar)은 9장이 다룹니다.",
+d.t(RX, 434, "전통 배포판(Ubuntu · RHEL · CentOS)은 원서 6장, 모던 배포판(Bottlerocket · Flatcar)은 9장",
     12, SOFT, KR, "start")
 
 d.legend(456, [("배포판이 묶는 경계", INFO), ("커널이라 부르는 범위", ACC)])

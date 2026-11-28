@@ -62,8 +62,8 @@ d.state("커널", "자격증명은 여기 안쪽", 280, MUTED)
 d.msg("커널", "id 명령", "638114", 336, OK, mk="ok", sub="호출한 프로세스의 real user ID")
 d.msg("id 명령", "사용자", "638114", 400, MUTED, sub="표준 출력")
 
-d.t(24, 460, "OS 가 없다면 메모리 관리·인터럽트 처리·I/O 장치와의 대화·파일 관리·네트워크 스택 설정을 "
-             "앱이 직접 져야 합니다.", 12, SOFT, KR, "start")
-d.legend(484, [("사용자 입력", INFO), ("시스템 콜 경계", ACC), ("반환값", OK)])
+d.t(24, 452, "OS 가 없을 때 앱이 직접 질 일", 12, SOFT, KR, "start")
+d.t(24, 470, "메모리 관리 · 인터럽트 처리 · I/O 장치와의 대화 · 파일 관리 · 네트워크 스택 설정", 12, SOFT, KR, "start")
+d.legend(492, [("사용자 입력", INFO), ("시스템 콜 경계", ACC), ("반환값", OK)])
 d.save("01-01.syscall-ladder.svg")
 print("ok 01-01.syscall-ladder")

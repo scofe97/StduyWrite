@@ -275,6 +275,7 @@ systemctl daemon-reload; systemctl reset-failed 'cmd-lab*'
 
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
 - [systemctl 참조 시트](./systemctl.md) — 이 시트가 이어받는 실습 준비와 상태 조회·제어 예
+- [systemd 단위 파일은 어디에 있고 어떻게 켜지는가](../../filesystem/01-02.systemd%20%EB%8B%A8%EC%9C%84%20%ED%8C%8C%EC%9D%BC%EC%9D%80%20%EC%96%B4%EB%94%94%EC%97%90%20%EC%9E%88%EA%B3%A0%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%BC%9C%EC%A7%80%EB%8A%94%EA%B0%80.md) — 단위 파일이 놓이는 자리와 `enable`·target 흐름
 
 
 

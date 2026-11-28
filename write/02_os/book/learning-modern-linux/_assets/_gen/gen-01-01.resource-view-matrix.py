@@ -64,7 +64,7 @@ for k, (cmd, what, *cells) in enumerate(rows):
         d.t(col_x(j) + COL_W / 2, y + 30, val, 13, c, KR, "middle", 600)
         d.t(col_x(j) + COL_W / 2, y + 52, note, 12, MUTED, KR)
 
-d.t(LEFT, bottom + 32, "원서는 마지막 칸을 두고 이렇게 적습니다 — 실없어 보이는 물음이지만 컨테이너의 바탕이 된다고.",
+d.t(LEFT, bottom + 32, "마지막 칸에 대한 원서의 평 — 실없는 물음, 컨테이너의 바탕",
     12, MUTED, KR, "start")
 d.legend(bottom + 48, [("원서가 출력으로 답한 칸", INFO), ("전역 뷰의 예", OK),
                        ("1장이 미룬 칸", SOFT), ("답이 뒤집히는 칸", ACC)])

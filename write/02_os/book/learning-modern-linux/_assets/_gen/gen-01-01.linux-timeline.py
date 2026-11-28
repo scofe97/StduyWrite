@@ -47,7 +47,7 @@ for frac, label, sub, c, above in events:
 cy = BY + 108
 d.tone(X0 - 68, cy, W - 32 - 16, 60, INFO)
 d.t(X0 - 50, cy + 26, "전쟁이 끝난 자리에 남은 것은 두 계열이다", 13, INK, KR, "start", 600)
-d.t(X0 - 50, cy + 46, "저자는 요즘 상용 시스템 대부분이 Red Hat 계열 아니면 Debian 계열이라고 적습니다.",
+d.t(X0 - 50, cy + 46, "요즘 상용 시스템 대부분은 Red Hat 계열 아니면 Debian 계열",
     12, MUTED, KR, "start")
 
 d.legend(376, [("원서가 짚은 사건", INFO), ("전쟁을 끝낸 힘", ACC), ("현재", OK)])
