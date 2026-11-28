@@ -86,7 +86,7 @@ updated: 2026-10-14
 | LSM 과 로그 구조 저장 | 필수 | [LSM 저장 엔진](../05_data/book/designing-data-intensive-applications/04-02.LSM%20%EC%A0%80%EC%9E%A5%20%EC%97%94%EC%A7%84.md) | Database Internals 7장 |
 | B-tree 와 LSM 비교 | 필수 | [B-tree와 LSM 비교](../05_data/book/designing-data-intensive-applications/04-03.B-tree%EC%99%80%20LSM%20%EB%B9%84%EA%B5%90.md) | DDIA 4장 |
 | 파일 포맷과 B-tree 변형 | 추천 | | Database Internals 3·6장 |
-| WAL 과 세그먼트 로그 | 추천 | | PoDS 3·4장 |
+| WAL 과 세그먼트 로그 | 추천 | [WAL 과 크래시 복구](../05_data/book/designing-data-intensive-applications/04-03.B-tree%EC%99%80%20LSM%20%EB%B9%84%EA%B5%90.md) · [WAL 패턴](../05_data/01_foundation/03-04.WAL%20%ED%8C%A8%ED%84%B4.md) | PoDS 3·4장 |
 | 보조 인덱스와 인메모리 | 필수 | [보조 인덱스·인메모리](../05_data/book/designing-data-intensive-applications/04-04.%EB%B3%B4%EC%A1%B0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%EC%99%80%20%EC%9D%B8%EB%A9%94%EB%AA%A8%EB%A6%AC%20%EC%A0%80%EC%9E%A5.md) | DDIA 4장 |
 | 컬럼 지향 저장 | 추천 | [컬럼 지향 저장](../05_data/book/designing-data-intensive-applications/04-05.%EB%B6%84%EC%84%9D%EC%9A%A9%20%EC%BB%AC%EB%9F%BC%20%EC%A7%80%ED%96%A5%20%EC%A0%80%EC%9E%A5.md) | DDIA 4장 |
 | 다차원 · 전문 · 벡터 인덱스 | 추천 | [다차원·전문·벡터 인덱스](../05_data/book/designing-data-intensive-applications/04-06.%EB%8B%A4%EC%B0%A8%EC%9B%90%C2%B7%EC%A0%84%EB%AC%B8%C2%B7%EB%B2%A1%ED%84%B0%20%EC%9D%B8%EB%8D%B1%EC%8A%A4.md) | DDIA 4장 |
@@ -99,7 +99,10 @@ updated: 2026-10-14
 | 중첩 루프 조인 · 해시 조인 · 머지 조인 · 조인 순서 · 조인 알고리즘 선택 | 선택 | [머지 조인](../05_data/book/designing-data-intensive-applications/11-03.%EB%B6%84%EC%82%B0%20%EC%9E%A1%20%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98%EA%B3%BC%20MapReduce.md) | |
 | 쿼리 최적화 · N+1 쿼리 · 서브쿼리 최적화 · 공통 테이블 표현식 · 윈도우 함수 | 선택 | [N+1 쿼리](../05_data/03_persistence/jpa/03-03.%ED%94%84%EB%A1%9D%EC%8B%9C%EC%99%80%20N%2B1.md) · [공통 테이블 표현식](../05_data/book/designing-data-intensive-applications/03-05.%EA%B7%B8%EB%9E%98%ED%94%84%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%AA%A8%EB%8D%B8.md) | |
 | 페이지 스플릿 · 인덱스 프래그먼테이션 · 리빌드 · 리오가나이즈 | 선택 | | |
-| 트랜잭션 로그 · 체크포인트 · 버퍼 풀 · 오토 배큠 | 선택 | | |
+| 트랜잭션 로그 · 체크포인트 · 버퍼 풀 · 오토 배큠 | 선택 | | 작성 후보(2026-11-29 Postgres 스토리지 점검): `01_foundation/03-05.PostgreSQL 쓰기 경로와 체크포인트` · [점검](../99_ETC/2026-11-29_Postgres%20%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80%20%EB%B3%91%EB%AA%A9%20%EB%8C%80%EB%B9%84%20write%20%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80%20%EC%A0%90%EA%B2%80.md) |
+| PostgreSQL 체크포인트 설정 — `checkpoint_timeout` · `max_wal_size` · `checkpoint_completion_target` · `fsync` | 선택 | | [WAL 설정(16)](https://www.postgresql.org/docs/16/runtime-config-wal.html) · 작성 후보: 위 체크포인트 행과 같은 편 |
+| PostgreSQL I/O 관측 — `pg_stat_io`(16+) · `pg_stat_checkpointer`(17+) · 대기 이벤트 `DataFileRead`·`WALWrite`·`WALSync` · `track_io_timing` | 선택 | [EXPLAIN 의 Buffers 읽기](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md) | [모니터링 통계(16)](https://www.postgresql.org/docs/16/monitoring-stats.html) · [(17)](https://www.postgresql.org/docs/17/monitoring-stats.html) · 작성 후보: `06_operations/03-01.pgbench 로 스토리지 병목 재현` |
+| PostgreSQL 디스크 비용 설정 — `random_page_cost` · `effective_io_concurrency` | 선택 | [인덱스 이론](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md) | [쿼리 플래너 설정(16)](https://www.postgresql.org/docs/16/runtime-config-query.html) · [자원 사용 설정(16)](https://www.postgresql.org/docs/16/runtime-config-resource.html) |
 | LSM-트리 · 톰스톤 · 가비지 컬렉션 지연 · 컴팩션 · 메이저 컴팩션 · 마이너 컴팩션 · 레벨드 컴팩션 · 사이즈 티어드 컴팩션 · 타임 윈도우 컴팩션 | 선택 | [LSM-트리](../05_data/book/designing-data-intensive-applications/04-02.LSM%20%EC%A0%80%EC%9E%A5%20%EC%97%94%EC%A7%84.md) · [톰스톤](../04_messaging/04_BrokerArchitecture/08-01.%EB%A9%94%EC%8B%9C%EC%A7%80%20%EC%A0%95%EB%A6%AC%20%E2%80%94%20Log%20Retention%C2%B7Compaction%C2%B7Tombstone.md) · [컴팩션](../06_observability/book/mastering_prometheus/03-03.TSDB%20%EC%A0%80%EC%9E%A5%20%EA%B5%AC%EC%A1%B0.md) | |
 | 로우 스토리지 · 컬럼나 스토리지 · 하이브리드 스토리지 · 압축 알고리즘 · 델타 인코딩 · 딕셔너리 인코딩 · 런렝스 인코딩 · 페이지 압축 · 블록 압축 · 트랜잭션 로그 압축 | 선택 | [컬럼나 스토리지](../05_data/book/designing-data-intensive-applications/04-05.%EB%B6%84%EC%84%9D%EC%9A%A9%20%EC%BB%AC%EB%9F%BC%20%EC%A7%80%ED%96%A5%20%EC%A0%80%EC%9E%A5.md) | |
 | B+트리 | 선택 | | |

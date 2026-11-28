@@ -200,12 +200,20 @@ resource 는 쓰이는 양을 재고, 여기는 쓸 수 있는 양에 한도를 
 
 ## storage — 디스크와 파일시스템
 
-> 디스크와 파티션을 보고, LVM 으로 묶고 늘리고, 파일시스템을 만들고 붙이는 도구입니다. 후보는 `lsblk`·`blkid`·`findmnt`·`mount`·`umount`·`parted`·`partprobe`·`growpart`·`pvs`·`vgs`·`lvs`·`lvextend`·`mkfs`·`tune2fs`·`e2fsck`·`resize2fs`·`xfs_info`·`xfs_growfs`·`swapon`·`mkswap`·`df`·`du`·`multipath` 입니다.
+> 디스크와 파티션을 보고, LVM 으로 묶고 늘리고, 파일시스템을 만들고 붙이는 도구입니다. 후보는 `lsblk`·`blkid`·`findmnt`·`mount`·`umount`·`parted`·`partprobe`·`growpart`·`pvs`·`vgs`·`lvs`·`lvextend`·`mkfs`·`tune2fs`·`e2fsck`·`resize2fs`·`xfs_info`·`xfs_growfs`·`swapon`·`mkswap`·`df`·`du`·`fio`·`multipath` 입니다.
 
 | 시트 | 다루는 명령 | 이런 때 찾습니다 |
 |------|------------|----------------|
 | [df·du](./storage/df%C2%B7du.md) | `df` · `du` | 파일시스템 사용량과 inode 고갈을 보고, 큰 디렉터리를 찾고, `df` 와 `du` 가 어긋나는 까닭을 찾을 때 |
 | [dd](./storage/dd.md) | `dd` | 블록 단위로 복사하고, `USR1` 로 진행 통계를 받고, partial read 와 `iflag=fullblock`·쓰기 처리량을 볼 때 |
+
+### 작성 후보
+
+> 2026-11-29 Postgres 스토리지 점검에서 찾은 공백이며, 시트를 아직 쓰지 않아 파일이 없습니다. 쓰면 위 표로 옮깁니다.
+
+| 예정 파일 | 다룰 범위 | 근거가 될 기존 노트 | 점검 |
+|---|---|---|---|
+| `storage/fio.md` | fio 로 8KB 랜덤 I/O 와 `--fsync` 기준선을 재고 clat 의 99번째 백분위를 읽는 법, `iostat -xz` 와 나란히 보는 실습. `--iodepth=32` 가 효과를 내는지는 I/O 엔진에 달려 있을 수 있어 fio 문서로 확인한 뒤 적습니다 | [dd 시트](./storage/dd.md)(`fdatasync` 쓰기 처리량)·[iostat 시트](./resource/iostat.md)·[디스크 방법론·실험](../../book/systems-performance/09-03.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EB%B0%A9%EB%B2%95%EB%A1%A0%C2%B7%EC%8B%9C%EA%B0%81%ED%99%94%C2%B7%EC%8B%A4%ED%97%98%C2%B7%ED%8A%9C%EB%8B%9D.md)·[디스크 관측 도구](../../book/systems-performance/09-04.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EA%B4%80%EC%B8%A1%20%EB%8F%84%EA%B5%AC.md) | [점검 §5](../../../99_ETC/2026-11-29_Postgres%20%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80%20%EB%B3%91%EB%AA%A9%20%EB%8C%80%EB%B9%84%20write%20%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80%20%EC%A0%90%EA%B2%80.md) |
 
 
 
