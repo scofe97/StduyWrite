@@ -9,6 +9,9 @@ source:
   - "https://docs.podman.io/en/v5.7.0/markdown/podman-generate-systemd.1.html"
   - "https://docs.podman.io/en/v5.7.0/markdown/podman-build.1.html"
   - "https://docs.podman.io/en/v5.7.0/markdown/podman-system-service.1.html"
+  - "https://github.com/containers/podman/blob/v5.7.0/docs/tutorials/rootless_tutorial.md"
+  - "https://github.com/containers/podman/blob/v5.7.0/docs/tutorials/socket_activation.md"
+  - "https://passt.top/passt/about/"
   - "https://github.com/podman-container-tools/podman/releases/tag/v6.2.0"
 related:
   - ../README.md
@@ -16,7 +19,7 @@ related:
   - ../../../../02_os/docs/cmd/isolate/nerdctl.md
   - ../../../../07_devops/docs/artifact/container/01-02.rootless%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EC%A1%B0%EA%B1%B4.md
   - ../../../../07_devops/docs/cmd/image/buildah.md
-updated: "2026-11-23"
+updated: "2026-11-29"
 ---
 
 # podman 참조 시트
@@ -583,6 +586,83 @@ su - dev -c 'podman rm -f -t 0 sp-p80 sp-p8305 >/dev/null && podman rmi -f docke
 
 실패해도 `sp-p80` 컨테이너 메타데이터는 생성된 상태로 남으므로 정리할 때 함께 지워야 합니다.
 
+### pasta 와 slirp4netns
+
+> 일반 사용자 컨테이너는 네트워크 중계 프로그램을 따로 띄우며, Podman 5.0 부터 기본값은 `pasta` 이고 `slirp4netns` 는 선택지입니다.[^rootless-net]
+
+일반 사용자는 브리지를 만들 권한이 없습니다. 그래서 컨테이너 네임스페이스에 tap 인터페이스를 만들고 패킷을 호스트의 일반 소켓으로 옮겨 주는 중계 프로그램이 필요합니다. `pasta` 와 `slirp4netns` 가 그 프로그램이며, 중계 방식이 다릅니다.
+
+| 항목 | `slirp4netns` | `pasta` |
+|---|---|---|
+| 중계 방식 | 자체 사용자 공간 TCP/IP 스택(libslirp)으로 패킷을 다시 만들어 소켓에 보냅니다[^slirp-readme] | 범용 TCP/IP 스택 없이 2계층 패킷을 4계층 소켓으로 바꿉니다. 같은 호스트 안의 연결은 `splice(2)` 로 소켓끼리 바로 잇습니다[^passt] |
+| 컨테이너 주소 | 사설 `10.0.2.0/24`(NAT) | 호스트 주소와 경로를 그대로 복사(기본값은 NAT 없음)[^passt] |
+| 외부 접속의 원본 주소 | 기본 포트 처리기(rootlesskit)가 `10.0.2.100` 으로 바꿈[^rootless-net] | 원본 주소를 유지[^rootless-net] |
+| 성능 | 공식 튜토리얼이 성능 저하가 있다고 적습니다[^slirp-perf] | Podman 블로그가 `pasta` 를 더 나은 성능을 기대할 수 있는 기본값으로 소개합니다[^pasta-default] |
+
+```bash
+# 일반 사용자의 기본 네트워크 백엔드를 확인한다
+su - dev -c 'podman info --format "{{.Host.RootlessNetworkCmd}}"'    # pasta
+
+# --network 로 백엔드를 골라 컨테이너 안의 주소를 비교한다
+su - dev -c 'podman run -q -d --name sp-pasta --network=pasta docker.io/library/alpine:3.20 sleep 30 >/dev/null'
+su - dev -c 'podman exec sp-pasta ip -4 -o addr show eth0'
+su - dev -c 'podman run -q -d --name sp-slirp --network=slirp4netns docker.io/library/alpine:3.20 sleep 30 >/dev/null'
+su - dev -c 'podman exec sp-slirp ip -4 -o addr show tap0'
+```
+
+```bash
+# 결과
+2: eth0    inet 192.168.139.55/24 brd 192.168.139.255 scope global eth0\       valid_lft forever preferred_lft forever
+2: tap0    inet 10.0.2.100/24 brd 10.0.2.255 scope global tap0\       valid_lft forever preferred_lft forever
+```
+
+`192.168.139.55` 는 VM 의 호스트 주소입니다. 위쪽 컨테이너(`pasta`)는 호스트와 같은 주소·같은 인터페이스 이름 `eth0` 를 받았고, 아래쪽(`slirp4netns`)은 사설 주소를 받았습니다.
+
+같은 서브넷의 다른 VM(`192.168.139.46`)에서 두 백엔드로 연 포트에 접속하면 nginx 접근 로그의 원본 주소도 갈립니다.
+
+```bash
+# 백엔드별로 nginx 를 띄우고 다른 VM 에서 접속한 뒤 접근 로그의 첫 필드를 본다
+su - dev -c 'podman run -q -d --name sp-web-pasta --network=pasta -p 8307:80 docker.io/library/nginx:alpine >/dev/null'
+su - dev -c 'podman run -q -d --name sp-web-slirp --network=slirp4netns -p 8308:80 docker.io/library/nginx:alpine >/dev/null'
+curl -s -o /dev/null http://192.168.139.55:8307/    # 다른 VM(192.168.139.46)에서 실행
+curl -s -o /dev/null http://192.168.139.55:8308/    # 다른 VM(192.168.139.46)에서 실행
+su - dev -c 'podman logs sp-web-pasta 2>&1 | grep GET | cut -d" " -f1; podman logs sp-web-slirp 2>&1 | grep GET | cut -d" " -f1'
+
+# 테스트 컨테이너와 이미지를 지운다
+su - dev -c 'podman rm -f -t 0 sp-pasta sp-slirp sp-web-pasta sp-web-slirp >/dev/null; podman rmi -f docker.io/library/alpine:3.20 docker.io/library/nginx:alpine >/dev/null'
+```
+
+```bash
+# 결과
+192.168.139.46
+10.0.2.100
+```
+
+`pasta` 는 호스트 주소를 컨테이너에 복사하므로 컨테이너 안에서 그 주소는 컨테이너 자신입니다. 그래서 `host.containers.internal` 항목에는 별도 주소(`169.254.1.2`)를 `--map-guest-addr` 로 줍니다.[^pasta-opts]
+
+VM 자신의 주소(`192.168.139.55`)로 호스트 안에서 접속하면 nginx 로그에 원본 주소 대신 `169.254.1.2` 가 찍혔습니다. 원본 주소를 확인하려면 위처럼 다른 머신에서 접속합니다.
+
+Podman 4.x 에서 기본 설정으로 만든 컨테이너는 업그레이드 뒤에도 `slirp4netns` 를 계속 씁니다. 네트워크 방식은 컨테이너를 만들 때 정해지므로, 이 패키지를 지우면 옛 컨테이너가 시작되지 않을 수 있습니다.[^pasta-default]
+
+기본값 자체를 되돌리려면 `containers.conf` 의 `[network]` 에서 `default_rootless_network_cmd` 를 바꿉니다.[^rootless-net-conf]
+
+### alias docker=podman 이 맞지 않는 범위
+
+> `alias docker=podman` 은 대화형 셸에서 친 `docker` 한 단어만 바꾸므로, 스크립트와 `docker` 를 직접 부르는 도구, Docker 전용 기능에는 통하지 않습니다.[^compat]
+
+```bash
+# 비대화형 셸에서는 alias 가 풀리지 않는다 (이 VM 에는 진짜 docker 도 깔려 있어서 그쪽이 실행된다)
+su - dev -c 'bash -c "alias docker=podman; docker --version"'    # Docker version 29.1.3, build 29.1.3-0ubuntu4.1
+
+# Docker Swarm 에 해당하는 하위 명령은 podman 에 없다
+su - dev -c 'podman swarm 2>&1 | head -1'    # Error: unrecognized command `podman swarm`
+```
+
+- 명령 꼴(`run`·`ps`·`logs`·`build`)은 호환됩니다.
+- Docker API 로 말을 거는 도구(`docker compose`, SDK, CI 에이전트)에는 alias 가 소용없습니다. `DOCKER_HOST` 로 Podman 소켓을 가리켜야 하며, 아래 「Docker 소켓과 system service」 절에 있습니다.
+- 호환 소켓은 Docker v1.40 API 를 지원하고, Podman 고유 기능은 별도의 Libpod API 가 맡습니다.[^socket]
+- 컨테이너 저장소가 사용자마다 갈리는 점은 `docker` 와 다릅니다. `sudo` 를 붙이면 다른 저장소를 봅니다.
+
 ### sudo podman ps 와 podman ps 차이
 
 > `sudo` 로 `podman` 을 부르면 `root` 저장소를 조회하므로 일반 사용자 계정이 띄운 컨테이너가 보이지 않습니다.
@@ -624,7 +704,74 @@ linux/arm64/ubuntu-26.04 5.7.0
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 ```
 
-운영 환경에서는 `systemctl enable --now podman.socket` 을 켭니다. 그러면 `/run/podman/podman.sock` 이 소켓 활성화로 열립니다.
+시스템 단위는 `systemctl enable --now podman.socket` 으로 켜며 `/run/podman/podman.sock` 이 소켓 활성화로 열립니다. 이 소켓은 root 권한으로 동작합니다.
+
+일반 사용자는 사용자 단위 소켓을 켭니다. 이름은 같은 `podman.socket` 이지만 사용자 systemd 인스턴스(`--user`)에 두고, 경로는 `$XDG_RUNTIME_DIR/podman/podman.sock` 입니다.[^user-socket]
+
+공식 문서는 이 API 가 소켓을 쓰는 사용자 권한으로 임의 코드 실행을 허용하며, 제한·감사 수단이 없다고 적습니다. 접근 통제는 소켓 파일 권한이 맡습니다.[^api-security]
+
+| 구분 | 시스템 단위 | 사용자 단위 |
+|---|---|---|
+| 켜는 명령 | `systemctl enable --now podman.socket` | `systemctl --user enable --now podman.socket` |
+| 소켓 경로 | `/run/podman/podman.sock` | `$XDG_RUNTIME_DIR/podman/podman.sock` (예: `/run/user/1000/podman/podman.sock`) |
+| 컨테이너를 만드는 주체 | root | 소켓을 연 사용자(rootless) |
+| 저장소 | root 저장소 | 그 사용자 저장소 |
+
+```bash
+# dev 의 사용자 단위 소켓을 켜고 경로와 권한을 확인한다
+#   --user         시스템이 아닌 dev 의 systemd 사용자 인스턴스에 명령한다
+#   enable --now   부팅 연결과 즉시 시작을 한 번에 한다
+su - dev -c 'systemctl --user enable --now podman.socket'
+su - dev -c 'ls -l $XDG_RUNTIME_DIR/podman/podman.sock'
+```
+
+```bash
+# 결과
+Created symlink '/home/dev/.config/systemd/user/sockets.target.wants/podman.socket' → '/usr/lib/systemd/user/podman.socket'.
+srw-rw---- 1 dev dev 0 Nov 29 07:51 /run/user/1000/podman/podman.sock
+```
+
+소켓 파일은 소유자 `dev` 와 그룹 `dev` 만 읽고 쓸 수 있습니다. 이 경로를 `DOCKER_HOST` 에 주면 `docker` CLI 와 `docker compose` 가 Podman 으로 붙는지 확인합니다.[^user-socket]
+
+```bash
+# compose 파일을 만들어 dev 가 읽게 한다
+cat > /home/dev/sp-compose.yaml <<'EOF'
+services:
+  web:
+    image: docker.io/library/alpine:3.20
+    container_name: sp-compose
+    command: sleep 60
+EOF
+chown dev:dev /home/dev/sp-compose.yaml
+
+# DOCKER_HOST 를 사용자 소켓으로 맞추고 서버 이름과 compose 결과를 본다
+#   DOCKER_HOST   docker CLI 가 연결할 소켓 주소(unix://경로)
+su - dev -c 'export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock; docker version --format "{{.Server.Platform.Name}} {{.Server.Version}}"; docker compose -f /home/dev/sp-compose.yaml up -d 2>&1 | tail -3; docker ps --format "{{.Names}} {{.Status}}"'
+
+# podman 으로 같은 저장소를 보면 compose 가 만든 컨테이너가 그대로 보인다
+su - dev -c 'podman ps --format "{{.Names}} {{.Status}}"'
+```
+
+```bash
+# 결과
+linux/arm64/ubuntu-26.04 5.7.0
+ Container sp-compose  Created
+ Container sp-compose  Starting
+ Container sp-compose  Started
+sp-compose Up Less than a second
+sp-compose Up Less than a second
+```
+
+`docker version` 이 서버로 `ubuntu-26.04 5.7.0` 을 답하고, `docker ps` 와 `podman ps` 가 같은 컨테이너를 보여 줍니다. compose 가 Podman 에 붙은 것입니다.
+
+이 VM 의 `docker compose` 는 `2.40.3` 입니다. 사용자 단위 소켓은 소켓 활성화라서 첫 연결이 올 때 `podman.service` 가 시작됩니다.[^user-socket]
+
+```bash
+# 실습 정리: compose 컨테이너와 네트워크, 사용자 소켓, 파일을 지운다
+su - dev -c 'export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock; docker compose -f /home/dev/sp-compose.yaml down 2>&1 | tail -2'
+su - dev -c 'systemctl --user disable --now podman.socket; podman rmi -f docker.io/library/alpine:3.20 >/dev/null'
+rm -f /home/dev/sp-compose.yaml
+```
 
 ### 로그아웃 시 일반 사용자 컨테이너 종료
 
@@ -662,6 +809,10 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 - [podman-generate-systemd(1) v5.7.0 매뉴얼](https://docs.podman.io/en/v5.7.0/markdown/podman-generate-systemd.1.html)
 - [podman-build(1) v5.7.0 매뉴얼](https://docs.podman.io/en/v5.7.0/markdown/podman-build.1.html)
 - [podman-system-service(1) v5.7.0 매뉴얼](https://docs.podman.io/en/v5.7.0/markdown/podman-system-service.1.html)
+- [Rootless Podman 튜토리얼 v5.7.0](https://github.com/containers/podman/blob/v5.7.0/docs/tutorials/rootless_tutorial.md)
+- [Podman 소켓 활성화 튜토리얼 v5.7.0](https://github.com/containers/podman/blob/v5.7.0/docs/tutorials/socket_activation.md)
+- [passt·pasta 소개](https://passt.top/passt/about/)
+- [slirp4netns v1.3.3 README](https://github.com/rootless-containers/slirp4netns/blob/v1.3.3/README.md)
 - [Podman GitHub v6.2.0 릴리스](https://github.com/podman-container-tools/podman/releases/tag/v6.2.0)
 
 [^env]: `podman --version` 실측 `podman version 5.7.0`, `dpkg -l podman` 실측 `5.7.0+ds2-3build1`. GitHub 공식 저장소(`https://github.com/podman-container-tools/podman/releases/tag/v6.2.0`) 기준 가장 새 릴리스는 `v6.2.0`(2026-11-10)입니다.
@@ -675,3 +826,13 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 [^socket]: `podman-system-service(1)` v5.7.0(`https://docs.podman.io/en/v5.7.0/markdown/podman-system-service.1.html`) — "The REST API provided by podman system service is split into two parts: a compatibility layer offering support for the Docker v1.40 API, and a Podman-native Libpod layer."
 [^linger]: `podman-generate-systemd(1)` v5.7.0(`https://docs.podman.io/en/v5.7.0/markdown/podman-generate-systemd.1.html`) — "The systemd user instance is killed after the last session for the user is closed. The systemd user instance can be started at boot and kept running even after the user logs out by enabling lingering using `$ loginctl enable-linger <username>`".
 [^buildah]: `podman-build(1)` v5.7.0(`https://docs.podman.io/en/v5.7.0/markdown/podman-build.1.html`) — "podman build uses code sourced from the Buildah project to build container images. This Buildah code creates Buildah containers for the RUN options in container storage. In certain situations, when the podman build crashes or users kill the podman build process, these external containers can be left in container storage. Use the podman ps --all --external command to see these containers."
+[^rootless-net]: `podman-network(1)` 의 `--network` 옵션 v5.7.0(`https://github.com/containers/podman/blob/v5.7.0/docs/source/markdown/options/network.md`) — "**pasta[:OPTIONS,...]**: use **pasta**(1) to create a user-mode networking stack. This is the default for rootless containers and only supported in rootless mode." 및 "By default, IPv4 and IPv6 addresses and routes, as well as the pod interface name, are copied from the host. Port forwarding preserves the original source IP address." slirp4netns 쪽은 "**port_handler=rootlesskit**: Use rootlesskit for port forwarding. Default. Note: Rootlesskit changes the source IP address of incoming packets to an IP address in the container network namespace, usually `10.0.2.100`."
+[^slirp-readme]: slirp4netns v1.3.3 README(`https://github.com/rootless-containers/slirp4netns/blob/v1.3.3/README.md`) — "slirp4netns allows connecting a network namespace to the Internet in a completely unprivileged way, by connecting a TAP device in a network namespace to the usermode TCP/IP stack (slirp)."
+[^passt]: passt 프로젝트 소개(`https://passt.top/passt/about/`) — pasta 는 tap 인터페이스를 네임스페이스에 주고 "mapping network traffic outside the namespace using native Layer-4 sockets"; 기존 방식은 "implement a full, generic TCP/IP stack"이고 NAT 가 필요한 반면 pasta 는 "avoids the need for a generic, full-fledged TCP/IP stack", "offers a fast bypass path for local connections"(`splice(2)`·`recvmmsg(2)`/`sendmmsg(2)`), "with default options, maps routing and addressing information to the namespace, avoiding any need for NAT".
+[^slirp-perf]: Podman 소켓 활성화 튜토리얼 v5.7.0(`https://github.com/containers/podman/blob/v5.7.0/docs/tutorials/socket_activation.md`) — "When using rootless Podman, network traffic is normally passed through slirp4netns. This comes with a performance penalty." 이 시트는 두 백엔드의 처리량을 직접 재지 않았습니다.
+[^pasta-default]: Rootless Podman 튜토리얼 v5.7.0(`https://github.com/containers/podman/blob/v5.7.0/docs/tutorials/rootless_tutorial.md`) — "pasta is the default since Podman 5.0, while slirp4netns was the default for previous versions." 4.x 에서 만든 컨테이너가 계속 `slirp4netns` 를 쓴다는 설명과 "It should offer better performance and more features"는 Podman 블로그 「Podman 5.0 breaking changes in detail」(`https://blog.podman.io/2024/03/podman-5-0-breaking-changes-in-detail/`)에 있습니다.
+[^pasta-opts]: `podman-network(1)` 의 `--network` 옵션 v5.7.0 — "**--no-map-gw** is also assumed by default, to avoid direct access from container to host using the gateway address." 및 "To make the `host.containers.internal` /etc/hosts entry work and allow connections to the host, **--map-guest-addr 169.254.1.2** is passed."
+[^rootless-net-conf]: Rootless Podman 튜토리얼 v5.7.0 — "The default rootless networking tool can be selected in containers.conf(5) under the `[network]` section with `default_rootless_network_cmd`, which can be set to `pasta` (default) or `slirp4netns`."
+[^compat]: `podman` v5.7.0 README(`https://github.com/containers/podman/blob/v5.7.0/README.md`) — "Support for a Docker-compatible CLI interface" 및 "Support for a REST API providing both a Docker-compatible interface and an improved interface exposing advanced Podman functionality." alias 가 비대화형 셸에서 풀리지 않는 것과 `podman swarm` 이 없는 것은 이 VM 에서 실측했습니다.
+[^user-socket]: Podman 소켓 활성화 튜토리얼 v5.7.0 — "`$ systemctl --user start podman.socket`", "`$ export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock`", "`$ docker-compose up`", "When docker-compose or any other client connects to the UNIX socket ..., the service podman.service is started." `podman-system-service(1)` v5.7.0 — 사용자 소켓 기본 경로는 "unix://$XDG_RUNTIME_DIR/podman/podman.sock (for example unix:///run/user/1000/podman/podman.sock)".
+[^api-security]: `podman-system-service(1)` v5.7.0 — "Please note that the API grants full access to all Podman functionality, and thus allows arbitrary code execution as the user running the API, with no ability to limit or audit this access. The API's security model is built upon access via a Unix socket with access restricted via standard file permissions, ensuring that only the user running the service will be able to access it."

@@ -662,6 +662,7 @@ Deleted: sha256:9e2bbca079387d7965c3a9cee6d0c53f4f4e63ff7637877a83c4c05f2a666112
 - [docker 컨테이너 실행과 조회](./docker%20컨테이너%20실행과%20조회.md) — 반입한 이미지로 컨테이너를 띄우고 `ps`·`logs`·`exec`·`stop` 으로 다루는 시트
 - [이미지 pull과 폐쇄망 반입 — 노드는 이미지를 어디서 누구의 자격으로 받는가](../../kubernetes/architecture/이미지%20pull·폐쇄망%20반입.md) — ctr images import 와 nerdctl load, k8s.io 네임스페이스 반입 절차
 - [nerdctl 참조 시트](../../../../02_os/docs/cmd/isolate/nerdctl.md) — containerd 환경에서 이미지 반입과 저장소 push 를 다루는 시트
+- [docker 그룹과 소켓 권한 감사 참조 시트](./docker%20그룹과%20소켓%20권한%20감사.md) — `docker` 그룹이 호스트 root 와 같은 권한인 이유를 재현하고 회수·허용 목록 감사까지 다루는 시트
 
 
 
