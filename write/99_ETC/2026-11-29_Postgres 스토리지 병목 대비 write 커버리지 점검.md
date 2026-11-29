@@ -80,7 +80,7 @@ updated: 2026-11-29
   - 실습 2: pgbench 부하 중 wait_event 집계와 `pg_stat_io`
   - 실습 3: `max_wal_size` 로 체크포인트 스파이크 재현과 비교
 - 3.7 학습 자료와 토이 프로젝트
-  - 『PostgreSQL 14 Internals』
+  - 『PostgreSQL 14 Internals』 (Egor Rogov, Postgres Professional, 2022–2023, ISBN 978-5-6045970-4-0, PDF 무료: https://edu.postgrespro.com/postgresql_internals-14_en.pdf)
   - PostgreSQL Monitoring Database Activity 문서
   - 토이 프로젝트: fio + pgbench + exporter + Grafana 로 EBS 대 NVMe 비교
 
@@ -202,7 +202,7 @@ updated: 2026-11-29
 | 항목 | 판정 | 근거 | 빠진 것·비고 |
 |---|:---:|---|---|
 | 『Systems Performance』 | 다룸 | [systems-performance 09-01](../02_os/book/systems-performance/09-01.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EB%B0%B0%EA%B2%BD%C2%B7%EB%AA%A8%EB%8D%B8%C2%B7%ED%95%B5%EC%8B%AC%20%EA%B0%9C%EB%85%90.md), [systems-performance 09-04](../02_os/book/systems-performance/09-04.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EA%B4%80%EC%B8%A1%20%EB%8F%84%EA%B5%AC.md), [systems-performance 11-01](../02_os/book/systems-performance/11-01.%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%E2%80%94%20%EB%B0%B0%EA%B2%BD.md) | 09·11장 노트가 있습니다 |
-| 『PostgreSQL 14 Internals』 | 없음 | 책 노트가 없습니다. `data-keywords` 의 「Database Internals」 는 다른 책(Petrov)입니다 | 키워드 행에도 이름을 올리지 않았습니다. 서지(저자·판)를 확인하지 못했습니다 |
+| 『PostgreSQL 14 Internals』 | 없음 | 책 노트가 없습니다. `data-keywords` 의 「Database Internals」 는 다른 책(Petrov)입니다 | 키워드 102·103행에 이름을 올렸습니다. 서지는 Egor Rogov, Postgres Professional, 2022–2023, PDF 무료로 1차 자료(판권면)에서 확인했습니다 |
 | PostgreSQL Monitoring Database Activity 문서 | 없음 | [data-keywords](../05_data/data-keywords.md):104 는 문서 링크만 건 키워드 행이고, [01-05 인덱스 이론](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):236 의 각주가 `blks_hit` 와 `BUFFERS` 만 인용합니다 | — |
 | AWS EBS-optimized instances·EBS volume types 문서 | 일부 | [systems-performance 11-01](../02_os/book/systems-performance/11-01.%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%E2%80%94%20%EB%B0%B0%EA%B2%BD.md):169-171, [k8s-keywords](../08_cloud/k8s-keywords.md):94 | 두 문서의 수치와 합산 규칙은 11-01 갱신 블록에 들어갔습니다. 문서 단위 정독 노트는 아닙니다 |
 | 토이 프로젝트: fio + pgbench + exporter + Grafana 로 EBS 대 NVMe 비교 | 없음 | 통합 프로젝트가 없습니다. 구성 요소는 node_exporter 표뿐입니다 | — |
