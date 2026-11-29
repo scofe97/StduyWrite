@@ -1,5 +1,5 @@
 # 05-01 §1 — 파드 수준 securityContext 와 컨테이너 수준 securityContext 가 겹치면 컨테이너 값이 이긴다.
-# 본문 근거: 이 노트 ### 1 「securityContext 로 컨테이너의 OS 권한 정하기」.
+# 본문 근거: 이 노트 ### 1 「1. 컨테이너 권한과 securityContext」.
 # 검증 근거: kind v1.35.0(kubectl 1.33)에서 파드 runAsUser 1000·runAsGroup 3000·fsGroup 2000, 컨테이너 runAsUser 1500 으로
 #            파드를 띄우고 `id` 가 uid=1500 gid=3000 groups=2000,3000 을 내는 것을 확인.
 # 공식 근거: kubernetes.io 「Configure a Security Context for a Pod or Container」 — 컨테이너 설정은 겹칠 때 파드 설정을 덮어쓴다.

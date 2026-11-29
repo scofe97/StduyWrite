@@ -1,5 +1,5 @@
 # 05-01 §3 — Gatekeeper 는 ConstraintTemplate 과 Constraint 를 먼저 등록해 두고, 요청이 어드미션에 오면 웹훅이 판정한다.
-# 본문 근거: 이 노트 ### 3 「OPA Gatekeeper 로 조직 정책 강제하기」.
+# 본문 근거: 이 노트 ### 3 「3. 조직 고유 정책과 OPA Gatekeeper」.
 # 검증 근거: kind v1.35.0 에 Gatekeeper v3.23.1 을 설치해 K8sRequiredLabels 템플릿과 Constraint 를 적용했고,
 #            app 레이블 없는 네임스페이스 생성이 validation.gatekeeper.sh 웹훅에서 Forbidden 으로 거절되는 것을 확인.
 # 공식 근거: open-policy-agent.github.io/gatekeeper 「How to use Gatekeeper」.
