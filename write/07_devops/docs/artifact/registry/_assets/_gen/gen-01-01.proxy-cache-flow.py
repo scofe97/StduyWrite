@@ -106,6 +106,6 @@ d.legend(
     ],
 )
 
-out = pathlib.Path(__file__).resolve().parent.parent / "레지스트리 복제·프록시 캐시.proxy-cache-flow.svg"
+out = pathlib.Path(__file__).resolve().parent.parent / "01-01.proxy-cache-flow.svg"
 d.save(str(out))
 print("ok gen-proxy-cache-flow")

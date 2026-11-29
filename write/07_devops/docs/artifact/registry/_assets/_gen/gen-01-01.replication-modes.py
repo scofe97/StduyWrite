@@ -139,6 +139,6 @@ d.legend(
     ],
 )
 
-out = pathlib.Path(__file__).resolve().parent.parent / "레지스트리 복제·프록시 캐시.replication-modes.svg"
+out = pathlib.Path(__file__).resolve().parent.parent / "01-01.replication-modes.svg"
 d.save(str(out))
 print("ok gen-replication-modes")
