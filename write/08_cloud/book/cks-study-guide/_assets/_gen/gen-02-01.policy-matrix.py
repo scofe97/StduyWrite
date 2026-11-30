@@ -1,4 +1,4 @@
-# 02-01 §1 — NetworkPolicy 를 쌓을 때마다 backend Pod 로 들어오는 길이 달라진다.
+# 02-01 §1 — NetworkPolicy 를 쌓을 때마다 backend 파드로 들어오는 길이 달라진다.
 # 본문 근거: 이 노트 §1 「정책을 하나씩 얹으면 열린 길이 줄고, 필요한 길만 다시 열립니다」.
 # 책 쪽: "The frontend Pod can talk to the backend Pod as no communication restrictions have been put in place" /
 #        "The other Pod residing in the default namespace can communicate with the backend Pod without problems" /
@@ -41,7 +41,7 @@ H = LEG_Y + 44
 
 d = D(W, H, "CKS STUDY GUIDE · 02-01 §1",
       "정책 단계별 backend 접근 가능 여부",
-      "g04 네임스페이스의 backend Pod 로 향하는 TCP 3000 호출이 정책 없음, default-deny-ingress, "
+      "g04 네임스페이스의 backend 파드로 향하는 TCP 3000 호출이 정책 없음, default-deny-ingress, "
       "default-deny-ingress 에 backend-ingress 를 더한 세 단계에서 허용되는지 차단되는지 비교한 행렬이다.",
       "정책을 얹을수록 열린 길이 줄고, frontend 한 곳만 다시 열립니다")
 
@@ -53,7 +53,7 @@ def col_x(j):
 # 헤더
 d.box(LEFT, HEAD_Y, COMP_W, HEAD_H, PAPER2, RULE, 0.9)
 d.t(LEFT + 16, HEAD_Y + 26, "호출 경로", 14, INK, KR, "start", 600)
-d.t(LEFT + 16, HEAD_Y + 46, "출발 Pod → 대상 Pod", 12, MUTED, KR, "start")
+d.t(LEFT + 16, HEAD_Y + 46, "출발 파드 → 대상 파드", 12, MUTED, KR, "start")
 for j, (name, sub) in enumerate(cols):
     x = col_x(j)
     d.box(x, HEAD_Y, ROLE_W, HEAD_H, PAPER2, RULE, 0.9)

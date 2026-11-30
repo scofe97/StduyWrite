@@ -1,4 +1,4 @@
-# 02-02 §4 — 바이너리와 .sha256 파일을 받아 해시를 대조하면, 일치할 때만 OK 와 종료 코드 0 이 나온다.
+# 02-02 §2 — 바이너리와 .sha256 파일을 받아 해시를 대조하면, 일치할 때만 OK 와 종료 코드 0 이 나온다.
 # 근거 문장: "Comparing the binary file with the checksum file results in a failure, as the versions do not match:
 #            kube-apiserver: FAILED / shasum: WARNING: 1 computed checksum did NOT match"
 #           (kubernetes.io 「Install and Set Up kubectl on Linux」의 검증 절차와 같은 echo + --check 형식)
@@ -14,7 +14,7 @@ def _kr(txt):
 
 
 W, H = 880, 640
-d = D(W, H, "CKS STUDY GUIDE · 02-02 §4",
+d = D(W, H, "CKS STUDY GUIDE · 02-02 §2",
       "해시가 같을 때만 OK 와 종료 코드 0 이 나온다",
       "dl.k8s.io 에서 kube-apiserver 와 kube-apiserver.sha256 을 받아 shasum -a 256 --check 로 대조한다. "
       "해시가 같으면 OK 와 종료 코드 0, 다르면 FAILED 와 0 이 아닌 종료 코드가 나온다.",
@@ -31,6 +31,9 @@ def shape_box(y, h, title, sub, oval=False, tone=None, w=440):
         d.box(x, y, w, h, PAPER2, RULE, 1.0, r=h / 2 if oval else 6)
     d.t(CX, y + h / 2 - 3, title, 13, INK, _kr(title), "middle", 600)
     d.t(CX, y + h / 2 + 15, sub, 11, MUTED, _kr(sub))
+    if "  " in sub:
+        # SVG 는 연속 공백을 한 칸으로 그린다. 체크섬 줄의 공백 두 칸은 값의 일부라 그대로 보존한다.
+        d.o[-1] = d.o[-1].replace("<text ", '<text xml:space="preserve" style="white-space:pre" ', 1)
 
 
 # 연결선 먼저
