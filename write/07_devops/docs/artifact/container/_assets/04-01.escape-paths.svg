@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 496" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">chroot 와 pivot_root 의 탈출 경로</title><desc id="dd">chroot 한 프로세스는 상위 이동으로 원래 루트의 파일을 읽고, pivot_root 와 umount 뒤에는 새 루트에서 멈추며 미리 연 fd 로만 분리된 파일이 읽힌다</desc>
+<rect width="960" height="496" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DEVOPS · CONTAINER · 04-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">chroot 와 pivot_root 의 탈출 경로</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">같은 escape 바이너리 · chroot(.esc) → chdir(..) ×32 → chroot(.)</text>
+<text x="24" y="108" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="16" font-weight="600" fill="#F5F5F3">chroot</text>
+<text x="496" y="108" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="16" font-weight="600" fill="#F5F5F3">pivot_root + umount -l</text>
+<rect x="24" y="120" width="440" height="296" rx="8" fill="none" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="40" y="144" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">mount namespace 의 원래 /</text>
+<rect x="200" y="156" width="240" height="52" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="320" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">host-secret.txt</text>
+<text x="320" y="198" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">읽힘: HOST-ONLY</text>
+<rect x="56" y="244" width="376" height="148" rx="8" fill="none" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="72" y="268" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">merged · 프로세스 /</text>
+<rect x="80" y="296" width="152" height="72" rx="8" fill="none" stroke="rgba(191,192,192,0.22)" stroke-width="1.2"/>
+<text x="96" y="320" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">.esc · 새 /</text>
+<path d="M 320 332 L 320 210" fill="none" stroke="#F0616D" stroke-width="1.8" marker-end="url(#bad)"/>
+<circle cx="320" cy="336" r="5" fill="#F0616D"/>
+<text x="320" y="364" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F0616D">cwd</text>
+<text x="332" y="232" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F0616D">cd .. ×32</text>
+<rect x="496" y="120" width="440" height="180" rx="8" fill="none" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="512" y="144" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">merged · mount namespace 의 /</text>
+<rect x="520" y="200" width="152" height="72" rx="8" fill="none" stroke="rgba(191,192,192,0.22)" stroke-width="1.2"/>
+<text x="536" y="224" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">.esc · 새 /</text>
+<path d="M 736 240 L 736 174" fill="none" stroke="#3FB98C" stroke-width="1.8" marker-end="url(#ok)"/>
+<circle cx="736" cy="244" r="5" fill="#3FB98C"/>
+<text x="736" y="272" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">cwd</text>
+<line x1="708" y1="168" x2="764" y2="168" stroke="#3FB98C" stroke-width="3"/>
+<text x="776" y="172" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">여기서 멈춤</text>
+<text x="748" y="212" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">cd .. ×32</text>
+<rect x="496" y="332" width="440" height="84" rx="8" fill="none" stroke="#5E6B7E" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="512" y="356" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#5E6B7E">분리된 옛 마운트</text>
+<text x="512" y="392" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">경로로는 없음</text>
+<rect x="680" y="350" width="240" height="52" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.2"/>
+<text x="800" y="372" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">host-secret.txt</text>
+<text x="800" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">fd 3 으로 읽힘</text>
+<path d="M 892 276 L 892 348" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)" stroke-dasharray="6 4"/>
+<rect x="834.0" y="254" width="92.0" height="20" rx="4" fill="#0D1117" stroke="#F08A59" stroke-width="0.8"/>
+<text x="880" y="268" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F08A59">셸 fd 3</text>
+<line x1="12" y1="448" x2="912" y2="448" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="470" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="460" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="122" y="470" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">원래 루트까지 탈출</text>
+<rect x="274" y="460" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="296" y="470" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">새 루트에서 멈춤</text>
+<rect x="435" y="460" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="457" y="470" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">미리 연 fd</text>
+</svg>
