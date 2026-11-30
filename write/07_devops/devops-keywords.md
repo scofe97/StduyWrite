@@ -73,8 +73,9 @@ updated: 2026-11-03
 | 컨테이너 실행과 점검 — `docker run` · `logs` · `exec` · `inspect` · 포트 · 볼륨 · 네트워크 | 필수 |  | DevOps Tools for Java Developers 3장 |
 | Docker Compose — 여러 컨테이너를 한 파일로 띄우는 로컬 환경 | 추천 |  | [Compose 공식 문서](https://docs.docker.com/compose/) |
 | 빌드 도구 선택과 컨테이너화 — Gradle · Maven · npm | 필수 |  | DevOps Tools for Java Developers 6장 |
-| 컨테이너 이미지 빌드 — multi-stage · BuildKit · Kaniko | 필수 | [이미지 빌더 종류와 선택](../07_devops/docs/artifact/container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%EC%99%80%20%EC%84%A0%ED%83%9D.md) | Container Security 6장 · DevOps Tools for Java Developers 3장 |
+| 컨테이너 이미지 빌드 — multi-stage · BuildKit · Kaniko | 필수 | [이미지 빌더 종류와 선택](../07_devops/docs/artifact/container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%EC%99%80%20%EC%84%A0%ED%83%9D.md) · [layer 변경분과 whiteout](../07_devops/docs/artifact/container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%EA%B3%BC%20whiteout.md) | Container Security 6장 · DevOps Tools for Java Developers 3장 |
 | 빌드 캐시 두 종류 — 의존성 캐시와 Docker 레이어 캐시 | 추천 |  |  |
+| 이미지 layer 재현성 — `COPY` 캐시 판정은 `mtime` 을 빼고 layer tar 는 `mtime` 을 담는다 · `SOURCE_DATE_EPOCH` · `rewrite-timestamp` | 추천 | [같은 파일을 다시 빌드할 때의 digest](../07_devops/docs/artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%EC%99%80%20digest.md#%EA%B0%99%EC%9D%80-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%8B%A4%EC%8B%9C-%EB%B9%8C%EB%93%9C%ED%95%A0-%EB%95%8C%EC%9D%98-digest) | [BuildKit 재현 빌드](https://github.com/moby/buildkit/blob/v0.33.1/docs/build-repro.md) |
 | tag 와 digest — 태그 가변성 한계와 sha256 불변 참조 | 필수 |  | Container Security 6장 |
 | Build Once, Deploy Many — 같은 digest 를 staging 에서 prod 로 승격 | 필수 |  |  |
 | 아티팩트 관리 기초 — 바이너리 격리 · hosted · proxy · group | 필수 | [아티팩트 관리 기초](../07_devops/03_Nexus/01-01.%EC%95%84%ED%8B%B0%ED%8C%A9%ED%8A%B8%20%EA%B4%80%EB%A6%AC%EC%9D%98%20%EA%B8%B0%EC%B4%88.md) · [리포지토리 포맷](../07_devops/03_Nexus/02-01.%EB%A6%AC%ED%8F%AC%EC%A7%80%ED%86%A0%EB%A6%AC%20%ED%8F%AC%EB%A7%B7%EA%B3%BC%20%EA%B5%AC%EC%84%B1.md) | DevOps Tools for Java Developers 6장 |
