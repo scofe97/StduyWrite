@@ -1,70 +1,67 @@
-# 03-01 §2 — 사람 사용자는 클러스터에 오브젝트가 없다. 개인 키 → CSR → 승인 → 인증서 → kubeconfig 사용자 순으로 신원을 만든다.
-# 본문 근거: 이 노트 §2 「사람 사용자는 개인 키와 승인된 인증서로 만듭니다」.
-# 검증 근거: kind v1.35.0 에서 openssl genrsa · req, CertificateSigningRequest(signerName kubernetes.io/kube-apiserver-client,
-#            expirationSeconds 86400, usages client auth), kubectl certificate approve, set-credentials, auth whoami 를 실행.
+# 03-01 §2 — 파일과 값이 개인 키 → CSR → 승인 → 인증서 → kubeconfig 로 옮겨 가고, 인증서의 O 가 그룹이 되어 권한을 받는다.
+# 본문 근거: 이 노트 §2 「인증서 발급」·「kubeconfig 등록과 신원 확인」·「Role 과 RoleBinding 으로 권한 주기」.
+# 공식 근거: kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/ — 키·CSR 파일·CertificateSigningRequest·승인·status.certificate·kubeconfig.
+#            kubernetes.io/docs/reference/access-authn-authz/authentication/ — CN 이 사용자 이름, O 가 그룹.
 # 타입 스펙: type-swimlane — 내 컴퓨터와 클러스터 두 레인을 오가는 순차 단계가 논지다.
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, MUTED, SOFT, INK, PAPER2, RULE, OK, WARN, BAD, INFO, KR, MONO
+from dd import D, ACC, MUTED, SOFT, INK, PAPER, PAPER2, RULE, OK, WARN, BAD, INFO, KR, MONO
 
-W, H = 880, 448
+W, H = 1000, 608
 d = D(W, H, "CKS STUDY GUIDE · 03-01 §2",
-      "개인 키에서 kubeconfig 사용자까지",
-      "내 컴퓨터에서 개인 키와 CSR 을 만들고, 클러스터에서 CertificateSigningRequest 를 승인해 인증서를 받아 와 "
-      "kubeconfig 사용자로 등록하는 흐름을 두 레인으로 그린 도식이다.",
-      "클러스터로 나가는 것은 CSR 하나뿐이고 개인 키는 내 컴퓨터에 남습니다")
-
-BW, BH, PITCH, X0 = 126, 76, 141, 24
-LANE_X, LANE_W = 12, 856
-LOC_Y, CLU_Y, LANE_H = 96, 240, 132
+      "jill.key 에서 observer 권한까지",
+      "내 컴퓨터에서 개인 키 jill.key 와 CSR 파일 jill.csr 을 만들고, 클러스터의 CertificateSigningRequest jill 을 승인해 "
+      "status.certificate 를 jill.crt 로 받아 kubeconfig 의 users jill 에 등록한다. 인증서의 O=observer 가 그룹 observer 가 되고, "
+      "RoleBinding observer-binding 이 이 그룹에 Role observer 를 묶는다.",
+      "클러스터로 나가는 것은 CSR 파일의 내용이고 개인 키는 내 컴퓨터에 남습니다")
 
 
-def col(i):
-    return X0 + i * PITCH
+def box(x, y, w, h, title, lines, c=None):
+    if c:
+        d.tone(x, y, w, h, c, 6, "12", 1.2)
+    else:
+        d.box(x, y, w, h, PAPER2, RULE, 1.0)
+    d.t(x + w / 2, y + 24, title, 14, INK, KR, "middle", 600)
+    for j, (txt, fam) in enumerate(lines):
+        d.t(x + w / 2, y + 46 + j * 18, txt, 13 if fam == KR else 12, MUTED, fam)
 
 
-def lane(y, name, c):
-    d.o.append(f'<rect x="{LANE_X}" y="{y}" width="{LANE_W}" height="{LANE_H}" rx="8" fill="{c}0A" stroke="{c}" stroke-width="0.9"/>')
-    d.t(LANE_X + 12, y + 20, name, 12, c, KR, "start", 600)
+# 레인 이름과 경계
+d.t(12, 108, "내 컴퓨터", 13, INFO, KR, "start", 600)
+d.line(12, 264, 988, 264, MUTED, 1.0, "6 5")
+d.t(12, 288, "클러스터", 13, MUTED, KR, "start", 600)
 
+box(24, 152, 132, 88, "개인 키", [("jill.key", MONO)], INFO)
+box(188, 152, 132, 88, "CSR 파일", [("jill.csr", MONO), ("CN=jill", MONO), ("O=observer", MONO)], INFO)
+box(668, 152, 132, 88, "인증서 파일", [("jill.crt", MONO), ("CN=jill", MONO), ("O=observer", MONO)], INFO)
+box(840, 152, 136, 88, "kubeconfig", [("users: jill", MONO), ("키와 인증서", KR)], INFO)
 
-def step(i, y, title, sub, c, mono_sub=True, tsize=13):
-    x = col(i)
-    d.tone(x, y, BW, BH, c, 6, "14", 1.1)
-    d.t(x + BW / 2, y + 32, title, tsize, INK, KR, "middle", 600)
-    d.t(x + BW / 2, y + 56, sub, 11, MUTED, MONO if mono_sub else KR)
+box(260, 304, 216, 96, "CSR 오브젝트 jill",
+    [("kube-apiserver-client", MONO), ("usages: client auth", MONO), ("request: base64(CSR)", MONO)])
+box(560, 304, 160, 96, "서명된 인증서", [("status.certificate", MONO)])
 
+d.arrow([(156, 196), (186, 196)], MUTED, "ar", 1.5)
+d.arrow([(320, 196), (368, 196), (368, 302)], MUTED, "ar", 1.5)
+d.arrow([(476, 352), (558, 352)], MUTED, "ar", 1.5)
+d.chip(518, 352, "승인", MUTED, 13)
+d.arrow([(640, 304), (640, 196), (666, 196)], MUTED, "ar", 1.5)
+d.arrow([(800, 196), (838, 196)], MUTED, "ar", 1.5)
 
-lane(LOC_Y, "내 컴퓨터", INFO)
-lane(CLU_Y, "클러스터", SOFT)
-LY = LOC_Y + 40
-CY = CLU_Y + 40
+# 개인 키는 내 컴퓨터 안에서만 kubeconfig 로 간다
+d.arrow([(90, 152), (90, 128), (908, 128), (908, 150)], ACC, "acc", 1.8)
+d.chip(496, 128, "개인 키는 로컬에만", ACC, 13)
 
-step(0, LY, "개인 키", "jill.key", INFO)
-step(1, LY, "CSR 파일", "jill.csr", INFO)
-step(4, LY, "인증서 파일", "jill.crt", INFO)
-step(5, LY, "kubeconfig", "사용자 jill", INFO)
-step(2, CY, "CSR 오브젝트", "Pending", SOFT)
-step(3, CY, "승인", "Approved,Issued", OK)
-step(5, CY, "RoleBinding", "group observer", SOFT)
+# 권한 쪽
+d.line(12, 432, 988, 432, RULE, 0.8)
+d.t(12, 456, "권한", 13, MUTED, KR, "start", 600)
+box(24, 472, 192, 80, "인증서의 신원", [("CN=jill", MONO), ("O=observer", MONO)], INFO)
+box(288, 472, 144, 80, "그룹", [("observer", MONO)])
+box(560, 472, 192, 80, "RoleBinding", [("observer-binding", MONO)])
+box(856, 472, 132, 80, "Role observer", [("get·list·watch", MONO)])
+d.arrow([(216, 512), (286, 512)], MUTED, "ar", 1.5)
+d.arrow([(560, 512), (434, 512)], MUTED, "ar", 1.5)
+d.chip(497, 512, "subjects", MUTED, 12)
+d.arrow([(752, 512), (854, 512)], MUTED, "ar", 1.5)
+d.chip(804, 512, "roleRef", MUTED, 12)
 
-mid = LY + BH / 2
-cmid = CY + BH / 2
-# 같은 레인 안
-d.path(f"M {col(0) + BW} {mid} L {col(1) - 2} {mid}", MUTED, 1.4, m="ar")
-d.path(f"M {col(2) + BW} {cmid} L {col(3) - 2} {cmid}", MUTED, 1.4, m="ar")
-d.path(f"M {col(4) + BW} {mid} L {col(5) - 2} {mid}", MUTED, 1.4, m="ar")
-# 레인 넘기: CSR 내려가기(focal)
-cx2 = col(2) + BW / 2
-d.path(f"M {col(1) + BW} {mid} L {cx2} {mid} L {cx2} {CY - 2}", ACC, 1.8, m="acc")
-d.chip(cx2, LOC_Y + LANE_H + 7, "개인 키 미전송", ACC, 11)
-# 승인 → 인증서 올라오기
-cx4 = col(4) + BW / 2
-d.path(f"M {col(3) + BW} {cmid} L {cx4} {cmid} L {cx4} {LY + BH + 2}", MUTED, 1.4, m="ar")
-d.t(cx4 - 8, CLU_Y + 30, "status.certificate", 11, MUTED, MONO, "end")
-# kubeconfig 사용자 → 권한 확인
-cx5 = col(5) + BW / 2
-d.path(f"M {cx5} {LY + BH} L {cx5} {CY - 2}", MUTED, 1.2, m="ar", dash="4 4")
-d.chip(cx5, LOC_Y + LANE_H + 7, "auth can-i", MUTED, 11)
-
-d.legend(396, [("내 컴퓨터 쪽", INFO), ("클러스터 쪽", SOFT), ("관리자 승인", OK), ("키가 나가지 않는 전달", ACC)])
+d.legend(568, [("내 컴퓨터의 값", INFO), ("로컬에만 남는 키", ACC)])
 d.save("03-01.csr-user-flow.svg")
