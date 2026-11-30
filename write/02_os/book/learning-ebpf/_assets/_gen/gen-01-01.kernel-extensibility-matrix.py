@@ -10,10 +10,10 @@ HDR_Y, HDR_H, ROW_Y0, STRIDE, ROW_H = 100, 44, 156, 56, 48
 
 cols = ["업스트림 커널 패치", "커널 모듈 (LKM)", "eBPF 프로그램"]
 rows = [
-    ("반영까지 걸리는 시간", "수년 (배포판 지연)", "즉시 (독립 배포)", "즉시 (동적 적재)"),
-    ("커널 재부팅 필요", "필수 (새 커널 부팅)", "불필요 (동적 삽입)", "불필요 (실행 중 적재)"),
-    ("시스템 충돌 안전성", "검증됨 (하드닝 거침)", "위험 (머신 전체 정지)", "안전 보장 (검증기 검사)"),
-    ("배포 및 실행 방식", "배포판 커널 패키지", "모듈 적재", "bpf() 시스템 콜"),
+    ("업스트림 채택 대기", "필요 · 현장까지 수년", "불필요", "불필요"),
+    ("커널 재부팅", "필요", "불필요", "불필요"),
+    ("충돌을 막는 장치", "오래 돌려 하드닝", "보장 없음 · 죽으면 머신 정지", "verifier 통과분만 적재"),
+    ("커널에 싣는 길", "배포판 커널 패키지", "모듈 올리고 내리기", "bpf() 로 적재·제거"),
 ]
 
 LEG_Y = ROW_Y0 + len(rows) * STRIDE + 8
@@ -21,7 +21,7 @@ H = LEG_Y + 54
 
 d = D(W, H, "LEARNING EBPF · 01-01 §3", "커널 확장 방식 세 가지의 특성 비교",
       "업스트림 기여·커널 모듈·eBPF 세 방식의 배포 주기와 안전 보장 모델 대조",
-      "행 = 평가 축 · 열 = 확장 방식 · 안전성과 속도의 트레이드오프 해소")
+      "행 = 비교 축 · 열 = 확장 방식")
 
 def cx(j): return LP + LBL_W + GAP + j * (COL_W + GAP)
 
@@ -29,11 +29,10 @@ def cx(j): return LP + LBL_W + GAP + j * (COL_W + GAP)
 d.box(LP, HDR_Y, LBL_W, HDR_H, PAPER2, RULE, 0.9, 6)
 d.t(LP + LBL_W / 2, HDR_Y + 27, "평가 기준", 13, INK, KR, "middle", 600)
 for j, c in enumerate(cols):
-    col_tone = ACC if j == 2 else PAPER2
     sw = 1.3 if j == 2 else 0.9
     if j == 2:
-        d.tone(cx(j), HDR_Y, COL_W, HDR_H, ACC, r=6, op="14", sw=sw)
-        d.t(cx(j) + COL_W / 2, HDR_Y + 27, c, 13, ACC, KR, "middle", 600)
+        d.tone(cx(j), HDR_Y, COL_W, HDR_H, OK, r=6, op="12", sw=1.1)
+        d.t(cx(j) + COL_W / 2, HDR_Y + 27, c, 13, OK, KR, "middle", 600)
     else:
         d.box(cx(j), HDR_Y, COL_W, HDR_H, PAPER2, RULE, sw, 6)
         d.t(cx(j) + COL_W / 2, HDR_Y + 27, c, 13, INK, KR, "middle", 600)
@@ -49,7 +48,7 @@ for i, (lab, a, b, c) in enumerate(rows):
     d.t(cx(0) + COL_W / 2, y + 29, a, 12, INFO, KR, "middle")
 
     # Col 1: 커널 모듈
-    c1_col = BAD if "위험" in b else WARN
+    c1_col = BAD if "머신 정지" in b else WARN
     d.tone(cx(1), y, COL_W, ROW_H, c1_col, r=4, op="08", sw=0.9)
     d.t(cx(1) + COL_W / 2, y + 29, b, 12, c1_col, KR, "middle")
 
@@ -66,6 +65,6 @@ d.legend(LEG_Y, [
     ("커널 모듈", WARN),
     ("정지 위험", BAD),
     ("eBPF 방식", OK),
-    ("핵심 이점", ACC),
+    ("갈리는 칸", ACC),
 ])
 d.save("01-01.kernel-extensibility-matrix.svg")

@@ -5,12 +5,12 @@ import sys
 sys.path.insert(0, ".")
 from dd import D, ACC, OK, WARN, INFO, SOFT, MUTED, INK, PAPER, PAPER2, RULE, KR, MONO
 
-W, H = 920, 480
+W, H = 920, 420
 d = D(W, H, "LEARNING EBPF · 01-01 §1", "패킷 필터에서 범용 커널 플랫폼으로의 진화",
       "네트워크 패킷 거르기에서 시스템 추적·보안 통제 플랫폼으로 확장된 역사",
-      "1993 BSD 패킷 필터 · 2014 eBPF 도입 · 2020 LSM BPF 보안 확장")
+      "점 간격은 연도 차이가 아니라 순서")
 
-Y_BASE = 240
+Y_BASE = 224
 d.line(40, Y_BASE, 880, Y_BASE, RULE, sw=1.2)
 
 events = [
@@ -34,11 +34,11 @@ for x, time_str, is_above, title, sub, color, focal in events:
     d.t(x, date_y, time_str, 12, color if focal else MUTED, KR, "middle", 600)
 
     if is_above:
-        text_y = Y_BASE - 56
-        d.line(x, Y_BASE - 22, x, text_y + 18, RULE, sw=0.8, dash="2 2")
+        text_y = Y_BASE - 80
+        d.line(x, Y_BASE - 54, x, Y_BASE - 30, RULE, sw=0.8, dash="2 2")
     else:
-        text_y = Y_BASE + 56
-        d.line(x, Y_BASE + 28, x, text_y - 14, RULE, sw=0.8, dash="2 2")
+        text_y = Y_BASE + 60
+        d.line(x, Y_BASE + 29, x, text_y - 15, RULE, sw=0.8, dash="2 2")
 
     if focal:
         bw, bh = 172, 44
@@ -50,7 +50,7 @@ for x, time_str, is_above, title, sub, color, focal in events:
         d.t(x, text_y, title, 12, color if is_above else INK, KR, "middle", 600)
         d.t(x, text_y + 18, sub, 12, MUTED, KR, "middle")
 
-d.legend(440, [
+d.legend(366, [
     ("초기 패킷 필터링", INFO),
     ("시스템 콜 제어", WARN),
     ("eBPF 확장 전환점", ACC),

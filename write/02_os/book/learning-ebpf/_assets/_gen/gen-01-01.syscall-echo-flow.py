@@ -1,70 +1,44 @@
-# 타입 스펙: type-data-flow — echo "hello" 실행 시 사용자 공간에서 시스템 콜을 거쳐 커널 및 터미널 출력으로 전달되는 데이터 흐름
-# 사실 출처: 《Learning eBPF》 Ch.1 6쪽 Figure 1-1·7쪽 strace 출력, 본문 §2(94~122행: 총 111회, openat 30회 중 12회 실패, close 20회, mmap 20회, mprotect 4회, write 1회, sys_enter 진입점)
-# strace -c 는 횟수 집계라 호출 순서를 담지 않는다(openat·mmap·close 는 번갈아 불린다). 그래서 위 칸 사이에 순서 화살표·단계 번호를 두지 않는다
+# 타입 스펙: type-data-flow — echo "hello" 의 시스템 콜 111회가 시스템 콜 진입점 한 관문으로 모이는 fan-in
+# 사실 출처: 《Learning eBPF》 Ch.1 PDF 7쪽 strace -c 출력(calls 열: execve 1 · openat 30(errors 12) · close 20 · mmap 20 · mprotect 4 · write 1 · total 111)
+# '그 밖 35' = newfstatat 19 + read 3 + brk 3 + munmap 3 + faccessat·getrandom·rseq·set_robust_list·prlimit64·set_tid_address·futex 각 1
+# strace -c 는 횟수 집계라 호출 순서와 오류 원인을 담지 않는다. 칸 사이에 순서 화살표를 두지 않는다
 import sys
 sys.path.insert(0, ".")
-from dd import D, ACC, OK, WARN, INFO, SOFT, MUTED, INK, PAPER, PAPER2, RULE, KR, MONO
+from dd import D, ACC, OK, WARN, SOFT, MUTED, INK, PAPER, PAPER2, RULE, KR, MONO
 
-W, H = 920, 460
-d = D(W, H, "LEARNING EBPF · 01-01 §2", "echo 명령 실행 시의 시스템 콜 흐름과 eBPF 관측 지점",
-      "단순 문자열 출력 시 예제 환경 111회 시스템 콜 호출과 관측",
-      "strace -c 예제 출력: 총 111회 호출 · openat 30회 · mmap 20회 · write 1회")
+W, H = 920, 534
+d = D(W, H, "LEARNING EBPF · 01-01 §2", "시스템 콜 111회가 지나는 관문",
+      "echo hello 예제의 시스템 콜이 커널 진입점으로 모이는 흐름",
+      "예제 환경의 strace -c 횟수 · 칸 순서는 호출 순서가 아님")
 
-# 상단: strace -c 호출 묶음 4칸 (순서 아님)
-CW, GAP, X0, Y_TOP, CH = 196, 28, 28, 110, 140
-steps = [
-    ("실행", "execve 1회", "echo 프로세스 기동", "", INFO),
-    ("파일 열기·닫기", "openat 30회 · 12회 실패", "close 20회", "파일이 없으면 실패", WARN),
-    ("메모리 매핑", "mmap 20회", "mprotect 4회", "", WARN),
-    ("화면 출력", "write 1회", "문자열 hello", "터미널로 전달", ACC),
-]
-
-for i, (title, c1, c2, c3, col) in enumerate(steps):
+d.t(24, 108, 'echo "hello"  (사용자 공간)', 13, MUTED, KR, "start", 600)
+calls = [("execve", 1, None), ("openat", 30, "오류 12"), ("close", 20, None), ("mmap", 20, None),
+         ("mprotect", 4, None), ("그 밖", 35, None), ("write", 1, None)]
+CW, GAP, X0 = 112, 14, 26
+assert sum(c[1] for c in calls) == 111
+for i, (name, n, note) in enumerate(calls):
     x = X0 + i * (CW + GAP)
     cx = x + CW / 2
-    if col == ACC:
-        d.tone(x, Y_TOP, CW, CH, ACC, r=6, op="14", sw=1.3)
-    else:
-        d.box(x, Y_TOP, CW, CH, PAPER2, RULE, 0.9, 6)
+    d.box(x, 120, CW, 76, PAPER2, RULE, 0.9, 6)
+    d.t(cx, 142, name, 13, INK, KR if name == "그 밖" else MONO, "middle")
+    d.t(cx, 170, str(n), 22, INK, MONO, "middle", 600)
+    if note:
+        d.t(cx, 188, note, 12, WARN, KR, "middle")
+    d.arrow([(cx, 198), (cx, 249)], MUTED, "ar", 1.3)
 
-    d.t(cx, Y_TOP + 24, title, 13, col, KR, "middle", 600)
-    d.line(x + 10, Y_TOP + 36, x + CW - 10, Y_TOP + 36, RULE, 0.6)
+d.tone(X0, 252, W - 2 * X0, 52, ACC, r=6, op="14", sw=1.4)
+d.t(W / 2, 276, "시스템 콜 진입점 sys_enter · eBPF 훅", 15, ACC, KR, "middle", 600)
+d.t(W / 2, 295, "합계 111회", 13, INK, KR, "middle")
 
-    d.t(cx, Y_TOP + 60, c1, 14, col, KR if any("가" <= ch <= "힣" for ch in c1) else MONO, "middle", 600)
-    d.t(cx, Y_TOP + 84, c2, 12, INK, KR if any("가" <= ch <= "힣" for ch in c2) else MONO, "middle")
-    if c3:
-        d.t(cx, Y_TOP + 110, c3, 12, MUTED, KR, "middle")
+d.box(X0, 336, W - 2 * X0, 48, PAPER2, RULE, 0.9, 6)
+d.t(W / 2, 365, "커널이 요청을 처리", 14, INK, KR, "middle")
+d.arrow([(W / 2, 306), (W / 2, 333)], MUTED, "ar", 1.3)
 
+wx = X0 + 6 * (CW + GAP) + CW / 2
+d.tone(wx - 100, 416, 156, 48, OK, r=6, op="12", sw=1.2)
+d.t(wx - 22, 445, "터미널에 hello", 14, OK, KR, "middle", 600)
+d.arrow([(wx, 386), (wx, 413)], OK, "ok", 1.3)
+d.t(wx - 112, 445, "write 의 결과", 12, MUTED, KR, "end")
 
-# 하단: 커널 공간 및 eBPF 관측 레이어
-KY, KH = 280, 128
-d.box(X0, KY, W - X0 * 2, KH, PAPER, RULE, 1.0, 6)
-d.t(X0 + 16, KY + 24, "커널 공간 eBPF 관측 계층", 13, INK, KR, "start", 600)
-d.t(W / 2, KY + 116, "애플리케이션 수정 없이 시스템 콜 진입점(sys_enter)에서 관측", 12, MUTED, KR, "middle")
-
-# eBPF 훅 카드 3개
-HW = 176
-hooks = [
-    ("openat 진입점", "어떤 파일을 여는지", OK),
-    ("mmap 진입점", "메모리 매핑 호출 관측", OK),
-    ("write 진입점", "출력 호출 관측", OK),
-]
-
-for i, (fn, desc, col) in enumerate(hooks):
-    hcx = X0 + (i + 1) * (CW + GAP) + CW / 2
-    hx = hcx - HW / 2
-    d.box(hx, KY + 38, HW, 56, PAPER2, RULE, 0.8, 4)
-    d.t(hcx, KY + 58, fn, 12, col, KR, "middle", 600)
-    d.t(hcx, KY + 78, desc, 12, MUTED, KR, "middle")
-
-    # 상단 단계에서 하단 훅으로 화살표
-    step_x = hcx
-    d.arrow([(step_x, Y_TOP + CH), (step_x, KY + 34)], col, "acc" if col == ACC else "ok", 1.2, dash="3 3")
-
-d.legend(420, [
-    ("프로세스 시작", INFO),
-    ("파일·메모리 호출", WARN),
-    ("화면 출력 호출", ACC),
-    ("eBPF 훅 관측", OK),
-])
+d.legend(480, [("eBPF 관측 지점", ACC), ("화면 출력", OK), ("오류 반환", WARN)])
 d.save("01-01.syscall-echo-flow.svg")
