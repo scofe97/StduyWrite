@@ -178,7 +178,7 @@ updated: 2026-11-03
 | 규제 산업 준수 파이프라인 — 감사 추적과 정책 준수 | 선택 | [규제 준수 파이프라인](../07_devops/book/cicd_cicd-patterns/08-01.Domain%20Driven%20Design%20Patterns%20for%20Regulated%20Sectors.md) | CI/CD Design Patterns 8장 |
 | Shift-Left 보안 감사 — 파이프라인 평가와 성숙도 모델 | 추천 | [감사와 평가](../07_devops/book/cicd_cicd-patterns/11-01.Auditing%20and%20Assessment%20of%20Design%20Patterns.md) | CI/CD Design Patterns 11장 |
 | CI/CD 안티패턴 방지 — 보안 우회 · 비밀 노출 · 수동 개입 제거 | 추천 | [안티패턴 탐색](../07_devops/book/cicd_cicd-patterns/13-01.Exploring%20Anti-Patterns%20for%20CICD%20Design%20Pattern%20Deployments.md) | CI/CD Design Patterns 13장 |
-| 공급망 공격 · 의존성 혼란 · 타이포스쿼팅 · 의존성 피닝 · 패키지 서명 · 서명 검증 파이프라인 · SBOM 생성 | 선택 | [의존성 피닝](../07_devops/docs/jenkins/05-02.Shared%20Library.md) · [SBOM 생성](../08_cloud/book/container-security/07-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%86%8D%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%E2%80%94%20CVE%EB%B6%80%ED%84%B0%20%EC%8A%A4%EC%BA%94%20%EC%9A%B4%EC%98%81%EA%B9%8C%EC%A7%80.md) | |
+| 공급망 공격 · 의존성 혼란 · 타이포스쿼팅 · 의존성 피닝 · 패키지 서명 · 소프트웨어(코드) 서명 — 서명 키가 깨지면 위조 서명이 정상으로 검증된다 · 서명 검증 파이프라인 · SBOM 생성 | 선택 | [의존성 피닝](../07_devops/docs/jenkins/05-02.Shared%20Library.md) · [SBOM 생성](../08_cloud/book/container-security/07-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%86%8D%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%E2%80%94%20CVE%EB%B6%80%ED%84%B0%20%EC%8A%A4%EC%BA%94%20%EC%9A%B4%EC%98%81%EA%B9%8C%EC%A7%80.md) | |
 | 의존성 취약점 스캔 · SAST · DAST · IAST | 선택 | [SAST](../07_devops/docs/sonarqube/06-02.Advanced%20Security%EC%99%80%20AI%20%EA%B8%B0%EB%8A%A5.md) | |
 | RASP | 선택 | | |
 | SCA | 선택 |  | |
