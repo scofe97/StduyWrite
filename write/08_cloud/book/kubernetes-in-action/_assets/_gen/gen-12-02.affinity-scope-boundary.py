@@ -16,13 +16,10 @@ d = D(1220, 596, "KUBERNETES IN ACTION · 12-02",
 NODE = [("클라이언트", "브라우저", 140), ("로드밸런서", "Service 소관", 430),
         ("L7 프록시", "여기서 TLS·라우팅", 720), ("백엔드 파드", "직접 닿는다", 1010)]
 for t, s, cx in NODE:
-    ddx.node(d, cx, 240, t, s, 220, 84, INFO)
+    ddx.node(d, cx, 240, t, s, 220, 84, INFO, focal=(t == "로드밸런서"))
 for a, b in zip([n[2] for n in NODE], [n[2] for n in NODE][1:]):
     d.path(f"M {a+112} 240 L {b-116} 240", MUTED, 1.5, m="ar")
 
-d.o.append(f'<rect x="322" y="184" width="216" height="112" rx="6" '
-           f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-ddx.node(d, 430, 240, "로드밸런서", "Service 소관", 220, 84, INFO)
 d.t(430, 322, "여기서만 서로를 망칠 수 있다", 11, ACC, KR)
 
 def span(x0, x1, y, label, c):
@@ -32,9 +29,9 @@ def span(x0, x1, y, label, c):
 span(140, 720, 372, "Service 소관 — externalTrafficPolicy · sessionAffinity", SOFT)
 span(720, 1010, 424, "프록시 소관 — 쿠키 어피니티 · 헤더 · 재작성", OK)
 
-d.t(24, 486, "LB→프록시 구간에 Cluster 정책이 걸려 있으면 SNAT 때문에 프록시가 보는 클라이언트 IP 가 노드 IP 로 오염된다. "
-             "IP 기반 어피니티가 무의미해지고 접근 로그의 출발지도 전부 노드 주소가 된다.", 11, MUTED, KR, "start")
-d.t(24, 508, "그래서 실무에서는 컨트롤러의 LB Service 에 externalTrafficPolicy: Local 을 거는 것이 관행이다.",
+d.t(24, 486, "LB→프록시 구간의 Cluster 정책 · SNAT → 프록시가 보는 클라이언트 IP 가 노드 IP 로 오염 · IP 기반 어피니티 무력화 · 접근 로그 출발지도 전부 노드 주소",
+     11, MUTED, KR, "start")
+d.t(24, 508, "실무 관행: 컨트롤러의 LB Service 에 externalTrafficPolicy: Local",
      11, MUTED, KR, "start")
 d.legend(534, [("요청 경로", INFO), ("프록시 소관", OK), ("겹치는 한 곳", ACC)])
 d.save("12-02-affinity-scope-boundary.svg")

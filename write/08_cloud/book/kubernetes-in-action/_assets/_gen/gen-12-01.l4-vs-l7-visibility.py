@@ -38,9 +38,8 @@ def stack(cx, title, lit, note, note_c):
 stack(280, "커널이 읽는 범위 — L4", 2, "/quote 와 /questions 가 같은 요청이다", MUTED)
 stack(780, "프록시가 읽는 범위 — L7", 3, "경로로 가를 재료가 손에 있다", ACC)
 
-d.t(24, 502, "그래서 Ingress 가 필요한 이유는 'IP 하나로 여러 곳에 못 보내서'가 아니다. "
-             "cluster IP 하나가 파드 여럿을 뒷받침하는 일은 L4 에서도 된다.", 11, MUTED, KR, "start")
-d.t(24, 524, "갈라지긴 하는데 기준을 정할 재료가 없다는 것이 문제다 — 커널이 파드를 고른 근거가 확률뿐이었던 이유다.",
+d.t(24, 502, "Ingress 가 필요한 이유는 'IP 하나로 여러 곳에 못 보내서'가 아님 · cluster IP 하나로 파드 여럿 뒷받침은 L4 에서도 가능", 11, MUTED, KR, "start")
+d.t(24, 524, "문제는 분기 기준을 정할 재료의 부재(분기 자체는 가능) — 커널이 파드를 고른 근거가 확률뿐이었던 이유",
      11, MUTED, KR, "start")
 d.legend(544, [("읽히는 층", ACC)])
 d.save("12-01-l4-vs-l7-visibility.svg")

@@ -37,7 +37,7 @@ row(340, "규칙 없는 Ingress 로 노출", "L7 프록시", "봉투를 열어 �
 d.t(24, 596, "그 중간자가 서는 순간 인프라 계층에서 가능해지는 것들 — "
              "TLS 종료 · HTTP 인증 · 쿠키 기반 세션 어피니티 · 헤더 조작 · URL 재작성 · 재시도 · rate limit.",
      11, MUTED, KR, "start")
-d.t(24, 618, "경로로 가르는 일은 그 중간자가 할 수 있는 여러 일 가운데 하나일 뿐이다.", 11, MUTED, KR, "start")
+d.t(24, 618, "경로로 가르는 일: 그 중간자가 할 수 있는 여러 일 가운데 하나일 뿐", 11, MUTED, KR, "start")
 d.legend(636, [("오가는 HTTP", INFO), ("HTTP 를 이해하는 자", ACC)])
 d.save("12-01-l7-middleman-without-rules.svg")
 print("ok")

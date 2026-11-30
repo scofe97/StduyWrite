@@ -37,10 +37,10 @@ d.t(1133, 270, "ERR_CERT_", 10, ACC, MONO)
 d.t(1133, 286, "COMMON_NAME_INVALID", 8, ACC, MONO)
 
 ddx.bracket(d, 40, 330, 336, "여기까지 아무도 검증하지 않는다", SOFT)
-d.t(24, 424, "서버는 잘못된 인증서라도 그냥 내밀고, 검증은 클라이언트가 한다. 그래서 배포 파이프라인은 "
-             "전부 초록불인데 사용자만 막힌다.", 11, MUTED, KR, "start")
-d.t(24, 446, "와일드카드에도 12-01 §5 의 요소 단위 규칙이 그대로 적용된다 — *.example.com 은 "
-             "api.example.com 을 덮지만 foo.api.example.com 은 덮지 못한다.", 11, MUTED, KR, "start")
+d.t(24, 424, "검증 주체: 서버가 아닌 클라이언트 · 서버는 잘못된 인증서도 그대로 제시 · 배포 파이프라인은 전부 초록불, 사용자만 접속 실패",
+     11, MUTED, KR, "start")
+d.t(24, 446, "와일드카드에도 12-01 §5 의 요소 단위 규칙 · *.example.com 의 범위: api.example.com 포함, foo.api.example.com 제외",
+     11, MUTED, KR, "start")
 d.legend(482, [("조용히 지나가는 단계", OK), ("처음 드러나는 자리", ACC)])
 d.save("12-02-cert-host-mismatch-silent-failure.svg")
 print("ok")

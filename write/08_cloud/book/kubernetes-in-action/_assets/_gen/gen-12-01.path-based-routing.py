@@ -45,9 +45,8 @@ for t, s, svc, c, y in RULE:
 
 ddx.focal_tag(d, 500, 452, "Exact 가 Prefix 를 이긴다 — 순서가 아니라 구체성", 340)
 
-d.t(24, 520, "Prefix 는 문자열 접두사가 아니라 경로 요소들의 접두사다. /foo 는 /foo/bar 에는 맞지만 "
-             "/foobar 에는 맞지 않는다 — 요소가 통째로 다르기 때문이다.", 11, MUTED, KR, "start")
-d.t(24, 542, "구체성이 이기므로 선언 순서를 바꿔도 결과가 같고, '일반 규칙 + 예외' 패턴이 성립한다.",
+d.t(24, 520, "Prefix: 문자열 접두사가 아닌 경로 요소들의 접두사 · 규칙 /foo 에 /foo/bar 는 매칭, /foobar 는 불일치(요소가 통째로 다름)", 11, MUTED, KR, "start")
+d.t(24, 542, "구체성 우선 → 선언 순서를 바꿔도 같은 결과 · '일반 규칙 + 예외' 패턴 성립",
      11, MUTED, KR, "start")
 d.legend(562, [("들어온 요청", INFO), ("잡히는 규칙", OK), ("안 잡히는 요청", BAD), ("판정 기준", ACC)])
 d.save("12-01-path-based-routing.svg")

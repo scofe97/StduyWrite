@@ -45,8 +45,7 @@ for a, b in zip(CX, CX[1:]):
     d.path(f"M {a+146} 506 L {b-150} 506", MUTED, 1.5, m="ar")
 d.t(590, 568, "없는 이름을 부르면 아무 컨트롤러도 자기 일이라 여기지 않아, 에러 대신 침묵이 온다", 11, MUTED, KR)
 
-d.t(24, 618, "온프레미스에는 type: LoadBalancer 를 집어갈 주체가 없어 EXTERNAL-IP 가 무기한 pending 이다. "
-             "MetalLB 가 그 빈자리를 메우되, 줄 IP 대역은 우리가 정해 줘야 한다.", 11, MUTED, KR, "start")
+d.t(24, 618, "온프레미스: type: LoadBalancer 를 집어갈 주체 부재 → EXTERNAL-IP 무기한 pending · 빈자리 담당은 MetalLB · 줄 IP 대역은 직접 지정", 11, MUTED, KR, "start")
 d.legend(636, [("파드를 낳는 것", ACC), ("순서를 만드는 것", INFO)])
 d.save("12-01-controller-install-flow.svg")
 print("ok")

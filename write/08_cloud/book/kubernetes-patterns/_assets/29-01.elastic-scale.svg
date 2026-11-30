@@ -1,6 +1,6 @@
 <svg viewBox="0 0 900 640" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif">
   <title>Elastic Scale — 부하에 맞춰 세 차원으로 자동 확장</title>
-  <desc>Kubernetes Patterns 29장. Elastic Scale은 여러 차원에서 애플리케이션을 확장하는 패턴입니다 — 수평 확장(Pod replica 수 조정), 수직 확장(Pod 리소스 요구량 조정), 클러스터 확장(노드 수 조정). 수동으로도 가능하지만 이 장은 부하 기반 자동 확장을 다룹니다. 수평 자동 확장 세 방식 — HPA(내장, CPU/메모리 같은 리소스 사용률, scale-to-zero 불가, pull), Knative(HTTP 동시 요청 기반, scale-to-zero 가능, push, KPA 알고리즘, Activator/Queue proxy/Autoscaler 3컴포넌트), KEDA(외부 메트릭 기반 예 Kafka 큐 백로그, scale-to-zero 가능, pull, ScaledObject CRD, 0↔1은 KEDA operator가 1↔n은 HPA가). Knative와 KEDA는 대안이 아니라 상호보완이라 함께 씁니다. 수직 확장 VPA — 실제 사용량으로 requests/limits를 자동 조정, updateMode Off(추천만)·Initial(신규 Pod에만)·Recreate/Auto(Pod 축출·재시작, 파괴적), recommender/admission/updater 3컴포넌트. Pod가 불변이라 수직 확장은 Pod 삭제·재생성이 필요해 방해가 큽니다. VPA와 HPA는 서로를 몰라 같은 메트릭 쓰면 이중 확장 위험. 클러스터 자동 확장 CA — 클라우드 provider와 연동해 노드를 추가(unschedulable Pod 발생 시)·제거(50% 미만 사용 등 조건). 확장 레벨 — 애플리케이션 튜닝(가장 granular, JVM 스레드풀·힙 right-sizing) → VPA(수직) → HPA/Knative/KEDA(수평) → CA(클러스터). 부하 아래서 더 강해지는 antifragile.</desc>
+  <desc>Kubernetes Patterns 29장. Elastic Scale은 여러 차원에서 애플리케이션을 확장하는 패턴입니다 — 수평 확장(Pod replica 수 조정), 수직 확장(Pod 리소스 요구량 조정), 클러스터 확장(노드 수 조정). 수동으로도 가능하지만 이 장은 부하 기반 자동 확장을 다룹니다. 수평 자동 확장 세 방식 — HPA(내장, CPU/메모리 같은 리소스 사용률, v1.37 beta에서 object·external metric이 하나 이상 있으면 0까지 축소, pull), Knative(HTTP 동시 요청 기반, scale-to-zero 가능, push, KPA 알고리즘, Activator/Queue proxy/Autoscaler 3컴포넌트), KEDA(외부 메트릭 기반 예 Kafka 큐 백로그, scale-to-zero 가능, pull, ScaledObject CRD, 0↔1은 KEDA operator가 1↔n은 HPA가). Knative와 KEDA는 대안이 아니라 상호보완이라 함께 씁니다. 수직 확장 VPA — 실제 사용량으로 requests/limits를 자동 조정, updateMode Off(추천만)·Initial(신규 Pod에만)·Recreate/Auto(Pod 축출·재시작, 파괴적), recommender/admission/updater 3컴포넌트. Pod가 불변이라 수직 확장은 Pod 삭제·재생성이 필요해 방해가 큽니다. VPA와 HPA는 서로를 몰라 같은 메트릭 쓰면 이중 확장 위험. 클러스터 자동 확장 CA — 클라우드 provider와 연동해 노드를 추가(unschedulable Pod 발생 시)·제거(50% 미만 사용 등 조건). 확장 레벨 — 애플리케이션 튜닝(가장 granular, JVM 스레드풀·힙 right-sizing) → VPA(수직) → HPA/Knative/KEDA(수평) → CA(클러스터). 부하 아래서 더 강해지는 antifragile.</desc>
 
   <rect x="0" y="0" width="900" height="640" fill="#0d0d0d"/>
   <text x="24" y="34" fill="#e8e4df" font-size="16">Elastic Scale — 부하에 맞춰 세 차원으로 자동 확장</text>
@@ -22,9 +22,9 @@
   <rect x="24" y="152" width="276" height="118" fill="#dceaf7"/>
   <text x="36" y="172" fill="#10243a" font-size="10" font-weight="700">HPA (내장)</text>
   <text x="36" y="190" fill="#10243a" font-size="8.5">메트릭: CPU/메모리 리소스 사용률.</text>
-  <text x="36" y="204" fill="#10243a" font-size="8.5">requests에 CPU limit 선언 + metrics server 필요.</text>
+  <text x="36" y="204" fill="#10243a" font-size="8.5">전제: 컨테이너 CPU requests · metrics server.</text>
   <text x="36" y="218" fill="#10243a" font-size="8.5">공식: 원하는replicas = 현재 × 현재값/목표값.</text>
-  <text x="36" y="232" fill="#7a1f1f" font-size="8.5">scale-to-zero 불가 · pull.</text>
+  <text x="36" y="232" fill="#7a1f1f" font-size="8.5">0 축소: object·external metric 필요(v1.37 beta) · pull.</text>
   <text x="36" y="248" fill="#10243a" font-size="8">thrashing 방지(스무딩)·behavior로 속도 튜닝.</text>
   <text x="36" y="262" fill="#10243a" font-size="8">Deployment에 걸어야(ReplicaSet은 롤아웃 시 유실).</text>
 

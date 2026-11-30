@@ -47,8 +47,7 @@ ddx.focal_tag(d, 790, 714, "늘어나는 건 규칙 줄뿐", 200)
 
 d.t(24, 790, "그러니 NodePort·LoadBalancer·Ingress 는 진화 단계가 아니라 계층별 도구다. "
              "위가 아래를 대체하지 않고 그 위에 쌓인다.", 11, MUTED, KR, "start")
-d.t(24, 812, "위층이 늘 나은 것도 아니다. L7 은 '이 트래픽은 HTTP 다'라는 가정을 산 대가로 경로 라우팅을 얻었다 — "
-             "DB 연결·gRPC 스트림·게임 UDP 에는 LoadBalancer 가 정답이다.", 11, MUTED, KR, "start")
+d.t(24, 812, "위층이 늘 나은 것도 아님 · L7 경로 라우팅의 대가는 '이 트래픽은 HTTP 다'라는 가정 — DB 연결·gRPC 스트림·게임 UDP 의 정답은 LoadBalancer", 11, MUTED, KR, "start")
 d.legend(832, [("서비스", INFO), ("IP 가 는다", WARN), ("IP 는 하나", OK), ("규칙만 는다", ACC)])
 d.save("12-01-lb-plus-proxy-stacking.svg")
 print("ok")

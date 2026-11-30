@@ -40,9 +40,9 @@ for _, _, cy in CLS:
     d.path(f"M 822 {cy} L 854 {cy}", OK, 1.4, m="ok")
 
 d.t(660, 496, "한 Ingress 에서 나가는 화살표는 언제나 하나다", 11, ACC, KR)
-d.t(24, 540, "클래스를 안 적으면 기본 IngressClass 가 적용되고, 기본이 없으면 아무 컨트롤러도 처리하지 않아 "
-             "ADDRESS 가 영원히 빈다.", 11, MUTED, KR, "start")
-d.t(24, 562, "반대로 기본을 둘 이상 두면 여럿이 같은 Ingress 를 각자 처리해 로드밸런서가 중복 생성된다.",
+d.t(24, 540, "클래스 생략: 기본 IngressClass 적용 · 기본 부재: 처리하는 컨트롤러 없음, ADDRESS 영구 공백",
+     11, MUTED, KR, "start")
+d.t(24, 562, "반대 경우, 기본 둘 이상: 같은 Ingress 를 여럿이 각자 처리 → 로드밸런서 중복 생성",
      11, MUTED, KR, "start")
 d.legend(590, [("Ingress", INFO), ("클래스가 잇는다", ACC), ("처리 주체", OK)])
 d.save("12-02-ingressclass-relationship.svg")

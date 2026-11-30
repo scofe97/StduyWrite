@@ -35,7 +35,7 @@ for nm, y in zip(("kiada", "quote", "quiz"), YS):
     ddx.node(d, 1110, y, nm, "ClusterIP", 160, 66, OK)
     d.path(f"M 990 {y} L 1026 {y}", OK, 1.4, m="ok")
 
-d.t(24, 486, "그래서 서비스를 더 내보내도 DNS 에 추가되는 값은 같고, 늘어나는 것은 프록시가 읽을 규칙 줄뿐이다.",
+d.t(24, 486, "서비스를 더 내보낼 때: DNS 에 추가되는 값은 동일 · 늘어나는 것은 프록시가 읽을 규칙 줄뿐",
      11, MUTED, KR, "start")
 d.legend(506, [("도메인 이름", INFO), ("모두 가리키는 한 곳", ACC), ("갈라진 목적지", OK)])
 d.save("12-01-ingress-overview.svg")
