@@ -10,11 +10,10 @@ related:
   - Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md
   - Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md
   - Kustomize.md
-updated: "2026-11-21"
+updated: "2026-12-01"
 ---
 
 # Helm values와 렌더 검증
-
 ---
 
 > 차트 기본값, `-f` 파일, `--set` 계열 플래그가 어떤 순서로 덮이는지 보고, 배포 전에 `helm template`·`--dry-run`·`values.schema.json`으로 잘못된 값을 걸러 내는 방법을 실제 출력으로 확인합니다.
@@ -100,7 +99,6 @@ settings:
     tracing: true
   tags:
     - base
-
 # values-dev.yaml
 settings:
   logLevel: DEBUG
@@ -522,6 +520,10 @@ diff <(helm get manifest hl-valr-app -n hl-valr-ns) <(helm template hl-valr-app 
 
 차이는 두 곳입니다. `clusterConnected` 는 설치 때는 클러스터를 읽어 `"true"`, 클라이언트 렌더에서는 `"false"` 입니다. `44d43` 은 `get manifest` 끝에 붙는 빈 줄 하나입니다. 나머지는 같으므로 `lookup` 을 쓰지 않는 차트라면 `template` 렌더가 실제 적용 내용을 대신 보여 줍니다.
 
+배포 뒤 로컬 차트가 다른지 보려면 `helm get values -o yaml` 을 `helm template --skip-tests` 에 넘깁니다. 결과를 `helm get manifest` 와 `diff` 합니다.
+
+설치·업그레이드·삭제·롤백 단계에 실행되는 훅 가운데 `--skip-tests` 는 test 훅만 뺍니다. 나머지 훅은 렌더에만 남아 차이로 잡히므로 `helm get hooks` 출력과 대조합니다. 이 `diff` 는 클러스터에 동작 중인 라이브 상태가 아니라 릴리스 기록 기준입니다. 릴리스 이름과 `-n` 을 갖춘 절차는 [Helm 드리프트 진단과 상태 비교의 차트 렌더 비교(4절)](Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%EA%B3%BC%20%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md#4-차트-렌더와-릴리스-기록-비교)과 [라이브 비교(3절)](Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%EA%B3%BC%20%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md#3-릴리스-기록과-라이브-상태-비교)에 있습니다.
+
 
 
 ## 6. 업그레이드 시 Values 유지와 초기화
@@ -549,7 +551,6 @@ helm get manifest hl-valr-app -n hl-valr-ns --revision 3 | grep -E 'LOG_LEVEL|NE
 helm upgrade hl-valr-app ./demo-chart-v2 \
   -n hl-valr-ns \
   --reset-values | grep REVISION
-
 helm get manifest hl-valr-app -n hl-valr-ns --revision 4 | grep -E 'LOG_LEVEL|NEW_FEATURE|TIMEOUT_SECONDS|replicas:'
 
 # 사용자 값이 살아 있는 리비전 2 로 되돌립니다
@@ -559,7 +560,6 @@ helm rollback hl-valr-app 2 -n hl-valr-ns
 helm upgrade hl-valr-app ./demo-chart-v2 \
   -n hl-valr-ns \
   --reset-then-reuse-values | grep REVISION
-
 helm get manifest hl-valr-app -n hl-valr-ns --revision 6 | grep -E 'LOG_LEVEL|NEW_FEATURE|TIMEOUT_SECONDS|replicas:'
 ```
 
@@ -589,6 +589,8 @@ REVISION: 6
 
 리비전 6은 `NEW_FEATURE: "true"`·`TIMEOUT_SECONDS: "30"` 과 이전 `WARN`·`4` 를 남겼습니다. `ResetThenReuseValues` 가 `chart.Values` 를 두고 `CoalesceTables` 로 `current.Config` 를 합칩니다. `--reset-then-reuse-values` 는 Helm 3.14.0 에 추가됐고 앞 두 플래그와 함께 쓰면 무시됩니다[^reset-reuse]. 3.14 이전 클라이언트에는 없으므로 CI 이미지의 Helm 버전을 먼저 확인합니다.
 
+변경점을 미리 보는 `helm-diff` 플러그인은 기본이 릴리스 기록 비교라 클러스터에서 직접 고친 값은 빠집니다[^helm-diff]. 플러그인은 실행하지 않았습니다. v3.15.15 소스를 보면 플러그인의 `--reuse-values` 미리보기는 `get values --all` 을 새 차트에 얹어 새 기본 키가 보입니다. 실제 업그레이드에서는 빠집니다. 실제 누락 여부는 `helm upgrade --reuse-values --dry-run=server` 로 확인합니다. 릴리스 기록과 클러스터가 어긋난 드리프트 확인은 [Helm 드리프트 진단과 상태 비교의 helm-diff(6절)](Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%EA%B3%BC%20%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md#6-helm-diff-플러그인과-폐쇄망-반입)과 [라이브 비교(3절)](Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%EA%B3%BC%20%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md#3-릴리스-기록과-라이브-상태-비교)에 있습니다.
+
 ### 플래그 없이 올릴 때
 
 플래그를 하나도 주지 않을 때는 이번 명령에 값이 있는지가 갈립니다. 네 번째 분기가 `newVals` 가 비어 있고 `current.Config` 가 있으면 이전 사용자 값을 그대로 복사합니다. 값이 하나라도 있으면 `newVals` 만 돌려줍니다(로그 줄 생략)[^reuse].
@@ -604,14 +606,12 @@ return newVals, nil
 # 플래그도 값도 없이 올리면 이전 사용자 값이 유지되는지 봅니다
 helm upgrade hl-valr-app ./demo-chart-v2 \
   -n hl-valr-ns | grep REVISION
-
 helm get manifest hl-valr-app -n hl-valr-ns --revision 7 | grep -E 'LOG_LEVEL|NEW_FEATURE|TIMEOUT_SECONDS|replicas:'
 
 # --set 하나만 넘기면 이전 사용자 값이 어떻게 되는지 봅니다
 helm upgrade hl-valr-app ./demo-chart-v2 \
   -n hl-valr-ns \
   --set settings.timeoutSeconds=60 | grep REVISION
-
 helm get manifest hl-valr-app -n hl-valr-ns --revision 8 | grep -E 'LOG_LEVEL|NEW_FEATURE|TIMEOUT_SECONDS|replicas:'
 ```
 
@@ -629,7 +629,7 @@ REVISION: 8
   replicas: 1
 ```
 
-위 출력은 두 업그레이드의 결과가 이어져 있습니다. 리비전 7 은 값이 유지됐습니다. 리비전 8 은 `timeoutSeconds` 만 60 으로 바뀌었고 `LOG_LEVEL` 과 `replicas` 는 기본값으로 돌아갔습니다. 값 하나만 바꾸려다 이전 사용자 값 전체를 잃는 흔한 사고입니다. 운영 습관으로는 플래그에 기대지 않고 버전 관리하는 `-f values-*.yaml` 을 매번 명시하는 편이 안전합니다.
+위 출력은 두 업그레이드의 결과가 이어져 있습니다. 리비전 7 은 값이 유지됐습니다. 리비전 8 은 `timeoutSeconds` 만 60 으로 바뀌었고 `LOG_LEVEL` 과 `replicas` 는 기본값으로 돌아갔습니다. 값 하나만 바꾸려다 이전 사용자 값 전체를 잃는 흔한 사고입니다. 운영 습관으로는 플래그에 기대지 않고 버전 관리하는 `-f values-*.yaml` 을 매번 명시하는 편이 안전합니다. 이때 `-f` 를 여러 개 넘기면 같은 키는 오른쪽 파일 값이 이기므로 [2절 병합 순서](#병합-순서)대로 파일 순서를 확인합니다.
 
 
 
@@ -806,6 +806,7 @@ CI 에 `helm lint` 와 `helm template` 단계를 넣고, PR 에서는 이전 값
 [^reset-reuse]: `--reset-then-reuse-values` 는 v3.13.3 `cmd/helm/upgrade.go` 에 없고 v3.14.0 에 있습니다(두 태그 파일에서 플래그 이름을 찾아 확인). 3.x 문서(helm-www 커밋 60d4db8)의 `helm upgrade` 페이지에 이 플래그 설명과 "If '--reset-values' or '--reuse-values' is specified, this is ignored" 문장이 있습니다. 3.14.0 릴리스 노트에는 이 플래그가 변경 기록 한 줄로만 나오고 주요 변경(Notable Changes) 항목에는 없습니다. <https://github.com/helm/helm/releases/tag/v3.14.0> · <https://raw.githubusercontent.com/helm/helm-www/60d4db89421147aec9fc3fcef9e2d49e2729f50b/versioned_docs/version-3/helm/helm_upgrade.md>
 [^schema]: Helm 문서 Charts 의 Schema Files 절. <https://helm.sh/docs/topics/charts/#schema-files>
 [^bp-flat]: Helm 문서 Best Practices 의 Flat or Nested Values. <https://helm.sh/docs/chart_best_practices/values/>
+[^helm-diff]: `databus23/helm-diff` v3.15.15 소스 대조(플러그인 미실행) — `cmd/upgrade.go` 333·374~390행은 기본 비교 대상으로 릴리스 기록(`getRelease`·`getHooks`)을 쓰고 `--three-way-merge` 일 때만 라이브를 반영합니다. `cmd/helm.go` 221~246·426~444행은 `--reuse-values` 에서 `helm get values --all` 결과를 `--values` 임시 파일로 새 차트에 넘깁니다(`HELM_DIFF_USE_UPGRADE_DRY_RUN=true` 경로인 323~348행에서도 동일). <https://github.com/databus23/helm-diff/blob/v3.15.15/cmd/helm.go> · <https://github.com/databus23/helm-diff/blob/v3.15.15/cmd/upgrade.go> · <https://github.com/databus23/helm-diff/blob/v3.15.15/README.md>
 
 - [Helm 릴리스 운영](Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md) — 릴리스 라이프사이클과 3-way merge 및 롤백
 - [Helm 차트 작성](Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md) — 차트 템플릿과 헬퍼 함수 구조

@@ -11,7 +11,7 @@ related:
   - Helm%20Hook.md
   - Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9D%98%EC%A1%B4%EC%84%B1%EA%B3%BC%20%EC%A0%80%EC%9E%A5%EC%86%8C.md
   - Kustomize.md
-updated: 2026-11-21
+updated: 2026-12-01
 ---
 
 # Helm 릴리스 운영
@@ -70,7 +70,7 @@ TEST SUITE: None
 
 ### 릴리스 정보는 어디에 있는가
 
-설치 직후 같은 네임스페이스에 Secret 이 생깁니다. 이름은 `sh.helm.release.v1.<릴리스>.v<리비전>` 이고 안에는 압축된 차트, 사용한 values, 렌더링된 매니페스트가 들어 있습니다.
+설치 직후 같은 네임스페이스에 Secret 이 생깁니다. 이름은 `sh.helm.release.v1.<릴리스>.v<리비전>` 이고 안에는 압축된 차트, 사용한 values, 렌더링된 매니페스트가 들어 있습니다. Secret `.data.release` 의 릴리스 JSON 을 직접 풀어 보는 절차는 [Helm 드리프트 진단과 상태 비교](Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%EA%B3%BC%20%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md#릴리스-secret-직접-디코딩과-비밀값-보호) 2절에 있습니다. 꺼낸 출력에는 비밀번호나 토큰이 평문이나 base64 로 들어 있을 수 있습니다. 저장할 때는 `umask 077` 로 본인만 읽게 합니다. 파일은 외부로 반출하지 않습니다. 점검이 끝나면 삭제합니다.
 
 ```bash
 # Helm 이 만든 릴리스 Secret 만 라벨로 골라 봅니다
@@ -180,7 +180,7 @@ hl-rel-app   0/2     2            0           1s
 - 원격 저장소 차트는 `--version` 으로 차트 버전을 고정합니다. 생략하면 그 시점의 최신 버전이 올라갑니다.
 - 환경별 값은 `-f values-prod.yaml` 처럼 파일로 명시해 Git 에 함께 둡니다. `-f` 를 여러 개 주면 뒤의 파일이 앞을 덮습니다.
 
-`--reuse-values` 는 이전 릴리스의 값을 재사용해서 차트의 새 기본값이 반영되지 않을 수 있습니다. `--reset-values` 는 값을 차트 기본값으로 되돌립니다. 둘 다 `-f` 로 값을 모두 적는 쪽보다 위험합니다. Helm 4 의 `--reset-then-reuse-values` 는 차트 기본값으로 초기화한 뒤 마지막 릴리스의 값과 명령줄 값을 합칩니다[^helm4-upgrade].
+`--reuse-values` 는 이전 릴리스의 값을 재사용해서 차트의 새 기본값이 반영되지 않을 수 있습니다. `--reset-values` 는 값을 차트 기본값으로 되돌립니다. 둘 다 `-f` 로 값을 모두 적는 쪽보다 위험합니다. Helm 3.14.0 부터 있는 `--reset-then-reuse-values` 는 차트 기본값으로 초기화합니다. 그 위에 마지막 릴리스의 값과 명령줄 값을 합칩니다[^helm4-upgrade].
 
 
 
@@ -324,18 +324,16 @@ replicaCount: 2
 
 > 롤백은 과거 리비전을 되살리지 않고 그 내용으로 새 리비전을 만듭니다.
 
-수동으로 되돌리다 리소스 하나를 빠뜨리면 복구가 길어집니다. `helm rollback` 은 지정한 리비전의 매니페스트 전체를 다시 적용합니다.
+수동으로 되돌리다 리소스 하나를 빠뜨리면 복구가 길어집니다. `helm rollback` 은 지정한 리비전의 매니페스트를 목표로 다시 적용합니다. 기준은 직전 라이브 상태가 아니라 지정 리비전의 기록입니다.
+
+Helm 3 와 CSA(클라이언트 측 적용)를 이어 가는 릴리스는 내장 리소스에 3-way 병합을 씁니다. Deployment 를 손봤다면 차트가 정한 필드는 지정 리비전 값이 됩니다. 차트에 없는 필드는 남습니다. Helm 4 SSA(서버 측 적용)는 `kubectl` 로 바꾼 차트 필드가 목표 값과 다를 때만 충돌로 실패해 `failed` 리비전이 남습니다. 실패해도 충돌하지 않은 ConfigMap·Service 등은 이미 바뀌었을 수 있으므로 라이브를 리소스별로 확인합니다. 덮으려면 `--force-conflicts` 를 줍니다. 롤백 전에는 라이브 차이를 [Helm 드리프트 진단과 상태 비교](Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%EA%B3%BC%20%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md#3-릴리스-기록과-라이브-상태-비교) 3절로 먼저 봅니다.
 
 ```mermaid
 flowchart TD
     A["helm install hl-rel-app"] --> B["revision 1 생성"]
-    B --> C["Secret: sh.helm.release.v1.hl-rel-app.v1"]
-    C --> D["helm upgrade hl-rel-app"]
-    D --> E["revision 2 생성"]
-    E --> F["Secret: sh.helm.release.v1.hl-rel-app.v2"]
-    F --> G["helm rollback hl-rel-app 1"]
-    G --> H["revision 3 생성<br/>내용은 revision 1 기준"]
-    H --> I["Secret: sh.helm.release.v1.hl-rel-app.v3"]
+    B --> C["Secret: sh.helm.release.v1.hl-rel-app.v1"] --> D["helm upgrade hl-rel-app"]
+    D --> E["revision 2 생성"] --> F["Secret: sh.helm.release.v1.hl-rel-app.v2"]
+    F --> G["helm rollback hl-rel-app 1"] --> H["revision 3 생성<br/>내용은 revision 1 기준"] --> I["Secret: sh.helm.release.v1.hl-rel-app.v3"]
 ```
 
 ```bash
@@ -362,6 +360,8 @@ REVISION	UPDATED                 	STATUS    	CHART             	APP VERSION	DESC
 ```
 
 새 리비전 6 이 `Rollback to 1` 로 생겼고 Secret `...v6` 도 함께 늘었습니다. 리비전 번호는 거꾸로 가지 않고 이력은 한 줄로만 자랍니다. 번호를 생략한 `helm rollback hl-rel-app` 은 번호가 0 인 것으로 보아 직전 리비전(현재 번호 − 1)으로 되돌립니다[^helm3-rollback]. "직전 정상 리비전"이 아니라는 점은 6절에서 확인합니다.
+
+롤백 전후 기록을 맞대려면 먼저 `rel_manifest() { helm get manifest <릴리스> -n <ns> "$@"; }` 를 정의합니다. 그다음 `diff <(rel_manifest --revision <전>) <(rel_manifest)` 을 실행합니다. `<전>` 은 롤백 직전 리비전 번호입니다. 롤백이 실패해도 뒤쪽 명령은 `failed` 리비전의 목표 매니페스트를 보여 주므로, 이 diff 는 라이브에 적용됐다는 증거가 아닙니다.
 
 ### 이력 보관 개수
 
@@ -501,20 +501,20 @@ DESCRIPTION: Upgrade complete
 
 ## 7. 직접 고친 값과 upgrade 충돌
 
-> 차트가 소유하지 않은 필드는 남고, 차트가 정한 필드는 Helm 버전에 따라 덮어쓰거나 충돌합니다.
+> 차트가 소유하지 않은 필드는 남고, 내장 리소스에서 차트가 정한 필드는 Helm 버전에 따라 덮어쓰거나 충돌합니다.
 
 운영자가 장애 대응으로 `kubectl scale` 을 쓰거나 메시 사이드카가 주석을 붙이면, 다음 upgrade 가 그 값을 지우는지가 문제입니다. Helm 3 와 4 는 적용 방식이 다릅니다.
 
 ```mermaid
 flowchart TD
-    Old["이전 릴리스 매니페스트<br/>helm get manifest"] --> Patch["3-way 전략적 병합 패치 생성"]
+    Old["이전 릴리스 매니페스트<br/>helm get manifest"] --> Patch["3-way 전략적 병합 패치 생성"] --> Apply["변경된 필드만 PATCH"] --> API["Kubernetes API Server"]
     Live["클러스터 실제 상태<br/>kubectl get -o yaml"] --> Patch
     New["새 차트 렌더링 결과<br/>helm template"] --> Patch
-    Patch --> Apply["변경된 필드만 PATCH"]
-    Apply --> API["Kubernetes API Server"]
 ```
 
 Helm 3 는 이전 매니페스트, 라이브 상태, 새 매니페스트 셋으로 패치를 만드는 3-way strategic merge patch 를 씁니다[^helm-3-way-merge]. 클라이언트가 패치를 계산해 보내는 방식(CSA)입니다.
+
+다만 커스텀 리소스(CR, CRD 로 추가한 종류의 객체)는 2-way JSON 병합 패치로 내려갑니다. 이전·새 매니페스트만 비교하므로, 두 쪽에서 값이 같은 필드를 라이브에서 고치면 CSA 경로의 upgrade 와 rollback 뒤에도 남습니다. CRD(CustomResourceDefinition)는 새 리소스 종류를 등록하는 객체입니다. `apiextensions.k8s.io/v1` CRD 는 내장 타입처럼 3-way 입니다. 단 [`crds/` 폴더의 CRD](Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md#helmignore-와-crds) 는 upgrade 와 rollback 대상이 아닙니다. CR 예외는 [Helm 드리프트 진단과 상태 비교](Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%EA%B3%BC%20%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md#커스텀-리소스의-json-병합-패치-예외) 5절에 있습니다.
 
 Helm 4 는 Kubernetes 의 Server-Side Apply(SSA)를 씁니다. 필드마다 소유자를 API 서버가 기록합니다. `--server-side` 의 기본값은 `auto` 입니다. 제안서(HIP 0023)에 따르면 install 은 SSA 를 쓰고, upgrade 와 rollback 은 직전 릴리스가 쓴 방식을 따릅니다[^hip-0023].
 
@@ -552,6 +552,8 @@ Error: UPGRADE FAILED: conflict occurred while applying object hl-rel/hl-rel-app
 ```
 
 차트가 `.spec.replicas` 를 정해 두었기 때문에 필드 소유자가 `kubectl` 의 scale 로 바뀐 상태에서 SSA 가 충돌 오류를 냅니다. 충돌을 Helm 쪽 값으로 강제하려면 `--force-conflicts` 를 줍니다.
+
+덮어쓰기 전에는 수동 편집인지 Argo CD 나 주기 작업(CronJob) 같은 자동화인지 확인합니다. 강제 적용은 필드 관리자를 바꾸므로 `--show-managed-fields` 출력을 먼저 저장합니다. 여기의 `manager` 는 사람이 아니라 도구 쪽 식별자이고[^k8s-managers], 롤아웃 이력은 파드 템플릿 변경만 담습니다[^k8s-rollout]. 둘은 단서로만 씁니다. 실행 주체는 Argo CD Application 과 CronJob 목록을 맞대 확인합니다. 추적 절차는 [Helm 드리프트 진단과 상태 비교](Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%EA%B3%BC%20%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md#managedfields-와-롤아웃-이력으로-주체-추적) 5절에 있습니다.
 
 ```bash
 # 소유권 충돌을 Helm 값으로 덮어쓰며 upgrade 합니다
@@ -591,9 +593,7 @@ kubectl get deployment hl-rel-h3 -n hl-rel -o jsonpath='{.spec.replicas}{"\n"}'
 2
 ```
 
-첫 줄이 Helm 3 upgrade 뒤, 둘째 줄이 Helm 4 upgrade 뒤의 replicas 입니다.
-
-정리하면 다음과 같습니다.
+첫 줄이 Helm 3 upgrade 뒤, 둘째 줄이 Helm 4 upgrade 뒤의 replicas 입니다. 정리하면 다음과 같습니다.
 
 | 릴리스를 설치한 도구 | upgrade 도구 | `kubectl scale` 로 바꾼 replicas |
 |---|---|---|
@@ -601,7 +601,7 @@ kubectl get deployment hl-rel-h3 -n hl-rel -o jsonpath='{.spec.replicas}{"\n"}'
 | Helm 3 | Helm 3 | 오류 없이 차트 값으로 덮어씀 (3 → 2) |
 | Helm 3 | Helm 4 (`auto`) | 오류 없이 차트 값으로 덮어씀. 직전 릴리스가 CSA 라 CSA 로 이어감 |
 
-세 번째 줄 릴리스에 `--force-conflicts` 를 주면 오류가 났습니다. 오류 문구는 `forceConflicts enabled when serverSideApply disabled` 입니다. 직전 리비전이 CSA 면 SSA 옵션을 쓸 수 없습니다.
+세 번째 줄 릴리스에 `--force-conflicts` 만 주면 오류가 납니다. 문구는 `forceConflicts enabled when serverSideApply disabled` 입니다. `auto` 가 직전 리비전의 CSA 를 따르기 때문입니다. 로컬 OrbStack 의 별도 실측에서는 `--server-side=true` 를 함께 주자 SSA 로 넘어갔습니다. 충돌한 값도 덮였습니다.
 
 운영 중에 replicas 를 `kubectl` 로 자주 바꾼다면 차트에서 `replicas` 를 비우고 HPA 에 맡기는 쪽이 충돌 자체를 없앱니다. 불변 필드(`Deployment.spec.selector`, `Service.spec.clusterIP`)를 차트에서 바꾸면 패치가 실패합니다. 이때 쓰는 Helm 3 의 `--force` 는 Helm 4 에서 `--force-replace` 로 이름이 바뀌었습니다[^helm4-upgrade]. 교체 방식으로 갱신하므로 서비스 영향을 먼저 따져야 합니다.
 
@@ -784,7 +784,7 @@ Helm 2 의 Tiller 는 클러스터 안에서 모든 릴리스를 관리하는 �
 
 `kubectl apply` 는 파일 단위로 리소스를 만들고 갱신할 뿐 그 리소스들이 한 배포였다는 기록을 남기지 않습니다. `kubectl rollout undo` 는 Deployment 만 되돌리므로 Service 나 ConfigMap 은 이전 YAML 을 직접 다시 적용해야 합니다.
 
-Helm 은 리소스를 릴리스로 묶어 리비전을 Secret 에 쌓습니다. `helm rollback` 은 그 리비전의 매니페스트 전체를 다시 적용합니다. 다만 모든 리소스를 하나의 원자적 트랜잭션으로 바꿔 주지는 않습니다. upgrade 가 중간에 실패하면 릴리스는 `failed` 로 기록됩니다. 이미 적용된 리소스는 자동으로 되돌아가지 않고, 자동 복구는 `--atomic`·`--rollback-on-failure` 를 줘야 일어납니다.
+Helm 은 리소스를 릴리스로 묶어 리비전을 Secret 에 쌓습니다. `helm rollback` 은 그 리비전의 매니페스트를 목표로 다시 적용합니다. 다만 모든 리소스를 하나의 원자적 트랜잭션으로 바꿔 주지는 않습니다. upgrade 가 중간에 실패하면 릴리스는 `failed` 로 기록됩니다. 이미 적용된 리소스는 자동으로 되돌아가지 않고, 자동 복구는 `--atomic`·`--rollback-on-failure` 를 줘야 일어납니다.
 
 ### 정답 3 — upgrade --install 활용
 
@@ -806,6 +806,8 @@ CI 는 같은 명령을 여러 번 돌려도 결과가 같아야 합니다. `ins
 [^helm4-list]: Helm Documentation. "helm list". <https://helm.sh/docs/helm/helm_list/>. 원문: "By default, it lists all releases in any status."
 [^helm3-rollback]: Helm 3.17.0 소스 `cmd/helm/rollback.go`. <https://github.com/helm/helm/blob/v3.17.0/cmd/helm/rollback.go>. 원문: "If this argument is omitted or set to 0, it will roll back to the previous release."
 [^helm-keep]: Helm Documentation(helm-www 커밋 60d4db8). "Chart Development Tips and Tricks". <https://github.com/helm/helm-www/blob/60d4db89421147aec9fc3fcef9e2d49e2729f50b/versioned_docs/version-3/howto/charts_tips_and_tricks.md>. 원문: "this resource becomes orphaned. Helm will no longer manage it in any way.", "This can lead to problems if using `helm install --replace` on a release that has already been uninstalled, but has kept resources."
+[^k8s-managers]: Kubernetes Documentation. "Server-Side Apply — Field managers". <https://kubernetes.io/docs/reference/using-api/server-side-apply/#managers>. 원문: "Managers identify distinct workflows that are modifying the object", "For other updates, the API server infers a field manager identity from the \"User-Agent:\" HTTP header (if present)."
+[^k8s-rollout]: Kubernetes Documentation. "Deployments". <https://kubernetes.io/docs/concepts/workloads/controllers/deployment/>. 원문: "A Deployment's rollout is triggered if and only if the Deployment's Pod template (that is, `.spec.template`) is changed".
 [^hip-0023]: Helm Improvement Proposal. "HIP 0023: Utilize Server Side Apply for installs/upgrades". <https://github.com/helm/community/blob/main/hips/hip-0023.md>. 원문: "Helm will default to `true` for installs, enabling SSA." "And `auto` for upgrade and rollbacks".
 
 - [Helm values와 렌더 검증](Helm%20values%EC%99%80%20%EB%A0%8C%EB%8D%94%20%EA%B2%80%EC%A6%9D.md) — 환경별 values 오버라이드 우선순위와 템플릿 정적 검증 방법
