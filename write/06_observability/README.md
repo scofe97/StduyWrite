@@ -58,6 +58,10 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 - [02-06.Grafana Beyla.md](02_LGTMStack/02-06.Grafana%20Beyla.md) — eBPF 기반 자동 계측
 - [02-07.LGTM K8s 통합 배포.md](02_LGTMStack/02-07.LGTM%20K8s%20통합%20배포.md)
 
+### docs — 개념 노트
+
+- [docs/incident-management/](docs/incident-management/README.md) — 장애 대응 SOP·런북·포스트모템을 쓸 자리입니다. 본문 문서는 아직 없습니다.
+
 ### 단행본 정독·기타 폴더
 
 - [book/mastering_prometheus/](book/mastering_prometheus/README.md) — *Mastering Prometheus*(Packt) 단행본 정독 노트 20편(15개 장)입니다. Prometheus를 운영·확장(extend) 관점에서 훑습니다. Thanos·VictoriaMetrics 저장 계층, promtool·Pint CI 검증, Sloth·Pyrra SLO 도구, OTel 통합을 다룹니다. 각 편은 책 사실 대조와 실측 및 정오표 검증을 거쳤습니다. MOC는 [book/mastering_prometheus/README.md](book/mastering_prometheus/README.md)입니다.

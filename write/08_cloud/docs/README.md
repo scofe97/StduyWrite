@@ -31,7 +31,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 [`cmd/`](cmd/README.md) 는 제품 폴더가 아니라 컨테이너·쿠버네티스 명령어 시트 자리입니다. 지금은 docker 이미지 반입 시트 한 편이 있고, 나머지는 분류와 후보 명령만 정해 두었습니다.
 
-제품 안의 하위 폴더 규칙은 그 폴더의 README 가 정합니다. `kubernetes/` 는 파일명에 번호를 붙이지 않고 문서를 묶음 폴더 여덟 개에 나눠 둡니다. 지금 있는 넷은 `architecture/`·`scheduling/`·`operations/`·`api/` 이고, 예약 넷은 `workloads/`·`networking/`·`storage/`·`security/` 입니다. 새 제품을 다루게 되면 그 제품 폴더를 만들고 이 표에 한 줄을 더합니다. 제품 단위의 예외는 아래 「예정 주제」의 `public-cloud/` 하나입니다.
+제품 안의 하위 폴더 규칙은 그 폴더의 README 가 정합니다. `kubernetes/` 는 파일명에 번호를 붙이지 않고 문서를 묶음 폴더 여덟 개에 나눠 둡니다. 지금 있는 넷은 `architecture/`·`scheduling/`·`operations/`·`api/` 이고, 예약 넷은 `workloads/`·`networking/`·`storage/`·`security/` 입니다. 새 제품을 다루게 되면 그 제품 폴더를 만들고 이 표에 한 줄을 더합니다. 제품 단위의 예외는 [`public-cloud/`](public-cloud/README.md) 하나입니다. 규칙은 아래 「예정 주제」에 있습니다.
 
 
 
@@ -65,11 +65,13 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 ## 예정 주제 — 클라우드·장애 실험
 
-> 아직 첫 편이 없는 자리입니다. 폴더는 첫 문서를 쓸 때 만들고, 그때 위 「폴더 규칙」 표와 「문서 목록」 에 줄을 더합니다.
+> 아직 첫 편이 없는 자리입니다. `public-cloud/` 는 README 만 먼저 두었고 나머지 새 폴더는 첫 문서를 쓸 때 만듭니다.
+
+첫 문서를 쓸 때 위 「폴더 규칙」 표와 「문서 목록」 에 줄을 더합니다.
 
 | 자리 | 범위 | 첫 편 후보 | 1차 자료 |
 |---|---|---|---|
-| `public-cloud/` | 클라우드 공급자 운영 | 아래 「public-cloud」 표 | 각 공급자 공식 문서 |
+| [`public-cloud/`](public-cloud/README.md) (README 만 있음) | 클라우드 공급자 운영 | 아래 「public-cloud」 표 | 각 공급자 공식 문서 |
 | `istio/` (있음) | delay·abort 장애 주입 | `Fault Injection.md` | istio.io 공식 문서 |
 | `chaos-mesh/` | 가설·주입·중단 조건·관측으로 짜는 장애 실험 | `Chaos Mesh 실험.md` | Chaos Mesh 공식 문서 |
 | `keda/` | 이벤트 기반 워크로드 확장 | `ScaledObject·trigger.md` | KEDA 공식 문서 |
@@ -82,7 +84,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 AWS 를 먼저 쓰되 GCP(BigQuery·Cloud Composer 등)와 Azure 도 같은 폴더에 둡니다. 그래서 공급자별 폴더를 따로 두지 않습니다.
 
-- `public-cloud/README.md` 는 공급자 공통 개념(IAM·감사 로그·관리형 DB·네트워크·비용)을 축으로 목록을 짭니다.
+- [`public-cloud/README.md`](public-cloud/README.md) 는 공급자 공통 개념(IAM·감사 로그·관리형 DB·네트워크·비용)을 축으로 목록을 짭니다.
 - 공급자별 편은 해당 개념 축 아래에 적습니다. 다섯 축에 들지 않는 편은 「그 밖」에 모읍니다.
 - 파일 이름은 공급자 이름으로 시작합니다. 한 폴더에서 같은 개념의 편이 섞여도 가려집니다.
 - 골라 읽는 단독 편이라 번호를 붙이지 않습니다. 지금 AWS 후보가 10편이며, 이 폴더의 11편째를 쓸 때 묶음으로 나눕니다.
@@ -101,7 +103,7 @@ AWS 를 먼저 쓰되 GCP(BigQuery·Cloud Composer 등)와 Azure 도 같은 폴�
 | 그 밖 — 캐시 | `AWS ElastiCache.md` (이 목록에서 마지막) |
 | 그 밖 — 자동화 | `AWS boto3 운영 자동화.md` |
 
-처음에는 IAM·STS → CloudTrail → RDS 순서로 씁니다. VPC Peering·Transit Gateway·Direct Connect 는 [network-keywords.md](../../02_os/network-keywords.md) 쪽 주제라 후보에서 뺐습니다. 인증 심사에 낼 증적을 정하는 일은 [07_devops](../../07_devops/README.md) 의 `docs/governance/` 예정 폴더가 맡습니다.
+처음에는 IAM·STS → CloudTrail → RDS 순서로 씁니다. VPC Peering·Transit Gateway·Direct Connect 는 [network-keywords.md](../../02_os/network-keywords.md) 쪽 주제라 후보에서 뺐습니다. 인증 심사에 낼 증적을 정하는 일은 [07_devops 의 `docs/governance/`](../../07_devops/docs/governance/README.md) 가 맡습니다.
 
 
 

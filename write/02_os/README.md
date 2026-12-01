@@ -127,8 +127,8 @@ updated: 2026-12-01
 
 - 리눅스 계정·권한 명령: [docs/cmd/](./docs/cmd/README.md) 의 perm 분류에 둡니다.
 - 단명 SSH 인증서 구현: [lampson-lab/](./project/lampson-lab/README.md) 정독 노트에 링크합니다.
-- 권한의 정기 검토 절차와 증적: [`07_devops/`](../07_devops/README.md) 의 `docs/governance/` 예정 폴더가 맡습니다.
-- 클라우드 공급자의 IAM 설정: [`08_cloud/docs/`](../08_cloud/docs/README.md) 의 `public-cloud/` 예정 폴더가 맡습니다.
+- 권한의 정기 검토 절차와 증적: [`07_devops/docs/governance/`](../07_devops/docs/governance/README.md) 가 맡습니다.
+- 클라우드 공급자의 IAM 설정: [`08_cloud/docs/public-cloud/`](../08_cloud/docs/public-cloud/README.md) 가 맡습니다.
 
 
 

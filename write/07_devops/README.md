@@ -52,4 +52,5 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
     - [01-02. Argo CD 와 Argo Rollouts — 동기화와 점진적 배포의 역할 나눔](docs/gitops/01-02.Argo%20CD%20%EC%99%80%20Argo%20Rollouts%20%E2%80%94%20%EB%8F%99%EA%B8%B0%ED%99%94%EC%99%80%20%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%EC%9D%98%20%EC%97%AD%ED%95%A0%20%EB%82%98%EB%88%94.md)
     - [01-03. 배포 검증과 자동 롤백 — Health Check 와 Analysis](docs/gitops/01-03.%EB%B0%B0%ED%8F%AC%20%EA%B2%80%EC%A6%9D%EA%B3%BC%20%EC%9E%90%EB%8F%99%20%EB%A1%A4%EB%B0%B1%20%E2%80%94%20Health%20Check%20%EC%99%80%20Analysis.md)
     - [01-04. 배포 롤백 정책과 메커니즘](docs/gitops/01-04.%EB%B0%B0%ED%8F%AC%20%EB%A1%A4%EB%B0%B1%20%EC%A0%95%EC%B1%85%EA%B3%BC%20%EB%A9%94%EC%BB%A4%EB%8B%88%EC%A6%98.md)
+  - [`governance/`](docs/governance/README.md) — 보안 인증 통제·감사 증적·변경·패치·권한 검토. 폴더 README 만 있고 본문은 아직 없음
   - [`cmd/`](docs/cmd/README.md) — DevOps 명령어 시트. 도구별 분류와 후보 명령 (시트는 아직 없음). 컨테이너·쿠버네티스 명령은 [08_cloud 의 시트](../08_cloud/docs/cmd/README.md)
