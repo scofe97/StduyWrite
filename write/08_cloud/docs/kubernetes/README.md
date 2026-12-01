@@ -6,7 +6,7 @@ related:
   - ../README.md
   - ../../README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-11-15
+updated: 2026-12-01
 ---
 
 # 08_cloud/docs/kubernetes — 쿠버네티스 공식문서 정독
@@ -137,7 +137,11 @@ updated: 2026-11-15
 - `Node Autoscaling`
 - `Horizontal Pod Autoscaling` — CPU 사용률로 Pod 수를 늘리고 줄이는 규칙
 - `metrics-server` (kubernetes-sigs/metrics-server) — HPA·`kubectl top` 이 읽는 지표
-- `Installing Kubernetes with Kubespray` (kubernetes-sigs/kubespray) — Ansible 로 설치 자동화
+- `Installing Kubernetes with Kubespray` (kubernetes-sigs/kubespray) — Ansible 로 설치 자동화. `operations/Kubespray 설치.md`
+- `kubeadm 클러스터 설치` — 사전 점검부터 노드 합류까지. `operations/kubeadm 클러스터 설치.md`
+- `폐쇄망 설치·업그레이드` — 반입 → 설치 → 업그레이드 → 장애 진단을 잇는 길잡이. `operations/폐쇄망 설치·업그레이드.md`
+
+설치·업그레이드 편은 `operations/` 에 두고 설치용 묶음 폴더를 새로 만들지 않습니다. 이미지 반입은 [이미지 pull·폐쇄망 반입](architecture/%EC%9D%B4%EB%AF%B8%EC%A7%80%20pull%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EB%B0%98%EC%9E%85.md) 에 링크하고 명령을 다시 쓰지 않습니다. OS 패키지 미러(`createrepo` 등)는 [리눅스 명령어 시트](../../../02_os/docs/cmd/README.md) 의 pkg 후보가 맡습니다.
 
 ### 스토리지
 

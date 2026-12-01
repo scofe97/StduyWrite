@@ -30,6 +30,8 @@ Helm·Kustomize·Argo Rollouts·Argo CD 는 쿠버네티스 위에서 쓰지만 
 
 층으로 보면 `openstack/` <!-- 링크 끊김(2026-08): ./openstack/README.md -->(IaaS)이 인프라를 만드는 아래층이고, `kubernetes/`·`service-mesh/`는 그 위에서 컨테이너를 굴리는 층입니다. 오픈스택은 컨테이너가 딛고 선 바닥이라, 서비스 내부 딥다이브가 아니라 개발자가 바닥을 조망하는 개요 범위로 둡니다.
 
+퍼블릭 클라우드 운영(AWS·GCP·Azure 의 권한·감사 로그·관리형 DB·비용 등)은 `docs/public-cloud/` 에 둡니다. 아직 없는 폴더이며, 규칙과 첫 편 후보는 [docs 「예정 주제」](./docs/README.md) 에 있습니다.
+
 
 
 ## 키워드

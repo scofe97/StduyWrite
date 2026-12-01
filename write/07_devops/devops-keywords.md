@@ -149,6 +149,7 @@ updated: 2026-11-03
 | IaC 와 Immutable Infrastructure — 고치지 않고 다시 만든다 | 추천 | [IaC 관리](../07_devops/book/fdsd_fundamentals-devops/02-01.How%20to%20Manage%20Your%20Infrastructure%20as%20Code.md) | Terraform Up and Running 1장 · Infrastructure as Code 11장 |
 | Terraform state · module · 비밀 관리 | 추천 |  | Terraform Up and Running 3·4·6장 |
 | IaC로 배포 파이프라인 프로비저닝 — Terraform · Helm · JCasC 연계 | 추천 | [Helm 차트와 JCasC 의 역할 분담](../07_devops/docs/jenkins/07-01.Kubernetes%20%EC%97%90%20Jenkins%20%EB%A5%BC%20%EC%98%AC%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0%EC%99%80%20%EB%B0%A9%EB%B2%95.md) | Infrastructure as Code 1장 |
+| IaC 의 PR 기반 GitOps — PR 에서 `plan` 결과를 리뷰하고 승인 뒤 `apply` 를 자동 실행(Atlantis) · 같은 state 를 노리는 PR 을 막는 lock · 일반 CI 파이프라인에서 돌리는 방식과의 갈림 | 추천 | | |
 | 클러스터를 오브젝트로 선언 — Cluster API · Crossplane | 선택 |  | Production Kubernetes 2장 · [Cluster API](https://cluster-api.sigs.k8s.io/) |
 | IaC 정책 검사 — Security as Code | 선택 |  | Policy as Code 11·12장 · Infrastructure as Code 21장 |
 

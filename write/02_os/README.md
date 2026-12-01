@@ -23,7 +23,7 @@ related:
   - ../08_cloud/book/container-security/README.md
   - ../08_cloud/book/networking-and-kubernetes/README.md
   - ../08_cloud/book/learning-coredns/README.md
-updated: 2026-11-14
+updated: 2026-12-01
 ---
 
 # 02_os
@@ -110,6 +110,25 @@ updated: 2026-11-14
 | [portal-tunnel/](./project/portal-tunnel/README.md) | 오픈소스 Go reverse tunnel 을 빌드해 띄우고 코드를 읽으며 기여까지 가는 시리즈 — 기초 개념·transport·TLS 신뢰 경계·identity 정책·SDK·코드 리뷰 (외부 저장소 기반) |
 | [lampson-lab/](./project/lampson-lab/README.md) | SSH 고정 키 없이 워크로드 신원(SPIRE)으로 5분짜리 SSH 인증서를 받아 호스트의 역할 계정에 들어가는 참조 구현 정독 6편 — 신원 발급·step-ca 매핑·sshd 호스트·거부 테스트·만료와 열린 연결 (외부 저장소 기반) |
 | [learning-modern-linux-lab/](./project/learning-modern-linux-lab/README.md) | 『Learning Modern Linux』 정독 노트의 동작을 OrbStack Debian 12·Rocky 9 머신에서 예측하고 확인하는 실습 기록 — 8장 로그 한 줄의 흐름(journald·rsyslog·logrotate)부터 (runners-lab `os/learning-modern-linux`) |
+
+
+
+## 예정 주제 — 계정·접근
+
+> 사람이 로그인하고, 계정이 생기고 회수되며, 서버와 DB 접속이 통제되는 흐름을 배울 자리입니다.
+
+아래 폴더는 첫 문서를 쓸 때 만듭니다. 골라 읽는 단독 편이라 번호를 붙이지 않습니다.
+
+| 자리 | 범위 | 첫 편 후보 |
+|---|---|---|
+| `docs/identity-access/` | SSO·SCIM 계정 수명주기, ZTNA·VPN, 특권 접근·DB 접근 제어 | `SSO·SCIM 계정 수명주기.md`, `ZTNA·VPN.md`, `특권 접근·DB 접근 제어.md` |
+
+경계는 이렇습니다.
+
+- 리눅스 계정·권한 명령: [docs/cmd/](./docs/cmd/README.md) 의 perm 분류에 둡니다.
+- 단명 SSH 인증서 구현: [lampson-lab/](./project/lampson-lab/README.md) 정독 노트에 링크합니다.
+- 권한의 정기 검토 절차와 증적: [`07_devops/`](../07_devops/README.md) 의 `docs/governance/` 예정 폴더가 맡습니다.
+- 클라우드 공급자의 IAM 설정: [`08_cloud/docs/`](../08_cloud/docs/README.md) 의 `public-cloud/` 예정 폴더가 맡습니다.
 
 
 

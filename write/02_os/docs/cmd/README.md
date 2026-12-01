@@ -5,7 +5,7 @@ status: draft
 related:
   - ../../README.md
   - ../../book/learning-modern-linux/README.md
-updated: 2026-11-16
+updated: 2026-12-01
 ---
 
 # 리눅스 명령어 시트
@@ -260,6 +260,14 @@ SELinux 와 `update-ca-trust` 는 RHEL 계열 명령이라 이 분류의 출력�
 
 | 시트 | 다루는 명령 | 이런 때 찾습니다 |
 |------|------------|----------------|
+
+### 작성 후보
+
+> 폐쇄망에서 OS 패키지를 받으려면 필요한 미러 시트입니다. 시트를 아직 쓰지 않아 파일이 없습니다.
+
+| 예정 파일 | 다룰 범위 | 경계 |
+|---|---|---|
+| `pkg/dnf reposync·createrepo.md` | RHEL 계열 패키지 미러를 만들고 폐쇄망에서 가져다 쓰는 법. Debian 계열은 필요할 때 별도 시트로 씁니다 | 클러스터 설치·업그레이드 순서는 [쿠버네티스 「아직 안 쓴 주제」](../../../08_cloud/docs/kubernetes/README.md)의 설치 편이 맡습니다 |
 
 
 

@@ -85,7 +85,7 @@ updated: 2026-10-14
 | 기준 성능 개선과 복구 | 추천 | | Distributed Tracing 8·9장 |
 | 로그 검색 백엔드 — 색인 · 매핑 · 애널라이저 | 선택 | [데이터 색인](../06_observability/book/dgos_opensearch/04-01.%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%83%89%EC%9D%B8%20%E2%80%94%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%C2%B7%EB%A7%A4%ED%95%91%C2%B7%EC%95%A0%EB%84%90%EB%9D%BC%EC%9D%B4%EC%A0%80.md) · [검색 핵심 API](../06_observability/book/dgos_opensearch/05-01.%EA%B2%80%EC%83%89%20%ED%95%B5%EC%8B%AC%20API%20%E2%80%94%20%EC%BF%BC%EB%A6%AC%20%EC%B2%98%EB%A6%AC%EC%99%80%20leaf%20%EC%BF%BC%EB%A6%AC.md) | OpenSearch 4·5장 |
 | 로그 분석과 시각화 · 집계 | 선택 | [분석과 시각화](../06_observability/book/dgos_opensearch/07-01.%EB%B6%84%EC%84%9D%EA%B3%BC%20%EC%8B%9C%EA%B0%81%ED%99%94%20%E2%80%94%20%EC%A7%91%EA%B3%84%C2%B7%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C%C2%B7%EA%B4%80%EC%B8%A1%EC%84%B1.md) | OpenSearch 7장 |
-| 검색 백엔드 운영 — 지표 · 백업 · DR | 선택 | [모니터링·백업·복구](../06_observability/book/dgos_opensearch/13-01.%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%C2%B7%EB%B0%B1%EC%97%85%C2%B7%EB%B3%B5%EA%B5%AC%20%E2%80%94%20%EC%A7%80%ED%91%9C%C2%B7admission%20control%C2%B7DR.md) | OpenSearch 13장 |
+| 검색 백엔드 운영 — 지표 · 백업 · DR · Elasticsearch·OpenSearch 샤드·레플리카 · 인덱스 수명주기(ILM · ISM) | 선택 | [모니터링·백업·복구](../06_observability/book/dgos_opensearch/13-01.%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%C2%B7%EB%B0%B1%EC%97%85%C2%B7%EB%B3%B5%EA%B5%AC%20%E2%80%94%20%EC%A7%80%ED%91%9C%C2%B7admission%20control%C2%B7DR.md) | OpenSearch 13장 |
 
 
 
@@ -131,6 +131,7 @@ updated: 2026-10-14
 | CI 로 규칙 검증 — promtool · amtool · Pint | 추천 | [CI로 규칙 검증](../06_observability/book/mastering_prometheus/12-01.CI%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%EC%9C%BC%EB%A1%9C%20Prometheus%20%EA%B2%80%EC%A6%9D%20%E2%80%94%20promtool%C2%B7amtool%C2%B7Pint.md) | Mastering Prometheus 12장 |
 | 코드형 인프라 — 네 층 분할 · Helm · Terraform | 추천 | [코드형 인프라](../06_observability/book/observability_with_grafana/10-01.%EC%BD%94%EB%93%9C%ED%98%95%20%EC%9D%B8%ED%94%84%EB%9D%BC%20%E2%80%94%20%EB%84%A4%20%EC%B8%B5%20%EB%B6%84%ED%95%A0%C2%B7Helm%20%EC%9A%B0%EC%84%A0%EC%88%9C%EC%9C%84%C2%B7Terraform%20%EA%B4%80%EB%A6%AC.md) | Observability with Grafana 10장 |
 | 플랫폼 데이터 아키텍처 · 수집 참조 구조 · RBAC | 추천 | [플랫폼 설계](../06_observability/book/observability_with_grafana/11-01.%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EC%84%A4%EA%B3%84%20%E2%80%94%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7%EC%88%98%EC%A7%91%20%EC%B0%B8%EC%A1%B0%20%EA%B5%AC%EC%A1%B0%C2%B7RBAC.md) | Observability with Grafana 11장 |
+| 상용 통합 관측 플랫폼과 오픈소스 스택의 비교 — Datadog 과 LGTM · APM·로그·지표 연결 · 과금 축과 카디널리티 · 직접 운영하는 부담 · 벤더 종속 | 선택 | | |
 | 인프라 관측 — K8s 수집기와 클라우드 3사 | 추천 | [인프라 관측](../06_observability/book/observability_with_grafana/07-01.%EC%9D%B8%ED%94%84%EB%9D%BC%20%EA%B4%80%EC%B8%A1%20%E2%80%94%20%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EC%88%98%EC%A7%91%EA%B8%B0%EC%99%80%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%203%EC%82%AC%20%EC%97%B0%EA%B2%B0.md) | Observability with Grafana 7장 |
 | RUM — Faro SDK · Web Vitals | 선택 | [RUM](../06_observability/book/observability_with_grafana/12-01.RUM%20%E2%80%94%20Faro%20SDK%C2%B7Web%20Vitals%C2%B7%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B0%B1%EC%97%94%EB%93%9C%EB%A1%9C.md) | Observability with Grafana 12장 |
 | 관측 가능성 주도 개발 | 선택 | | Observability Engineering 9장 |

@@ -208,7 +208,7 @@ updated: 2026-11-30
 | 3사 기본값의 갈림 | 추천 | [3사 비교](../08_cloud/book/networking-and-kubernetes/06-02.GCP%C2%B7Azure%EC%99%80%203%EC%82%AC%20%EB%B9%84%EA%B5%90%20%E2%80%94%20%EA%B0%99%EC%9D%80%20%EB%AC%B8%EC%A0%9C%2C%20%EB%8B%A4%EB%A5%B8%20%EA%B8%B0%EB%B3%B8%EA%B0%92.md) | Networking and Kubernetes 6장 |
 | VPN · 사이트 간 연결 · IPsec | 추천 | [IPsec·VPN](../02_os/book/cntd_computer-networking-top-down/08-04.%EB%A7%9D%20%EA%B3%84%EC%B8%B5%EC%97%90%20%ED%86%B5%EC%A7%B8%EB%A1%9C%20%EC%94%8C%EC%9A%B0%EA%B3%A0%20%EB%AC%B4%EC%84%A0%EC%97%90%20%EB%B6%99%EC%9E%85%EB%8B%88%EB%8B%A4.md) | System Design on AWS 9장 |
 | GRE · site-to-site 와 remote-access VPN | 선택 | | CompTIA Network+ 13장 |
-| ZTNA 와 VPN 의 갈림 · SASE · SSE | 선택 |  | [Cloudflare ZTNA](https://www.cloudflare.com/ko-kr/learning/access-management/what-is-ztna/) · [SASE](https://www.cloudflare.com/ko-kr/learning/access-management/what-is-sase/) |
+| ZTNA 와 VPN 의 갈림 · SASE · SSE · ZTNA 제품 Twingate · Cloudflare Access | 선택 |  | [Cloudflare ZTNA](https://www.cloudflare.com/ko-kr/learning/access-management/what-is-ztna/) · [SASE](https://www.cloudflare.com/ko-kr/learning/access-management/what-is-sase/) |
 | AWS Direct Connect · 전용선 | 추천 |  | System Design on AWS 9장 |
 | PrivateLink · VPC endpoint | 추천 |  | System Design on AWS 9장 |
 | Clos 토폴로지 · BGP · ECMP | 선택 | [데이터센터](../02_os/book/cntd_computer-networking-top-down/06-05.%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0%EC%99%80%20%EC%9B%B9%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%ED%95%98%EB%82%98%EC%9D%98%20%ED%95%98%EB%A3%A8.md) | Cloud Native Data Center Networking 2·14장 |
@@ -273,6 +273,7 @@ updated: 2026-11-30
 | JWT · JWS · JWKS — 서명 검증과 `iss` · `aud` · `exp` 확인 | 필수 | [JWT 설계](../99_ETC/security/01_concepts/2026-05-29_JWT%20%EC%84%A4%EA%B3%84%20%E2%80%94%20%EA%B5%AC%EC%A1%B0%C2%B7%EC%84%9C%EB%AA%85%C2%B7%EC%A0%80%EC%9E%A5%EA%B3%BC%20%ED%8F%90%EA%B8%B0%EC%9D%98%20%EB%94%9C%EB%A0%88%EB%A7%88.md) | Cloud Native Data Security with OAuth 5장 |
 | Discovery · Token Introspection | 선택 | | Cloud Native Data Security with OAuth 7장 · [OIDC Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html) · [RFC 7662](https://www.rfc-editor.org/rfc/rfc7662) |
 | OIDC 와 SAML 비교 — JSON·JWT 와 XML assertion · 웹뷰가 필요한 모바일·네이티브 앱 · 기업 SSO 에 SAML 이 남는 이유 | 선택 | | Solving Identity Management 7장 · [SAML 2.0 Technical Overview](https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html) |
+| SCIM 과 계정 수명주기 — 입사·이동·퇴사에 맞춰 IdP(Okta)가 앱 계정을 생성·변경·비활성화 · SSO 로그인과 프로비저닝의 갈림 | 선택 | | |
 | OAuth2 Proxy · API Gateway — 앞단에서 인증을 대행하고 토큰을 검증 | 추천 | | Cloud Native Data Security with OAuth 8장 · [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/) |
 | `RequestAuthentication` — 인그레스에서 최종 사용자 JWT 검증 | 추천 | [mTLS 기본값](../08_cloud/book/istio-in-action/09-01.%EA%B1%B0%EC%9D%98%20%EC%95%88%EC%A0%84%ED%95%9C%20%EA%B8%B0%EB%B3%B8%EA%B0%92%EC%9D%84%20%EB%8B%AB%EC%95%84%20%EA%B0%80%EB%8A%94%20%EC%88%9C%EC%84%9C.md) | Istio in Action 9장 |
 | Workload Identity — 사용자 신원과 워크로드 신원의 갈림 | 추천 | [신원 규격 부록](../08_cloud/book/istio-in-action/00-03.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%8B%A0%EC%9B%90%EC%9D%84%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%84%A4%20%EA%B7%9C%EA%B2%A9.md) | Cloud Native Data Security with OAuth 10장 |

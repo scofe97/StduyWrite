@@ -8,7 +8,7 @@ related:
   - cncf-certification/README.md
   - istio/README.md
   - cmd/README.md
-updated: 2026-11-21
+updated: 2026-12-01
 ---
 
 # 08_cloud/docs — 공식 문서·제품 사이트 정독
@@ -31,7 +31,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 [`cmd/`](cmd/README.md) 는 제품 폴더가 아니라 컨테이너·쿠버네티스 명령어 시트 자리입니다. 지금은 docker 이미지 반입 시트 한 편이 있고, 나머지는 분류와 후보 명령만 정해 두었습니다.
 
-제품 안의 하위 폴더 규칙은 그 폴더의 README 가 정합니다. `kubernetes/` 는 파일명에 번호를 붙이지 않고 문서를 묶음 폴더 여덟 개에 나눠 둡니다. 지금 있는 넷은 `architecture/`·`scheduling/`·`operations/`·`api/` 이고, 예약 넷은 `workloads/`·`networking/`·`storage/`·`security/` 입니다. 새 제품을 다루게 되면 그 제품 폴더를 만들고 이 표에 한 줄을 더합니다.
+제품 안의 하위 폴더 규칙은 그 폴더의 README 가 정합니다. `kubernetes/` 는 파일명에 번호를 붙이지 않고 문서를 묶음 폴더 여덟 개에 나눠 둡니다. 지금 있는 넷은 `architecture/`·`scheduling/`·`operations/`·`api/` 이고, 예약 넷은 `workloads/`·`networking/`·`storage/`·`security/` 입니다. 새 제품을 다루게 되면 그 제품 폴더를 만들고 이 표에 한 줄을 더합니다. 제품 단위의 예외는 아래 「예정 주제」의 `public-cloud/` 하나입니다.
 
 
 
@@ -60,6 +60,48 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 | kubernetes | api | API | [Pod STATUS 열 계산](kubernetes/api/Pod%20STATUS%20%EC%97%B4%20%EA%B3%84%EC%82%B0.md) |
 | cncf-certification | (바로 아래) | 01-01 | [CKA 대비와 문제 풀이 전략](cncf-certification/01-01.CKA%20%EB%8C%80%EB%B9%84%EC%99%80%20%EB%AC%B8%EC%A0%9C%20%ED%92%80%EC%9D%B4%20%EC%A0%84%EB%9E%B5.md) |
 | istio | (바로 아래) | — | [Ambient 모드·ztunnel·waypoint](istio/Ambient%20%EB%AA%A8%EB%93%9C%C2%B7ztunnel%C2%B7waypoint.md) |
+
+
+
+## 예정 주제 — 클라우드·장애 실험
+
+> 아직 첫 편이 없는 자리입니다. 폴더는 첫 문서를 쓸 때 만들고, 그때 위 「폴더 규칙」 표와 「문서 목록」 에 줄을 더합니다.
+
+| 자리 | 범위 | 첫 편 후보 | 1차 자료 |
+|---|---|---|---|
+| `public-cloud/` | 클라우드 공급자 운영 | 아래 「public-cloud」 표 | 각 공급자 공식 문서 |
+| `istio/` (있음) | delay·abort 장애 주입 | `Fault Injection.md` | istio.io 공식 문서 |
+| `chaos-mesh/` | 가설·주입·중단 조건·관측으로 짜는 장애 실험 | `Chaos Mesh 실험.md` | Chaos Mesh 공식 문서 |
+| `keda/` | 이벤트 기반 워크로드 확장 | `ScaledObject·trigger.md` | KEDA 공식 문서 |
+| `karpenter/` | 노드 공급과 회수 | `NodePool·EC2NodeClass·consolidation.md` | Karpenter 공식 문서 |
+| `knative/` | 서버리스 실행 모델. 오토스케일 세 폴더 중 가장 뒤에 씁니다 | `Serving·Eventing.md` | Knative 공식 문서 |
+
+오토스케일은 `autoscaling/` 주제 폴더로 묶지 않고 제품 폴더를 따릅니다. HPA 는 쿠버네티스 기본 기능이라 [kubernetes/](kubernetes/README.md) 쪽에 둡니다. 부하 테스트와 자동 롤백 실습은 [07_devops](../../07_devops/README.md) 가 맡습니다.
+
+### public-cloud — 공통 개념 축
+
+AWS 를 먼저 쓰되 GCP(BigQuery·Cloud Composer 등)와 Azure 도 같은 폴더에 둡니다. 그래서 공급자별 폴더를 따로 두지 않습니다.
+
+- `public-cloud/README.md` 는 공급자 공통 개념(IAM·감사 로그·관리형 DB·네트워크·비용)을 축으로 목록을 짭니다.
+- 공급자별 편은 해당 개념 축 아래에 적습니다. 다섯 축에 들지 않는 편은 「그 밖」에 모읍니다.
+- 파일 이름은 공급자 이름으로 시작합니다. 한 폴더에서 같은 개념의 편이 섞여도 가려집니다.
+- 골라 읽는 단독 편이라 번호를 붙이지 않습니다. 지금 AWS 후보가 10편이며, 이 폴더의 11편째를 쓸 때 묶음으로 나눕니다.
+
+| 개념 축 | AWS 첫 편 후보 |
+|---|---|
+| IAM | `AWS IAM 정책·역할·STS.md` |
+| 감사 로그 | `AWS CloudTrail.md` |
+| 관리형 DB | `AWS RDS 백업·PITR·Multi-AZ.md` |
+| 네트워크 | 후보 없음 |
+| 비용 | `AWS 비용 최적화·태깅.md` |
+| 그 밖 — 저장소 | `AWS S3·EBS.md` |
+| 그 밖 — 관측 | `AWS CloudWatch.md` |
+| 그 밖 — 키·비밀 | `AWS KMS·Secrets Manager.md` |
+| 그 밖 — 보안 탐지 | `AWS GuardDuty·Security Hub·Inspector·Config.md` |
+| 그 밖 — 캐시 | `AWS ElastiCache.md` (이 목록에서 마지막) |
+| 그 밖 — 자동화 | `AWS boto3 운영 자동화.md` |
+
+처음에는 IAM·STS → CloudTrail → RDS 순서로 씁니다. VPC Peering·Transit Gateway·Direct Connect 는 [network-keywords.md](../../02_os/network-keywords.md) 쪽 주제라 후보에서 뺐습니다. 인증 심사에 낼 증적을 정하는 일은 [07_devops](../../07_devops/README.md) 의 `docs/governance/` 예정 폴더가 맡습니다.
 
 
 
