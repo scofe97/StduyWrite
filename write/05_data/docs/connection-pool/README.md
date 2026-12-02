@@ -9,7 +9,7 @@ related:
 updated: 2026-11-09
 ---
 
-# 05_data/docs/connection-pool — DB 커넥션 풀 공식 문서 정독 계획
+# DB 커넥션 풀 공식 문서 정독 계획
 
 ---
 

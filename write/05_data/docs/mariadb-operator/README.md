@@ -12,7 +12,7 @@ review:
 updated: 2026-11-17
 ---
 
-# 05_data/docs/mariadb-operator — MariaDB Operator 공식 문서 정독 계획
+# MariaDB Operator 공식 문서 정독 계획
 
 ---
 

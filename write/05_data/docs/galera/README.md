@@ -12,7 +12,7 @@ review:
 updated: 2026-11-17
 ---
 
-# 05_data/docs/galera — Galera Cluster 공식 문서 정독 계획
+# Galera Cluster 공식 문서 정독 계획
 
 ---
 
