@@ -6,7 +6,7 @@ related:
   - ../README.md
   - ../../README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-01
+updated: 2026-12-03
 ---
 
 # 08_cloud/docs/kubernetes — 쿠버네티스 공식문서 정독
@@ -17,7 +17,7 @@ updated: 2026-12-01
 
 ## 폴더 규칙
 
-> 문서는 묶음 폴더 여덟 개 중 하나에 두고, 파일명에는 번호를 붙이지 않습니다. 여덟 개는 지금 있는 넷(`architecture/`·`scheduling/`·`operations/`·`api/`)과 예약 넷(`workloads/`·`networking/`·`storage/`·`security/`)입니다.
+> 문서는 묶음 폴더 여덟 개 중 하나에 두고, 파일명에는 번호를 붙이지 않습니다. 여덟 개는 지금 있는 다섯(`architecture/`·`scheduling/`·`operations/`·`api/`·`workloads/`)과 예약 셋(`networking/`·`storage/`·`security/`)입니다.
 
 이 폴더의 문서는 처음부터 차례로 읽는 연재가 아닙니다. 궁금한 주제를 한 편씩 골라 읽으므로 파일명은 한글 문서 이름만으로 짓습니다. 이름은 명사구 하나로 쓰고, 다루는 대상이 둘 이상이면 `와/과` 대신 `·` 로 잇습니다(예: `노드 추가·제거.md`, `이미지 pull·폐쇄망 반입.md`). 제목에 ` — ` 로 붙은 부제는 파일명에서 뺍니다. 그래서 파일명과 H1 제목은 다를 수 있습니다(파일 `노드·클러스터 소속.md`, 제목 「노드와 클러스터의 소속 — …」). 사례 편은 어느 사례인지 가려야 해서 부제까지 둡니다(`OOMKilled 사례 — Endowus Rebalance 서비스.md`).
 
@@ -27,7 +27,7 @@ updated: 2026-12-01
 | `scheduling/` | 스케줄링·축출 | 파드를 어디에 놓고 언제 내보낼지 |
 | `operations/` | 클러스터 운영 | 관측·로깅·etcd·업그레이드·노드 추가처럼 클러스터를 굴리고 손대는 일 |
 | `api/` | API | 헬스 엔드포인트·인증서·kubeconfig·조회 문법처럼 API 서버와 대화하는 규칙 |
-| `workloads/` | 워크로드 | Pod 같은 워크로드와 ConfigMap·Downward API·env (예약 — 첫 편을 쓸 때 폴더를 만듭니다) |
+| `workloads/` | 워크로드 | Pod 같은 워크로드와 ConfigMap·Downward API·env, 템플릿을 바꿔 파드를 다시 띄우는 명령 |
 | `networking/` | 네트워킹 | Service·Ingress·Gateway API·NetworkPolicy·CNI (예약 — 첫 편을 쓸 때 폴더를 만듭니다) |
 | `storage/` | 스토리지 | 볼륨·PV·StorageClass·CSI (예약 — 첫 편을 쓸 때 폴더를 만듭니다) |
 | `security/` | 보안 | RBAC·SecurityContext·PSA·Secret 암호화·정책 (예약 — 첫 편을 쓸 때 폴더를 만듭니다) |
@@ -71,6 +71,12 @@ updated: 2026-12-01
 | [모니터링 개요와 트러블슈팅 루틴 — 관찰의 세 기둥과 장애 진단 순서](operations/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%EA%B0%9C%EC%9A%94%C2%B7%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%20%EB%A3%A8%ED%8B%B4.md) | 메트릭·로그·트레이스 관측 3요소와 kubectl 진단 명령, Pod·Node 장애 트러블슈팅 루틴을 다룹니다. |
 | [노드 추가와 제거](operations/%EB%85%B8%EB%93%9C%20%EC%B6%94%EA%B0%80%C2%B7%EC%A0%9C%EA%B1%B0.md) | 부트스트랩 토큰·CA 해시·TLS 부트스트래핑으로 노드가 합류하는 과정과, drain → reset → delete 로 노드를 빼고 etcd 멤버를 정리하는 순서를 봅니다. |
 | [OOMKilled 사례 — Endowus Rebalance 서비스](operations/OOMKilled%20%EC%82%AC%EB%A1%80%20%E2%80%94%20Endowus%20Rebalance%20%EC%84%9C%EB%B9%84%EC%8A%A4.md) | cgroup v1/v2 메모리 계층과 JVM 힙 밖 영역 누수로 발생한 Pod Exit Code 137 장애 사례와 원인을 분석합니다. |
+
+### 워크로드 (`workloads/`)
+
+| 제목 | 한 줄 소개 |
+|------|-----------|
+| [파드 템플릿 변경과 재기동](workloads/%ED%8C%8C%EB%93%9C%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EC%9E%AC%EA%B8%B0%EB%8F%99.md) | Deployment·StatefulSet 이 `spec.template` 변경만 보고 파드를 새로 만든다는 기준으로 `set env`·`rollout restart` 와 `exec`·`scale` 을 가르고, `OnDelete` 와 재기동 때 사라지는 상태를 kind 실측으로 봅니다. |
 
 ### API (`api/`)
 
