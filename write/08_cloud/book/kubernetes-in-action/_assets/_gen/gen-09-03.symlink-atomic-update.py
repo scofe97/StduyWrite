@@ -1,47 +1,40 @@
 # 09-03 §2 — ..data 하나만 튼다
-# 본문이 물증을 든다 — 개별 파일 심링크의 mtime 은 그대로인데 두 파일 내용이 함께 바뀐다.
-# 그러니 갱신 전후를 나란히 놓고 무엇이 바뀌고 무엇이 그대로인지가 보여야 한다.
-# 타입 스펙: type-dp-security-matrix.md — 갱신 전과 후를 같은 슬롯(개별 심링크 · ..data · 가리켜지는 디렉터리)으로 나란히 둔다.
-#           무엇이 그대로이고 무엇이 바뀌었는지가 같은 자리끼리의 대조로 읽힌다.
+# 갱신 전후를 나란히 놓고 개별 심링크 mtime 유지와 ..data 대상 전환을 대조한다.
+# 타입 스펙: type-dp-security-matrix.md — 갱신 전과 후를 같은 슬롯(개별 심링크 · ..data · 실파일 디렉터리)으로 나란히 대조한다.
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
-import ddx
+from dd import D, ACC, OK, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
 
-d = D(1240, 680, "KUBERNETES IN ACTION · 09-03",
+W, H = 960, 520
+d = D(W, H, "KUBERNETES IN ACTION · 09-03",
       "링크 하나만 틀어 전부를 동시에 바꾼다",
-      "개별 파일 심링크는 손대지 않고 ..data 만 새 디렉터리로 튼다. 그래서 여러 파일이 "
-      "반쯤 갱신된 상태 없이 함께 바뀐다.",
-      "kind 실측 — 고친 뒤 반영까지 약 62 초")
+      "개별 파일 심링크는 손대지 않고 ..data 만 새 디렉터리로 튼다. "
+      "그래서 여러 파일이 반쯤 갱신된 상태 없이 한 번에 바뀐다.",
+      "kind 실측 — 수정 뒤 반영까지 약 62초")
 
 def stage(x0, label, tsdir, content, focal):
-    d.box(x0, 176, 520, 300, PAPER, RULE, 0.9, 8)
-    d.t(x0 + 260, 204, label, 11, SOFT, KR)
-    d.t(x0 + 30, 248, "app.conf", 11, MUTED, MONO, "start")
-    d.t(x0 + 160, 248, "->  ..data/app.conf", 11, MUTED, MONO, "start")
-    d.t(x0 + 30, 274, "db.conf", 11, MUTED, MONO, "start")
-    d.t(x0 + 160, 274, "->  ..data/db.conf", 11, MUTED, MONO, "start")
-    d.t(x0 + 30, 300, "mtime 17:06 그대로", 10, SOFT, KR, "start")
+    d.box(x0, 152, 416, 296, PAPER, RULE, 0.9, 8)
+    d.t(x0 + 208, 184, label, 13, ACC if focal else SOFT, KR, "middle", 600)
+
+    d.t(x0 + 24, 224, "app.conf  ->  ..data/app.conf", 12, MUTED, MONO, "start")
+    d.t(x0 + 24, 252, "db.conf   ->  ..data/db.conf", 12, MUTED, MONO, "start")
+    d.t(x0 + 24, 280, "mtime 17:06 그대로 (미변경)" if focal else "mtime 17:06 (생성 시각)", 12, SOFT, KR, "start")
+
     if focal:
-        d.o.append(f'<rect x="{x0+24}" y="330" width="472" height="46" rx="5" '
+        d.o.append(f'<rect x="{x0+20}" y="304" width="376" height="48" rx="6" '
                    f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-        d.t(x0 + 40, 358, f"..data  ->  {tsdir}", 11, ACC, MONO, "start")
+        d.t(x0 + 36, 333, f"..data -> {tsdir}", 12, ACC, MONO, "start", 600)
     else:
-        d.box(x0 + 24, 330, 472, 46, PAPER2, RULE, 1.0, 5)
-        d.t(x0 + 40, 358, f"..data  ->  {tsdir}", 11, MUTED, MONO, "start")
-    d.box(x0 + 24, 392, 472, 60, PAPER2, OK if focal else RULE, 1.0, 5)
-    d.t(x0 + 40, 418, tsdir, 10, OK if focal else SOFT, MONO, "start")
-    d.t(x0 + 40, 440, f"app.conf · db.conf  내용: {content}", 10, MUTED, MONO, "start")
+        d.box(x0 + 20, 304, 376, 48, PAPER2, RULE, 1.0, 6)
+        d.t(x0 + 36, 333, f"..data -> {tsdir}", 12, MUTED, MONO, "start")
 
-stage(60, "갱신 전", "..2026_08_14_17_06_11.881", "before", False)
-stage(660, "갱신 후 — 새 디렉터리가 생기고 대상만 바뀐다", "..2026_08_14_17_07_32.211", "after", True)
-d.path("M 588 326 L 648 326", MUTED, 1.5, m="ar")
+    d.box(x0 + 20, 368, 376, 64, PAPER2, OK if focal else RULE, 1.1, 6)
+    d.t(x0 + 36, 394, tsdir, 12, OK if focal else SOFT, MONO, "start", 600)
+    d.t(x0 + 36, 418, f"app.conf · db.conf : {content}", 12, INK if focal else MUTED, MONO, "start")
 
-d.t(24, 528, "물증은 mtime 이다. app.conf·db.conf 심링크의 mtime 은 처음 그대로인데 두 파일 내용은 함께 바뀐다 — "
-             "개별 링크를 건드리지 않았다는 뜻이다.", 11, MUTED, KR, "start")
-d.t(24, 550, "여러 파일을 하나씩 덮어썼다면 그 사이에 반쯤 갱신된 상태가 보였을 것이다. 링크 하나를 트는 것은 "
-             "그 중간 상태를 없앤다.", 11, MUTED, KR, "start")
-d.t(24, 572, "반영은 즉시가 아니다. 같은 실측에서 약 62 초가 걸렸고, 08-02 에서 잰 56 초와 같은 계통이다.",
-     11, MUTED, KR, "start")
-d.legend(600, [("틀어지는 링크", ACC), ("가리켜지는 실체", OK)])
+stage(32, "갱신 전", "..2026_08_14_17_06_20.300…", "before", False)
+stage(512, "갱신 후 · ..data 대상 전환", "..2026_08_14_17_07_32.211…", "after", True)
+d.path("M 452 300 L 504 300", MUTED, 1.6, m="ar")
+
+d.legend(476, [("대상 전환 (..data)", ACC), ("새 실파일 디렉터리", OK)])
 d.save("09-03-symlink-atomic-update.svg")
 print("ok")
