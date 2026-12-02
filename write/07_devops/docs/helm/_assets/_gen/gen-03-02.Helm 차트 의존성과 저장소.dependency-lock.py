@@ -130,5 +130,5 @@ d.legend(420, [
     ("부재 / 복원 필요", WARN)
 ])
 
-d.save("Helm 차트 의존성과 저장소.dependency-lock.svg")
-print("ok Helm 차트 의존성과 저장소.dependency-lock.svg")
+d.save("03-02.Helm 차트 의존성과 저장소.dependency-lock.svg")
+print("ok 03-02.Helm 차트 의존성과 저장소.dependency-lock.svg")

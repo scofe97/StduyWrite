@@ -151,6 +151,6 @@ d.legend(LEG_Y, [
     ("최종 -f 적용", ACC),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helmfile.values-layers.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "03-04.Helmfile.values-layers.svg")
 d.save(out_path)
 print("ok gen-Helmfile.values-layers")

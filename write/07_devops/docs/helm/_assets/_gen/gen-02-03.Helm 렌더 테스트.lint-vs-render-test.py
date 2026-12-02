@@ -88,6 +88,6 @@ d.legend(LEG_Y, [
     ("첫 분기점", ACC),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helm 렌더 테스트.lint-vs-render-test.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "02-03.Helm 렌더 테스트.lint-vs-render-test.svg")
 d.save(out_path)
 print("ok gen-Helm 렌더 테스트.lint-vs-render-test")

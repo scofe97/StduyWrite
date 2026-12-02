@@ -104,6 +104,6 @@ d.legend(LEG_Y, [
     ("문법·렌더 오류 차단", BAD),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helm 차트 작성.verify-gates.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "02-01.Helm 차트 작성.verify-gates.svg")
 d.save(out_path)
 print("ok gen-Helm 차트 작성.verify-gates")

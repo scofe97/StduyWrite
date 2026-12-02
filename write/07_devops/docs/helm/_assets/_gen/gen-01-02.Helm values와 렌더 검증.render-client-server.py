@@ -94,6 +94,6 @@ d.legend(LEG_Y, [
     ("클러스터 리소스", INFO),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helm values와 렌더 검증.render-client-server.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-02.Helm values와 렌더 검증.render-client-server.svg")
 d.save(out_path)
 print("ok gen-Helm values와 렌더 검증.render-client-server")

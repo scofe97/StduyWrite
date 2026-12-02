@@ -93,6 +93,6 @@ d.legend(408, [
     ("nil 포인터 오류", BAD),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helm 템플릿 값 검증.dict-scope.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "02-02.Helm 템플릿 값 검증.dict-scope.svg")
 d.save(out_path)
 print("ok gen-Helm 템플릿 값 검증.dict-scope")

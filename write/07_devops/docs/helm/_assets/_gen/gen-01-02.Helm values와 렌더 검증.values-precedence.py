@@ -116,6 +116,6 @@ d.legend(LEG_Y, [
     ("배열 통째 대체 (리스트)", WARN),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helm values와 렌더 검증.values-precedence.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-02.Helm values와 렌더 검증.values-precedence.svg")
 d.save(out_path)
 print("ok gen-Helm values와 렌더 검증.values-precedence")

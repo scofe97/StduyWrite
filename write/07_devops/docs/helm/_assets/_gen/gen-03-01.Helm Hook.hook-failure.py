@@ -84,6 +84,6 @@ d.legend(LEG_Y, [
     ("자동 롤백 경로", INFO),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helm Hook.hook-failure.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "03-01.Helm Hook.hook-failure.svg")
 d.save(out_path)
 print("ok gen-Helm Hook.hook-failure")

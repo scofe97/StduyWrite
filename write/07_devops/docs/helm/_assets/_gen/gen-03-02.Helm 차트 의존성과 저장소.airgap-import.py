@@ -156,5 +156,5 @@ d.legend(420, [
     ("망 분리 경계", SOFT)
 ])
 
-d.save("Helm 차트 의존성과 저장소.airgap-import.svg")
-print("ok Helm 차트 의존성과 저장소.airgap-import.svg")
+d.save("03-02.Helm 차트 의존성과 저장소.airgap-import.svg")
+print("ok 03-02.Helm 차트 의존성과 저장소.airgap-import.svg")

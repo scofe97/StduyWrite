@@ -88,6 +88,6 @@ d.legend(LEG_Y, [
     ("작업 완료 및 배포", OK),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helm Hook.weight-order.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "03-01.Helm Hook.weight-order.svg")
 d.save(out_path)
 print("ok gen-Helm Hook.weight-order")

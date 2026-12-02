@@ -106,6 +106,6 @@ d.legend(LEG_Y, [
     ("업그레이드 차단 오류", BAD),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helm Hook.delete-policy.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "03-01.Helm Hook.delete-policy.svg")
 d.save(out_path)
 print("ok gen-Helm Hook.delete-policy")

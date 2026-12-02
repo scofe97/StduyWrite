@@ -96,6 +96,6 @@ d.legend(LEG_Y, [
     ("도구 분기", INFO),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helm 릴리스 운영.ssa-conflict.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-01.Helm 릴리스 운영.ssa-conflict.svg")
 d.save(out_path)
 print("ok gen-Helm 릴리스 운영.ssa-conflict")

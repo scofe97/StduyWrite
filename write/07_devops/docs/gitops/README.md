@@ -4,7 +4,7 @@ tags: [moc, devops, gitops, argo-rollouts, argocd, deployment]
 status: final
 related:
   - ../../README.md
-  - ../iac/README.md
+  - ../helm/README.md
   - ../../book/argocd-up-and-running/README.md
 updated: 2026-11-26
 ---
@@ -52,7 +52,7 @@ updated: 2026-11-26
 - [05-01. 위험에 노출되는 트래픽을 줄여 가는 순서](../../../08_cloud/book/istio-in-action/05-01.%EC%9C%84%ED%97%98%EC%97%90%20%EB%85%B8%EC%B6%9C%EB%90%98%EB%8A%94%20%ED%8A%B8%EB%9E%98%ED%94%BD%EC%9D%84%20%EC%A4%84%EC%97%AC%20%EA%B0%80%EB%8A%94%20%EC%88%9C%EC%84%9C.md) — 서비스 메시 기반 트래픽 미러링과 Flagger
 - [05-01. Application 동기화](../../book/argocd-up-and-running/05-01.Application%20%EB%8F%99%EA%B8%B0%ED%99%94%20%E2%80%94%20%EC%9E%90%EB%8F%99%20%EB%8F%99%EA%B8%B0%ED%99%94%C2%B7Sync%20Option%C2%B7Hook%C2%B7Sync%20Wave%20%EC%99%80%20%EC%B0%A8%EC%9D%B4%20%EB%AC%B4%EC%8B%9C.md) — Argo CD 자동 동기화·Sync Option·Sync Wave
 - [10-01. Application 여럿을 순서대로](../../book/argocd-up-and-running/10-01.Application%20%EC%97%AC%EB%9F%BF%EC%9D%84%20%EC%88%9C%EC%84%9C%EB%8C%80%EB%A1%9C%20%E2%80%94%20%ED%97%AC%EC%8A%A4%20%EC%B2%B4%ED%81%AC%C2%B7App-of-Apps%20sync%20wave%C2%B7Progressive%20Sync.md) — ApplicationSet Progressive Sync
-- [Helm 릴리스 운영](../iac/Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md) — Helm 리비전 관리와 `helm rollback`
+- [Helm 릴리스 운영](../helm/01-01.Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md) — Helm 리비전 관리와 `helm rollback`
 - [01-04. SLO와 알림 — Error Budget, Burn Rate](../../../06_observability/01_Foundations/01-04.SLO%EC%99%80%20%EC%95%8C%EB%A6%BC%20%E2%80%94%20Error%20Budget%2C%20Burn%20Rate.md) — SLI·SLO 와 Error Budget 산정 기준
 
 

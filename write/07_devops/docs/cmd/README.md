@@ -5,7 +5,8 @@ status: draft
 related:
   - ../../README.md
   - ../../../02_os/docs/cmd/README.md
-  - ../iac/README.md
+  - ../helm/README.md
+  - ../kustomize/README.md
   - ../artifact/README.md
   - ../../../08_cloud/docs/cmd/README.md
 updated: 2026-11-25
@@ -32,7 +33,7 @@ updated: 2026-11-25
 
 시트의 절 순서와 코드 블록 안 `#` 줄의 뜻은 [리눅스 명령어 시트](../../../02_os/docs/cmd/README.md)의 「이 폴더를 쓰는 법」을 그대로 따릅니다. 개요, 핵심 문법, 종료 코드, 유스케이스, 주의사항과 동작 원리, 관련 문서 순서입니다. 실측한 환경과 도구 버전은 시트마다 개요에 적습니다.
 
-다른 명령어 시트와 겹치는 도구는 한쪽에만 둡니다. 운영체제 기능을 직접 보는 명령(`ps`·`ss`·`systemctl`)은 리눅스 명령어 시트에, 컨테이너 실행과 클러스터 조작 명령(`docker`·`crictl`·`kubectl`)은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md)에, 빌드와 배포 흐름에서 쓰는 도구는 이쪽에 둡니다. `helm`·`kustomize` 는 시트를 따로 두지 않습니다. 명령과 실행 예까지 [iac](../iac/README.md) 문서가 주제별로 다룹니다.
+다른 명령어 시트와 겹치는 도구는 한쪽에만 둡니다. 운영체제 기능을 직접 보는 명령(`ps`·`ss`·`systemctl`)은 리눅스 명령어 시트에, 컨테이너 실행과 클러스터 조작 명령(`docker`·`crictl`·`kubectl`)은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md)에, 빌드와 배포 흐름에서 쓰는 도구는 이쪽에 둡니다. `helm`·`kustomize` 는 시트를 따로 두지 않습니다. 명령과 실행 예까지 [helm](../helm/README.md)·[kustomize](../kustomize/README.md) 문서가 주제별로 다룹니다.
 
 
 
@@ -104,6 +105,7 @@ Argo CD 의 원리는 [Argo CD 정독 노트](../../book/argocd-up-and-running/R
 
 - [07_devops](../../README.md) — DevOps 카테고리 지도
 - [리눅스 명령어 시트](../../../02_os/docs/cmd/README.md) — 운영체제 명령의 시트와 시트 작성 형식
-- [iac](../iac/README.md) — Helm·Kustomize 의 원리와 명령
+- [helm](../helm/README.md) — Helm 의 원리와 명령
+- [kustomize](../kustomize/README.md) — Kustomize 의 원리와 명령
 - [artifact](../artifact/README.md) — 이미지 빌드의 원리
 - [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md) — `docker`·`crictl`·`kubectl` 처럼 컨테이너와 클러스터를 다루는 명령의 시트

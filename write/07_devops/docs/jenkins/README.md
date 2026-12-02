@@ -5,7 +5,7 @@ status: draft
 related:
   - ../../README.md
   - ../artifact/README.md
-  - ../iac/README.md
+  - ../helm/README.md
   - ../sonarqube/README.md
 updated: 2026-11-21
 ---
@@ -113,7 +113,7 @@ Jenkins 를 올리는 방법과 설정을 재현하는 방법, 크기를 정하�
 > 같은 주제를 다른 폴더가 이미 다루면 여기서 다시 쓰지 않고 링크만 둡니다.
 
 - 컨테이너 이미지 빌드(데몬 없는 빌드, rootless, 빌더 선택): [artifact](../artifact/README.md)
-- Helm 차트 작성과 릴리스 운영: [iac](../iac/README.md)
+- Helm 차트 작성과 릴리스 운영: [helm](../helm/README.md)
 - 정적 분석과 Quality Gate 를 CI 에 붙이는 과정: [sonarqube](../sonarqube/README.md)
 - GitOps 와 Argo CD 로 하는 배포: [Argo CD 정독 노트](../../book/argocd-up-and-running/README.md)
 

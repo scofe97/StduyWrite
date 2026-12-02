@@ -137,6 +137,6 @@ d.legend(LEG_Y, [
     ("ConfigMap 리소스", INFO),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "Helm 차트 작성.checksum-rollout.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "02-01.Helm 차트 작성.checksum-rollout.svg")
 d.save(out_path)
 print("ok gen-Helm 차트 작성.checksum-rollout")
