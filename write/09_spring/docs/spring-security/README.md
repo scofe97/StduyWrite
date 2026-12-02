@@ -5,8 +5,8 @@ status: draft
 related:
   - ../../README.md
   - ../../spring-keywords.md
-  - ../../../99_ETC/security/01_concepts/README.md
-  - ../../../02_os/docs/reverse-proxy/README.md
+  - ../../../_archive/99_ETC/security/01_concepts/README.md
+  - ../../../02_os/docs/proxy/README.md
 updated: 2026-11-26
 ---
 
@@ -42,8 +42,8 @@ Spring Boot와 Spring Security로 폼 로그인 없는 세션 기반 인증을 �
 
 > 같은 개념을 두 곳에서 길게 설명하지 않도록, 프레임워크 독립 보안 이론과 앞단 프록시 설정은 다른 폴더에 맡깁니다.
 
-인증과 인가의 구분, 세션 기반과 무상태 토큰의 트레이드오프 같은 프레임워크 독립 보안 이론은 [보안 개념 정리](../../../99_ETC/security/01_concepts/README.md)가 맡습니다. 이 시리즈는 그 개념이 Spring Security와 Tomcat 안에서 어떤 필터와 저장소로 구현되는지를 다룹니다.
+인증과 인가의 구분, 세션 기반과 무상태 토큰의 트레이드오프 같은 프레임워크 독립 보안 이론은 [보안 개념 정리](../../../_archive/99_ETC/security/01_concepts/README.md)가 맡습니다. 이 시리즈는 그 개념이 Spring Security와 Tomcat 안에서 어떤 필터와 저장소로 구현되는지를 다룹니다.
 
-Nginx와 HAProxy 같은 리버스 프록시가 `X-Forwarded-For` 헤더를 붙이고 위조 헤더를 걸러내는 앞단 설정은 [reverse-proxy 시리즈](../../../02_os/docs/reverse-proxy/README.md)가 맡습니다. 03-01 편은 그 헤더를 넘겨받는 Tomcat과 Spring 앱 쪽의 신뢰 조건에 집중합니다.
+Nginx와 HAProxy 같은 리버스 프록시가 `X-Forwarded-For` 헤더를 붙이고 위조 헤더를 걸러내는 앞단 설정은 [proxy 시리즈](../../../02_os/docs/proxy/README.md)가 맡습니다. 03-01 편은 그 헤더를 넘겨받는 Tomcat과 Spring 앱 쪽의 신뢰 조건에 집중합니다.
 
 Spring 전체 영역에서 보안과 운영이 차지하는 자리는 [Spring 학습 통합 MOC](../../README.md)와 [Spring 개발 키워드](../../spring-keywords.md) 8단계 표가 보여 줍니다.

@@ -29,7 +29,7 @@ updated: 2026-10-06
 | 06 | [`06_observability/`](06_observability/) | 로깅·트레이싱·메트릭·OpenTelemetry |
 | 07 | [`07_devops/`](07_devops/) | CI/CD·Jenkins·Nexus·SonarQube·ArgoCD |
 | 08 | [`08_cloud/`](08_cloud/) | Kubernetes·Service Mesh·OpenStack |
-| — | [`99_ETC/security/`](99_ETC/security/) | OAuth/JWT·OWASP·Spring Security |
+| — | [`99_ETC/security/`](_archive/99_ETC/security/) | OAuth/JWT·OWASP·Spring Security |
 | 09 | [`09_spring/`](09_spring/) | Spring 본질 이론. 도메인과 얽힌 Spring 문서는 각 카테고리에 흩어져 있고, 이 폴더가 집계점 |
 | 10 | [`10_AI/`](10_AI/) | 생성형 AI·에이전트 활용 |
 | — | [`troubleshooting/`](troubleshooting/) | 장애 사례와 진단 훈련. 주제를 가로지르는 형식이라 번호 없음 |

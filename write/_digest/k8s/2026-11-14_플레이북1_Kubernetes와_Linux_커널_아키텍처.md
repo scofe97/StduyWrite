@@ -34,7 +34,7 @@
 | OverlayFS | 불변 lowerdir(이미지)과 쓰기 가능 upperdir(컨테이너)을 병합하는 Union 파일시스템 | [OverlayFS와 user namespace](../../02_os/docs/kernel/OverlayFS%20%EC%99%80%20idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) |
 | veth pair | 격리된 Pod 네트워크 네임스페이스와 호스트 브리지를 양방향 가상 케이블로 연결 | [소켓·인터페이스·veth·브리지](../../08_cloud/book/networking-and-kubernetes/02-01.커널이 패킷을 주고받는 자리 — 소켓·인터페이스·veth·브리지.md) |
 | CRI (Container Runtime Interface) | kubelet 이 containerd·CRI-O 등 다양한 컨테이너 런타임을 제어하기 위한 표준 gRPC 규격 | [컨테이너의 탄생](../../08_cloud/book/networking-and-kubernetes/03-01.컨테이너의 탄생 — 앱 실행의 진화와 격리 프리미티브.md) |
-| Self-Healing & Control Loop | etcd의 목표 상태와 현재 상태를 지속 비교해 비정상 Pod를 자동 복구하는 조정 루프 | [Reconciliation Loop의 계보](../../99_ETC/2026-04-19_Reconciliation Loop의 계보 — 제어이론에서 GitOps까지.md) |
+| Self-Healing & Control Loop | etcd의 목표 상태와 현재 상태를 지속 비교해 비정상 Pod를 자동 복구하는 조정 루프 | [Reconciliation Loop의 계보](../../_archive/99_ETC/2026-04-19_Reconciliation Loop의 계보 — 제어이론에서 GitOps까지.md) |
 | High Availability & Cascade Failure | SPOF 없는 다중 복제 구조 및 트래픽 폭증 시 Pod 전멸을 방어하는 Rate Limit·QoS 설계 | [Deployment Models — 배포 모델과 고가용성 인프라 구축](../../08_cloud/book/production-kubernetes/02-01.Deployment Models — 배포 모델과 고가용성 인프라 구축.md) (일부: 컨트롤 플레인 HA·SPOF 만, 연쇄 장애·Rate Limit 없음) · [실패를 견디는 일을 프록시로](../../08_cloud/book/istio-in-action/06-01.실패를 견디는 일을 프록시로 옮겼을 때.md) (일부: 타임아웃·재시도·서킷 브레이킹만, Rate Limit 없음) |
 | AWS Nitro & MicroVM | Nitro 는 전용 하드웨어로 하이퍼바이저 일을 떼어 VM 격리와 성능을 양립함. MicroVM(Firecracker·Kata)은 경량 VMM 으로 VM 격리와 컨테이너 기동 속도를 결합함 | [하드웨어 가상화](../../02_os/book/systems-performance/11-02.클라우드 컴퓨팅 — 하드웨어 가상화.md) · [경량 가상화](../../02_os/book/systems-performance/11-04.클라우드 컴퓨팅 — 경량 가상화·기타·비교.md) |
 
