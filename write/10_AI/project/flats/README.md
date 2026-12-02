@@ -6,7 +6,7 @@ source:
   - https://github.com/gosuda/flats/tree/3abe537  # 2026-10-17, v0.11.0
 related:
   - ../../../02_os/project/portal-tunnel/README.md
-  - ../../02-04.MCP 설계 — 외부 도구·데이터를 표준으로 연결하기.md
+  - ../../../_archive/10_AI/02-04.MCP 설계 — 외부 도구·데이터를 표준으로 연결하기.md
   - ../../ai-keywords.md
   - ../../../01_language/go-keywords.md
   - ../../../02_os/network-keywords.md
@@ -114,7 +114,7 @@ HTTP, TCP, Go 기본 문법을 이해하고 Claude Code 같은 코딩 에이전�
 단일 Go 바이너리로 구동되는 호스팅 시스템을 깊이 이해하려면 소켓 I/O, 프로세스 격리, 가상 사설망 라우팅, 그리고 AI 에이전트 통신 규약을 미리 파악해 두어야 합니다. 아래 문서를 먼저 살펴보면 학습 효율이 높아집니다.
 
 - 역방향 터널과 분산 릴레이 아키텍처: [portal-tunnel 시리즈 인덱스](../../../02_os/project/portal-tunnel/README.md)는 사설망 내부 서비스를 공인 IP 없이 외부에 노출하는 역방향 터널의 구조를 다룹니다. flats의 03-04 Portal 어댑터는 portal-tunnel SDK v2.6.3을 임베드하여 동작하므로 수송 배관과 keyless TLS 원리를 이해하는 핵심 선행 지식이 됩니다.
-- MCP 프로토콜 표준 설계: [MCP 설계 — 외부 도구·데이터를 표준으로 연결하기](../../02-04.MCP%20%EC%84%A4%EA%B3%84%20%E2%80%94%20%EC%99%B8%EB%B6%80%20%EB%8F%84%EA%B5%AC%C2%B7%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC%20%ED%91%9C%EC%A4%80%EC%9C%BC%EB%A1%9C%20%EC%97%B0%EA%B2%B0%ED%95%98%EA%B8%B0.md)는 JSON-RPC 2.0 기반으로 에이전트와 도구를 연결하는 아키텍처를 설명합니다. flats가 관리 데몬을 MCP 서버로 노출하고 36개 도구를 구성하는 표준 배경이 됩니다.
+- MCP 프로토콜 표준 설계: [MCP 설계 — 외부 도구·데이터를 표준으로 연결하기](../../../_archive/10_AI/02-04.MCP%20%EC%84%A4%EA%B3%84%20%E2%80%94%20%EC%99%B8%EB%B6%80%20%EB%8F%84%EA%B5%AC%C2%B7%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC%20%ED%91%9C%EC%A4%80%EC%9C%BC%EB%A1%9C%20%EC%97%B0%EA%B2%B0%ED%95%98%EA%B8%B0.md)는 JSON-RPC 2.0 기반으로 에이전트와 도구를 연결하는 아키텍처를 설명합니다. flats가 관리 데몬을 MCP 서버로 노출하고 36개 도구를 구성하는 표준 배경이 됩니다.
 - AI 엔지니어링 학습 로드맵: [AI 로드맵](../../ai-keywords.md)의 에이전트 환경과 도구 연동 영역에서 다루는 이론적 토대와 연결됩니다.
 - 네트워크 학습 로드맵: [네트워크 로드맵](../../../02_os/network-keywords.md)의 8단계 오버레이와 신뢰, 9단계 터널과 경로에서 다루는 가상 사설망 및 릴레이 원리와 연결됩니다.
 - Go 언어 학습 로드맵: [Go 로드맵](../../../01_language/go-keywords.md)의 동시성 제어, 채널, 저수준 I/O 및 고성능 백엔드 아키텍처 설계와 연결됩니다.
@@ -197,7 +197,7 @@ flats의 설치, 서비스 등록, QuickJS·WASI 런타임 한계, 스키마 업
 > 이 인덱스가 가리키는 외부 실습과 로드맵입니다.
 
 - [portal-tunnel 시리즈 인덱스](../../../02_os/project/portal-tunnel/README.md): 역방향 연결 풀링, keyless TLS, SNI 라우팅을 구현한 Go 오픈소스 역방향 터널 심층 학습서 (flats의 03-04 Portal 어댑터의 기반 프로젝트)
-- [MCP 설계 — 외부 도구·데이터를 표준으로 연결하기](../../02-04.MCP%20%EC%84%A4%EA%B3%84%20%E2%80%94%20%EC%99%B8%EB%B6%80%20%EB%8F%84%EA%B5%AC%C2%B7%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC%20%ED%91%9C%EC%A4%80%EC%9C%BC%EB%A1%9C%20%EC%97%B0%EA%B2%B0%ED%95%98%EA%B8%B0.md): AI 에이전트와 도구를 표준 규격으로 연결하는 MCP 아키텍처와 프로토콜 설계서
+- [MCP 설계 — 외부 도구·데이터를 표준으로 연결하기](../../../_archive/10_AI/02-04.MCP%20%EC%84%A4%EA%B3%84%20%E2%80%94%20%EC%99%B8%EB%B6%80%20%EB%8F%84%EA%B5%AC%C2%B7%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC%20%ED%91%9C%EC%A4%80%EC%9C%BC%EB%A1%9C%20%EC%97%B0%EA%B2%B0%ED%95%98%EA%B8%B0.md): AI 에이전트와 도구를 표준 규격으로 연결하는 MCP 아키텍처와 프로토콜 설계서
 - [AI 로드맵](../../ai-keywords.md): 에이전트 도구 연동과 로컬 호스팅 아키텍처 학습 로드맵
 - [네트워크 로드맵](../../../02_os/network-keywords.md): 8단계 오버레이와 신뢰, 9단계 터널과 경로를 다루는 네트워크 로드맵
 - [Go 로드맵](../../../01_language/go-keywords.md): 시스템 소프트웨어와 동시성 및 Go 네트워크 서비스 설계 로드맵

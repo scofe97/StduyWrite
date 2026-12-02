@@ -4,7 +4,7 @@ tags: [moc, ai, llm]
 status: final
 related:
   - roadmap.md
-updated: 2026-11-14
+updated: 2026-11-29
 ---
 
 # 10_AI
@@ -27,60 +27,57 @@ updated: 2026-11-14
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
-| 1단계 · 모델을 도구로 쓰기 | 3편 | — |
-| 2단계 · 프롬프트와 컨텍스트 | 4편 | — |
-| 3단계 · 도구 연결과 MCP | 6편 | — |
-| 4단계 · 하네스와 에이전트 | 3편 | — |
-| 5단계 · AI 개발 환경 | 7편 | 행동 규칙 · 스킬 · 훅 |
+| 1단계 · 모델을 도구로 쓰기 | 0편 | 모델 종류와 선택 기준 · 추론 노력과 사고 깊이 조절 · 구조화 출력과 JSON Schema · 토큰 넷 · 비용과 지연의 셈법 |
+| 2단계 · 프롬프트와 컨텍스트 | 0편 | 지시 3계층 · 출력 형식과 예시 설계 · 컨텍스트 윈도우 구성 · 압축 · 우선순위 · 축출 · 프롬프트 캐싱과 접두 일치 |
+| 3단계 · 도구 연결과 MCP | 2편 | 도구 호출과 도구 스키마 · 도구 표면 설계 · 결과 압축과 오류 · 재시도 · MCP 삼자 · Tools · Resources · Prompts · 읽기 전용과 쓰기의 분리 |
+| 4단계 · 하네스와 에이전트 | 0편 | 에이전트 루프의 뼈대 · 워크플로우로 고정할 자리 · 상태 · 메모리 · 중단과 재개 · 오케스트레이션 패턴 · 사람이 끼는 지점 · 완료 검증과 루브릭 |
+| 5단계 · AI 개발 환경 | 0편 | 에이전틱 개발이 바꾼 것 · 행동 규칙 · 스킬 · 훅 · 권한과 신뢰 경계 · 거짓 성공과 개입 신호 |
 | 6단계 · GitAIOps — 인프라를 AI 와 짓기 | 0편 | — |
-| 7단계 · 평가와 가드레일 | 3편 | — |
-| 8단계 · 운영 | 2편 | — |
+| 7단계 · 평가와 가드레일 | 0편 | 골든 데이터셋과 회귀 시험 · 무엇을 잴 것인가 · CI 게이트로 굳히기 · 주입 3종 · 외부 데이터를 지시로 읽지 않기 · 샌드박스와 최소 권한 · 시크릿 가리기와 개인정보 마스킹 |
+| 8단계 · 운영 | 0편 | 에이전트 지표와 감사 로그 · 과업당 비용과 병목 |
+| 9단계 · 모델 서빙 인프라 | 0편 | — |
+
+개념편을 `docs/` 에 다시 쓰는 중이라 1~8단계 노트 칸이 대부분 비어 있습니다. 새 문서를 쓰면 그 행의 노트 칸에 겁니다.
 
 
 
 ## 하위 폴더·문서 목록
 
-읽는 순서는 [AI 학습 로드맵](ai-keywords.md)이 정합니다. DevOps 직무 축으로 여덟 단계를 세우고, 등록된 절을 1~4·7단계의 자료로 겁니다. 모델을 만드는 쪽(사전학습·파인튜닝·데이터셋 구축)은 로드맵의 대상이 아닙니다.
-
-### 등록된 절
-
-`01-xx`는 모델별 릴리스 정리이며, `02-xx`는 AI Engineering 핵심 개념입니다. 02-01~05는 Claude 관점 5축(모델특성·Harness·Token·MCP·Agentization)을 다룹니다. 02-06~10은 로드맵 18개 주제의 간극을 벤더 중립으로 보완한 5편(Prompt·Context·RAG·Evaluation·Guardrail·Observability)입니다.
-
-| 절 | 제목 | 다루는 범위 |
-|----|------|-----------|
-| 01-01 | [Claude Opus 4.8 — 4.7에서 무엇이 달라졌나](./01-01.Claude%20Opus%204.8%20—%204.7에서%20무엇이%20달라졌나.md) | 정직성 개선, 벤치마크, mid-conversation system 메시지, fast mode, effort 기본값, 4.7 대비 API 변화 |
-| 02-01 | [LLM 모델의 특성과 활용](./02-01.LLM%20모델의%20특성과%20활용%20—%20선택·사고·구조화·마이그레이션.md) | 모델 선택·라우팅, adaptive thinking·effort, 능력 조회·구조화 출력, 모델 마이그레이션, 거부·폴백 |
-| 02-02 | [Harness Engineering](./02-02.Harness%20Engineering%20—%20모델을%20감싸는%20오케스트레이션%20층.md) | 모델 vs 하네스 책임, 도구 사용·tool_choice, 에이전트 루프, 도구 표면 설계(bash vs 전용), 권한 게이팅, 스킬·멀티에이전트, 컨텍스트 관리 |
-| 02-03 | [Token Optimization](./02-03.Token%20Optimization%20—%20비용·지연·context%20rot를%20줄이는%20법.md) | 프롬프트 캐싱(prefix match), 컨텍스트 격리, compact/clear/rewind, 출력 토큰 제어(max_tokens·effort·task budget), tool search·PTC, 배치 |
-| 02-04 | [MCP 설계](./02-04.MCP%20설계%20—%20외부%20도구·데이터를%20표준으로%20연결하기.md) | N×M 통합, Tools/Resources/Prompts, Host/Client/Server, 인증·vault 격리, 도구 설계, 프롬프트 주입 방어 |
-| 02-05 | [AI Agentization](./02-05.AI%20Agentization%20—%20워크플로우와%20에이전트%20사이.md) | 워크플로우 vs 에이전트, 에이전트 판단 4기준, 티어, 상태·메모리, 완료 검증(루브릭), 환각 통제, 관찰성·스티어링 |
-| 02-06 | [Prompt Engineering](./02-06.Prompt%20Engineering%20—%20지시·역할·형식·예시로%20모델을%20조종하기.md) | System/Developer/User 3계층 권한 위계, 구성요소(role·task·constraint·output format), zero/few-shot·negative example, 구조화 출력(JSON Schema), 프롬프트 회귀 테스트 |
-| 02-07 | [Context Engineering](./02-07.Context%20Engineering%20—%20모델이%20보는%20세계를%20설계하기.md) | 프롬프트 vs 컨텍스트, 컨텍스트 윈도우 구성, working↔long-term memory, 압축·우선순위·축출, reasoning token 공간, context rot |
-| 02-08 | [RAG · Retrieval 설계](./02-08.RAG%20·%20Retrieval%20설계%20—%20임베딩·검색·근거로%20답을%20붙들기.md) | RAG 파이프라인, embedding·vector DB, semantic/keyword/hybrid 검색, chunking·top-K·reranking, recall↔precision, grounding·citation, RAG vs 롱컨텍스트 |
-| 02-09 | [Evaluation · Test Harness](./02-09.Evaluation%20·%20Test%20Harness%20—%20비결정적%20시스템을%20채점하기.md) | 골든 데이터셋·회귀 테스트, groundedness↔faithfulness↔answer relevance, task success rate·latency·cost, LLM-as-a-judge, CI gate |
-| 02-10 | [Guardrail · Safety & Observability](./02-10.Guardrail%20·%20Safety%20&%20Observability%20—%20권한·방어·관측.md) | 주입 3종(prompt/tool/data exfiltration), 권한 경계(read-only↔write↔approval gate), redaction·PII masking·sandbox·budget limit, 관측 지표, audit log·trace |
-
-### 하위 폴더
+읽는 순서는 [AI 학습 로드맵](ai-keywords.md)이 정합니다. DevOps 직무 축으로 아홉 단계를 세웠고, 모델을 만드는 쪽(사전학습·파인튜닝·데이터셋 구축)은 로드맵의 대상이 아닙니다.
 
 | 폴더 | 편수 | 다루는 범위 |
 |------|------|------------|
-| [`docs/`](docs/) | 13편 | 도구 하나를 설치본 기준으로 파고든 노트. [`docs/orca/`](docs/orca/) — ADE(Agentic Development Environment) ORCA를 격리·관측·조율 세 축으로, [`docs/claude-code/`](docs/claude-code/) — Claude Code CLI 옵션 실측, [`docs/agent-skills/`](docs/agent-skills/) — gosuda/dalcom-skills 로 본 스킬 저장소 설계(저작물·생성물 분리, 검사 규칙 자가 시험, 공개 저장소 여섯 곳 비교) |
-| [`hermes/`](hermes/) | 1편 | Hermes 에이전트 하네스 사례 — 자기개선 로컬 에이전트의 루프와 메모리 구조 |
+| [`docs/claude-code/`](docs/claude-code/) | 12편 | Claude Code 기능 노트 — CLI 옵션 실측과 슬래시 명령·메모리·스킬·서브에이전트·MCP·훅·플러그인·체크포인트·권한·세션·설정 |
+| [`docs/herdr/`](docs/herdr/) | 5편 | herdr CLI·단축키·reviewr 플러그인 사용법과 내 설정·세션 운영 규칙 |
+| [`docs/agent-skills/`](docs/agent-skills/) | 1편 | gosuda/dalcom-skills 로 본 스킬 저장소 설계 — 저작물·생성물 분리, 검사 규칙 자체 시험, 공개 저장소 여섯 곳 비교 |
 | [`project/flats/`](project/flats/) | 23편 + 인덱스 | gosuda/flats(v0.11.0) 학습 시리즈. 불변 artifact·content hash·SQLite WAL, WebAssembly/QuickJS 샌드박스, 오버레이 네트워크 노출, MCP 승인 모델, serve 조립·백업, 코드 리뷰까지 설치본 기준으로 따라갑니다. [portal-tunnel 시리즈](../02_os/project/portal-tunnel/README.md)와 상호 링크 |
 
-위 등록된 절이 개념 본문이라면 하위 폴더들은 제품 사례와 자가 점검입니다. 본문 개정 시 함께 보지 않아도 되도록 분리해 둡니다.
-
-`docs/`가 `hermes/`와 다른 점은 깊이입니다. `hermes/`가 사례 한 편짜리 읽을거리라면 `docs/`는 도구 하나를 장 단위로 끝까지 따라가고, 근거를 설치본에서 직접 뽑습니다.
+카테고리 바로 아래 있던 개념편 열한 편(`01-01`, `02-01`~`02-10`)은 옛 구조의 초안이라 [`_archive/10_AI/`](../_archive/10_AI/README.md) 로 옮겼습니다. 정본이 아니므로 키워드 표의 노트 칸에서도 뺐습니다.
 
 
 
-## 향후 추가 후보
+## 예정 주제 — docs 재구성
 
-> 로드맵 18개 주제의 개념 보완 이후 남은 후보 목록입니다.
+> 개념 정본은 `docs/` 에 둡니다. 키워드 표의 단계마다 폴더 하나를 잡았습니다.
 
-2026-08-26 [`docs/orca/`](docs/orca/) 12편으로 Agentization과 Harness의 제품 구현 사례 축을 추가했습니다. 개념편이 다루지 못한 실제 명령과 상태 모델을 살펴봅니다. RAG와 롱컨텍스트의 트레이드오프는 02-08 7절에, 프롬프트 구조화 출력은 02-06 4절에 흡수되었습니다.
+폴더는 첫 문서를 쓸 때 만들고, 옛 개념편은 재료로만 읽습니다. 옛 글을 옮겨 적지 않고 공식 문서와 다시 맞춰 봅니다.
 
-- 01-02: 다른 LLM 벤더(OpenAI·Gemini) 모델 라인업·가격 비교 — 벤더별 모델명 문제 대비
-- 02-11: Tool/Function Calling 심화 전용편 — 현재 02-02(tool_use)·02-08(retrieval tool)·02-10(permission)에 분산 흡수되었습니다. 시험이 tool schema·retry·timeout을 깊게 물으면 분리합니다.
-- 02-12: 비용·지연 운영 — 스트리밍·캐시 프리워밍·에러 재시도 (횡단 주제, 02-03 심화)
-- 추천 프로젝트 5종(roadmap §16) 실습 노트 — 코드 리뷰/Jenkins 분석/MCP 서버/Token Optimizer/Eval Harness
+| 자리 | 넣을 문서 | 키워드 | 재료가 되는 옛 글 |
+|---|---|---|---|
+| `docs/model/` | 모델 종류와 선택, 추론 노력, 구조화 출력, 토큰과 비용, 모델 교체와 폴백, 벤더별 모델 비교 | 1단계 | 01-01 · 02-01 |
+| `docs/prompt-context/` | 지시 3계층, 출력 형식, 컨텍스트 윈도우와 압축, 프롬프트 캐싱, RAG | 2단계 | 02-03 · 02-06 · 02-07 · 02-08 |
+| `docs/tool-mcp/` | 도구 호출과 스키마, 결과 압축과 재시도, MCP 삼자, 읽기와 쓰기의 분리 | 3단계 | 02-04 |
+| `docs/agent/` | 에이전트 루프, 워크플로우로 고정할 자리, 상태와 메모리, 오케스트레이션, 완료 검증 | 4단계 | 02-02 · 02-05 |
+| `docs/claude-code/`·`docs/herdr/` (있음) | 에이전틱 개발 도구 노트를 이어서 씁니다 | 5단계 | — |
+| `docs/eval-guardrail/` | 골든 데이터셋, 심판 모델, 주입 3종, 샌드박스, 자동화 수준 나누기와 실행 안전장치 | 7단계 | 02-09 · 02-10 |
+| `docs/aiops/` | ChatOps 봇, Runbook 자동화, 이상 탐지와 사건 상관 분석 | 8단계 새 행 | — |
+| `docs/llm-serving/` | vLLM 공식 문서 정독. 추론 두 단계와 TTFT·TPOT → KV Cache·PagedAttention → Continuous Batching → 병렬화 → Kubernetes 배포와 확장 | 9단계 | — |
+| `book/{슬러그}/` | 키워드 표 책 열이 가리키는 《AI Engineering》·《AI Agents》를 정독하면 책마다 한 폴더 | 1~9단계 | — |
+| `project/incident-bot/` | Slack 에서 물으면 Prometheus·Loki·Tempo 를 조회해 원인 후보를 내고, 실행은 승인을 받는 봇의 실습 기록. 코드는 `~/study/runners-lab/ai/` 아래에 두고 이름은 `study-lab` 스킬로 정합니다 | 7·8단계 | — |
+| `project/vllm-lab/` | vLLM 을 Kubernetes 에 올려 지표로 확장해 보는 실습 기록. GPU 노드가 있는 환경이 필요합니다 | 9단계 | — |
+
+경계는 이렇습니다.
+
+- GPU 노드 자원과 스케줄링: [`08_cloud/`](../08_cloud/README.md)
+- GPU 지표 수집(DCGM Exporter): [`06_observability/`](../06_observability/README.md)
+- Crossplane·Backstage 같은 플랫폼 도구: [`07_devops/`](../07_devops/README.md)
