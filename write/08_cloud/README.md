@@ -11,7 +11,7 @@ related:
   - ./book/cilium-up-and-running/README.md
   - ./book/cks-study-guide/README.md
   - ./book/production-kubernetes/README.md
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 # 08_cloud
@@ -64,3 +64,20 @@ Helm·Kustomize·Argo Rollouts·Argo CD 는 쿠버네티스 위에서 쓰지만 
 | [book/cilium-up-and-running/](./book/cilium-up-and-running/README.md) | 《Cilium: Up and Running》(Vibert·Nikolic·Laverack) 정독 — eBPF 데이터패스로 CNI·서비스 부하 분산·정책·관측을 맡는 Cilium 의 설계와 구성 요소 | 정독 노트 24편 / 16장 |
 | [book/cks-study-guide/](./book/cks-study-guide/README.md) | 《Certified Kubernetes Security Specialist (CKS) Study Guide》(Muschko, 1판) 정독 — CKS 시험 여섯 도메인 순서로 클러스터 설정·API 접근·호스트·Pod·공급망·런타임 하드닝 절차를 다룸 | 정독 노트 10편 / 7장 |
 | [book/production-kubernetes/](./book/production-kubernetes/README.md) | 《Production Kubernetes》(Rosso 외) 정독 — 클러스터 배포 모델, etcd 토폴로지, 머신 부트스트랩, 무중단 업그레이드 등 프로덕션 플랫폼 구축과 운영 라이프사이클 | 정독 노트 1편 / 16장 |
+
+
+
+## 예정 주제 — 플랫폼을 받치는 쿠버네티스 확장
+
+> 플랫폼 엔지니어링의 아래층입니다. 키워드는 [k8s-keywords.md](k8s-keywords.md) 4단계(GPU 노드, HPA 와 VPA 의 충돌)와 5·6단계(조정 루프, CRD, Controller)에 있습니다.
+
+아래 폴더는 첫 문서를 쓸 때 만듭니다.
+
+| 자리 | 넣을 문서 | 키워드 |
+|---|---|---|
+| `docs/kubernetes/scheduling/` (있음) | GPU 노드 편 — device plugin 에서 DRA 까지, `nvidia.com/gpu` 요청, NVIDIA GPU Operator, GPU 공유(time-slicing·MIG) | 4단계 GPU 노드·DRA·GPU 노드 소프트웨어 층·GPU 공유 |
+| `docs/kubernetes/scheduling/` (있음) | Kueue·Gang 편 — 「GPU 8개가 필요한데 4개뿐」 사례를 admission · gang scheduling · `waitForPodsReady` 로 나눠 설명 | 4단계 Kueue·Gang Scheduling |
+| `book/programming-kubernetes/` | 《Programming Kubernetes》 정독. informer·client-go 에서 controller-runtime 까지. 5·6단계 책 열이 이미 이 책을 가리킵니다 | 5·6단계 |
+| `project/namespace-operator/` | 팀 이름을 받으면 Namespace·RBAC·ResourceQuota 를 만드는 Operator 를 Go 로 짜며 남기는 기록. 코드는 `~/study/runners-lab/k8s/` 아래에 두고 이름은 `study-lab` 스킬로 정합니다 | 6단계 Controller · Operator |
+
+경계: Crossplane·kro 처럼 Kubernetes API 로 외부 인프라를 요청하는 도구는 IaC 라서 [`07_devops/`](../07_devops/README.md) 로 갑니다. 여기서는 그 도구들이 기대는 CRD 와 조정 루프 자체를 다룹니다. GPU 위에서 모델을 서빙하는 일은 [`10_AI/`](../10_AI/README.md) 9단계가 맡습니다.

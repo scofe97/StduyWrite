@@ -121,7 +121,7 @@ updated: 2026-12-01
 
 | 자리 | 범위 | 첫 편 후보 |
 |---|---|---|
-| `docs/identity-access/` | SSO·SCIM 계정 수명주기, ZTNA·VPN, 특권 접근·DB 접근 제어 | `SSO·SCIM 계정 수명주기.md`, `ZTNA·VPN.md`, `특권 접근·DB 접근 제어.md` |
+| `docs/identity-access/` | SSO·SCIM 계정 수명주기, OAuth2·OIDC 인증 서버, ZTNA·VPN, 특권 접근·DB 접근 제어 | `SSO·SCIM 계정 수명주기.md`, `ZTNA·VPN.md`, `특권 접근·DB 접근 제어.md` |
 
 경계는 이렇습니다.
 

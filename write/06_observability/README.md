@@ -3,7 +3,7 @@ title: 06_observability MOC
 tags: [moc, observability, grafana, tempo, loki, opentelemetry, 305p]
 status: published
 related: []
-updated: 2026-11-14
+updated: 2026-11-29
 ---
 
 # 06_observability
@@ -28,7 +28,7 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
-| 1단계 · 관측 가능성의 자리 | 4편 | 구조화 이벤트가 기본 단위 |
+| 1단계 · 관측 가능성의 자리 | 5편 | 구조화 이벤트가 기본 단위 |
 | 2단계 · 계측 | 4편 | exposition · exporter · 클라이언트 라이브러리 |
 | 3단계 · 지표와 PromQL | 7편 | 집계 연산자 · 이항 연산자 · 함수 |
 | 4단계 · 로그와 트레이스 | 8편 | 트레이싱 배포 · 오버헤드 · 샘플링 |
@@ -51,7 +51,7 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 ### 02_LGTMStack — LGTM 컴포넌트
 
 - [02-01.Grafana Core.md](02_LGTMStack/02-01.Grafana%20Core.md) — 시각화 계층, datasource 모델
-- [02-02.Grafana Alloy.md](02_LGTMStack/02-02.Grafana%20Alloy.md) — OTel Collector 기반 통합 수집기
+- [02-02.Grafana Alloy.md](02_LGTMStack/02-02.Grafana%20Alloy.md) — OTel Collector 기반 통합 수집기. 2026-03-02 지원이 끝난 Promtail 과의 차이도 다룹니다
 - [02-03.Grafana Loki.md](02_LGTMStack/02-03.Grafana%20Loki.md) — 라벨 기반 로그 저장소
 - [02-04.Grafana Tempo.md](02_LGTMStack/02-04.Grafana%20Tempo.md) — 분산 trace 백엔드
 - [02-05.Grafana Mimir.md](02_LGTMStack/02-05.Grafana%20Mimir.md) — 분산 메트릭 스토리지
@@ -79,3 +79,34 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 - **OpenSearch** — 역색인 기반 로그·검색 분석 엔진(Elasticsearch 포크)입니다. Loki([02-03](02_LGTMStack/02-03.Grafana%20Loki.md))가 라벨 기반 최소 인덱싱이라면 OpenSearch는 전문(full-text) 역색인입니다. 저장 비용과 쿼리 표현력의 트레이드오프가 정반대라는 점이 대비 포인트입니다.
 
 경계: 신호 4단계 모델·PromQL·LogQL 기본은 [`01_Foundations/`](01_Foundations/)와 [`02_LGTMStack/`](02_LGTMStack/)에 있습니다. 여기 예정 범위는 비-LGTM 저장 계층(Thanos·OpenSearch)의 구조와 LGTM 대비만 다룹니다. 오브젝트 스토리지 자체는 [`../05_data/`](../05_data/README.md)로 갑니다.
+
+
+
+## 예정 주제 — 플랫폼 운영 신호
+
+> 플랫폼 엔지니어링에서 이 카테고리가 맡는 몫입니다. 키워드는 [observability-keywords.md](observability-keywords.md) 1단계(RED·USE), 5단계(Toil), 7단계(GPU 지표)에 있습니다.
+
+RED·USE 는 [01-03.시그널 모델](01_Foundations/01-03.%EC%8B%9C%EA%B7%B8%EB%84%90%20%EB%AA%A8%EB%8D%B8%20%E2%80%94%20Golden%20Signals%2C%20RED%2C%20USE.md) 이 이미 다룹니다.
+
+- `book/{슬러그}/` — 《Site Reliability Engineering》을 정독하면 여기에 둡니다. Toil·SLO·포스트모템 행의 책 열이 이 책을 가리킵니다.
+- `docs/gpu-telemetry/` — DCGM Exporter 로 GPU 사용률과 메모리를 Prometheus 에 모으는 노트입니다. Exporter 는 GPU 노드마다 DaemonSet 으로 뜹니다. 모델 서빙의 확장 판단은 [`10_AI/`](../10_AI/README.md) 9단계가 맡고, 여기는 신호를 모으는 데까지입니다.
+
+
+
+## 예정 주제 — 장애 관리
+
+> 알림이 울린 뒤에 누가 무엇을 판단하고, 그 기록을 어떻게 후속 조치로 닫는지 배울 자리입니다.
+
+폴더와 README 는 만들었고 본문 문서는 아직 없습니다. 세 편은 앞 편을 전제로 읽는 연재라 번호를 붙입니다.
+
+| 자리 | 범위 | 첫 편 후보 |
+|---|---|---|
+| [`docs/incident-management/`](docs/incident-management/README.md) | 탐지·대응·복구·회고의 전 주기(온콜·런북·SOP·포스트모템) | `01-01.장애 대응 SOP.md` → `01-02.런북.md` → `01-03.포스트모템.md` |
+
+경계는 이렇습니다.
+
+- 알림 룰과 SLO 이론: [`01_Foundations/`](01_Foundations/) 에 두고 여기서는 링크합니다.
+- 변경 관리(등급·승인·사후 확인): [`07_devops/docs/governance/`](../07_devops/docs/governance/README.md) 가 맡습니다.
+- 개별 장애 사례: 최상위 [`troubleshooting/`](../troubleshooting/README.md) 에 둡니다.
+- 런북 자동화: [`10_AI/`](../10_AI/README.md) 몫이며 런북 작성법은 다시 쓰지 않습니다.
+- 사내 사례와 사내 양식: 넣지 않고 일반 양식만 씁니다.

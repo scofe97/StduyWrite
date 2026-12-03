@@ -33,12 +33,14 @@ updated: 2026-10-10
 | UsrMerge — `/bin`→`/usr/bin` · Alpine 예외 | 추천 | [UsrMerge 적용 범위](../02_os/docs/filesystem/01-01.FHS%EC%99%80%20%EB%B6%88%EB%B3%80%20OS%20%E2%80%94%20%ED%8C%8C%EC%9D%BC%EC%9D%84%20%EC%96%B4%EB%94%94%EC%97%90%20%EB%91%90%EB%8A%94%EA%B0%80.md#usrmerge-%EC%9D%98-%EC%A0%81%EC%9A%A9-%EB%B2%94%EC%9C%84) | |
 | 로그 회전 — logrotate · journald 보존 한도 | 추천 | [로그와 디스크](../02_os/book/learning-modern-linux/08-01.%EC%9E%AC%EB%8A%94%20%EA%B2%83%EC%9D%80%20%EB%B0%94%EA%B9%A5%EC%9D%B4%EA%B3%A0%20%EC%95%8C%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B2%83%EC%9D%80%20%EC%95%88%EC%9D%B4%EB%8B%A4.md#4-%EB%A1%9C%EA%B7%B8%EA%B0%80-%EB%94%94%EC%8A%A4%ED%81%AC%EB%A5%BC-%EB%A8%B9%EC%A7%80-%EC%95%8A%EA%B2%8C-%ED%95%9C%EB%8B%A4) | |
 | fstab · `nofail` · 부팅 마운트 | 추천 | [부팅 마운트 fstab](../02_os/book/learning-modern-linux/05-02.%ED%82%A4%EC%9A%B8%20%EB%95%8C%EB%8A%94%20%EC%95%84%EB%9E%98%20%EC%B8%B5%EB%B6%80%ED%84%B0%20%EC%A4%84%EC%9D%BC%20%EB%95%8C%EB%8A%94%20%EC%9C%84%20%EC%B8%B5%EB%B6%80%ED%84%B0.md#5-%EB%B6%80%ED%8C%85-%EB%95%8C-%EB%8B%A4%EC%8B%9C-%EB%B6%99%EC%9D%B4%EA%B8%B0--fstab) | |
+| NAS · NFS — 파일 단위로 나눠 쓰는 네트워크 스토리지와 마운트 | 추천 | [NFS 마운트](../02_os/book/learning-modern-linux/07-03.%EC%A3%BC%EA%B3%A0%EB%B0%9B%EB%8A%94%20%EC%9D%BC%EC%9D%80%20%EA%B2%B0%EA%B5%AD%20%EB%AA%87%20%EA%B0%9C%EC%9D%98%20%EB%AA%85%EB%A0%B9%EC%9C%BC%EB%A1%9C%20%EC%A4%84%EC%96%B4%EB%93%A0%EB%8B%A4.md) |  |
 | inode · 저널링 파일시스템 | 선택 | | How Linux Works 4장 |
 | 부팅 · initramfs · systemd | 필수 | [부팅과 systemd](../02_os/book/learning-modern-linux/06-01.%EB%A8%BC%EC%A0%80%20%EC%BC%9C%EC%A7%80%EB%8A%94%20%EA%B2%83%20%ED%95%98%EB%82%98%EA%B0%80%20%EB%82%98%EB%A8%B8%EC%A7%80%20%EC%A0%84%EB%B6%80%EB%A5%BC%20%EC%BC%A0%EB%8B%A4.md) | How Linux Works 5·6장 |
 | journal · 시스템 설정 · 서비스 의존 | 필수 | [부팅과 systemd](../02_os/book/learning-modern-linux/06-01.%EB%A8%BC%EC%A0%80%20%EC%BC%9C%EC%A7%80%EB%8A%94%20%EA%B2%83%20%ED%95%98%EB%82%98%EA%B0%80%20%EB%82%98%EB%A8%B8%EC%A7%80%20%EC%A0%84%EB%B6%80%EB%A5%BC%20%EC%BC%A0%EB%8B%A4.md) | How Linux Works 7장 |
 | 커널이 맡는 일과 맡지 않는 일 | 필수 | [커널과 운영체제](../02_os/book/learning-modern-linux/02-01.%EC%BB%A4%EB%84%90%EC%9D%80%20%EC%A0%84%EB%B6%80%EB%A5%BC%20%ED%95%98%EC%A7%80%EB%A7%8C%20%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EB%8A%94%20%EC%95%84%EB%8B%88%EB%8B%A4.md) · [하드웨어 추상화](../02_os/book/learning-modern-linux/01-01.%ED%95%98%EB%93%9C%EC%9B%A8%EC%96%B4%EB%A5%BC%20%EA%B0%80%EB%A6%AC%EA%B3%A0%20%EB%82%98%EB%A9%B4%20%EB%AC%B4%EC%97%87%EC%9D%B4%20%EB%B3%B4%EC%9D%BC%EC%A7%80%EB%A5%BC%20%EC%A0%95%ED%95%B4%EC%95%BC%20%ED%95%9C%EB%8B%A4.md) | Operating System Concepts 1·2장 |
 | 셸 스크립트가 조용히 실패하는 법 | 추천 | [조용한 실패](../02_os/book/learning-modern-linux/03-03.bash%20%EB%8A%94%20%EC%A1%B0%EC%9A%A9%ED%9E%88%20%EC%8B%A4%ED%8C%A8%ED%95%98%EB%AF%80%EB%A1%9C%20%EC%8B%9C%EB%81%84%EB%9F%BD%EA%B2%8C%20%EB%A7%8C%EB%93%A4%EC%96%B4%EC%95%BC%20%ED%95%9C%EB%8B%A4.md) | The Linux Command Line 7장 |
 | 명령 조합 · 파이프라인 · 단축 | 추천 | [명령 줄이기](../02_os/book/learning-modern-linux/03-02.%EC%9E%90%EC%A3%BC%20%EC%B9%98%EB%8A%94%20%EA%B2%83%EC%9D%BC%EC%88%98%EB%A1%9D%20%EC%A7%A7%EC%95%84%EC%95%BC%20%ED%95%9C%EB%8B%A4.md) | Efficient Linux 1·3·5·7장 |
+| 배포판 계열 — Ubuntu(Debian 계열) · RHEL 계열(CentOS · Rocky Linux · AlmaLinux) · ELevate 로 메이저 버전 올리기 | 선택 |  | [ELevate](https://wiki.almalinux.org/elevate/) |
 | `systemd-analyze` 로 부팅 쪼개기 | 선택 |  | [systemd-analyze(1)](https://man7.org/linux/man-pages/man1/systemd-analyze.1.html) |
 
 
@@ -67,6 +69,7 @@ updated: 2026-10-10
 | 이벤트 루프 · 비동기 I/O · 워커 스레드 | 선택 | [이벤트 루프](../02_os/book/ostep_operating-systems-three-easy-pieces/27-01.%EC%8A%A4%EB%A0%88%EB%93%9C%20%EC%97%86%EC%9D%B4%20%EB%8F%99%EC%8B%9C%20%EC%84%9C%EB%B2%84%EB%A5%BC%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%B2%95%20%E2%80%94%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EB%A3%A8%ED%94%84%EC%99%80%20select%C2%B7%EB%B9%84%EB%8F%99%EA%B8%B0%20%EC%9E%85%EC%B6%9C%EB%A0%A5.md) · [비동기 I/O](../02_os/book/ostep_operating-systems-three-easy-pieces/27-01.%EC%8A%A4%EB%A0%88%EB%93%9C%20%EC%97%86%EC%9D%B4%20%EB%8F%99%EC%8B%9C%20%EC%84%9C%EB%B2%84%EB%A5%BC%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%B2%95%20%E2%80%94%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EB%A3%A8%ED%94%84%EC%99%80%20select%C2%B7%EB%B9%84%EB%8F%99%EA%B8%B0%20%EC%9E%85%EC%B6%9C%EB%A0%A5.md) | |
 | CPU 바운드 · I/O 바운드 | 선택 | [I/O 바운드](../01_language/book/Inside%20the%20Java%20Virtual%20Machine%20JVM%20Advanced%20Features%20and%20Best%20Practices/ch05_efficient-concurrency/01-05.Virtual%20Threads%20%EA%B8%B0%EC%B4%88.md) | |
 | 원자적 연산 · 뮤텍스 컨텐션 | 선택 | [원자적 연산](../01_language/book/Inside%20the%20Java%20Virtual%20Machine%20JVM%20Advanced%20Features%20and%20Best%20Practices/ch05_efficient-concurrency/03-02.%EC%9B%90%EC%9E%90%20%EC%97%B0%EC%82%B0%EA%B3%BC%20%EB%8F%99%EC%8B%9C%EC%84%B1%20%EC%BB%AC%EB%A0%89%EC%85%98.md) | |
+| 환경 변수 상속 — 자식 프로세스가 받는 환경 · 비밀 변수를 지우고 실행하기 | 추천 | | |
 
 
 
@@ -84,7 +87,7 @@ updated: 2026-10-10
 | mount propagation 네 가지 | 필수 | [mount propagation](../02_os/docs/kernel/01-02.mount%20propagation.md) | |
 | OverlayFS · copy-on-write | 필수 | [OverlayFS와 user namespace](../02_os/docs/kernel/OverlayFS%20%EC%99%80%20idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) | |
 | `docker` 그룹 · `docker.sock` 소켓 권한 — root 동급 위임 · `gpasswd -d` 회수 · `getent group` 멤버 감사 | 추천 | [docker 그룹과 소켓 권한 감사](../08_cloud/docs/cmd/container/docker%20%EA%B7%B8%EB%A3%B9%EA%B3%BC%20%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md) | Docker 공식 문서 — Daemon attack surface |
-| user namespace · rootless | 추천 | [OverlayFS와 user namespace](../02_os/docs/kernel/OverlayFS%20%EC%99%80%20idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) · [나머지 namespace](../08_cloud/book/container-security/04-02.%EB%82%98%EB%A8%B8%EC%A7%80%20namespace%EC%99%80%20%ED%98%B8%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B3%B8%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88.md) | Container Security 4장 |
+| user namespace · rootless | 추천 | [OverlayFS와 user namespace](../02_os/docs/kernel/OverlayFS%20%EC%99%80%20idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) · [rootless 빌드의 조건](../07_devops/docs/artifact/container/01-02.rootless%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EC%A1%B0%EA%B1%B4.md) · [나머지 namespace](../08_cloud/book/container-security/04-02.%EB%82%98%EB%A8%B8%EC%A7%80%20namespace%EC%99%80%20%ED%98%B8%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B3%B8%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88.md) | Container Security 4장 |
 | VM 대 컨테이너 — 격리 강도의 차이 | 추천 | [가상머신 격리](../08_cloud/book/container-security/05-01.%EA%B0%80%EC%83%81%EB%A8%B8%EC%8B%A0%20%E2%80%94%20%EC%99%9C%20VM%20%EA%B2%A9%EB%A6%AC%EA%B0%80%20%EB%8D%94%20%EA%B0%95%ED%95%98%EB%8B%A4%EA%B3%A0%20%ED%95%98%EB%8A%94%EA%B0%80.md) | Container Security 5장 |
 | 컨테이너 = namespace · cgroup · 파일시스템 — 재료가 아니라 조합 | 추천 | [컨테이너는 조합](../02_os/book/learning-modern-linux/06-02.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%EC%9D%98%20%EC%83%88%EB%A1%9C%EC%9B%80%EC%9D%80%20%EC%9E%AC%EB%A3%8C%EA%B0%80%20%EC%95%84%EB%8B%88%EB%9D%BC%20%EC%A1%B0%ED%95%A9%EC%97%90%20%EC%9E%88%EB%8B%A4.md) |  |
 | cgroup namespace | 선택 |  | [cgroup_namespaces(7)](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html) |
@@ -141,6 +144,7 @@ updated: 2026-10-10
 | `/proc/pressure` — some 과 full · avg10 | 필수 | | Linux Kernel Docs — psi |
 | perf — 샘플링과 이벤트 소스 | 필수 | [perf 개요](../02_os/book/systems-performance/13-01.perf%20%E2%80%94%20%EA%B0%9C%EC%9A%94%C2%B7%EC%84%9C%EB%B8%8C%EC%BB%A4%EB%A7%A8%EB%93%9C%C2%B7%EC%9B%90%EB%9D%BC%EC%9D%B4%EB%84%88.md) ~ [perf 명령](../02_os/book/systems-performance/13-03.perf%20%E2%80%94%20%EB%AA%85%EB%A0%B9.md) | |
 | capability · seccomp | 필수 | [시스템 콜·capability](../08_cloud/book/container-security/02-01.Linux%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%BD%9C%C2%B7%EA%B6%8C%ED%95%9C%C2%B7capability%20%E2%80%94%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%B3%B4%EC%95%88%EC%9D%98%20%EB%B0%94%EB%8B%A5.md) · [잘게 쪼개는 접근 제어](../02_os/book/learning-modern-linux/04-01.%EC%A0%84%EB%B6%80%20%EC%95%84%EB%8B%88%EB%A9%B4%20%EC%A0%84%EB%AC%B4%EC%97%90%EC%84%9C%20%EC%9E%98%EA%B2%8C%20%EC%AA%BC%EA%B0%9C%EB%8A%94%20%EC%AA%BD%EC%9C%BC%EB%A1%9C.md) | Container Security 2장 |
+| 리눅스 중앙 인증 — Kerberos 티켓 · SSSD(sssd) 로 원격 계정 연동 | 선택 | [Kerberos](../02_os/book/learning-modern-linux/09-01.%EC%9D%B4%20%EC%9E%A5%EC%9D%84%20%EB%AC%B6%EB%8A%94%20%EA%B2%83%EC%9D%80%20%EC%A3%BC%EC%A0%9C%EA%B0%80%20%EC%95%84%EB%8B%88%EB%9D%BC%20%ED%95%84%EC%9A%94%ED%95%B4%EC%A7%80%EB%8A%94%20%EC%A1%B0%EA%B1%B4%EC%9D%B4%EB%8B%A4.md) | [SSSD](https://sssd.io/docs/introduction.html) |
 | 비밀의 수명 — 생성·사용·파기 | 필수 | | Real-World Cryptography 8장 |
 | zeroing · `explicit_bzero` · `OPENSSL_cleanse` | 필수 | | Real-World Cryptography 8장 |
 | dead store elimination — `memset` 이 지워지는 이유 | 추천 | | [CWE-14](https://cwe.mitre.org/data/definitions/14.html) |
@@ -164,6 +168,8 @@ updated: 2026-10-10
 | 위협 인텔리전스 · 위협 헌팅 · SIEM · SOAR · 포렌식 | 선택 | | |
 | IAM 사용자 · IAM 역할 · 신뢰 정책 · 권한 정책 · 리소스 기반 정책 · STS AssumeRole | 선택 | | |
 | 침해 지표(IOC) | 선택 | | |
+| 경로 순회와 심볼릭 링크 탈출 — `../` · 허용 디렉터리 밖을 가리키는 링크 · 루트에 묶인 파일 접근 | 추천 | | |
+| 파일 접근 제한과 프로세스 격리의 갈림 — 파일 도구의 경로 검사와 실행한 명령의 OS 수준 격리 | 추천 | | |
 
 
 

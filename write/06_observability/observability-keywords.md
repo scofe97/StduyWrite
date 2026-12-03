@@ -10,7 +10,7 @@ related:
   - ../02_os/os-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/network-keywords.md
-updated: 2026-10-14
+updated: 2026-11-29
 ---
 
 # 관측 가능성 개발 키워드
@@ -32,6 +32,7 @@ updated: 2026-10-14
 | Metrics Server 와 시계열 DB 의 갈림 | 추천 | | |
 | SRE 가 보는 관측과 모니터링 | 추천 | | Site Reliability Engineering 8장 |
 | 관측 가능성의 기원 | 선택 | | Observability Engineering 3장 |
+| RED · USE 방법 — 서비스는 요청 · 오류 · 지연, 자원은 사용률 · 포화 · 오류 | 추천 | [시그널 모델](../06_observability/01_Foundations/01-03.%EC%8B%9C%EA%B7%B8%EB%84%90%20%EB%AA%A8%EB%8D%B8%20%E2%80%94%20Golden%20Signals%2C%20RED%2C%20USE.md) | Systems Performance 2장 |
 | 용어를 먼저 고정하기 | 추천 | [Prometheus 용어집](../06_observability/book/mastering_prometheus/00-01.%EC%9A%A9%EC%96%B4%EC%A7%91.md) | |
 
 
@@ -77,6 +78,7 @@ updated: 2026-10-14
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | Loki 와 LogQL · 파이프라인 · 메트릭 쿼리 | 필수 | [Loki 와 LogQL](../06_observability/book/observability_with_grafana/04-01.Loki%20%EC%99%80%20LogQL%20%E2%80%94%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%C2%B7%EB%A9%94%ED%8A%B8%EB%A6%AD%20%EC%BF%BC%EB%A6%AC%C2%B7%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.md) | Observability with Grafana 4장 |
+| 로그 수집기 — Fluent Bit DaemonSet · Promtail(2026-03-02 지원 종료, Grafana Alloy 로 이전) | 추천 | [Fluent Bit](../07_devops/book/aic_ai-infra-claude/04-02.%EB%A1%9C%EA%B7%B8%EC%99%80%20%EC%95%8C%EB%A6%BC%20%E2%80%94%20Loki%C2%B7Fluent%20Bit%C2%B7PrometheusRule.md) | [Promtail](https://grafana.com/docs/loki/latest/send-data/promtail/) |
 | 라벨과 검색 빈도의 균형 | 필수 | [Loki 와 LogQL](../06_observability/book/observability_with_grafana/04-01.Loki%20%EC%99%80%20LogQL%20%E2%80%94%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%C2%B7%EB%A9%94%ED%8A%B8%EB%A6%AD%20%EC%BF%BC%EB%A6%AC%C2%B7%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.md) | Observability with Grafana 4장 |
 | Tempo 와 TraceQL · 구조 연산자 | 필수 | [Tempo 와 TraceQL](../06_observability/book/observability_with_grafana/06-01.Tempo%20%EC%99%80%20TraceQL%20%E2%80%94%20%EA%B5%AC%EC%A1%B0%20%EC%97%B0%EC%82%B0%EC%9E%90%C2%B7%EC%A0%84%ED%8C%8C%20%ED%97%A4%EB%8D%94%C2%B7%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.md) | Observability with Grafana 6장 |
 | 지표 수집 프로토콜과 저장 아키텍처 | 추천 | [메트릭 수집·저장](../06_observability/book/observability_with_grafana/05-01.%EB%A9%94%ED%8A%B8%EB%A6%AD%20%E2%80%94%20%EC%88%98%EC%A7%91%20%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C%C2%B7%EC%A0%80%EC%9E%A5%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7exemplar.md) | Observability with Grafana 5장 |
@@ -99,6 +101,7 @@ updated: 2026-10-14
 | SLI · SLO · 에러 버짓 | 필수 | | Site Reliability Engineering 7장 |
 | SLO 를 Prometheus 로 정의하기 · burn rate | 필수 | [Prometheus SLO](../06_observability/book/mastering_prometheus/13-01.SLO%20%EB%A5%BC%20Prometheus%20%EB%A1%9C%20%EC%A0%95%EC%9D%98%ED%95%98%EA%B3%A0%20%EC%95%8C%EB%A6%BC%ED%95%98%EA%B8%B0%20%E2%80%94%20%EC%9A%94%EC%B2%AD%C2%B7%EC%9C%88%EB%8F%84%EC%9A%B0%20%EA%B8%B0%EB%B0%98%EA%B3%BC%20Sloth%C2%B7Pyrra.md) | Mastering Prometheus 13장 |
 | 사고 관리 · 온콜 · 지휘 체계 | 추천 | [사고 관리](../06_observability/book/observability_with_grafana/09-01.%EC%82%AC%EA%B3%A0%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EA%B8%88%EC%9D%80%EB%8F%99%20%EC%A7%80%ED%9C%98%C2%B7SLI%20%EC%95%8C%EB%A6%BC%C2%B7IRM%20%EB%8F%84%EA%B5%AC%20%EC%85%8B.md) | Site Reliability Engineering 9장 |
+| Toil — 반복 운영 일을 재고 상한 두기 | 추천 | | Site Reliability Engineering 5장 |
 | 사고에서 배우기 · 포스트모템 | 추천 | | Site Reliability Engineering 10장 |
 | 근거의 출처를 함께 남기기 | 추천 | | |
 | SLO 기반 신뢰성 | 추천 | | Observability Engineering 11장 |
@@ -133,6 +136,8 @@ updated: 2026-10-14
 | 플랫폼 데이터 아키텍처 · 수집 참조 구조 · RBAC | 추천 | [플랫폼 설계](../06_observability/book/observability_with_grafana/11-01.%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EC%84%A4%EA%B3%84%20%E2%80%94%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7%EC%88%98%EC%A7%91%20%EC%B0%B8%EC%A1%B0%20%EA%B5%AC%EC%A1%B0%C2%B7RBAC.md) | Observability with Grafana 11장 |
 | 상용 통합 관측 플랫폼과 오픈소스 스택의 비교 — Datadog 과 LGTM · APM·로그·지표 연결 · 과금 축과 카디널리티 · 직접 운영하는 부담 · 벤더 종속 | 선택 | | |
 | 인프라 관측 — K8s 수집기와 클라우드 3사 | 추천 | [인프라 관측](../06_observability/book/observability_with_grafana/07-01.%EC%9D%B8%ED%94%84%EB%9D%BC%20%EA%B4%80%EC%B8%A1%20%E2%80%94%20%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EC%88%98%EC%A7%91%EA%B8%B0%EC%99%80%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%203%EC%82%AC%20%EC%97%B0%EA%B2%B0.md) | Observability with Grafana 7장 |
+| 클라우드 기본 모니터링 — AWS CloudWatch 지표 · 로그 · 대시보드 | 선택 | [AWS CloudWatch](../07_devops/book/fdsd_fundamentals-devops/10-01.How%20to%20Monitor%20Your%20Systems.md) |  |
+| GPU 지표 — DCGM Exporter DaemonSet · GPU 사용률 · 메모리 | 선택 | | [dcgm-exporter](https://github.com/NVIDIA/dcgm-exporter) |
 | RUM — Faro SDK · Web Vitals | 선택 | [RUM](../06_observability/book/observability_with_grafana/12-01.RUM%20%E2%80%94%20Faro%20SDK%C2%B7Web%20Vitals%C2%B7%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B0%B1%EC%97%94%EB%93%9C%EB%A1%9C.md) | Observability with Grafana 12장 |
 | 관측 가능성 주도 개발 | 선택 | | Observability Engineering 9장 |
 | AI 에이전트의 자리 | 선택 | | Observability Engineering 10장 |
@@ -153,4 +158,4 @@ updated: 2026-10-14
 | JVM 프로파일과 힙 덤프 | [JVM 로드맵](../01_language/jvm-keywords.md) 6·7단계가 맡습니다 |
 | `06_observability` 의 프로젝트 노트 | LGTM 스택 구축 기록입니다. 순서를 정하는 근거가 아니라 사례입니다 |
 | OpenSearch 의 검색 애플리케이션 축 | 9·10장은 검색 제품을 만드는 쪽입니다. 4단계는 로그 백엔드로만 씁니다 |
-| Grafana Pyroscope · k6 | 소장 책에 장은 있지만 정독 노트가 없습니다. 프로파일링과 부하 시험이 필요해질 때 엽니다 |
+| Grafana Pyroscope · k6 · Locust | 소장 책에 장은 있지만 정독 노트가 없습니다. 프로파일링과 부하 시험이 필요해질 때 엽니다. Locust 는 소장본 장 없이 [공식 문서](https://docs.locust.io/)를 봅니다 |

@@ -3,7 +3,7 @@ title: 07_devops MOC
 tags: [moc, devops, jenkins, nexus]
 status: final
 related: []
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 # 07_devops
@@ -34,6 +34,7 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
 | 6단계 · 점진 배포 | 5편 | Expand and Contract — DB 스키마 변경과 버전 공존 · dual write · backfill |
 | 7단계 · 인프라를 코드로 | 2편 | — |
 | 8단계 · 파이프라인 보안 | 13편 | — |
+| 9단계 · 플랫폼 엔지니어링 | 3편 | — |
 
 
 
@@ -46,7 +47,8 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
   - [`jenkins/`](docs/jenkins/README.md) — Jenkins 구조·엔진·Pipeline·Groovy 확장·보안·운영·REST API 를 원리 중심으로 다룬 20편
   - [`artifact/`](docs/artifact/README.md) — 빌드 산출물·OCI 명세(`container/`)와 레지스트리 복제·프록시 캐시(`registry/`) 운영 개념
   - [`sonarqube/`](docs/sonarqube/) — 정적 분석, Quality Gate, CI 연계, Web API (2026.1 LTA 기준 19편)
-  - [`iac/`](docs/iac/README.md) — IaC 개념 폴더. Helm 다섯 편(차트 작성·values와 렌더 검증·릴리스 운영·Hook·의존성과 저장소), Kustomize (4단계 패키징·7단계 인프라를 코드로)
+  - [`helm/`](docs/helm/README.md) — Helm 개념 폴더. 주제별 여덟 편과 Helmfile (4단계 패키징·7단계 인프라를 코드로)
+  - [`kustomize/`](docs/kustomize/README.md) — Kustomize 개념 폴더. 환경별 차이를 patch 로 관리하는 한 편 (4단계 패키징·7단계 인프라를 코드로)
   - [`gitops/`](docs/gitops/README.md) — GitOps·Argo Rollouts 배포 전략·검증·롤백 정책 시리즈 네 편
     - [01-01. 배포 전략 비교 — Rolling·Recreate·Blue-Green·Canary·A-B·Shadow](docs/gitops/01-01.%EB%B0%B0%ED%8F%AC%20%EC%A0%84%EB%9E%B5%20%EB%B9%84%EA%B5%90%20%E2%80%94%20Rolling%C2%B7Recreate%C2%B7Blue-Green%C2%B7Canary%C2%B7A-B%C2%B7Shadow.md)
     - [01-02. Argo CD 와 Argo Rollouts — 동기화와 점진적 배포의 역할 나눔](docs/gitops/01-02.Argo%20CD%20%EC%99%80%20Argo%20Rollouts%20%E2%80%94%20%EB%8F%99%EA%B8%B0%ED%99%94%EC%99%80%20%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%EC%9D%98%20%EC%97%AD%ED%95%A0%20%EB%82%98%EB%88%94.md)
@@ -54,3 +56,53 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
     - [01-04. 배포 롤백 정책과 메커니즘](docs/gitops/01-04.%EB%B0%B0%ED%8F%AC%20%EB%A1%A4%EB%B0%B1%20%EC%A0%95%EC%B1%85%EA%B3%BC%20%EB%A9%94%EC%BB%A4%EB%8B%88%EC%A6%98.md)
   - [`governance/`](docs/governance/README.md) — 보안 인증 통제·감사 증적·변경·패치·권한 검토. 폴더 README 만 있고 본문은 아직 없음
   - [`cmd/`](docs/cmd/README.md) — DevOps 명령어 시트. 도구별 분류와 후보 명령 (시트는 아직 없음). 컨테이너·쿠버네티스 명령은 [08_cloud 의 시트](../08_cloud/docs/cmd/README.md)
+
+
+
+## 예정 주제 — 플랫폼 엔지니어링
+
+> 개발자가 인프라팀에 요청하지 않고 서비스를 만들고 배포하게 해 주는 내부 플랫폼(IDP, Internal Developer Platform)을 배울 자리입니다. 키워드는 [devops-keywords.md](devops-keywords.md) 9단계와 5·7·8단계에 새로 넣은 행에 있습니다.
+
+아래 폴더는 첫 문서를 쓸 때 만듭니다.
+
+| 자리 | 넣을 문서 | 키워드 |
+|---|---|---|
+| `docs/platform/` | DevOps·SRE·플랫폼 엔지니어링의 역할 나눔, IDP 구성 요소, 셀프서비스와 Golden Path, 플랫폼 성과 지표, MVP 로 시작하는 법을 여러 출처로 묶은 개념 노트 | 1단계 역할 나눔 · 9단계 |
+| `docs/backstage/` | Backstage 공식 문서 정독. 앞 번호부터 Software Catalog 와 Entity 관계, Software Templates 와 커스텀 action, TechDocs·플러그인·Permission Framework 순서 | 9단계 Backstage 네 행 |
+| `docs/crossplane/` | Crossplane 공식 문서 정독. Provider·Managed Resource → XRD·Composition·Function → v2 변경점 → Terraform·kro 와의 비교 순서 | 7단계 |
+| `docs/gitops/` (있음) | Flux 편을 기존 Argo CD 시리즈 뒤에 이어 붙입니다 | 5단계 Flux |
+| `docs/policy/` | conftest·OPA 로 CI 에서 정책 검사, 변경 영향 분석과 위험 등급 게이트, GitHub Checks API, AI 점수와 결정론적 정책의 분리 | 8단계 뒤쪽 다섯 행 |
+| `book/{슬러그}/` | 《Team Topologies》나 《Platform Engineering on Kubernetes》를 정독하면 책마다 한 폴더 | 9단계 플랫폼 팀 |
+| `project/idp-lab/` | Backstage 템플릿 → 저장소 생성 → CI → Harbor → Argo CD → Crossplane → OpenTelemetry 를 한 흐름으로 잇는 실습 기록. 코드는 `~/study/runners-lab/` 에 두고 도메인과 이름은 `study-lab` 스킬로 정합니다 | 9단계 "버튼 하나로 서비스 만들기" |
+
+읽는 순서는 `docs/platform/` 이 먼저입니다. 플랫폼이 풀 문제를 세운 뒤 `docs/backstage/` 와 `docs/crossplane/` 로 포털과 인프라 추상화를 익힙니다. 마지막으로 `project/idp-lab/` 에서 둘을 잇습니다. 포털만 띄우면 IDP 가 되지 않습니다. 그래서 랩은 카탈로그 등록에서 리소스 생성까지 한 요청으로 이어지는지를 끝 조건으로 둡니다.
+
+경계는 이렇습니다.
+
+- Custom Controller·Operator 를 Go 로 직접 짜는 일: [`08_cloud/`](../08_cloud/README.md)
+- 플랫폼이 내보내는 관측 신호: [`06_observability/`](../06_observability/README.md)
+- AI 장애 분석 봇과 모델 서빙: [`10_AI/`](../10_AI/README.md)
+
+
+
+## 예정 주제 — 운영 거버넌스·부하 테스트·롤백
+
+> 변경을 승인하고 증적을 남기는 일과, 부하·장애를 걸어 롤백 판정을 확인하는 일을 배울 자리입니다. 위 `docs/platform/` 의 첫 편 후보도 여기에 적습니다.
+
+`docs/governance/` 는 폴더 README 만 먼저 두었고, 나머지 폴더는 첫 문서를 쓸 때 만듭니다. `docs/governance/` 는 골라 읽는 단독 편이라 번호를 붙이지 않습니다.
+
+| 자리 | 범위 | 첫 편 후보 |
+|---|---|---|
+| [`docs/governance/`](docs/governance/README.md) (README 만 있음) | 보안 인증 통제와 감사 증적 | `ISMS·ISMS-P·ISO 27001 통제와 인프라 증적.md`, `감사 증적.md` |
+| [`docs/governance/`](docs/governance/README.md) (README 만 있음) | 변경·패치와 권한의 주기 점검 | `변경 관리.md`, `패치·취약점 위험도.md`, `접근 권한 정기 검토.md` |
+| `docs/load-test/` | 부하 결과를 통과·실패 판정으로 바꾸기 | `k6 시나리오·threshold·CI 게이트.md` |
+| `project/rollback-lab/` | 부하와 장애 주입에서 자동 롤백까지 한 흐름으로 실측. 코드는 `~/study/runners-lab/` 에 둡니다 | `01-01.실습 - 부하와 장애 주입으로 자동 롤백.md` |
+| `docs/platform/` | 위 「플랫폼 엔지니어링」 표의 개념 노트를 세 편 연재로 나눔 | `01-01.DevOps·SRE·플랫폼 엔지니어링.md` → `01-02.IDP·셀프서비스·Golden Path.md` → `01-03.플랫폼 성과 지표·MVP.md` |
+
+경계는 이렇습니다.
+
+- 장애의 탐지·대응·복구·회고: [`06_observability/`](../06_observability/README.md) 의 [`docs/incident-management/`](../06_observability/docs/incident-management/README.md) 폴더가 맡습니다. 변경 관리는 [`docs/governance/`](docs/governance/README.md) 에 둡니다.
+- 롤백 수단과 자동 판정 설정: 기존 [`docs/gitops/`](docs/gitops/README.md) 가 정본이라 다시 쓰지 않습니다.
+- 장애 주입 도구(Istio·Chaos Mesh): [`08_cloud/docs/`](../08_cloud/docs/README.md) 가 맡습니다.
+- 클라우드 공급자의 권한·감사 로그 설정: [`08_cloud/docs/public-cloud/`](../08_cloud/docs/public-cloud/README.md) 에 둡니다. `docs/governance/` 는 무엇을 검토하고 어떤 증적을 남길지까지 다룹니다.
+- 계정 생성·회수(SSO·SCIM): [`02_os/`](../02_os/README.md) 의 `docs/identity-access/` 예정 폴더가 맡습니다.

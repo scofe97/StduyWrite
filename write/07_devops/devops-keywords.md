@@ -10,7 +10,7 @@ related:
   - ../06_observability/observability-keywords.md
   - ../10_AI/ai-keywords.md
   - ../09_spring/spring-keywords.md
-updated: 2026-11-03
+updated: 2026-11-29
 ---
 
 # DevOps 개발 키워드
@@ -26,13 +26,14 @@ updated: 2026-11-03
 |---|:---:|---|---|
 | 배포 단위 · 서버 배포와 로컬의 한계 | 필수 | [앱 배포 방법](../07_devops/book/fdsd_fundamentals-devops/01-01.How%20to%20Deploy%20Your%20App.md) | Fundamentals of DevOps and Software Delivery 1장 |
 | 버전 관리 · 변경 추적 · Git | 필수 | [코드 버전 관리와 빌드](../07_devops/book/fdsd_fundamentals-devops/04-01.How%20to%20Version%20Build%20and%20Test%20Your%20Code.md) | Fundamentals of DevOps and Software Delivery 4장 · DevOps Tools for Java Developers 2장 |
-| 브랜치 전략 · trunk-based development · 짧은 브랜치 수명 | 필수 |  | Software Engineering at Google 16장 |
+| 브랜치 전략 · trunk-based development · 짧은 브랜치 수명 · GitHub Flow | 필수 |  | Software Engineering at Google 16장 |
 | 다른 저장소 코드 끌어오기 — submodule 과 subtree 의 차이 | 선택 |  |  |
 | 커밋 옮기기 — cherry-pick 이 diff 를 적용하는 원리와 충돌 | 선택 |  |  |
 | 지속적 전달(CD) vs 지속적 배포 · 빌드 사이클 5단계 | 필수 | [CI/CD 기초 패턴](../07_devops/book/cicd_cicd-patterns/01-01.Foundations%20of%20CICD%20Design%20Patterns.md) | Software Engineering at Google 24장 |
 | 배포 모델 — Push 모델 vs Pull 모델(GitOps) | 필수 | [CI/CD 기초 패턴](../07_devops/book/cicd_cicd-patterns/01-01.Foundations%20of%20CICD%20Design%20Patterns.md) | CI/CD Design Patterns 1장 |
 | 배포 환경 분리 — dev · stage · prod 다중 환경 격리 | 추천 | [다중 환경과 분할](../07_devops/book/fdsd_fundamentals-devops/06-01.How%20to%20Work%20with%20Multiple%20Teams%20and%20Environments.md) | Fundamentals of DevOps and Software Delivery 6장 |
 | DORA 4대 지표 — 배포 빈도 · 리드 타임 · 변경 실패율 · MTTR | 추천 | [DORA와 비즈니스 정렬](../07_devops/book/cicd_cicd-patterns/04-01.Business%20Outcome%20Alignment%20with%20CICD.md) | CI/CD Design Patterns 4장 |
+| DevOps · SRE · 플랫폼 엔지니어링의 역할 나눔 — 협업과 자동화 · 신뢰성 목표 · 개발자 생산성 | 추천 | | Site Reliability Engineering 1장 |
 | 추상화의 진화 — 플랫폼 엔지니어링과 IDP | 선택 | [DevOps의 미래](../07_devops/book/fdsd_fundamentals-devops/11-01.The%20Future%20of%20DevOps%20and%20Software%20Delivery.md) | Fundamentals of DevOps and Software Delivery 11장 |
 
 
@@ -70,7 +71,7 @@ updated: 2026-11-03
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
-| 컨테이너 실행과 점검 — `docker run` · `logs` · `exec` · `inspect` · 포트 · 볼륨 · 네트워크 | 필수 |  | DevOps Tools for Java Developers 3장 |
+| 컨테이너 실행과 점검 — `docker run` · `logs` · `exec` · `inspect` · 포트 · 볼륨 · 네트워크 · containerd 용 CLI 인 nerdctl | 필수 | [nerdctl 시트](../02_os/docs/cmd/isolate/nerdctl.md) | DevOps Tools for Java Developers 3장 |
 | Docker Compose — 여러 컨테이너를 한 파일로 띄우는 로컬 환경 | 추천 |  | [Compose 공식 문서](https://docs.docker.com/compose/) |
 | 빌드 도구 선택과 컨테이너화 — Gradle · Maven · npm | 필수 |  | DevOps Tools for Java Developers 6장 |
 | 컨테이너 이미지 빌드 — multi-stage · BuildKit · Kaniko | 필수 | [이미지 빌더 종류와 선택](../07_devops/docs/artifact/container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%EC%99%80%20%EC%84%A0%ED%83%9D.md) · [layer 변경분과 whiteout](../07_devops/docs/artifact/container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%EA%B3%BC%20whiteout.md) | Container Security 6장 · DevOps Tools for Java Developers 3장 |
@@ -80,9 +81,10 @@ updated: 2026-11-03
 | Build Once, Deploy Many — 같은 digest 를 staging 에서 prod 로 승격 | 필수 |  |  |
 | 아티팩트 관리 기초 — 바이너리 격리 · hosted · proxy · group | 필수 | [아티팩트 관리 기초](../07_devops/03_Nexus/01-01.%EC%95%84%ED%8B%B0%ED%8C%A9%ED%8A%B8%20%EA%B4%80%EB%A6%AC%EC%9D%98%20%EA%B8%B0%EC%B4%88.md) · [리포지토리 포맷](../07_devops/03_Nexus/02-01.%EB%A6%AC%ED%8F%AC%EC%A7%80%ED%86%A0%EB%A6%AC%20%ED%8F%AC%EB%A7%B7%EA%B3%BC%20%EA%B5%AC%EC%84%B1.md) | DevOps Tools for Java Developers 6장 |
 | 사설 Docker 레지스트리 운영 — Nexus Docker Registry | 추천 | [Docker Registry Nexus](../07_devops/03_Nexus/04-02.Docker%20Registry%EB%A1%9C%EC%84%9C%EC%9D%98%20Nexus.md) |  |
-| 클라우드 네이티브 레지스트리 — Harbor 프로젝트 격리와 복제 | 추천 | [Harbor](../_archive/08_cloud/kubernetes/11_devtools/11-04.Harbor.md) |  |
+| 클라우드 네이티브 레지스트리 — Harbor 프로젝트 격리와 복제 · 클라우드 관리형인 AWS ECR | 추천 | [Harbor](../_archive/08_cloud/kubernetes/11_devtools/11-04.Harbor.md) |  |
 | 엔터프라이즈 산출물 관리 — Artifactory 와 build-info 추적 | 선택 |  | DevOps Tools for Java Developers 6장 |
 | 객체 스토리지 산출물 보관 — MinIO 아티팩트 레지스트리 | 선택 |  |  |
+| 릴리스 파일 체크섬 — `SHA256SUMS` 로 내려받은 바이너리의 무결성 대조 | 추천 | | |
 
 
 
@@ -90,16 +92,17 @@ updated: 2026-11-03
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
-| Helm 차트 구조 · Chart.yaml · values.yaml · 템플릿 렌더링 | 필수 | [Helm 차트 작성](docs/iac/Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md) | [Helm 공식 문서](https://helm.sh/docs/) |
-| Helm 릴리스 생애주기 · 롤백 · 의존성 관리 · 라이프사이클 훅 | 추천 | [Helm 릴리스 운영](docs/iac/Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md) · [Helm Hook](docs/iac/Helm%20Hook.md) | [Helm 공식 문서](https://helm.sh/docs/) |
-| Helm 값 검증 — `required` · `fail` 로 렌더링 단계에서 실패시키기 | 추천 | [Helm 템플릿 값 검증](docs/iac/Helm%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EA%B0%92%20%EA%B2%80%EC%A6%9D.md#1-required-%EC%99%80-fail-%EB%A1%9C-%EA%B0%92-%EA%B2%80%EC%A6%9D) | [Helm 차트 팁](https://helm.sh/docs/howto/charts_tips_and_tricks/) |
-| Helm 설정 변경 시 파드 롤링 — Deployment 의 `checksum/config` annotation | 추천 | [Helm 차트 작성](docs/iac/Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md#6-configmap-%EB%B3%80%EA%B2%BD-%EA%B0%90%EC%A7%80%EC%99%80-%ED%8C%8C%EB%93%9C-%EB%A1%A4%EB%A7%81) | Kubernetes Best Practices 4장 · [Helm 차트 팁](https://helm.sh/docs/howto/charts_tips_and_tricks/) |
-| Helm `helm.sh/resource-policy: keep` — 삭제·롤백에서 리소스 남기기 | 선택 | [Helm 릴리스 운영](docs/iac/Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md#8-%EC%A7%80%EC%9A%B0%EA%B8%B0%EC%99%80-%EB%82%A8%EB%8A%94-%EA%B2%83) | [Helm 차트 팁](https://helm.sh/docs/howto/charts_tips_and_tricks/) |
-| Helm `.Files.Get` — 차트 안 파일 읽기 | 선택 | [Helm 템플릿 값 검증](docs/iac/Helm%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EA%B0%92%20%EA%B2%80%EC%A6%9D.md#3-files-%EB%A1%9C-%EC%B0%A8%ED%8A%B8-%EC%95%88-%ED%8C%8C%EC%9D%BC-%EC%9D%BD%EA%B8%B0) | [Accessing Files](https://helm.sh/docs/chart_template_guide/accessing_files/) |
-| `helm upgrade --reset-then-reuse-values` · `--reuse-values` 와의 갈림 | 추천 | [Helm values와 렌더 검증](docs/iac/Helm%20values%EC%99%80%20%EB%A0%8C%EB%8D%94%20%EA%B2%80%EC%A6%9D.md#6-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C-%EC%8B%9C-values-%EC%9C%A0%EC%A7%80%EC%99%80-%EC%B4%88%EA%B8%B0%ED%99%94) | [helm upgrade](https://helm.sh/docs/helm/helm_upgrade/) |
-| Helm 렌더 결과 테스트 — `helm template` + 셸·단위 테스트로 RBAC·매니페스트 고정 · helm-unittest | 추천 | [Helm 렌더 테스트](docs/iac/Helm%20%EB%A0%8C%EB%8D%94%20%ED%85%8C%EC%8A%A4%ED%8A%B8.md) | [helm template](https://helm.sh/docs/helm/helm_template/) · [helm-unittest](https://github.com/helm-unittest/helm-unittest) |
-| Kustomize 오버레이 · base 와 overlays · 리소스 패치 | 필수 | [Kustomize](docs/iac/Kustomize.md) | [Kustomize 공식 문서](https://kubectl.docs.kubernetes.io/) |
-| Helm · Kustomize | 추천 | [IaC 와 쿠버네티스 매니페스트 관리](docs/iac/README.md) ~ [Kustomize](docs/iac/Kustomize.md) |  |
+| Helm 차트 구조 · Chart.yaml · values.yaml · 템플릿 렌더링 | 필수 | [Helm 차트 작성](docs/helm/02-01.Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md) | [Helm 공식 문서](https://helm.sh/docs/) |
+| Helm 릴리스 생애주기 · 롤백 · 의존성 관리 · 라이프사이클 훅 | 추천 | [Helm 릴리스 운영](docs/helm/01-01.Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md) · [Helm Hook](docs/helm/03-01.Helm%20Hook.md) | [Helm 공식 문서](https://helm.sh/docs/) |
+| Helm 값 검증 — `required` · `fail` 로 렌더링 단계에서 실패시키기 | 추천 | [Helm 템플릿 값 검증](docs/helm/02-02.Helm%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EA%B0%92%20%EA%B2%80%EC%A6%9D.md#1-required-%EC%99%80-fail-%EB%A1%9C-%EA%B0%92-%EA%B2%80%EC%A6%9D) | [Helm 차트 팁](https://helm.sh/docs/howto/charts_tips_and_tricks/) |
+| Helm 설정 변경 시 파드 롤링 — Deployment 의 `checksum/config` annotation | 추천 | [Helm 차트 작성](docs/helm/02-01.Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md#6-configmap-%EB%B3%80%EA%B2%BD-%EA%B0%90%EC%A7%80%EC%99%80-%ED%8C%8C%EB%93%9C-%EB%A1%A4%EB%A7%81) | Kubernetes Best Practices 4장 · [Helm 차트 팁](https://helm.sh/docs/howto/charts_tips_and_tricks/) |
+| Helm `helm.sh/resource-policy: keep` — 삭제·롤백에서 리소스 남기기 | 선택 | [Helm 릴리스 운영](docs/helm/01-01.Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md#8-%EC%A7%80%EC%9A%B0%EA%B8%B0%EC%99%80-%EB%82%A8%EB%8A%94-%EA%B2%83) | [Helm 차트 팁](https://helm.sh/docs/howto/charts_tips_and_tricks/) |
+| Helm `.Files.Get` — 차트 안 파일 읽기 | 선택 | [Helm 템플릿 값 검증](docs/helm/02-02.Helm%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EA%B0%92%20%EA%B2%80%EC%A6%9D.md#3-files-%EB%A1%9C-%EC%B0%A8%ED%8A%B8-%EC%95%88-%ED%8C%8C%EC%9D%BC-%EC%9D%BD%EA%B8%B0) | [Accessing Files](https://helm.sh/docs/chart_template_guide/accessing_files/) |
+| `helm upgrade --reset-then-reuse-values` · `--reuse-values` 와의 갈림 | 추천 | [Helm values와 렌더 검증](docs/helm/01-02.Helm%20values%EC%99%80%20%EB%A0%8C%EB%8D%94%20%EA%B2%80%EC%A6%9D.md#6-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C-%EC%8B%9C-values-%EC%9C%A0%EC%A7%80%EC%99%80-%EC%B4%88%EA%B8%B0%ED%99%94) | [helm upgrade](https://helm.sh/docs/helm/helm_upgrade/) |
+| Helm 렌더 결과 테스트 — `helm template` + 셸·단위 테스트로 RBAC·매니페스트 고정 · helm-unittest | 추천 | [Helm 렌더 테스트](docs/helm/02-03.Helm%20%EB%A0%8C%EB%8D%94%20%ED%85%8C%EC%8A%A4%ED%8A%B8.md) | [helm template](https://helm.sh/docs/helm/helm_template/) · [helm-unittest](https://github.com/helm-unittest/helm-unittest) |
+| Kustomize 오버레이 · base 와 overlays · 리소스 패치 | 필수 | [Kustomize](docs/kustomize/Kustomize.md) | [Kustomize 공식 문서](https://kubectl.docs.kubernetes.io/) |
+| Helm · Kustomize | 추천 | [Helm](docs/helm/README.md) · [Kustomize](docs/kustomize/README.md) |  |
+| Helmfile — 여러 Helm 릴리스를 파일 하나로 선언 | 추천 | [Helmfile](../07_devops/docs/helm/03-04.Helmfile.md) | [Helmfile](https://helmfile.readthedocs.io/) |
 
 
 
@@ -116,6 +119,7 @@ updated: 2026-11-03
 | 멀티테넌시와 권한 격리 — AppProject · 리소스 화이트리스트 | 추천 | [SSO 연결과 RBAC](book/argocd-up-and-running/06-02.SSO%20%EC%97%B0%EA%B2%B0%EA%B3%BC%20RBAC%20%E2%80%94%20Dex%C2%B7%EC%A7%81%EC%A0%91%20OIDC%C2%B7%EC%97%AD%ED%95%A0%EA%B3%BC%20%EC%A0%95%EC%B1%85.md) · [멀티 테넌시](book/argocd-up-and-running/08-01.%EB%A9%80%ED%8B%B0%20%ED%85%8C%EB%84%8C%EC%8B%9C%20%E2%80%94%20%EC%84%A4%EC%B9%98%20%EB%AA%A8%EB%93%9C%EC%99%80%20AppProject%C2%B7%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EC%97%AD%ED%95%A0.md) | [ArgoCD 공식 문서](https://argo-cd.readthedocs.io/) |
 | 환경 승격 파이프라인 — 저장소 분리 · staging→prod 승격 | 필수 |  | Learning Continuous Integration with Jenkins 10·11장 |
 | CI-CD 파이프라인 통합 — values 갱신 · ArgoCD 헬스체크 게이트 | 추천 | [푸시 배포의 한계와 ArgoCD](../07_devops/book/aic_ai-infra-claude/03-01.%ED%91%B8%EC%8B%9C%20%EB%B0%B0%ED%8F%AC%EC%9D%98%20%ED%95%9C%EA%B3%84%EC%99%80%20ArgoCD%20GitOps%20%E2%80%94%20%EC%84%A4%EC%B9%98%C2%B7%EC%97%B0%EA%B2%B0%C2%B7%EB%A1%A4%EB%A7%81%C2%B7%EB%A1%A4%EB%B0%B1.md) | Learning Continuous Integration with Jenkins 11장 |
+| Flux — source · kustomize · helm 컨트롤러와 Argo CD 와의 차이 | 선택 | [Argo CD 가 푸는 문제](book/argocd-up-and-running/01-01.Argo%20CD%20%EA%B0%80%20%ED%91%B8%EB%8A%94%20%EB%AC%B8%EC%A0%9C%20%E2%80%94%20GitOps%20%EC%9B%90%EC%B9%99%EA%B3%BC%20Argo%20%EC%83%9D%ED%83%9C%EA%B3%84.md) | [Flux 공식 문서](https://fluxcd.io/flux/) |
 | Image Updater — 컨테이너 레지스트리 새 이미지 감지와 Git 자동 커밋 | 추천 | [Image Updater 설정과 write-back](book/argocd-up-and-running/14-01.GitOps%20%EB%8B%A4%EC%9D%8C%20%EA%B1%B8%EC%9D%8C%20%E2%80%94%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B5%AC%EC%A1%B0%C2%B7Rendered%20Manifests%C2%B7%EC%8A%B9%EA%B2%A9.md#image-updater-%EC%84%A4%EC%A0%95%EA%B3%BC-write-back) |  |
 | 폐쇄망(air-gapped) 배포 — 미러 레지스트리 · 차트·플러그인 버전 고정 · 업데이트 채널 차단 | 추천 | | |
 
@@ -135,7 +139,7 @@ updated: 2026-11-03
 | 배포 후 검증 — smoke test · E2E(Playwright) · 배포 검증 게이트 | 필수 |  |  |
 | Expand and Contract — DB 스키마 변경과 버전 공존 · dual write · backfill | 필수 |  |  |
 | 롤백 메커니즘 구분 — Argo 동기화 · ReplicaSet · Canary 중단 · Git revert · DB 비가역성 | 추천 | [배포 롤백 정책과 메커니즘](docs/gitops/01-04.%EB%B0%B0%ED%8F%AC%20%EB%A1%A4%EB%B0%B1%20%EC%A0%95%EC%B1%85%EA%B3%BC%20%EB%A9%94%EC%BB%A4%EB%8B%88%EC%A6%98.md) | [ArgoCD 공식 문서](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Argo Rollouts](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/) |
-| 블루-그린 배포 · 카나리 배포 · 프로그레시브 딜리버리·롤아웃 · 트래픽 시프팅 | 선택 | [블루-그린 배포](../07_devops/book/aic_ai-infra-claude/05-02.Blue-Green%20%EB%AC%B4%EC%A4%91%EB%8B%A8%20%EC%A0%84%ED%99%98%EA%B3%BC%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%EA%B2%B0%EC%A0%95%20%EA%B8%B0%EB%A1%9D.md) · [카나리 배포](../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) · [프로그레시브 딜리버리·롤아웃](../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) | |
+| 블루-그린 배포 · 카나리 배포 · 프로그레시브 딜리버리·롤아웃 · 트래픽 시프팅 · Traffic Splitting | 선택 | [블루-그린 배포](../07_devops/book/aic_ai-infra-claude/05-02.Blue-Green%20%EB%AC%B4%EC%A4%91%EB%8B%A8%20%EC%A0%84%ED%99%98%EA%B3%BC%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%EA%B2%B0%EC%A0%95%20%EA%B8%B0%EB%A1%9D.md) · [카나리 배포](../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) · [프로그레시브 딜리버리·롤아웃](../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) | |
 | 카나리 분석 · 카나리 분석 자동화 · 트래픽 미러링 · 섀도 트래픽 · 트래픽 미러링 검증 · 다크 론치 · 섀도 론치 | 선택 | [트래픽 미러링](../08_cloud/book/istio-in-action/05-01.%EC%9C%84%ED%97%98%EC%97%90%20%EB%85%B8%EC%B6%9C%EB%90%98%EB%8A%94%20%ED%8A%B8%EB%9E%98%ED%94%BD%EC%9D%84%20%EC%A4%84%EC%97%AC%20%EA%B0%80%EB%8A%94%20%EC%88%9C%EC%84%9C.md) | |
 | 피처 플래그 기반 롤아웃 · A/B 테스트 인프라 · 실험 플랫폼 | 선택 | [A/B 테스트 인프라](../08_cloud/book/kubernetes-in-action/15-03.rollout%20%EC%A0%9C%EC%96%B4%EC%99%80%20%EB%B0%B0%ED%8F%AC%20%EC%A0%84%EB%9E%B5%20%E2%80%94%20pause%C2%B7faulty%C2%B7rollback%C2%B7%EC%A0%84%EB%9E%B5%205%EC%A2%85.md) | |
 | 롤링 업데이트 | 선택 | [롤링 업데이트](../07_devops/book/aic_ai-infra-claude/03-01.%ED%91%B8%EC%8B%9C%20%EB%B0%B0%ED%8F%AC%EC%9D%98%20%ED%95%9C%EA%B3%84%EC%99%80%20ArgoCD%20GitOps%20%E2%80%94%20%EC%84%A4%EC%B9%98%C2%B7%EC%97%B0%EA%B2%B0%C2%B7%EB%A1%A4%EB%A7%81%C2%B7%EB%A1%A4%EB%B0%B1.md) | |
@@ -147,11 +151,17 @@ updated: 2026-11-03
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | IaC 와 Immutable Infrastructure — 고치지 않고 다시 만든다 | 추천 | [IaC 관리](../07_devops/book/fdsd_fundamentals-devops/02-01.How%20to%20Manage%20Your%20Infrastructure%20as%20Code.md) | Terraform Up and Running 1장 · Infrastructure as Code 11장 |
+| 선언적 패키지 관리 — Nix Package Manager 로 같은 실행 환경 다시 만들기 | 선택 |  | [nix.dev](https://nix.dev/) |
 | Terraform state · module · 비밀 관리 | 추천 |  | Terraform Up and Running 3·4·6장 |
 | IaC로 배포 파이프라인 프로비저닝 — Terraform · Helm · JCasC 연계 | 추천 | [Helm 차트와 JCasC 의 역할 분담](../07_devops/docs/jenkins/07-01.Kubernetes%20%EC%97%90%20Jenkins%20%EB%A5%BC%20%EC%98%AC%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0%EC%99%80%20%EB%B0%A9%EB%B2%95.md) | Infrastructure as Code 1장 |
 | IaC 의 PR 기반 GitOps — PR 에서 `plan` 결과를 리뷰하고 승인 뒤 `apply` 를 자동 실행(Atlantis) · 같은 state 를 노리는 PR 을 막는 lock · 일반 CI 파이프라인에서 돌리는 방식과의 갈림 | 추천 | | |
 | 클러스터를 오브젝트로 선언 — Cluster API · Crossplane | 선택 |  | Production Kubernetes 2장 · [Cluster API](https://cluster-api.sigs.k8s.io/) |
 | IaC 정책 검사 — Security as Code | 선택 |  | Policy as Code 11·12장 · Infrastructure as Code 21장 |
+| Crossplane 구성 — Provider · Managed Resource · XRD · Composition · Composition Function | 추천 | | [Crossplane 공식 문서](https://docs.crossplane.io/) |
+| 플랫폼 API 로 인프라 요청 — XR 스키마로 RDS 같은 리소스를 셀프서비스로 내주기 | 추천 | | [Crossplane 공식 문서](https://docs.crossplane.io/) |
+| Crossplane v2 변경점 — 네임스페이스 범위 XR 과 Claim 의 자리 | 선택 | | [Crossplane 공식 문서](https://docs.crossplane.io/) |
+| Terraform 과 Crossplane — plan·apply 와 조정 루프 · state 파일과 API 상태 | 추천 | | |
+| kro — ResourceGraphDefinition 으로 리소스 묶기와 Crossplane 과의 차이 | 선택 | | [kro 공식 문서](https://kro.run/) |
 
 
 
@@ -166,6 +176,9 @@ updated: 2026-11-03
 | JCasC 운영과 GitOps — jenkins.yaml 버전 관리와 자동 반영 | 추천 | [JCasC 운영과 GitOps](../07_devops/docs/jenkins/07-02.%EC%84%A4%EC%A0%95%EC%9D%84%20%EC%BD%94%EB%93%9C%EB%A1%9C%20%EA%B4%80%EB%A6%AC%ED%95%98%EB%8A%94%20JCasC.md) |  |
 | JCasC 시크릿과 실전 패턴 — 환경변수 치환과 Vault 연동 | 추천 | [JCasC 시크릿과 실전](../07_devops/docs/jenkins/07-02.%EC%84%A4%EC%A0%95%EC%9D%84%20%EC%BD%94%EB%93%9C%EB%A1%9C%20%EA%B4%80%EB%A6%AC%ED%95%98%EB%8A%94%20JCasC.md) |  |
 | 빌드 환경 격리와 권한 최소화 — Rootless 에이전트와 DinD 위험 회피 | 추천 | [컨테이너 안 빌드가 문제가 되는 이유](../07_devops/docs/artifact/container/01-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%95%88%20%EB%B9%8C%EB%93%9C%EA%B0%80%20%EB%AC%B8%EC%A0%9C%EA%B0%80%20%EB%90%98%EB%8A%94%20%EC%9D%B4%EC%9C%A0.md) | DevOps Tools for Java Developers 7장 |
+| `docker` 그룹과 소켓 권한 — 그룹 멤버는 호스트 root 와 같은 권한 · 회수 · 허용 목록 감사 | 필수 | [docker 그룹과 소켓 권한 감사](../08_cloud/docs/cmd/container/docker%20%EA%B7%B8%EB%A3%B9%EA%B3%BC%20%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md) | Docker 공식 문서 — Daemon attack surface |
+| rootless Docker — `dockerd-rootless-setuptool.sh` · `DOCKER_HOST` · `uidmap` · 특권 포트 제한 | 추천 | [rootless 빌드의 조건](../07_devops/docs/artifact/container/01-02.rootless%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EC%A1%B0%EA%B1%B4.md) | Docker 공식 문서 — Rootless mode |
+| Podman 데몬리스 — `conmon` · 사용자 단위 `podman.socket` · `alias docker=podman` 의 한계 · `pasta` | 추천 | [podman 시트](../08_cloud/docs/cmd/container/podman.md) | Podman 공식 문서 — Rootless tutorial |
 | 취약점 스캔의 원리 — CVE 와 심각도 · 취약점 DB 출처(OS 배포판 피드 · GitHub Advisory) · OS 패키지와 언어 라이브러리 두 층 | 필수 | [이미지 속 소프트웨어 취약점](../08_cloud/book/container-security/07-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%86%8D%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%E2%80%94%20CVE%EB%B6%80%ED%84%B0%20%EC%8A%A4%EC%BA%94%20%EC%9A%B4%EC%98%81%EA%B9%8C%EC%A7%80.md) | Container Security 7장 |
 | 취약점 스캔 게이트 — JFrog Xray 의존성·이미지 CVE 차단 | 필수 |  | Container Security 7장 · Policy as Code 14장 |
 | Trivy 와 CI 게이트 — image · fs · repo 스캔 · `--severity` · `--exit-code` · `--ignore-unfixed` · `.trivyignore` | 추천 |  | [Trivy 공식 문서](https://trivy.dev/) |
@@ -173,9 +186,6 @@ updated: 2026-11-03
 | 스캐너 비교 — Trivy · Grype · Docker Scout 와 스캐너마다 결과가 다른 이유 | 선택 | [이미지 속 소프트웨어 취약점](../08_cloud/book/container-security/07-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%86%8D%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%E2%80%94%20CVE%EB%B6%80%ED%84%B0%20%EC%8A%A4%EC%BA%94%20%EC%9A%B4%EC%98%81%EA%B9%8C%EC%A7%80.md) | Container Security 7장 |
 | 공급망 보안 — SBOM(Software Bill of Materials) 생성과 이미지 서명 | 추천 | [이미지 공급망 보안](../08_cloud/book/container-security/06-02.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B3%B5%EA%B8%89%EB%A7%9D%20%EB%B3%B4%EC%95%88%20%E2%80%94%20%EB%B9%8C%EB%93%9C%EB%B6%80%ED%84%B0%20%EB%B0%B0%ED%8F%AC%EA%B9%8C%EC%A7%80.md) | Policy as Code 14장 |
 | Provenance 와 Attestation — 빌드 출처 증명(SLSA)과 배포 전 검증 | 추천 | [이미지 공급망 보안](../08_cloud/book/container-security/06-02.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B3%B5%EA%B8%89%EB%A7%9D%20%EB%B3%B4%EC%95%88%20%E2%80%94%20%EB%B9%8C%EB%93%9C%EB%B6%80%ED%84%B0%20%EB%B0%B0%ED%8F%AC%EA%B9%8C%EC%A7%80.md) | Container Security 6장 |
-| `docker` 그룹과 소켓 권한 — 그룹 멤버는 호스트 root 와 같은 권한 · 회수 · 허용 목록 감사 | 필수 | [docker 그룹과 소켓 권한 감사](../08_cloud/docs/cmd/container/docker%20%EA%B7%B8%EB%A3%B9%EA%B3%BC%20%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md) | Docker 공식 문서 — Daemon attack surface |
-| rootless Docker — `dockerd-rootless-setuptool.sh` · `DOCKER_HOST` · `uidmap` · 특권 포트 제한 | 추천 | [rootless 빌드의 조건](../07_devops/docs/artifact/container/01-02.rootless%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EC%A1%B0%EA%B1%B4.md) | Docker 공식 문서 — Rootless mode |
-| Podman 데몬리스 — `conmon` · 사용자 단위 `podman.socket` · `alias docker=podman` 의 한계 · `pasta` | 추천 | [podman 시트](../08_cloud/docs/cmd/container/podman.md) | Podman 공식 문서 — Rootless tutorial |
 | 규제 산업 준수 파이프라인 — 감사 추적과 정책 준수 | 선택 | [규제 준수 파이프라인](../07_devops/book/cicd_cicd-patterns/08-01.Domain%20Driven%20Design%20Patterns%20for%20Regulated%20Sectors.md) | CI/CD Design Patterns 8장 |
 | Shift-Left 보안 감사 — 파이프라인 평가와 성숙도 모델 | 추천 | [감사와 평가](../07_devops/book/cicd_cicd-patterns/11-01.Auditing%20and%20Assessment%20of%20Design%20Patterns.md) | CI/CD Design Patterns 11장 |
 | CI/CD 안티패턴 방지 — 보안 우회 · 비밀 노출 · 수동 개입 제거 | 추천 | [안티패턴 탐색](../07_devops/book/cicd_cicd-patterns/13-01.Exploring%20Anti-Patterns%20for%20CICD%20Design%20Pattern%20Deployments.md) | CI/CD Design Patterns 13장 |
@@ -183,6 +193,42 @@ updated: 2026-11-03
 | 의존성 취약점 스캔 · SAST · DAST · IAST | 선택 | [SAST](../07_devops/docs/sonarqube/06-02.Advanced%20Security%EC%99%80%20AI%20%EA%B8%B0%EB%8A%A5.md) | |
 | RASP | 선택 | | |
 | SCA | 선택 |  | |
+| CI 에서 정책 검사 — OPA · conftest 로 매니페스트와 Terraform plan 거르기 | 추천 | | Policy as Code 11·12장 · [conftest](https://www.conftest.dev/) |
+| 변경 영향 분석 — PR diff 를 DB 스키마 · API 계약 · IAM/RBAC · K8s 설정 변경으로 나누기 | 선택 | | |
+| 위험 등급별 배포 게이트 — 낮음은 일반 CI · 중간은 추가 시험 · 높음은 승인과 배포 제한 | 선택 | | |
+| GitHub Checks API 로 위험 판정을 PR 에 걸기 | 선택 | | [Checks API](https://docs.github.com/en/rest/checks) |
+| AI 위험 점수와 결정론적 정책의 분리 — 점수는 참고, 차단은 정책 엔진 | 추천 | | |
+
+
+
+## 9단계 · 플랫폼 엔지니어링
+
+| 개념 | 우선순위 | 노트 | 책 |
+|---|:---:|---|---|
+| 플랫폼 팀과 인지 부하 — 네 팀 유형 · 세 상호작용 모드 · X-as-a-Service | 추천 | [구성 패턴 배포 전략](book/cicd_cicd-patterns/10-01.Deployment%20Strategies%20Creational%20CICD%20with%20Cloud%20Providers.md) | Team Topologies |
+| Platform as a Product — 내부 개발자를 고객으로 보기 | 추천 | | [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/) |
+| IDP 구성 요소 — 포털 · 카탈로그 · 템플릿 · 프로비저닝 · 배포 · 정책 · 관측 | 추천 | [DevOps의 미래](book/fdsd_fundamentals-devops/11-01.The%20Future%20of%20DevOps%20and%20Software%20Delivery.md) · [안티패턴 탐색](book/cicd_cicd-patterns/13-01.Exploring%20Anti-Patterns%20for%20CICD%20Design%20Pattern%20Deployments.md) | [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/) |
+| 셀프서비스 — 티켓 대기에서 API 요청으로 | 추천 | | |
+| Golden Path — 표준 경로와 벗어날 자유 | 추천 | | |
+| Backstage Software Catalog — `catalog-info.yaml` · Component · API · Resource · System · Domain · 관계 | 추천 | | [Software Catalog](https://backstage.io/docs/features/software-catalog/) |
+| Backstage Software Templates — Scaffolder · 커스텀 action | 추천 | | [Software Templates](https://backstage.io/docs/features/software-templates/) |
+| TechDocs — Docs as Code | 선택 | | [TechDocs](https://backstage.io/docs/features/techdocs/) |
+| Backstage 플러그인 · Permission Framework · Kubernetes 플러그인 | 선택 | | [Backstage 공식 문서](https://backstage.io/docs/) |
+| 버튼 하나로 서비스 만들기 — 저장소 · CI · 네임스페이스 · 권한 · 대시보드를 잇는 순서 | 선택 | | |
+| 플랫폼 성과 지표 — 채택률 · 첫 배포까지 걸린 시간 · 온보딩 시간 · 셀프서비스 완료율 · Developer NPS | 추천 | | |
+| 플랫폼 MVP — 개발자 인터뷰 · 문제 하나 고르기 · 피드백으로 넓히기 | 선택 | | |
+
+
+
+## 10단계 · 운영 거버넌스
+
+| 개념 | 우선순위 | 노트 | 책 |
+|---|:---:|---|---|
+| 정보보호 관리체계 인증 — ISMS · ISMS-P · ISO 27001 · 통제 항목마다 어떤 인프라 증적을 내는지 잇기 | 추천 | | |
+| 감사 증적 — 접근 기록 · 감사 로그 · 변경 이력 · 백업 복구 검증 기록을 통제 항목별로 모아 제출하기 (감사 로그 설정 → [k8s-keywords](../08_cloud/k8s-keywords.md) 6단계 · 불변 보존 → [os-keywords](../02_os/os-keywords.md) 5단계 · 복구 검증 → [k8s-keywords](../08_cloud/k8s-keywords.md) 7단계) | 추천 | [CI/CD 감사 프로세스](book/cicd_cicd-patterns/11-01.Auditing%20and%20Assessment%20of%20Design%20Patterns.md) · [감사와 컴플라이언스](../06_observability/book/dgos_opensearch/12-01.%EB%B3%B4%EC%95%88%20%E2%80%94%20%EC%9D%B8%EC%A6%9D%C2%B7%EC%9D%B8%EA%B0%80%C2%B7FGAC%C2%B7%EB%A9%80%ED%8B%B0%ED%85%8C%EB%84%8C%EC%8B%9C.md) · [쿠버네티스 감사 로그](../08_cloud/book/cks-study-guide/07-01.%EC%8B%A4%ED%96%89%20%EC%A4%91%EC%9D%B8%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%A7%80%EC%BC%9C%EB%B3%B4%EA%B8%B0%20%E2%80%94%20Falco%C2%B7%EB%B6%88%EB%B3%80%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%C2%B7%EA%B0%90%EC%82%AC%20%EB%A1%9C%EA%B7%B8.md) · [Nexus 복구 검증](03_Nexus/05-02.%EB%B0%B1%EC%97%85%20%EB%B3%B5%EA%B5%AC%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C.md) | |
+| 변경 관리 — 변경 요청 · 영향 분석 · 승인 · 롤백 계획 · 사후 확인 (PR diff 영향 분석과 위험 등급 게이트 → 8단계) | 추천 | [배포 롤백 정책](docs/gitops/01-04.%EB%B0%B0%ED%8F%AC%20%EB%A1%A4%EB%B0%B1%20%EC%A0%95%EC%B1%85%EA%B3%BC%20%EB%A9%94%EC%BB%A4%EB%8B%88%EC%A6%98.md) · [파이프라인 input 승인](docs/jenkins/03-02.%EB%B3%91%EB%A0%AC%C2%B7%EC%8A%B9%EC%9D%B8%C2%B7%EC%9E%AC%EC%8B%9C%EB%8F%84%EC%99%80%20%EC%8B%A4%ED%96%89%EA%B8%B0%20%EC%A0%90%EC%9C%A0.md) | |
+| 접근 권한 정기 검토 — 최소 권한 · 권한 재인증 · 쓰지 않는 계정과 권한 회수 (파이프라인 최소 권한 → 8단계 · 계정 수명주기 SCIM → [network-keywords](../02_os/network-keywords.md) 7단계 · 특권 접근 → [os-keywords](../02_os/os-keywords.md) 5단계) | 추천 | [최소 권한과 권한 회수](../02_os/book/ostep_operating-systems-three-easy-pieces/43-01.%EC%A0%91%EA%B7%BC%20%EC%9A%94%EC%B2%AD%20%ED%95%98%EB%82%98%EB%A5%BC%20%EC%98%88%C2%B7%EC%95%84%EB%8B%88%EC%98%A4%EB%A1%9C%20%EB%B0%94%EA%BE%B8%EB%8A%94%20%EB%B2%95%20%E2%80%94%20%EC%A3%BC%EC%B2%B4%C2%B7%EA%B0%9D%EC%B2%B4%C2%B7%EC%A0%91%EA%B7%BC%EA%B3%BC%20ACL%C2%B7capability.md) · [역할 기반 접근 통제](../02_os/book/ostep_operating-systems-three-easy-pieces/43-02.%EA%B6%8C%ED%95%9C%EC%9D%80%20%EB%88%84%EA%B0%80%20%EC%A0%95%ED%95%98%EB%8A%94%EA%B0%80%20%E2%80%94%20%EC%9E%84%EC%9D%98%C2%B7%EA%B0%95%EC%A0%9C%20%EC%A0%91%EA%B7%BC%20%ED%86%B5%EC%A0%9C%EC%99%80%20%EC%97%AD%ED%95%A0%20%EA%B8%B0%EB%B0%98%20%ED%86%B5%EC%A0%9C%2C%20setuid%20%EA%B6%8C%ED%95%9C%20%EC%83%81%EC%8A%B9.md) · [정기 접근 검토](../06_observability/book/dgos_opensearch/12-01.%EB%B3%B4%EC%95%88%20%E2%80%94%20%EC%9D%B8%EC%A6%9D%C2%B7%EC%9D%B8%EA%B0%80%C2%B7FGAC%C2%B7%EB%A9%80%ED%8B%B0%ED%85%8C%EB%84%8C%EC%8B%9C.md) | |
+| 패치와 취약점 위험도 관리 — 패치 주기 · 예외 승인과 만료 · CVSS · EPSS · KEV 로 우선순위 정하기 (이미지 스캔 결과 조치 → 8단계) | 추천 | [취약점 공표와 KEV](../08_cloud/book/container-security/07-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%86%8D%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%E2%80%94%20CVE%EB%B6%80%ED%84%B0%20%EC%8A%A4%EC%BA%94%20%EC%9A%B4%EC%98%81%EA%B9%8C%EC%A7%80.md) · [노드 정기 패치 작업](../02_os/docs/pacemaker/01-02.Cluster%20Status%C2%B7Resource%20Constraints%C2%B7Failure%20Handling.md) | |
 
 
 
@@ -195,6 +241,7 @@ updated: 2026-11-03
 | 클러스터 오브젝트 · admission 정책 · 런타임 보안 | [Kubernetes 로드맵](../08_cloud/k8s-keywords.md) 6단계가 맡습니다 |
 | Jenkins 메트릭 대시보드 · 관측 설정 코드화 | [관측 가능성 로드맵](../06_observability/observability-keywords.md) 7단계가 맡습니다 |
 | GitAIOps — AI 와 함께 선언하고 배포하기 | [AI 로드맵](../10_AI/ai-keywords.md) 6단계가 맡습니다 |
+| MLOps 의 모델 빌드·배포 수명주기 | [AI 로드맵](../10_AI/ai-keywords.md)이 맡습니다 |
 | bootJar · Layered JAR 등 프레임워크 빌드 산출물 | [Spring 로드맵](../09_spring/spring-keywords.md) 9단계가 맡습니다 |
 | cgroup · namespace 의 커널 격리 구현 | [OS 로드맵](../02_os/os-keywords.md) 3단계가 맡습니다 |
 | Istio 및 서비스 메시 트래픽 관리 | [네트워크 로드맵](../02_os/network-keywords.md) 7단계가 맡습니다 |
