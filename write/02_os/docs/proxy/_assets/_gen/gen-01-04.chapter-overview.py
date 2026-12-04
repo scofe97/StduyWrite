@@ -1,91 +1,121 @@
-# TLS 인증서 체인 결합 순서와 Nginx·HAProxy 및 openssl s_client 검증 경로
-# 타입 스펙: type-architecture
-import sys, os
+#!/usr/bin/env python3
+# 인증서 블록이 결합·로드·핸드셰이크·검증을 건너가는 흐름과 역순·누락 분기
+# 타입 스펙: type-data-flow
+# 축약: 레인(주체)은 단계 머리가 겸하고, 위 줄은 정상 흐름 · 아래 줄은 실패 분기
+# Layout: n_steps=4, step_slot_w=240 -> W=960, bar_w=176, bar_h=32, row stride=52
+# 사실 출처: 01-04.SSL certificate chains·crt.md (§1 RFC 8446 §4.4.2, §2 Nginx, §4 OpenSSL)
+import os
+import sys
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from dd import D, ACC, MUTED, SOFT, INK, BAD, OK, WARN, INFO, PAPER2, RULE, KR, MONO
+from dd import D, PAPER, INK, MUTED, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-W, H = 960, 520
-d = D(W, H, "02_OS / REVERSE-PROXY · 01-04",
-      "TLS 인증서 체인 결합 순서와 신뢰 사슬 검증 경로",
-      "서버 인증서와 중간 체인의 결합 순서, Nginx·HAProxy 설정 규칙, 그리고 역순·누락 시의 오류 판정 메커니즘",
-      lead="RFC 8446 규약(서버 인증서 맨 앞→중간 CA, 루트는 생략 가능), 프록시 결합(Nginx chained crt·HAProxy pem), openssl s_client 검증")
+W, H = 960, 532
+CX = [120 + j * 240 for j in range(4)]
+BAR_W, BAR_H, STRIDE = 176, 32, 52
+Y_LEAF = 152
+Y_INT = Y_LEAF + STRIDE
+Y_ROOT = Y_INT + STRIDE
+Y_F0 = 392
+Y_F1 = Y_F0 + 40
+PAIR_W, KEY_W = 104, 56  # 02 단계: 첫 블록 + 개인키
+INT_W = 80  # 02 단계 중간 CA: leaf 아랫변에서 내려오는 누락 분기의 통로를 비운다
 
-# 2개 대구획 (좌: 정상 체인 구성과 신뢰 사슬 검증, 우: 결합 오류와 장애 판정 경로)
-zones = [
-    {"name": "정상 체인 구성과 TLS 신뢰 사슬 검증", "sub": "RFC 8446 규약 준수 및 프록시 결합 순서", "x": 28, "w": 436},
-    {"name": "체인 결합 오류와 장애 감지 경로", "sub": "역순 배치 mismatch 와 중간 인증서 누락 장애", "x": 496, "w": 436}
-]
+d = D(
+    W, H,
+    "02_OS / REVERSE-PROXY · 01-04 · DATA-FLOW",
+    "TLS 인증서 체인 결합·전송·검증 흐름",
+    "leaf 와 중간 CA 블록이 결합, 프록시 로드, Certificate 메시지, 클라이언트 검증을 건너간다. "
+    "역순 결합은 프록시 로드에서, 중간 CA 누락은 클라이언트 검증에서 실패한다",
+    lead="초록 블록 = leaf · 파랑 블록 = 중간 CA",
+)
 
-for z in zones:
-    d.box(z["x"], 100, z["w"], 46, PAPER2, RULE, 1.0, 6)
-    d.t(z["x"] + z["w"] / 2, 120, z["name"], 13, INK, KR, "middle", 600)
-    d.t(z["x"] + z["w"] / 2, 136, z["sub"], 11, MUTED, KR, "middle")
 
-# -------------------------------------------------------------
-# 좌측: 정상 체인 구성 파이프라인
-# -------------------------------------------------------------
-# 1-1. 올바른 인증서 결합 구조
-d.box(28, 160, 436, 84, PAPER2, RULE, 0.9, 6)
-d.t(42, 180, "1. 올바른 인증서 결합 구조 (RFC 8446 규약)", 12, INK, KR, "start", 600)
-d.t(42, 198, "cat server.crt intermediate.crt > chained.crt", 11, MUTED, MONO, "start")
-d.box(40, 206, 412, 28, PAPER2, OK, 1.0, 4)
-d.t(50, 224, "서버(Leaf) 인증서 맨 앞 배치 → 중간 CA 체인 후속 연결 (루트 생략)", 11, OK, KR, "start")
+def bar(x, y, c, label=None, w=BAR_W, dashed=False, fam=KR):
+    ds = ' stroke-dasharray="4 3"' if dashed else ""
+    fill = PAPER if dashed else f"{c}22"
+    d.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{BAR_H}" rx="4" '
+               f'fill="{fill}" stroke="{c}" stroke-width="1.1"{ds}/>')
+    if label:
+        d.t(x + w // 2, y + 21, label, 12, c, fam, "middle", 600)
 
-# 1-2. 프록시 로드 및 개인키 매칭
-d.box(28, 256, 436, 96, PAPER2, RULE, 0.9, 6)
-d.t(42, 276, "2. 프록시 로드 및 개인키 매칭 성공", 12, INK, KR, "start", 600)
-d.t(42, 294, "Nginx: ssl_certificate | HAProxy: crt site.pem", 11, MUTED, MONO, "start")
-d.box(40, 302, 198, 40, PAPER2, INFO, 1.0, 4)
-d.t(50, 318, "Nginx 정상 로드:", 11, INFO, KR, "start", 600)
-d.t(50, 334, "첫 인증서 공개키 == 개인키 짝", 11, INK, KR, "start")
 
-d.box(254, 302, 198, 40, PAPER2, INFO, 1.0, 4)
-d.t(264, 318, "HAProxy 단일 PEM:", 11, INFO, KR, "start", 600)
-d.t(264, 334, "서버 + 중간 체인 + 비밀키", 11, INK, KR, "start")
+def left(j):
+    return CX[j] - BAR_W // 2
 
-# 1-3. 클라이언트 신뢰 사슬 검증 성공
-d.box(28, 364, 436, 84, PAPER2, RULE, 0.9, 6)
-d.t(42, 384, "3. 클라이언트 신뢰 사슬 검증 성공 (Verify return code: 0)", 12, INK, KR, "start", 600)
-d.t(42, 402, "openssl s_client -showcerts -servername example.com", 11, MUTED, MONO, "start")
-d.t(42, 420, "서버가 보낸 중간 CA 로 로컬 루트 CA 신뢰 앵커까지 체인 완성", 11, OK, KR, "start", 600)
 
-# -------------------------------------------------------------
-# 우측: 체인 결합 오류 파이프라인
-# -------------------------------------------------------------
-# 2-1. 결합 순서 전도 (중간 CA 가 맨 앞)
-d.box(496, 160, 436, 84, PAPER2, RULE, 0.9, 6)
-d.t(510, 180, "1. 결합 순서 전도: intermediate.crt + server.crt", 12, INK, KR, "start", 600)
-d.t(510, 198, "cat intermediate.crt server.crt > wrong.crt", 11, MUTED, MONO, "start")
-d.box(508, 206, 412, 28, PAPER2, BAD, 1.0, 4)
-d.t(518, 224, "Nginx 기동 실패: key values mismatch (개인키와 중간CA 불일치)", 11, BAD, KR, "start", 600)
+def key_pair(y, ok):
+    """첫 블록(y 행)과 개인키의 대조. 불일치는 선 위 X."""
+    x0 = left(1) + PAIR_W
+    x1 = left(1) + BAR_W - KEY_W
+    mid, cy = (x0 + x1) // 2, y + BAR_H // 2
+    c = ACC if ok else BAD
+    d.line(x0, cy, x1, cy, c, 1.6)
+    if not ok:
+        d.line(mid - 4, cy - 4, mid + 4, cy + 4, c, 1.6)
+        d.line(mid - 4, cy + 4, mid + 4, cy - 4, c, 1.6)
+    bar(x1, y, c, "개인키", w=KEY_W)
 
-# 2-2. 중간 인증서 누락 (사일런트 실패)
-d.box(496, 256, 436, 96, PAPER2, RULE, 0.9, 6)
-d.t(510, 276, "2. 중간 체인 누락 (기동은 정상, 접속에서 실패)", 12, INK, KR, "start", 600)
-d.t(510, 294, "ssl_certificate server.crt; (중간 CA 번들 누락)", 11, MUTED, MONO, "start")
-d.box(508, 302, 198, 40, PAPER2, WARN, 1.0, 4)
-d.t(518, 318, "프록시 데몬 상태:", 11, WARN, KR, "start", 600)
-d.t(518, 334, "정상 기동 (첫 인증서 일치)", 11, MUTED, KR, "start")
 
-d.box(722, 302, 198, 40, PAPER2, BAD, 1.0, 4)
-d.t(732, 318, "클라이언트 검증:", 11, BAD, KR, "start", 600)
-d.t(732, 334, "체인 단절 (핸드셰이크 거부)", 11, BAD, KR, "start")
+# ── 단계 머리·구획 ──────────────────────────────────────────────────────────
+for j, lab in enumerate(["1 · cat 결합", "2 · 프록시 로드", "3 · 핸드셰이크", "4 · 클라이언트 검증"]):
+    d.t(CX[j], 108, lab, 14, ACC if j == 1 else INK, KR, "middle", 600)
+d.line(12, 124, W - 12, 124, RULE, 0.8)
+d.line(12, 332, W - 12, 332, RULE, 0.8)
+for j, cap in enumerate(["www.example.com.chained.crt", "ssl_certificate · crt", "certificate_list"]):
+    d.t(CX[j], 140, cap, 12, MUTED, MONO, "middle")
 
-# 2-3. openssl 검증 실패
-d.box(496, 364, 436, 84, PAPER2, RULE, 0.9, 6)
-d.t(510, 384, "3. 검증 실패: 발급자 인증서를 찾지 못함", 12, INK, KR, "start", 600)
-d.t(510, 402, "openssl verify error 20 · 21 (Verify return code ≠ 0)", 11, BAD, MONO, "start")
-d.t(510, 420, "중간 인증서를 저장해 둔 브라우저만 통과할 수 있음", 11, WARN, KR, "start")
+# ── 화살표 (상자보다 먼저) ──────────────────────────────────────────────────
+Y_FLOW = Y_LEAF + BAR_H + (STRIDE - BAR_H) // 2  # 두 블록 사이
+for j in range(3):
+    d.arrow([(left(j) + BAR_W, Y_FLOW), (left(j + 1), Y_FLOW)], OK, "ok", 1.6)
 
-# 연결 화살표 (두 구획 분리선)
-d.line(480, 100, 480, 448, RULE, 0.8, "4 4")
+# 역순: 02 에서 아래로 이탈해 끝난다
+X_REV = CX[1] - 32
+d.arrow([(X_REV, Y_INT + BAR_H), (X_REV, Y_F0)], BAD, "bad", 1.4)
+d.t(X_REV - 12, 316, "역순 결합", 13, BAD, KR, "end", 600)
 
-# 하단 범례
-d.legend(H - 44, [
-    ("정상 결합 / 신뢰 사슬 완성", OK),
-    ("규약 준수 / 프록시 구성", INFO),
-    ("설정 오류 / 핸드셰이크 실패", BAD)
-])
+# 누락: 02 의 서버 인증서에서 갈라져 03 -> 04 로 간다 (개인키는 전송되지 않는다)
+X_MISS = left(1) + (INT_W + PAIR_W) // 2
+d.arrow([(X_MISS, Y_LEAF + BAR_H), (X_MISS, 364), (CX[2], 364), (CX[2], Y_F0)], WARN, "warn", 1.4, dash="4 3")
+d.t((X_MISS + CX[2]) // 2, 356, "중간 CA 누락 · 로드 통과", 12, WARN, KR, "middle", 600)
+d.arrow([(left(2) + BAR_W, Y_F0 + BAR_H // 2), (left(3), Y_F0 + BAR_H // 2)], WARN, "warn", 1.4, dash="4 3")
+
+# ── 정상 흐름 블록 ──────────────────────────────────────────────────────────
+bar(left(0), Y_LEAF, OK, "www.example.com.crt")
+bar(left(0), Y_INT, INFO, "bundle.crt")
+
+bar(left(1), Y_LEAF, OK, w=PAIR_W)
+key_pair(Y_LEAF, True)
+bar(left(1), Y_INT, INFO, w=INT_W)
+
+bar(left(2), Y_LEAF, OK)
+bar(left(2), Y_INT, INFO)
+bar(left(2), Y_ROOT, MUTED, "루트 CA 생략 가능", dashed=True)
+
+bar(left(3), Y_LEAF, OK)
+bar(left(3), Y_INT, INFO)
+bar(left(3), Y_ROOT, INFO, "루트 CA · 신뢰 저장소", dashed=True)
+# 서명 확인: 위쪽 인증서의 공개키로 아래(문서상 하위) 인증서를 확인 (§1 도식 방향)
+for y in (Y_INT, Y_ROOT):
+    d.arrow([(CX[3], y), (CX[3], y - (STRIDE - BAR_H))], INFO, "info", 1.4)
+d.t(CX[3] + 12, Y_INT + BAR_H + 14, "서명 확인", 12, INFO, KR, "start")
+d.t(CX[3], 316, "Verify return code: 0", 12, OK, MONO, "middle", 600)
+
+# ── 실패: 역순 (02) ─────────────────────────────────────────────────────────
+bar(left(1), Y_F0, INFO, w=PAIR_W)
+key_pair(Y_F0, False)
+bar(left(1), Y_F1, OK, w=PAIR_W)
+d.t(CX[1], 488, "key values mismatch", 12, BAD, MONO, "middle", 600)
+d.t(CX[1], 506, "Nginx 기동 실패", 13, BAD, KR, "middle", 600)
+
+# ── 실패: 누락 (03 -> 04) ───────────────────────────────────────────────────
+for j in (2, 3):
+    bar(left(j), Y_F0, OK)
+    bar(left(j), Y_F1, MUTED, dashed=True)
+d.t(CX[3], 484, "unable to get local", 12, BAD, MONO, "middle", 600)
+d.t(CX[3], 500, "issuer certificate", 12, BAD, MONO, "middle", 600)
+d.t(CX[3], 516, "캐시 있는 브라우저는 통과 가능", 12, MUTED, KR, "middle")
 
 out_path = os.path.join(os.path.dirname(__file__), "..", "01-04.chapter-overview.svg")
 d.save(out_path)
