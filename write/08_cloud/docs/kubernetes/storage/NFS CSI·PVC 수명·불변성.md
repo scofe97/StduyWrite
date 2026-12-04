@@ -9,6 +9,7 @@ source:
   - https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
 related:
   - ../README.md
+  - ./PVC%20장애%20진단.md
   - ../workloads/%ED%8C%8C%EB%93%9C%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EC%9E%AC%EA%B8%B0%EB%8F%99.md
   - ../../../book/kubernetes-in-action/10-01.PV%C2%B7PVC%C2%B7StorageClass%EC%99%80%20%EB%8F%99%EC%A0%81%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%A0%80%EB%8B%9D.md
   - ../../../book/kubernetes-in-action/16-02.StatefulSet%20%EB%8F%99%EC%9E%91%20%E2%80%94%20%EB%AF%B8%EC%8B%B1%20%ED%8C%8C%EB%93%9C%C2%B7%EB%85%B8%EB%93%9C%20%EC%9E%A5%EC%95%A0%C2%B7%EC%8A%A4%EC%BC%80%EC%9D%BC%C2%B7retention.md
@@ -20,7 +21,7 @@ updated: 2026-12-04
 
 ---
 
-> 온프레미스 NFS CSI 환경에서 `reclaimPolicy` 와 드라이버 `onDelete` 파라미터가 데이터 삭제 여부를 어떻게 가르는지, 그리고 `PVC` spec 불변성이 Helm 업그레이드를 왜 막는지 정리합니다.
+> 온프레미스 NFS CSI 환경에서 `reclaimPolicy` 와 드라이버 `onDelete` 파라미터가 데이터 삭제 여부를 어떻게 가르는지, 그리고 `PVC` spec 불변성이 Helm 업그레이드를 왜 막는지 정리합니다. PVC 장애 진단은 [PVC 장애 진단](PVC%20장애%20진단.md) 문서로 나눴습니다.
 
 ## 학습 목표와 범위
 
@@ -30,7 +31,7 @@ updated: 2026-12-04
 2. 네임스페이스 삭제나 `helmfile destroy` 실행 전에 백업과 `StorageClass` 파라미터를 확인해야 하는 이유를 설명할 수 있습니다.
 3. `PVC` 와 `StatefulSet` `volumeClaimTemplates` 의 불변 필드가 Helm 업그레이드 실패로 이어지는 경로를 진단할 수 있습니다.
 
-PV·PVC·StorageClass 의 기본 바인딩 모델은 [10-01 PV·PVC·StorageClass와 동적 프로비저닝](../../../book/kubernetes-in-action/10-01.PV%C2%B7PVC%C2%B7StorageClass%EC%99%80%20%EB%8F%99%EC%A0%81%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%A0%80%EB%8B%9D.md)이 정본입니다. 이 문서는 공식 문서와 `csi-driver-nfs` 드라이버 파라미터 명세를 바탕으로 삭제 정책과 불변성 장애만 다룹니다.
+PV·PVC·StorageClass 의 기본 바인딩 모델은 [10-01 PV·PVC·StorageClass와 동적 프로비저닝](../../../book/kubernetes-in-action/10-01.PV%C2%B7PVC%C2%B7StorageClass%EC%99%80%20%EB%8F%99%EC%A0%81%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%A0%80%EB%8B%9D.md)이 정본입니다. 이 문서는 공식 문서와 `csi-driver-nfs` 드라이버 파라미터 명세를 바탕으로 삭제 정책과 불변성 장애를 다룹니다. PVC 가 Pending·Multi-Attach·용량 가득으로 막힐 때의 진단과 복구는 [PVC 장애 진단](PVC%20장애%20진단.md)으로 나눴습니다.
 
 
 
@@ -97,9 +98,9 @@ Kubernetes API 서버는 PVC 가 생성된 뒤 `spec` 의 대부분 필드를 �
 
 ## 4. 관련 실습
 
-> 별도 실습 저장소 코드 없이 클러스터의 `StorageClass` 조회와 `helmfile diff` 사전 점검으로 정책과 불변성을 검증합니다.
+> StorageClass 조회와 `helmfile diff` 사전 점검으로 정책과 불변성을 검증합니다.
 
-이 문서는 Kubernetes 스토리지 명세와 `csi-driver-nfs` 파라미터 규칙을 정리한 개념 노트입니다. 실제 클러스터에서는 `kubectl get sc <이름> -o yaml` 로 `reclaimPolicy` 와 `parameters.onDelete` 를 대조합니다. 업그레이드 전에는 `helmfile diff` 로 PVC spec 변경 여부를 먼저 확인합니다.
+이 문서는 개념 노트입니다. PVC 장애를 재현한 시험 기록은 [PVC 장애 진단](PVC%20장애%20진단.md)에 있고, 그 시험은 전용 네임스페이스에서만 합니다. 실제 클러스터에서는 `kubectl get sc <이름> -o yaml` 로 `reclaimPolicy` 와 `parameters.onDelete` 를 대조합니다. 업그레이드 전에는 `helmfile diff` 로 PVC spec 변경 여부를 먼저 확인합니다.
 
 
 
@@ -109,6 +110,7 @@ Kubernetes API 서버는 PVC 가 생성된 뒤 `spec` 의 대부분 필드를 �
 - [PV·PVC·StorageClass와 동적 프로비저닝](../../../book/kubernetes-in-action/10-01.PV%C2%B7PVC%C2%B7StorageClass%EC%99%80%20%EB%8F%99%EC%A0%81%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%A0%80%EB%8B%9D.md) — 볼륨 바인딩과 동적 프로비저닝 기본 원리
 - [StatefulSet 동작](../../../book/kubernetes-in-action/16-02.StatefulSet%20%EB%8F%99%EC%9E%91%20%E2%80%94%20%EB%AF%B8%EC%8B%B1%20%ED%8C%8C%EB%93%9C%C2%B7%EB%85%B8%EB%93%9C%20%EC%9E%A5%EC%95%A0%C2%B7%EC%8A%A4%EC%BC%80%EC%9D%BC%C2%B7retention.md) — `volumeClaimTemplates` 와 `persistentVolumeClaimRetentionPolicy`
 - [Helmfile](../../../../07_devops/docs/helm/03-04.Helmfile.md) — `diff` 사전 확인과 `helm upgrade` 직접 실행 주의
+- [PVC 장애 진단](PVC%20장애%20진단.md) — Pending·Multi-Attach·용량 가득의 진단과 복구
 
 
 

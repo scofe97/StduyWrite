@@ -18,12 +18,13 @@ related:
   - ../../../book/networking-and-kubernetes/05-02.Service%205유형%20—%20ClusterIP에서%20LoadBalancer까지.md
   - ../../../../02_os/docs/kernel/01-01.cgroup%20v2.md
   - ../operations/노드%20추가·제거.md
+  - ../operations/노드%20NotReady·장애%20복구.md
   - ../api/kubeconfig·여러%20클러스터%20접근.md
   - ../api/TLS·API%20접근%20보안.md
 updated: 2026-11-16
 ---
 
-# 컨테이너 런타임 인터페이스·crictl
+# 런타임 인터페이스·crictl
 
 ---
 
@@ -45,7 +46,7 @@ cgroup v2 단일 트리는 [cgroup v2](../../../../02_os/docs/kernel/01-01.cgrou
 
 
 
-## 1. 노드에서 docker ps 가 보지 못하는 것
+## 1. docker ps 가 못 보는 것
 
 > 쿠버네티스는 Docker Engine 을 거치지 않고 CRI 런타임과 직접 통신하므로 노드 셸에서 `docker ps` 를 쳐도 워크로드가 보이지 않습니다.
 
@@ -385,7 +386,37 @@ crictl 은 애플리케이션 배포나 컨테이너 관리를 위해 만들어�
 
 
 
-## 6. 점검 질문
+## 6. kubelet과 런타임 중지
+
+> 런타임이 멈추면 crictl 은 소켓이 없어 아무것도 보여 주지 못합니다. 이때는 crictl 대신 `systemctl`·`journalctl` 과 프로세스 목록으로 노드를 봅니다.
+
+노드가 NotReady 인데 `crictl ps` 마저 오류로 끝나면 어디부터 봐야 할지 막힙니다. crictl 은 CRI 소켓에 붙는 클라이언트라서 그 소켓을 여는 런타임이 살아 있어야 동작합니다(§2). 런타임 서비스를 멈춘 OpenShift worker(CRI-O 1.33.4)에서 상태를 본 출력입니다.
+
+```bash
+# 노드 안에서: 두 서비스 상태, conmon 수, crictl 응답
+systemctl is-active crio kubelet
+echo conmon-after=$(pgrep -c conmon)
+sudo crictl ps 2>&1 | tail -2
+```
+
+```bash
+inactive
+inactive
+conmon-after=91
+time="2026-12-04T04:15:01Z" level=fatal msg="validate service connection: validate CRI v1 runtime API for endpoint \"unix:///var/run/crio/crio.sock\": rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial unix /var/run/crio/crio.sock: connect: no such file or directory\""
+```
+
+세 가지가 읽힙니다.
+
+- crictl: `crio.sock` 이 없다는 `connect: no such file or directory` 로 끝납니다. 런타임이 멈춘 것이지 crictl 설정이 틀린 것이 아닙니다.
+- kubelet: crio 와 함께 `inactive` 입니다. 이 노드의 `kubelet.service` 는 `Requires=crio.service` 라서 런타임이 멈추면 kubelet 도 멈춥니다. 이 의존성이 없는 노드에서는 kubelet 이 살아서 노드를 Ready=False 로 보고할 것으로 봅니다. 이 동작은 이 클러스터에서 측정하지 않았습니다(측정하지 않음).
+- 컨테이너: CRI-O 가 컨테이너마다 두는 감시 프로세스 conmon 91개가 그대로 남았습니다. conmon 은 crio 서비스와 다른 cgroup 에 있어서, 런타임을 멈춰도 애플리케이션 컨테이너는 계속 돕니다.
+
+복구는 런타임을 먼저 켜고 kubelet 을 켜는 것입니다(`sudo systemctl start crio kubelet`). 런타임이 돌아오면 crictl 도 다시 같은 컨테이너 목록을 보여 줍니다. 노드가 클러스터에서 NotReady 로 바뀌는 시간과 그동안 파드에 일어나는 일은 [노드 NotReady와 장애 복구](../operations/노드%20NotReady·장애%20복구.md)가 다룹니다.
+
+
+
+## 7. 점검 질문
 
 > 위 내용을 바탕으로 노드 트러블슈팅 상황에서 마주치는 핵심 질문에 답해 봅니다.
 

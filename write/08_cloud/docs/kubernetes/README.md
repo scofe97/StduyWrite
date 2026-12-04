@@ -70,6 +70,8 @@ updated: 2026-12-04
 | [클러스터 업그레이드와 ETCD 백업·복구](operations/%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7ETCD%20%EB%B0%B1%EC%97%85%C2%B7%EB%B3%B5%EA%B5%AC.md) | `kubeadm upgrade` 단계별 절차와 장애 롤백, 그리고 etcdctl snapshot 을 통한 백업 및 복구 검증을 다룹니다. |
 | [모니터링 개요와 트러블슈팅 루틴 — 관찰의 세 기둥과 장애 진단 순서](operations/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%EA%B0%9C%EC%9A%94%C2%B7%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%20%EB%A3%A8%ED%8B%B4.md) | 메트릭·로그·트레이스 관측 3요소와 kubectl 진단 명령, Pod·Node 장애 트러블슈팅 루틴을 다룹니다. |
 | [노드 추가와 제거](operations/%EB%85%B8%EB%93%9C%20%EC%B6%94%EA%B0%80%C2%B7%EC%A0%9C%EA%B1%B0.md) | 부트스트랩 토큰·CA 해시·TLS 부트스트래핑으로 노드가 합류하는 과정과, drain → reset → delete 로 노드를 빼고 etcd 멤버를 정리하는 순서를 봅니다. |
+| [설치 전 서버 점검](operations/%EC%84%A4%EC%B9%98%20%EC%A0%84%20%EC%84%9C%EB%B2%84%20%EC%A0%90%EA%B2%80.md) | kubeadm 설치 전에 서버마다 확인할 항목을 점검 명령·통과 기준·실패 시 조치로 정리하고, kubeadm 이 스스로 검사하는 것과 사람이 미리 봐야 하는 것을 가릅니다. |
+| [노드 NotReady·장애 복구](operations/%EB%85%B8%EB%93%9C%20NotReady%C2%B7%EC%9E%A5%EC%95%A0%20%EB%B3%B5%EA%B5%AC.md) | worker 가 멈추면 하트비트가 끊긴 지 약 50초 뒤 NotReady 와 taint 가 붙고 파드가 5분 뒤 축출되는 흐름, Deployment 와 StatefulSet 의 복구 차이를 봅니다. |
 | [OOMKilled 사례 — Endowus Rebalance 서비스](operations/OOMKilled%20%EC%82%AC%EB%A1%80%20%E2%80%94%20Endowus%20Rebalance%20%EC%84%9C%EB%B9%84%EC%8A%A4.md) | cgroup v1/v2 메모리 계층과 JVM 힙 밖 영역 누수로 발생한 Pod Exit Code 137 장애 사례와 원인을 분석합니다. |
 
 ### 워크로드 (`workloads/`)
@@ -83,12 +85,14 @@ updated: 2026-12-04
 | 제목 | 한 줄 소개 |
 |------|-----------|
 | [01-01. Ingress TLS와 Secret 갱신](networking/01-01.Ingress%20TLS%C2%B7Secret%20%EA%B0%B1%EC%8B%A0.md) | `kubernetes.io/tls` Secret 의 API Watch·볼륨 마운트(`subPath`·`env` 예외) 반영 경로, `dry-run \| apply` 멱등 갱신과 GitOps 충돌, 리프 vs CA 교체 경계, 컨트롤러별 전파 모델 차이를 정리합니다. |
+| [Service·Ingress 접속 불가 진단](networking/Service%C2%B7Ingress%20%EC%A0%91%EC%86%8D%20%EB%B6%88%EA%B0%80%20%EC%A7%84%EB%8B%A8.md) | 접속이 안 될 때 파드 안·파드 IP·Service·Ingress 순서로 같은 요청을 던져 처음 실패하는 층을 찾고, 설정 오류 다섯 가지를 재현해 복구합니다. |
 
 ### 스토리지 (`storage/`)
 
 | 제목 | 한 줄 소개 |
 |------|-----------|
 | [NFS CSI·PVC 수명·불변성](storage/NFS%20CSI%C2%B7PVC%20%EC%88%98%EB%AA%85%C2%B7%EB%B6%88%EB%B3%80%EC%84%B1.md) | `reclaimPolicy: Delete` 와 NFS CSI `onDelete` 파라미터 차이, PVC spec·`volumeClaimTemplates` 불변성으로 인한 업그레이드 실패 원리를 봅니다. |
+| [PVC 장애 진단](storage/PVC%20%EC%9E%A5%EC%95%A0%20%EC%A7%84%EB%8B%A8.md) | PVC 가 Pending·Multi-Attach·용량 가득으로 막힐 때 이벤트로 원인 층을 가르고 복구합니다. |
 
 ### API (`api/`)
 
@@ -114,7 +118,7 @@ updated: 2026-12-04
 | CRD | `api/커스텀 리소스·CRD.md` (아직 없음) | [Operator — CRD로 도메인 지식을 자동화하기](../../book/kubernetes-patterns/28-01.Operator%20%E2%80%94%20CRD%EB%A1%9C%20%EB%8F%84%EB%A9%94%EC%9D%B8%20%EC%A7%80%EC%8B%9D%EC%9D%84%20%EC%9E%90%EB%8F%99%ED%99%94%ED%95%98%EA%B8%B0.md) · [Extending Kubernetes — 어드미션·커스텀 리소스](../../book/kubernetes-up-and-running/17-01.Extending%20Kubernetes%20%E2%80%94%20%EC%96%B4%EB%93%9C%EB%AF%B8%EC%85%98%C2%B7%EC%BB%A4%EC%8A%A4%ED%85%80%20%EB%A6%AC%EC%86%8C%EC%8A%A4%EC%99%80%20%EC%9D%B8%EC%A6%9D%EC%84%9C%20%EC%97%86%EB%8A%94%20%EA%B2%80%EC%A6%9D%20%EB%9E%A9.md) | 책 노트가 정면으로 다룹니다. |
 | Operator | `architecture/Operator 패턴.md` (아직 없음) | [Operator — CRD로 도메인 지식을 자동화하기](../../book/kubernetes-patterns/28-01.Operator%20%E2%80%94%20CRD%EB%A1%9C%20%EB%8F%84%EB%A9%94%EC%9D%B8%20%EC%A7%80%EC%8B%9D%EC%9D%84%20%EC%9E%90%EB%8F%99%ED%99%94%ED%95%98%EA%B8%B0.md) · [StatefulSet 업데이트와 Operator](../../book/kubernetes-in-action/16-03.StatefulSet%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%EC%99%80%20Operator%20%E2%80%94%20partition%C2%B7OnDelete%C2%B7CRD.md) | 책 노트가 정면으로 다룹니다. |
 | CNI | `networking/네트워크 플러그인·CNI.md` (아직 없음) | [CNI와 kube-proxy — Pod 네트워크의 배선공과 로드밸런서](../../book/networking-and-kubernetes/04-02.CNI%EC%99%80%20kube-proxy%20%E2%80%94%20Pod%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%9D%98%20%EB%B0%B0%EC%84%A0%EA%B3%B5%EA%B3%BC%20%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C.md) · [쿠버네티스 CNI 깊게 공부하는 순서](../../../99_ETC/2026-11-24_%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20CNI%20%EA%B9%8A%EA%B2%8C%20%EA%B3%B5%EB%B6%80%ED%95%98%EB%8A%94%20%EC%88%9C%EC%84%9C.md) | 책 노트가 정면으로 다룹니다. |
-| CSI | `storage/볼륨 플러그인·CSI.md` (아직 없음, 폴더도 첫 편에서 만듭니다) | [StorageClass와 CSI 드라이버](../../book/kubernetes-in-action/10-01.PV%C2%B7PVC%C2%B7StorageClass%EC%99%80%20%EB%8F%99%EC%A0%81%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%A0%80%EB%8B%9D.md#7-storageclass와-csi-드라이버) | 규격 자체는 아직 없음, 아래 「아직 안 쓴 주제 > 스토리지」 자리입니다. |
+| CSI | `storage/볼륨 플러그인·CSI.md` (아직 없음, `storage/` 폴더는 이미 있습니다) | [StorageClass와 CSI 드라이버](../../book/kubernetes-in-action/10-01.PV%C2%B7PVC%C2%B7StorageClass%EC%99%80%20%EB%8F%99%EC%A0%81%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%A0%80%EB%8B%9D.md#7-storageclass와-csi-드라이버) | 규격 자체는 아직 없음, 아래 「아직 안 쓴 주제 > 스토리지」 자리입니다. |
 | CRI | [컨테이너 런타임 인터페이스·crictl](architecture/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) | [Container Runtime — OCI 명세·CRI 통신과 런타임 선택](../../book/production-kubernetes/03-01.Container%20Runtime%20%E2%80%94%20OCI%20%EB%AA%85%EC%84%B8%C2%B7CRI%20%ED%86%B5%EC%8B%A0%EA%B3%BC%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%84%A0%ED%83%9D.md) | 이 폴더에 정본이 있습니다. |
 
 
@@ -163,7 +167,7 @@ updated: 2026-12-04
 
 ### 스토리지
 
-스토리지 묶음 폴더는 아직 없습니다. 첫 편을 쓸 때 `storage/` 폴더와 「문서 목록」 표를 함께 만듭니다.
+`storage/` 폴더는 만들어져 있고 위 「스토리지」 표에 두 편이 있습니다. 아래 CSI 편만 아직 쓰지 않았습니다.
 
 - `Container Storage Interface (CSI)` — 외부 스토리지 드라이버가 kubelet 에 붙는 규격
 - `Volumes` 의 csi 절과 kubernetes-csi 문서 — `storage/볼륨 플러그인·CSI.md`, https://kubernetes.io/docs/concepts/storage/volumes/#csi, https://kubernetes-csi.github.io/docs/
