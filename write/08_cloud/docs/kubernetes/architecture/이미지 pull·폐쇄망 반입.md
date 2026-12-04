@@ -1,5 +1,5 @@
 ---
-title: 이미지 pull과 폐쇄망 반입 — 노드는 이미지를 어디서 누구의 자격으로 받는가
+title: 이미지 pull과 폐쇄망 반입
 tags: [kubernetes, image-pull, imagepullsecrets, containerd, registry, harbor, skopeo, closed-network]
 status: draft
 source:
@@ -18,10 +18,10 @@ related:
   - ../../../book/cks-study-guide/06-02.믿을%20수%20있는%20이미지만%20들이기%20—%20서명·digest·레지스트리%20허용%20목록·Trivy.md
   - ../../../book/container-security/06-01.컨테이너%20이미지%20해부%20—%20두%20부분과%20층과%20식별자.md
   - ../../../../07_devops/book/argocd-up-and-running/README.md
-updated: 2026-11-15
+updated: 2026-12-04
 ---
 
-# 이미지 pull과 폐쇄망 반입 — 노드는 이미지를 어디서 누구의 자격으로 받는가
+# 이미지 pull과 폐쇄망 반입
 
 ---
 
@@ -43,7 +43,7 @@ kubelet 이 CRI 소켓으로 containerd 를 부르는 경로는 [컨테이너 �
 서명과 레지스트리 허용 목록은 [믿을 수 있는 이미지만 들이기](../../../book/cks-study-guide/06-02.%EB%AF%BF%EC%9D%84%20%EC%88%98%20%EC%9E%88%EB%8A%94%20%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A7%8C%20%EB%93%A4%EC%9D%B4%EA%B8%B0%20%E2%80%94%20%EC%84%9C%EB%AA%85%C2%B7digest%C2%B7%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%97%88%EC%9A%A9%20%EB%AA%A9%EB%A1%9D%C2%B7Trivy.md)가 다룹니다.
 
 이 문서에서 직접 잰 것은 레지스트리의 HTTP 응답뿐입니다(2절).
-노드 설정 파일과 `ctr` 명령은 돌려 볼 클러스터가 없어 공식 문서 기준이며, 해당 자리에 실측 없음이라고 적었습니다.
+노드 설정 파일과 `ctr` 명령은 돌려 볼 클러스터가 없어 공식 문서 기준입니다. 해당 자리에 실측 없음이라고 적었습니다.
 
 
 
@@ -53,7 +53,7 @@ kubelet 이 CRI 소켓으로 containerd 를 부르는 경로는 [컨테이너 �
 
 Argo CD 에서 Sync 는 Git 의 매니페스트를 API 서버에 적용하는 동작입니다. API 서버가 Deployment 를 받아들이면 적용은 끝납니다. 컨테이너 이미지는 그 Pod 가 놓인 노드에서 kubelet 이 받습니다. Sync 상태와 앱의 동작 상태(Health)가 따로 표시되는 이유는 [Argo CD 정독 노트](../../../../07_devops/book/argocd-up-and-running/README.md)가 다룹니다.
 
-노드가 이미지를 받지 못하면 Pod 는 시작하지 못하고 `ImagePullBackOff` 가 됩니다. 쿠버네티스 문서는 이 상태를 이미지를 받지 못해 컨테이너가 시작하지 못한 것으로 설명합니다.[^images] 이름이 틀렸거나 비공개 레지스트리에 `imagePullSecret` 없이 접근한 경우가 그 이유의 예입니다.[^images] `BackOff` 는 쿠버네티스가 재시도를 계속하되 간격을 늘린다는 뜻이고, 간격의 상한은 300초입니다.[^images]
+노드가 이미지를 받지 못하면 Pod 는 시작하지 못하고 `ImagePullBackOff` 가 됩니다. 쿠버네티스 문서는 이 상태를 이미지를 받지 못해 컨테이너가 시작하지 못한 것으로 설명합니다.[^images] 이름이 틀렸거나 비공개 레지스트리에 `imagePullSecret` 없이 접근한 경우가 그 이유의 예입니다.[^images] `BackOff` 는 쿠버네티스가 재시도를 계속하되 간격을 늘린다는 뜻입니다.[^images] 간격의 상한은 300초입니다.[^images]
 
 그래서 Sync 가 성공했는데 앱이 Degraded 로 남는 증상은 이미지를 받는 단계에서 막혔다는 신호일 수 있습니다. 이 문서는 그 단계를 세 질문으로 나눕니다.
 
@@ -67,19 +67,19 @@ Argo CD 에서 Sync 는 Git 의 매니페스트를 API 서버에 적용하는 �
 
 > kubelet 은 CRI 이미지 서비스에 PullImage 를 요청하고, containerd 가 레지스트리에 매니페스트를 요청하고, `401` 을 받으면 토큰을 받아 재시도한 뒤 레이어를 받습니다. 이 응답은 `curl` 로 직접 따라가 볼 수 있습니다.
 
-kubelet 은 이미지를 직접 받지 않습니다. CRI 의 이미지 서비스(ImageService)에 pull 을 요청하고, 실제 통신은 containerd 가 합니다. 이 호출 경로는 [컨테이너 런타임 인터페이스·crictl](%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md)의 2절이 설명하므로 여기서는 containerd 에서 레지스트리로 나가는 구간만 봅니다.
+kubelet 은 이미지를 직접 받지 않습니다. CRI 의 이미지 서비스(ImageService)에 pull 을 요청합니다. 실제 통신은 containerd 가 합니다. 이 호출 경로는 [컨테이너 런타임 인터페이스·crictl](%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md)의 2절이 설명하므로 여기서는 containerd 에서 레지스트리로 나가는 구간만 봅니다.
 
 ![이미지 pull 경로](./_assets/이미지 pull·폐쇄망 반입.pull-path.svg)
 
-도식의 위쪽 줄은 요청이 흐르는 방향입니다. kubelet 이 containerd 에 `PullImage` 를 보내고, containerd 가 레지스트리에 HTTPS 로 나갑니다. 화살표 아래 문구는 자격이 흐르는 길입니다. Pod 의 Secret 자격은 kubelet 이 CRI 로 실어 보냅니다. containerd 는 그 자격을 레지스트리에 냅니다. 실어 온 자격이 없을 때만 노드 설정의 자격을 씁니다. 규칙은 4절에서 다룹니다.
+도식의 위쪽 줄은 요청이 흐르는 방향입니다. kubelet 이 containerd 에 `PullImage` 를 보냅니다. containerd 가 레지스트리에 HTTPS 로 나갑니다. 화살표 아래 문구는 자격이 흐르는 길입니다. Pod 의 Secret 자격은 kubelet 이 CRI 로 실어 보냅니다. containerd 는 그 자격을 레지스트리에 냅니다. 실어 온 자격이 없을 때만 노드 설정의 자격을 씁니다. 규칙은 4절에서 다룹니다.
 
-아래쪽 점선 구역은 containerd 가 레지스트리에 보내는 요청을 순서대로 보입니다. 자격은 첫 요청이 `401` 을 받은 뒤 처음 쓰이고, 그때 받은 토큰을 레이어 요청에도 그대로 씁니다.
+아래쪽 점선 구역은 containerd 가 레지스트리에 보내는 요청을 순서대로 보입니다. 자격은 첫 요청이 `401` 을 받은 뒤 처음 쓰입니다. 그때 받은 토큰을 레이어 요청에도 그대로 씁니다.
 
 ### 태그에서 digest 로
 
-레지스트리가 이미지를 가리키는 이름은 둘입니다. 태그(`1.36`)는 사람이 붙인 이름표이고, **digest**(`sha256:…`)는 매니페스트 내용의 해시입니다. 매니페스트는 이미지를 이루는 레이어 목록과 설정을 적은 JSON 문서입니다. 내용이 바뀌면 digest 도 바뀝니다. 이미지의 이 구조는 [컨테이너 이미지 해부](../../../book/container-security/06-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%9D%B4%EB%AF%B8%EC%A7%80%20%ED%95%B4%EB%B6%80%20%E2%80%94%20%EB%91%90%20%EB%B6%80%EB%B6%84%EA%B3%BC%20%EC%B8%B5%EA%B3%BC%20%EC%8B%9D%EB%B3%84%EC%9E%90.md)가 다룹니다.
+레지스트리가 이미지를 가리키는 이름은 둘입니다. 태그(`1.36`)는 사람이 붙인 이름표입니다. **digest**(`sha256:…`)는 매니페스트 내용의 해시입니다. 매니페스트는 이미지를 이루는 레이어 목록과 설정을 적은 JSON 문서입니다. 내용이 바뀌면 digest 도 바뀝니다. 이미지의 이 구조는 [컨테이너 이미지 해부](../../../book/container-security/06-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%9D%B4%EB%AF%B8%EC%A7%80%20%ED%95%B4%EB%B6%80%20%E2%80%94%20%EB%91%90%20%EB%B6%80%EB%B6%84%EA%B3%BC%20%EC%B8%B5%EA%B3%BC%20%EC%8B%9D%EB%B3%84%EC%9E%90.md)가 다룹니다.
 
-`imagePullPolicy: Always` 일 때 containerd 는 레지스트리에 연락해 태그를 digest 로 해석하고, 노드에 없는 레이어만 내려받습니다.[^images] 레이어가 모두 있으면 다시 받지 않습니다.[^images]
+`imagePullPolicy: Always` 일 때 containerd 는 레지스트리에 연락해 태그를 digest 로 해석합니다.[^images] 그다음 노드에 없는 레이어만 내려받습니다.[^images] 레이어가 모두 있으면 다시 받지 않습니다.[^images]
 
 ### 레지스트리 응답 실측
 
@@ -95,7 +95,7 @@ HTTP/2 401
 www-authenticate: Bearer realm="https://auth.docker.io/token",service="registry.docker.io",scope="repository:library/busybox:pull"
 ```
 
-첫 응답은 `401` 이고, `www-authenticate` 헤더가 어디서 토큰을 받아야 하는지 알려 줍니다. 공개 이미지여도 토큰 교환 절차는 거칩니다. 비공개 프로젝트는 이 단계에서 계정 자격이 필요합니다.
+첫 응답은 `401` 입니다. `www-authenticate` 헤더가 어디서 토큰을 받아야 하는지 알려 줍니다. 공개 이미지여도 토큰 교환 절차는 거칩니다. 비공개 프로젝트는 이 단계에서 계정 자격이 필요합니다.
 
 ```bash
 # 2) 토큰을 받아 같은 요청을 다시 보낸다
@@ -112,7 +112,7 @@ content-type: application/vnd.oci.image.index.v1+json
 docker-content-digest: sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
 ```
 
-토큰을 붙이면 `200` 과 함께 태그가 가리키는 digest 가 헤더로 옵니다. `content-type` 이 index 이므로 이 digest 는 여러 아키텍처의 매니페스트를 묶은 목록의 것입니다. 2026-11-15 에 잰 값이고, 태그가 다시 덮어써지면 digest 도 달라집니다.
+토큰을 붙이면 `200` 과 함께 태그가 가리키는 digest 가 헤더로 옵니다. `content-type` 이 index 이므로 이 digest 는 여러 아키텍처의 매니페스트를 묶은 목록의 것입니다. 2026-11-15 에 잰 값입니다. 태그가 다시 덮어써지면 digest 도 달라집니다.
 
 ```bash
 # 3) 없는 태그를 요청한다
@@ -129,7 +129,7 @@ HTTP 404
 
 
 
-## 3. imagePullPolicy 와 받는 시점
+## 3. pull 정책과 받는 시점
 
 > `imagePullPolicy` 는 kubelet 이 컨테이너를 시작할 때 pull 을 요청할지를 정하고, 기본값은 태그 모양에 따라 달라집니다. 같은 태그에 다른 내용을 올리면 노드마다 다른 이미지가 돌 수 있습니다.
 
@@ -156,7 +156,7 @@ HTTP 404
 
 ### Always 가 비싸지 않은 이유
 
-`Always` 는 kubelet 이 캐시를 확인하지 않고 런타임에 맡깁니다. 런타임은 레지스트리에서 태그를 digest 로 해석하고, 노드에 이미 있는 레이어는 받지 않습니다.[^images] 문서는 이 캐시 덕분에 `Always` 도 레지스트리에 안정적으로 닿는 한 효율적이라고 적습니다.[^images]
+`Always` 는 kubelet 이 캐시를 확인하지 않고 런타임에 맡깁니다. 런타임은 레지스트리에서 태그를 digest 로 해석합니다.[^images] 노드에 이미 있는 레이어는 받지 않습니다.[^images] 문서는 이 캐시 덕분에 `Always` 도 레지스트리에 안정적으로 닿는 한 효율적이라고 적습니다.[^images]
 
 여기서 조건은 레지스트리에 닿아야 한다는 점입니다. 레이어를 다시 받지는 않지만 digest 를 묻는 요청은 매번 나갑니다. 레지스트리에 닿지 않는 폐쇄망에서는 이 요청 때문에 시작이 막힙니다(6절).
 
@@ -166,7 +166,7 @@ HTTP 404
 
 1. 어제 노드 A 가 `app:1.0` 을 받아 둡니다.
 2. 오늘 누군가 `app:1.0` 태그에 새 빌드를 올립니다.
-3. 노드 B 는 새로 받아 새 빌드를 돌리고, 노드 A 는 캐시 때문에 옛 빌드를 계속 돌립니다.
+3. 노드 B 는 새로 받아 새 빌드를 돌립니다. 노드 A 는 캐시 때문에 옛 빌드를 계속 돌립니다.
 
 배포마다 고유한 태그를 쓰거나 digest 로 고정하면 이 문제가 사라집니다. digest 는 `<이미지>@sha256:…` 꼴로 씁니다.[^images] digest 검증과 허용 목록은 [믿을 수 있는 이미지만 들이기](../../../book/cks-study-guide/06-02.%EB%AF%BF%EC%9D%84%20%EC%88%98%20%EC%9E%88%EB%8A%94%20%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A7%8C%20%EB%93%A4%EC%9D%B4%EA%B8%B0%20%E2%80%94%20%EC%84%9C%EB%AA%85%C2%B7digest%C2%B7%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%97%88%EC%9A%A9%20%EB%AA%A9%EB%A1%9D%C2%B7Trivy.md)가 다룹니다. 받아 둔 이미지가 쌓여 디스크를 채우면 kubelet 이 이미지를 정리하는데, 그 기준은 [노드 압박 축출과 디스크 관리](../scheduling/%EB%85%B8%EB%93%9C%20%EC%95%95%EB%B0%95%20%EC%B6%95%EC%B6%9C%C2%B7%EB%94%94%EC%8A%A4%ED%81%AC%20%EA%B4%80%EB%A6%AC.md)에 있습니다.
 
@@ -190,7 +190,7 @@ pull 을 요청받은 containerd 는 비공개 레지스트리의 `401` 을 만�
 
 **imagePullSecrets** 는 Pod 에 레지스트리 자격을 직접 붙이는 방법입니다. 문서는 자격을 가진 Pod 만 비공개 레지스트리에 닿는다고 적습니다.[^images] 규칙은 세 가지입니다.
 
-- Secret 은 Pod 와 같은 네임스페이스에 있어야 하고, 타입은 `kubernetes.io/dockercfg` 또는 `kubernetes.io/dockerconfigjson` 입니다.
+- Secret 은 Pod 와 같은 네임스페이스에 있어야 합니다. 타입은 `kubernetes.io/dockercfg` 또는 `kubernetes.io/dockerconfigjson` 입니다.
 - 네임스페이스마다 Secret 을 따로 만들어야 합니다.
 - ServiceAccount 에 붙이면 그 계정을 쓰는 Pod 에 자동으로 적용됩니다.
 
@@ -214,31 +214,33 @@ Secret 안의 `auths` 키는 이미지 이름과 맞아야 자격이 전달됩�
 
 노드에 자격을 두면 그 노드에서 받는 모든 Pod 가 읽을 수 있습니다. 문서는 이 방법에 클러스터 관리자의 노드 설정이 필요하다고 적습니다.[^images] containerd 는 설정의 `registry.configs.<호스트>.auth` 에 자격을 둘 수 있습니다.[^cri-registry] 이 설정은 `config.toml` 안에 있어서 `kubectl` 로는 조회되지 않습니다.
 
-containerd 문서는 `registry.configs.*.auth` 를 폐기 예정으로 두고 `hosts.toml` 에는 평문 자격을 담을 대응 자리를 만들지 않겠다고 적습니다.[^cri-registry] 다만 대신할 비밀 관리 플러그인이 나오기 전까지는 없애지 않는다고 적고, 1.x 는 1.6 LTS 까지 계속 지원합니다.[^cri-registry] 2.x 의 설정 예시도 `plugins."io.containerd.cri.v1.images".registry.configs.<호스트>.auth` 로 같은 자리를 둡니다.[^cri-registry]
+containerd 문서는 `registry.configs.*.auth` 를 폐기 예정으로 둡니다.[^cri-registry] `hosts.toml` 에는 평문 자격을 담을 대응 자리를 만들지 않겠다고 적습니다.[^cri-registry]
+
+다만 대신할 비밀 관리 플러그인이 나오기 전까지는 없애지 않는다고 적습니다.[^cri-registry] 1.x 는 1.6 LTS 까지 계속 지원합니다.[^cri-registry] 2.x 의 설정 예시도 `plugins."io.containerd.cri.v1.images".registry.configs.<호스트>.auth` 로 같은 자리를 둡니다.[^cri-registry]
 
 **credential provider** 는 kubelet 이 외부 실행 파일(exec 플러그인)에 자격을 그때그때 묻는 방식입니다. 클라우드 API 를 불러야 자격을 얻거나 자격이 금방 만료될 때 씁니다.[^cred-provider] 쿠버네티스 v1.26 부터 안정 기능입니다.[^cred-provider]
 
-설정은 kubelet 플래그 두 개로 합니다. `--image-credential-provider-config` 는 설정 파일 경로이고 `--image-credential-provider-bin-dir` 는 플러그인 실행 파일이 있는 디렉터리입니다.[^cred-provider] 설정의 `matchImages` 에 맞는 이미지에만 플러그인을 부릅니다.[^cred-provider]
+설정은 kubelet 플래그 두 개로 합니다. `--image-credential-provider-config` 는 설정 파일 경로입니다.[^cred-provider] `--image-credential-provider-bin-dir` 는 플러그인 실행 파일이 있는 디렉터리입니다.[^cred-provider] 설정의 `matchImages` 에 맞는 이미지에만 플러그인을 부릅니다.[^cred-provider]
 
 ### 둘이 함께 있을 때
 
-쿠버네티스 문서는 노드의 `config.json` 과 `imagePullSecrets` 를 함께 쓰면 자격이 합쳐진다고 적습니다.[^images] 맞는 자격이 여럿이면 찾은 자격마다 차례로 pull 을 시도하고, 맞는 자격이 없으면 인증 없이 또는 런타임 고유 설정으로 시도합니다.[^private-registry]
+쿠버네티스 문서는 노드의 `config.json` 과 `imagePullSecrets` 를 함께 쓰면 자격이 합쳐진다고 적습니다.[^images] 맞는 자격이 여럿이면 찾은 자격마다 차례로 pull 을 시도합니다.[^private-registry] 맞는 자격이 없으면 인증 없이 또는 런타임 고유 설정으로 시도합니다.[^private-registry]
 
-여기서 노드의 `config.json` 은 kubelet 이 읽어 CRI 로 넘기는 파일이고, containerd 의 `config.toml` 은 containerd 가 직접 읽는 다른 층의 파일입니다. 「런타임 고유 설정」 이 뒤쪽입니다.
+여기서 노드의 `config.json` 은 kubelet 이 읽어 CRI 로 넘기는 파일입니다. containerd 의 `config.toml` 은 containerd 가 직접 읽는 다른 층의 파일입니다. 「런타임 고유 설정」 이 뒤쪽입니다.
 
 한편 containerd 문서는 CRI 로 넘어온 자격이 containerd 설정의 `auth` 보다 우선한다고 적습니다.[^cri-registry] 설정의 자격은 쿠버네티스가 CRI 로 자격을 주지 않을 때만 쓰입니다.[^cri-registry] 이 문장대로라면 Pod 의 Secret 이 옛 값일 때 노드 설정만 고쳐서는 풀리지 않을 수 있습니다. 두 자리를 함께 둔 조합은 실측하지 못했습니다.
 
-### 사례: 고칠 곳이 Secret 이 아니었던 401
+### 사례: 고칠 곳이 Secret 밖이던 401
 
-어느 운영 환경에서 앱이 Sync 뒤에도 Degraded 로 남았습니다. 레지스트리 계정에 문제가 생긴 뒤 pull 이 `401` 로 실패했습니다. 그 환경의 네임스페이스에는 `dockerconfigjson` 타입 Secret 이 하나도 없었고, 인증 정보는 각 노드의 containerd 설정에 있었습니다. 노드 쪽 설정을 고치자 pull 이 풀렸습니다.
+어느 운영 환경에서 앱이 Sync 뒤에도 Degraded 로 남았습니다. 레지스트리 계정에 문제가 생긴 뒤 pull 이 `401` 로 실패했습니다. 그 환경의 네임스페이스에는 `dockerconfigjson` 타입 Secret 이 하나도 없었습니다. 인증 정보는 각 노드의 containerd 설정에 있었습니다. 노드 쪽 설정을 고치자 pull 이 풀렸습니다.
 
 여기서 얻는 교훈은 둘입니다. Secret 목록만 봐서는 pull 경로를 알 수 없습니다. 노드 설정의 자격은 `kubectl` 로 조회되지 않기 때문입니다. 반대로 Secret 이 없다는 사실만으로 노드 설정이라고 단정할 수도 없습니다. 이미지가 든 프로젝트가 공개이거나 credential provider 를 쓰는 경우에도 Secret 은 없습니다. 그래서 노드의 설정 파일을 열어 보고 7절의 `crictl pull` 로 확인합니다.
 
 ### 레지스트리 쪽 계정 습관
 
-사람 계정을 클러스터나 파이프라인에 쓰면 그 사람의 비밀번호 변경이 pull 실패로 번집니다. Harbor 의 프로젝트 로봇 계정은 그 계정을 만든 프로젝트 안에서만 동작합니다.[^robot] 여러 프로젝트에 걸치는 시스템 로봇 계정은 Harbor v2.2 부터 관리자가 만들 수 있습니다.[^robot] 이름은 `<접두어><프로젝트>+<계정명>` 꼴이고, 권한은 조합해서 줍니다. push 권한은 pull 권한과 함께 줘야 합니다.[^robot] 만료 시점을 정하거나 만료 없음을 고를 수 있습니다.[^robot]
+사람 계정을 클러스터나 파이프라인에 쓰면 그 사람의 비밀번호 변경이 pull 실패로 번집니다. Harbor 의 프로젝트 로봇 계정은 그 계정을 만든 프로젝트 안에서만 동작합니다.[^robot] 여러 프로젝트에 걸치는 시스템 로봇 계정은 Harbor v2.2 부터 관리자가 만들 수 있습니다.[^robot] 이름은 `<접두어><프로젝트>+<계정명>` 꼴입니다. 권한은 조합해서 줍니다. push 권한은 pull 권한과 함께 줘야 합니다.[^robot] 만료 시점을 정하거나 만료 없음을 고를 수 있습니다.[^robot]
 
-Harbor 는 로봇의 secret 을 저장하지 않아서 만든 순간 한 번만 볼 수 있고, 잃으면 새로 발급합니다.[^robot] 문서는 만료 뒤의 동작을 적지 않습니다. 만료된 자격이 `401` 로 이어진다는 것은 이 문서의 추론이므로, 만료일을 적어 두고 미리 갱신하는 편이 안전합니다.
+Harbor 는 로봇의 secret 을 저장하지 않아서 만든 순간 한 번만 볼 수 있습니다.[^robot] 잃으면 새로 발급합니다.[^robot] 문서는 만료 뒤의 동작을 적지 않습니다. 만료된 자격이 `401` 로 이어진다는 것은 이 문서의 추론이므로, 만료일을 적어 두고 미리 갱신하는 편이 안전합니다.
 
 
 
@@ -246,7 +248,7 @@ Harbor 는 로봇의 secret 을 저장하지 않아서 만든 순간 한 번만 
 
 > 레지스트리 인증서를 노드가 신뢰하는 문제와 로그인 자격은 서로 다른 층입니다. containerd 는 `certs.d/<호스트>/hosts.toml` 에서 호스트별 CA 와 미러를 읽습니다.
 
-자격이 맞아도 노드가 레지스트리의 인증서를 믿지 못하면 연결 자체가 성립하지 않습니다. 인증서 신뢰는 누구에게 연결하는지의 문제이고, 로그인 자격은 내가 누구인지의 문제입니다. 사설 CA 가 발급한 인증서를 쓰는 레지스트리에서는 이 둘을 따로 확인해야 합니다.
+자격이 맞아도 노드가 레지스트리의 인증서를 믿지 못하면 연결 자체가 성립하지 않습니다. 인증서 신뢰는 누구에게 연결하는지의 문제입니다. 로그인 자격은 내가 누구인지의 문제입니다. 사설 CA 가 발급한 인증서를 쓰는 레지스트리에서는 이 둘을 따로 확인해야 합니다.
 
 ### hosts.toml 로 CA 지정
 
@@ -268,7 +270,7 @@ server = "https://registry.example.com"
   ca = "/etc/containerd/certs.d/registry.example.com/ca.crt"
 ```
 
-`ca` 는 레지스트리 인증에 쓸 CA 파일의 경로이고, 경로 배열도 받습니다.[^hosts] `hosts.toml` 이 없는 호스트 폴더는 Docker 방식을 따라 `.crt` 를 CA 로 읽습니다.[^hosts]
+`ca` 는 레지스트리 인증에 쓸 CA 파일의 경로입니다.[^hosts] 경로 배열도 받습니다.[^hosts] `hosts.toml` 이 없는 호스트 폴더는 Docker 방식을 따라 `.crt` 를 CA 로 읽습니다.[^hosts]
 
 공식 문서가 CA 를 지정하는 방법으로 적는 것은 이 둘입니다. OS 신뢰 저장소에 등록하면 풀리는지는 이 문서가 다루지 않습니다. 이 설정은 노드마다 있어야 하므로 노드를 늘릴 때 빠지지 않게 프로비저닝 절차에 넣어 둡니다.
 
@@ -276,9 +278,29 @@ server = "https://registry.example.com"
 
 `certs.d` 아래의 변경은 containerd 를 재시작하지 않아도 됩니다.[^hosts] 반면 `config.toml` 의 레지스트리 설정을 고쳤다면 containerd 를 재시작해야 합니다.[^cri-registry] 설정을 읽는 쪽이 kubelet 이 아니라 containerd 이므로 재시작 대상도 containerd 입니다. 실측하지 못했고 공식 문서 기준입니다.
 
+만약 자동화 스크립트가 `systemctl restart containerd` 를 실행하더라도 이미 실행 중인 컨테이너는 보통 멈추지 않습니다. 컨테이너 프로세스는 `containerd-shim` 아래에서 독립적으로 돌기 때문입니다. 다만 재시작 순간 이미지를 받던 파드의 pull 은 실패 후 재시도됩니다. kubelet 은 몇 초 동안 런타임 연결이 끊긴 것으로 기록할 수 있습니다.
+
+### hosts.toml 의 헤더 인증과 보안 주의
+
+`hosts.toml` 에는 `header` 블록을 두어 해당 레지스트리로 나가는 모든 요청에 고정 HTTP 헤더를 붙일 수 있습니다.[^hosts]
+
+```toml
+# /etc/containerd/certs.d/registry.example.local/hosts.toml
+server = "http://registry.example.local"
+
+[host."http://registry.example.local"]
+  capabilities = ["push", "pull", "resolve"]
+  skip_verify = true
+  override_path = false
+  [host."http://registry.example.local".header]
+    authorization = "Basic <base64-encoded-credentials>"
+```
+
+이 방식을 쓰면 파드마다 `imagePullSecrets` 를 넣지 않아도 노드가 대신 인증해 비공개 프로젝트 이미지를 받을 수 있습니다. 그러나 `Basic` 인증 값은 사실상 평문과 같고 모든 노드의 디스크와 배포 스크립트에 남습니다. 운영 환경에서는 관리자 계정 대신 로봇 계정을 쓰거나 `imagePullSecrets` 로 옮기는 편이 안전합니다.
+
 ### 미러
 
-`[host."…"]` 항목은 기본 레지스트리 대신 쓸 주소입니다. 여러 개를 적으면 적은 순서대로 먼저 시도하고, `server` 는 마지막 후보가 됩니다.[^hosts]
+`[host."…"]` 항목은 기본 레지스트리 대신 쓸 주소입니다. 여러 개를 적으면 적은 순서대로 먼저 시도합니다.[^hosts] `server` 는 마지막 후보가 됩니다.[^hosts]
 
 ```toml
 # /etc/containerd/certs.d/docker.io/hosts.toml
@@ -324,19 +346,19 @@ skopeo copy --all --preserve-digests oci:/media/transfer/busybox:1.36 \
   docker://registry.example.com/library/busybox:1.36
 ```
 
-`--all` 은 소스가 이미지 목록이면 목록과 그 안의 이미지를 모두 복사합니다.[^skopeo] 지정하지 않으면 현재 OS·아키텍처에 맞는 이미지 하나만 옮깁니다.[^skopeo] 노드 아키텍처가 섞인 클러스터라면 `--all` 이 필요합니다. `--preserve-digests` 는 복사하는 동안 digest 를 보존하고, 보존할 수 없으면 실패합니다.[^skopeo] 매니페스트가 `@sha256:` 로 고정돼 있다면 digest 가 달라지는 복사는 고정을 깹니다.
+`--all` 은 소스가 이미지 목록이면 목록과 그 안의 이미지를 모두 복사합니다.[^skopeo] 지정하지 않으면 현재 OS·아키텍처에 맞는 이미지 하나만 옮깁니다.[^skopeo] 노드 아키텍처가 섞인 클러스터라면 `--all` 이 필요합니다. `--preserve-digests` 는 복사하는 동안 digest 를 보존합니다.[^skopeo] 보존할 수 없으면 실패합니다.[^skopeo] 매니페스트가 `@sha256:` 로 고정돼 있다면 digest 가 달라지는 복사는 고정을 깹니다.
 
-이 명령은 이 맥에 skopeo 가 없어 돌려 보지 못했습니다. 옵션 이름과 전송 방식은 공식 man 문서 기준이고, `oci:` 와 `--all` 의 조합은 실측 없음입니다.
+이 명령은 이 맥에 skopeo 가 없어 돌려 보지 못했습니다. 옵션 이름과 전송 방식은 공식 man 문서 기준입니다. `oci:` 와 `--all` 의 조합은 실측 없음입니다.
 
 ### 외부에서 받아 캐시하는 길
 
-Harbor 의 프록시 캐시 프로젝트는 다른 레지스트리의 이미지를 대신 받아 캐시합니다.[^proxy] 클라이언트는 이미지 이름 앞에 `<Harbor 주소>/<프록시 프로젝트>/` 를 붙여 요청하고, 캐시에 없으면 Harbor 가 대상 레지스트리에서 받아 오고 저장합니다.[^proxy] 프록시 캐시 프로젝트에는 push 할 수 없습니다.[^proxy]
+Harbor 의 프록시 캐시 프로젝트는 다른 레지스트리의 이미지를 대신 받아 캐시합니다.[^proxy] 클라이언트는 이미지 이름 앞에 `<Harbor 주소>/<프록시 프로젝트>/` 를 붙여 요청합니다.[^proxy] 캐시에 없으면 Harbor 가 대상 레지스트리에서 받아 오고 저장합니다.[^proxy] 프록시 캐시 프로젝트에는 push 할 수 없습니다.[^proxy]
 
 이 방식은 외부로 나가는 지점을 Harbor 한 곳으로 줄이는 것이지 완전한 단절이 아닙니다. Harbor 가 처음 받을 때는 외부에 닿아야 하므로, 외부 접속이 아예 없는 망에서는 앞의 `skopeo` 반입을 씁니다.
 
 ### 내부 레지스트리가 없을 때
 
-노드의 containerd 에 이미지를 직접 적재할 수 있습니다. 함정은 네임스페이스입니다. kubelet 은 `k8s.io` 네임스페이스의 이미지만 봅니다. `ctr` 과 `nerdctl` 은 기본이 `default` 네임스페이스여서 옵션 없이 적재하면 kubelet 이 이미지를 보지 못합니다([컨테이너 런타임 인터페이스·crictl](%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md)의 3절에서 kind 노드로 실측).
+노드의 containerd 에 이미지를 직접 적재할 수 있습니다. 함정은 네임스페이스입니다. kubelet 은 `k8s.io` 네임스페이스의 이미지만 봅니다. `ctr` 과 `nerdctl` 은 기본이 `default` 네임스페이스입니다. 그래서 옵션 없이 적재하면 kubelet 이 이미지를 보지 못합니다([컨테이너 런타임 인터페이스·crictl](%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md)의 3절에서 kind 노드로 실측).
 
 ```bash
 # 명령 형식은 이 문서에서 확인하지 못했다 — 실측 없음
@@ -344,7 +366,7 @@ ctr -n k8s.io images import app.tar
 nerdctl -n k8s.io load -i app.tar
 ```
 
-적재한 이미지를 쓰려면 정책도 맞춰야 합니다. 태그가 없거나 `:latest` 이면 기본값이 `Always` 라서 레지스트리에 닿지 못해 시작이 막힙니다.[^images] 명시 태그를 쓰면 기본값이 `IfNotPresent` 이므로 노드에 있는 이미지를 씁니다.[^images] Pod 는 어느 노드에든 놓일 수 있으므로 적재는 모든 노드에서 해야 하고, 이미지 이름은 매니페스트의 `image` 값과 정확히 같아야 합니다.
+적재한 이미지를 쓰려면 정책도 맞춰야 합니다. 태그가 없거나 `:latest` 이면 기본값이 `Always` 라서 레지스트리에 닿지 못해 시작이 막힙니다.[^images] 명시 태그를 쓰면 기본값이 `IfNotPresent` 이므로 노드에 있는 이미지를 씁니다.[^images] Pod 는 어느 노드에든 놓일 수 있으므로 적재는 모든 노드에서 해야 합니다. 이미지 이름은 매니페스트의 `image` 값과 정확히 같아야 합니다.
 
 ### 함께 끝나야 하는 일
 
@@ -356,11 +378,11 @@ nerdctl -n k8s.io load -i app.tar
 
 
 
-## 7. ImagePullBackOff 진단 순서
+## 7. ImagePullBackOff 진단
 
-> Pod 의 이벤트 메시지가 원인 층을 가르고, 노드에서 `crictl pull` 로 kubelet 을 빼고 재현하면 어느 층인지 확인됩니다.
+> Pod 의 이벤트 메시지가 원인 층을 가릅니다. 노드에서 `crictl pull` 로 kubelet 을 빼고 재현하면 어느 층인지 확인됩니다.
 
-`kubectl describe pod <이름>` 의 Events 에서 pull 실패 메시지를 읽습니다. 메시지 원문은 런타임과 버전마다 달라서 핵심 문구로 가릅니다. 이 표의 문구는 실측하지 못했고, 2절의 응답은 레지스트리 쪽 코드입니다.
+`kubectl describe pod <이름>` 의 Events 에서 pull 실패 메시지를 읽습니다. 메시지 원문은 런타임과 버전마다 달라서 핵심 문구로 가릅니다. 이 표의 문구는 실측하지 못했습니다. 2절의 응답은 레지스트리 쪽 코드입니다.
 
 ### 메시지로 원인 층 가르기
 
@@ -369,8 +391,9 @@ nerdctl -n k8s.io load -i app.tar
 | `401 Unauthorized`, `authentication required` | 로그인 자격 | 이미지가 든 프로젝트의 공개 여부, Pod 의 Secret, 노드 설정, 로봇 계정 만료 |
 | `403 Forbidden` | 권한 | 인증된 계정이 그 프로젝트의 pull 권한을 가졌는지 |
 | `x509: certificate signed by unknown authority` | 인증서 신뢰 | `hosts.toml` 의 `ca` 와 `certs.d` 경로 |
+| `http: server gave HTTP response to HTTPS client` | 프로토콜 불일치 | HTTP 레지스트리에 HTTPS 로 접속함. `hosts.toml` 의 `http://` 설정 확인 |
 | `not found`, `manifest unknown` | 이름·태그 | 철자, 그 태그가 레지스트리에 push 됐는지 |
-| `i/o timeout`, `connection refused`, `no such host` | 네트워크·DNS | 노드에서 레지스트리 포트 연결과 이름 해석 |
+| `i/o timeout`, `connection refused`, `no such host`, `server misbehaving` | 네트워크·DNS | 노드에서 레지스트리 포트 연결과 이름 해석(폐쇄망에서 외부 레지스트리 주소 누락 포함) |
 
 `403` 행은 일반적인 HTTP 의미로 적은 것이고 레지스트리 제품마다 응답 코드를 다르게 쓸 수 있습니다.
 
@@ -434,7 +457,7 @@ Sync 는 매니페스트를 API 서버에 적용하는 일이고, 이미지는 �
 
 ### 정답 4 — 신뢰와 자격의 두 층
 
-인증서 신뢰는 내가 연결하는 상대가 진짜 그 레지스트리인지의 문제이고, 로그인 자격은 내가 누구인지의 문제입니다. 자격이 맞아도 CA 를 믿지 못하면 연결이 성립하지 않습니다. 레지스트리 호스트의 `hosts.toml` 에 `ca` 를 지정하거나 `certs.d` 에 CA 파일을 둡니다. `skip_verify` 는 검증을 끄는 것이어서 운영에 쓰지 않습니다.
+인증서 신뢰는 내가 연결하는 상대가 진짜 그 레지스트리인지의 문제입니다. 로그인 자격은 내가 누구인지의 문제입니다. 자격이 맞아도 CA 를 믿지 못하면 연결이 성립하지 않습니다. 레지스트리 호스트의 `hosts.toml` 에 `ca` 를 지정하거나 `certs.d` 에 CA 파일을 둡니다. `skip_verify` 는 검증을 끄는 것이어서 운영에 쓰지 않습니다.
 
 ### 정답 5 — 네임스페이스와 정책
 

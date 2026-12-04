@@ -114,5 +114,5 @@ d.t(ZT1_X + ZT1_W // 2 - 8, WP_Y - 14, "L7 전달", 11, ACC, KR, "end")
 d.arrow([(ZT2_X + ZT2_W // 2, WP_Y), (ZT2_X + ZT2_W // 2, ZT2_Y + ZT2_H)], ACC, "acc", 1.2, "3 3")
 d.t(ZT2_X + ZT2_W // 2 + 8, WP_Y - 14, "L7 처리 완료", 11, ACC, KR, "start")
 
-d.save(pathlib.Path(__file__).parent.parent / "Ambient 모드·ztunnel·waypoint.overview.svg")
-print("생성 완료: Ambient 모드·ztunnel·waypoint.overview.svg")
+d.save(pathlib.Path(__file__).parent.parent / "01-03.overview.svg")
+print("생성 완료: 01-03.overview.svg")

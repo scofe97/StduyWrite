@@ -110,6 +110,6 @@ d.legend(468, [
     ("예외(RETURN) · 앱 전달", OK),
 ])
 
-out = pathlib.Path(__file__).parent.parent / "사이드카 트래픽 가로채기·iptables 체인.east-west-flow.svg"
+out = pathlib.Path(__file__).parent.parent / "01-01.east-west-flow.svg"
 d.save(out)
 print(f"생성 완료: {out.name}")

@@ -62,5 +62,5 @@ d.t(302, 366, "301 foo.example.com/bar", 11, ACC, MONO, "middle")
 d.arrow([(134, 364), (134, 414), (834, 414), (834, 364)], INFO, "info", 1.2)
 d.t(484, 404, "GET foo.example.com/bar", 11, INFO, MONO, "middle")
 
-d.save(pathlib.Path(__file__).parent.parent / "VirtualService 라우팅.rewrite-redirect.svg")
-print("생성 완료: VirtualService 라우팅.rewrite-redirect.svg")
+d.save(pathlib.Path(__file__).parent.parent / "03-01.rewrite-redirect.svg")
+print("생성 완료: 03-01.rewrite-redirect.svg")

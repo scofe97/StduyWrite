@@ -67,5 +67,5 @@ d.arrow([(488, 420), (532, 420)], INFO, "info", 1.0)
 d.arrow([(722, 420), (766, 420)], OK, "ok", 1.5)
 d.t(480, 500, "init 컨테이너도 proxy 뒤에 돌고, Job 은 앱이 끝나면 파드가 끝난다", 12, SOFT, KR, "middle")
 
-d.save(pathlib.Path(__file__).parent.parent / "사이드카 시동·종료 순서.startup-order.svg")
-print("생성 완료: 사이드카 시동·종료 순서.startup-order.svg")
+d.save(pathlib.Path(__file__).parent.parent / "01-02.startup-order.svg")
+print("생성 완료: 01-02.startup-order.svg")

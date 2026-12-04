@@ -6,7 +6,7 @@ related:
   - ../README.md
   - ../../README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 08_cloud/docs/kubernetes — 쿠버네티스 공식문서 정독
@@ -17,7 +17,7 @@ updated: 2026-12-03
 
 ## 폴더 규칙
 
-> 문서는 묶음 폴더 여덟 개 중 하나에 두고, 파일명에는 번호를 붙이지 않습니다. 여덟 개는 지금 있는 다섯(`architecture/`·`scheduling/`·`operations/`·`api/`·`workloads/`)과 예약 셋(`networking/`·`storage/`·`security/`)입니다.
+> 문서는 묶음 폴더 여덟 개 중 하나에 두고, 파일명에는 번호를 붙이지 않습니다. 여덟 개는 지금 있는 일곱(`architecture/`·`scheduling/`·`operations/`·`api/`·`workloads/`·`networking/`·`storage/`)과 예약 하나(`security/`)입니다.
 
 이 폴더의 문서는 처음부터 차례로 읽는 연재가 아닙니다. 궁금한 주제를 한 편씩 골라 읽으므로 파일명은 한글 문서 이름만으로 짓습니다. 이름은 명사구 하나로 쓰고, 다루는 대상이 둘 이상이면 `와/과` 대신 `·` 로 잇습니다(예: `노드 추가·제거.md`, `이미지 pull·폐쇄망 반입.md`). 제목에 ` — ` 로 붙은 부제는 파일명에서 뺍니다. 그래서 파일명과 H1 제목은 다를 수 있습니다(파일 `노드·클러스터 소속.md`, 제목 「노드와 클러스터의 소속 — …」). 사례 편은 어느 사례인지 가려야 해서 부제까지 둡니다(`OOMKilled 사례 — Endowus Rebalance 서비스.md`).
 
@@ -28,8 +28,8 @@ updated: 2026-12-03
 | `operations/` | 클러스터 운영 | 관측·로깅·etcd·업그레이드·노드 추가처럼 클러스터를 굴리고 손대는 일 |
 | `api/` | API | 헬스 엔드포인트·인증서·kubeconfig·조회 문법처럼 API 서버와 대화하는 규칙 |
 | `workloads/` | 워크로드 | Pod 같은 워크로드와 ConfigMap·Downward API·env, 템플릿을 바꿔 파드를 다시 띄우는 명령 |
-| `networking/` | 네트워킹 | Service·Ingress·Gateway API·NetworkPolicy·CNI (예약 — 첫 편을 쓸 때 폴더를 만듭니다) |
-| `storage/` | 스토리지 | 볼륨·PV·StorageClass·CSI (예약 — 첫 편을 쓸 때 폴더를 만듭니다) |
+| `networking/` | 네트워킹 | Service·Ingress·Gateway API·NetworkPolicy·CNI |
+| `storage/` | 스토리지 | 볼륨·PV·StorageClass·CSI |
 | `security/` | 보안 | RBAC·SecurityContext·PSA·Secret 암호화·정책 (예약 — 첫 편을 쓸 때 폴더를 만듭니다) |
 
 두 묶음에 걸치면 문서가 답할 가장 중요한 질문 하나로 묶음을 고르고 나머지는 `related` 로 잇습니다. 출처는 `writing-method` 스킬의 `references/file-placement.md` 입니다.
@@ -52,7 +52,7 @@ updated: 2026-12-03
 |------|-----------|
 | [노드와 클러스터의 소속 — 겹쳐 보이는 클러스터는 어느 층에서 겹치는가](architecture/%EB%85%B8%EB%93%9C%C2%B7%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%86%8C%EC%86%8D.md) | 노드가 클러스터에 소속되는 경로를 kubelet 자가등록으로 따라가고, 여러 클러스터가 노드를 겹쳐 쓴다는 말이 어느 층의 이야기인지 가릅니다. |
 | [컨테이너 런타임 인터페이스·crictl](architecture/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) | kubelet 이 CRI 소켓으로 containerd 를 부르는 경로를 따라가고, `crictl`·`ctr`·`nerdctl` 이 각각 무엇을 보는지와 cgroup 드라이버를 맞춰야 하는 이유를 봅니다. |
-| [이미지 pull과 폐쇄망 반입 — 노드는 이미지를 어디서 누구의 자격으로 받는가](architecture/%EC%9D%B4%EB%AF%B8%EC%A7%80%20pull%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EB%B0%98%EC%9E%85.md) | kubelet 에서 레지스트리까지의 pull 경로와 `imagePullPolicy`, `imagePullSecrets` 와 노드 containerd 설정이라는 자격 두 자리를 가르고, 사설 CA·미러와 폐쇄망 반입, 이벤트 메시지별 진단 순서를 봅니다. |
+| [이미지 pull과 폐쇄망 반입](architecture/%EC%9D%B4%EB%AF%B8%EC%A7%80%20pull%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EB%B0%98%EC%9E%85.md) | kubelet 에서 레지스트리까지의 pull 경로와 `imagePullPolicy`, `imagePullSecrets` 와 노드 containerd 설정이라는 자격 두 자리를 가르고, 사설 CA·미러와 폐쇄망 반입, 이벤트 메시지별 진단 순서를 봅니다. |
 | [pause 컨테이너·Pod 샌드박스](architecture/pause%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%C2%B7Pod%20%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4.md) | `RunPodSandbox` 로 netns 와 `pause` 가 먼저 서고 앱이 합류하는 과정과 `shareProcessNamespace: true` 일 때 좀비 회수는 맡고 `SIGTERM` 은 넘기지 않는 경계를 kind 실측으로 봅니다. |
 
 ### 스케줄링·축출 (`scheduling/`)
@@ -77,6 +77,18 @@ updated: 2026-12-03
 | 제목 | 한 줄 소개 |
 |------|-----------|
 | [파드 템플릿 변경과 재기동](workloads/%ED%8C%8C%EB%93%9C%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EC%9E%AC%EA%B8%B0%EB%8F%99.md) | Deployment·StatefulSet 이 `spec.template` 변경만 보고 파드를 새로 만든다는 기준으로 `set env`·`rollout restart` 와 `exec`·`scale` 을 가르고, `OnDelete` 와 재기동 때 사라지는 상태를 kind 실측으로 봅니다. |
+
+### 네트워킹 (`networking/`)
+
+| 제목 | 한 줄 소개 |
+|------|-----------|
+| [01-01. Ingress TLS와 Secret 갱신](networking/01-01.Ingress%20TLS%C2%B7Secret%20%EA%B0%B1%EC%8B%A0.md) | `kubernetes.io/tls` Secret 의 API Watch·볼륨 마운트(`subPath`·`env` 예외) 반영 경로, `dry-run \| apply` 멱등 갱신과 GitOps 충돌, 리프 vs CA 교체 경계, 컨트롤러별 전파 모델 차이를 정리합니다. |
+
+### 스토리지 (`storage/`)
+
+| 제목 | 한 줄 소개 |
+|------|-----------|
+| [NFS CSI·PVC 수명·불변성](storage/NFS%20CSI%C2%B7PVC%20%EC%88%98%EB%AA%85%C2%B7%EB%B6%88%EB%B3%80%EC%84%B1.md) | `reclaimPolicy: Delete` 와 NFS CSI `onDelete` 파라미터 차이, PVC spec·`volumeClaimTemplates` 불변성으로 인한 업그레이드 실패 원리를 봅니다. |
 
 ### API (`api/`)
 

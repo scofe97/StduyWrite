@@ -116,5 +116,5 @@ d.t((WP_X + WP_W + ZQ2_X) // 2, ZQ2_Y + 24, "HBONE", 11, ACC, MONO, "middle")
 
 d.arrow([(ZQ2_X + ZQ2_W, ZQ2_Y + 34), (Q2_X, Q2_Y + 34)], INFO, "info", 1.2)
 
-d.save(pathlib.Path(__file__).parent.parent / "Ambient 모드·ztunnel·waypoint.traffic-path.svg")
-print("생성 완료: Ambient 모드·ztunnel·waypoint.traffic-path.svg")
+d.save(pathlib.Path(__file__).parent.parent / "01-03.traffic-path.svg")
+print("생성 완료: 01-03.traffic-path.svg")

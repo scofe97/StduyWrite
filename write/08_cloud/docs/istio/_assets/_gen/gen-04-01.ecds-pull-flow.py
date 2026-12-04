@@ -160,6 +160,6 @@ d.legend(
     ],
 )
 
-out = pathlib.Path(__file__).parent.parent / "WasmPlugin 확장.ecds-pull-flow.svg"
+out = pathlib.Path(__file__).parent.parent / "04-01.ecds-pull-flow.svg"
 d.save(out)
 print(f"생성 완료: {out.name}")

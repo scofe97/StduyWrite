@@ -127,6 +127,6 @@ d.legend(
     ],
 )
 
-out = pathlib.Path(__file__).parent.parent / "xDS 동기화 프로토콜.ack-nack.svg"
+out = pathlib.Path(__file__).parent.parent / "02-01.ack-nack.svg"
 d.save(out)
 print(f"생성 완료: {out.name}")
