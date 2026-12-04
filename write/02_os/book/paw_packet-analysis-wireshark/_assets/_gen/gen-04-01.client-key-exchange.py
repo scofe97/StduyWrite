@@ -14,7 +14,7 @@ d = D(W, H, "PACKET ANALYSIS WITH WIRESHARK · 04-01 §4",
       "TLS 1.2 최초 전체 핸드셰이크에서 ClientKeyExchange 에 실리는 것은 정적 RSA 에서는 "
       "클라이언트가 만든 비밀의 암호문이고, DHE·ECDHE에서는 비밀이 아니라 클라이언트의 공개값이다. "
       "앞의 것은 서버가 개인키로 풀어 얻고, 뒤의 것은 양쪽이 각자 계산해 같은 값에 도달한다.",
-      "TLS 1.2: RSA 는 암호화한 비밀을 보내고, DHE·ECDHE 는 공개값으로 같은 비밀을 계산합니다")
+      "TLS 1.2 · 랩 캡처의 크기 — RSA 는 암호문 256 B, ECDHE 는 공개값 32 B 가 실립니다")
 
 NW, NH = 248, 84
 C0, C1, C2 = 152, 456, 776        # 클라이언트가 한 일 · 선에 실린 것 · 서버가 한 일
@@ -43,15 +43,15 @@ for cx, lab in ((C0, "클라이언트가 한 일"), (C1, "ClientKeyExchange 에 
 
 # A · 정적 RSA
 d.t(24, YA - 58, "A · 정적 RSA", 12, INFO, KR, "start", 600)
-card(C0, YA, "비밀을 직접 만듦", "pre_master_secret", c=INFO)
-card(C1, YA, "비밀의 암호문", "서버 RSA 공개키로 암호화", c=INFO)
-card(C2, YA, "개인키로 풀어 꺼냄", "받은 값이 곧 비밀", c=INFO)
+card(C0, YA, "비밀을 직접 만듦", "pre_master_secret · 48 B", c=INFO)
+card(C1, YA, "비밀의 암호문", "RSA-2048 로 암호화 · 256 B", c=INFO)
+card(C2, YA, "개인키로 풀어 꺼냄", "256 B → 48 B", c=INFO)
 hop(C0, C1, YA, INFO); hop(C1, C2, YA, INFO)
 
 # B · 임시 방식
 d.t(24, YB - 58, "B · DHE · ECDHE", 12, ACC, KR, "start", 600)
-card(C0, YB, "임시 키 쌍을 만듦", "비밀은 안 보냄", c=ACC)
-card(C1, YB, "공개값만", "이것만으로는 비밀이 안 나옴", c=ACC)
+card(C0, YB, "임시 키 쌍을 만듦", "x25519 · 개인값은 남김", c=ACC)
+card(C1, YB, "공개값만", "32 B · 비밀이 아님", c=ACC)
 card(C2, YB, "자기 임시 키로 계산", "양쪽이 각자 도달", c=ACC)
 hop(C0, C1, YB, ACC); hop(C1, C2, YB, ACC)
 
@@ -64,9 +64,9 @@ d.arrow([(C2, YB + NH / 2), (C2, 524), (FX, 524)], ACC, "ar", 1.4)
 d.arrow([(C2 + NW / 2, YA), (AISLE, YA), (AISLE, 558), (FX, 558)], INFO, "ar", 1.4)
 card(C1, MEET_Y, "pre_master_secret", "여기서부터 master_secret 과 세션 키", focal=True, w=320, h=76)
 
-d.t(24, MEET_Y + 4, "A: 암호화된 비밀 전송", 12, INFO, KR, "start")
-d.t(24, MEET_Y + 26, "B: 임시 공개값만 전송", 12, ACC, KR, "start")
-d.t(24, MEET_Y + 48, "서버 개인키 복호화 조건은 04-02", 12, MUTED, KR, "start")
+d.t(24, MEET_Y + 4, "A: 암호화된 비밀 전송 · 256 B", 12, INFO, KR, "start")
+d.t(24, MEET_Y + 26, "B: 임시 공개값만 전송 · 32 B", 12, ACC, KR, "start")
+d.t(24, MEET_Y + 48, "서버 개인키 복호화 조건은 04-03", 12, MUTED, KR, "start")
 
 d.legend(H - 40, [("합의한 비밀", ACC), ("RSA 로 암호화된 비밀 전송", INFO)])
 d.save("04-01.client-key-exchange.svg")

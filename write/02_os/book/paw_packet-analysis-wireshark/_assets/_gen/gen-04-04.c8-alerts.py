@@ -7,7 +7,7 @@ d = seq("C8", "C8 · 협상이 서지 못한 두 연결",
         "실패의 단서는 Alert 번호와, 오지 않은 종류 2 입니다", 620)
 d.rails(552)
 FX, FW = 104, 648
-d.frame(FX, 172, FW, 312, "ALT", "[cipher 불일치 · -cipher AES256-SHA]")
+d.frame(FX, 172, FW, 312, "ALT", "[cipher 불일치 · -cipher ECDHE-RSA-AES256-GCM-SHA384]")
 d.msg("클라이언트", "서버", "ClientHello", 232, INFO, "info", sub="서버는 AES128-SHA 만")
 d.msg("서버", "클라이언트", "Alert · 프레임 7", 300, BAD, "bad", sub="level 2 · desc 40 handshake_failure · 2 바이트")
 d.divider(FX, 336, FW, "[버전 불일치 · -tls1_1 · SECLEVEL=0]")

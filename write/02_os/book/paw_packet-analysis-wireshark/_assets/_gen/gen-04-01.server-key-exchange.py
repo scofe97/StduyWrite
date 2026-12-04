@@ -34,22 +34,24 @@ for top in (170, 396):
 # ── A · 정적 RSA — 안 온다 ────────────────────────────────────
 d.t(24, 184, "A · 정적 RSA — 생략", 13, SOFT, KR, "start", 600)
 d.t(24, 202, "RSA key exchange", 12, MUTED, MONO, "start")
+d.t(24, 220, "서버 메시지 type 2 · 11 · 14", 12, MUTED, KR, "start")
 # B 와 같은 자리에서 비교되도록, 빈 자리는 Certificate 와 ServerHelloDone 사이에 둔다
-d.msg("서버", "클라이언트", "Certificate", 238, INFO, "info", sub="비밀 암호화에 쓰는 RSA 공개키")
+d.msg("서버", "클라이언트", "Certificate", 238, INFO, "info", sub="비밀 암호화에 쓰는 RSA 공개키 · 796 B")
 d.t((d.LX["클라이언트"] + d.LX["서버"]) / 2, 286, "ServerKeyExchange 자리 — 비어 있음", 11, SOFT, KR)
 d.msg("서버", "클라이언트", "ServerHelloDone", 322, MUTED, "ar")
-d.msg("클라이언트", "서버", "ClientKeyExchange", 358, OK, "ok", sub="서버 공개키로 감싼 비밀")
+d.msg("클라이언트", "서버", "ClientKeyExchange", 358, OK, "ok", sub="서버 공개키로 감싼 비밀 · 262 B")
 
 d.line(24, 386, W - 48, 386, RULE, 0.8, "4 6")
 
 # ── B · 임시 방식 — 온다 ──────────────────────────────────────
 d.t(24, 410, "B · 인증된 임시 키 교환 — 전송", 13, SOFT, KR, "start", 600)
 d.t(24, 428, "DHE_DSS · DHE_RSA · ECDHE_RSA · ECDHE_ECDSA", 12, MUTED, MONO, "start")
-d.msg("서버", "클라이언트", "Certificate", 466, INFO, "info", sub="서명 검증용 공개키만 들어 있음")
+d.t(24, 446, "서버 메시지 type 2 · 11 · 12 · 14", 12, MUTED, KR, "start")
+d.msg("서버", "클라이언트", "Certificate", 466, INFO, "info", sub="서명 검증용 공개키만 들어 있음 · 796 B")
 d.msg("서버", "클라이언트", "ServerKeyExchange", 522, ACC, "acc",
-      sub="이번 회차의 새 공개값 + 그 값에 대한 서명")
+      sub="새 공개값 32 B + 서명 256 B · 300 B")
 d.msg("서버", "클라이언트", "ServerHelloDone", 570, MUTED, "ar")
-d.msg("클라이언트", "서버", "ClientKeyExchange", 614, OK, "ok", sub="클라이언트의 새 공개값")
+d.msg("클라이언트", "서버", "ClientKeyExchange", 614, OK, "ok", sub="클라이언트의 새 공개값 · 37 B")
 
 d.t(24, 660, "범위 밖: 정적 DH 는 인증서의 DH 공개값 사용 · 익명 DH 는 인증서·서명 없음", 12, MUTED, KR, "start")
 
