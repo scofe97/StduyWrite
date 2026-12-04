@@ -28,7 +28,7 @@ ddx.matrix(
           ("빈지·0 인지 보라", "값이 없는 것을 찾는 눈")], ACC),
     ])
 
-d.t(24, 484, "같은 결의 사례가 셋이다 — 13-01 의 attachedRoutes: 0, 12-02 의 기본 IngressClass 부재, 그리고 여기 status 빔. "
+d.t(24, 484, "같은 결의 사례가 셋이다 — 13-01 의 attachedRoutes: 0, 12-03 의 기본 IngressClass 부재, 그리고 여기 status 빔. "
              "전부 아무도 처리하지 않아 조용히 아무 일도 안 일어나는 경우다.", 11, MUTED, KR, "start")
 d.t(24, 506, "support level 은 명세에 적힌 규범이고, 지금 이 컨트롤러가 실제로 지원하는가는 status 로 확인한다 — 규범과 실측은 다른 자료다.",
      11, MUTED, KR, "start")

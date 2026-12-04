@@ -68,7 +68,8 @@ updated: 2026-11-29
 | [11-02](./11-02.%EC%99%B8%EB%B6%80%20%EB%85%B8%EC%B6%9C%20%E2%80%94%20NodePort%C2%B7LoadBalancer%C2%B7%ED%8A%B8%EB%9E%98%ED%94%BD%20%EC%A0%95%EC%B1%85.md) | 외부 노출 — NodePort·LoadBalancer·트래픽 정책 (Ch11 §11.2) | 완료 (draft) |
 | [11-03](./11-03.%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8%C2%B7DNS%C2%B7%ED%86%A0%ED%8F%B4%EB%A1%9C%EC%A7%80%C2%B7readiness.md) | 엔드포인트·DNS·토폴로지·readiness (Ch11 §11.3~11.6) | 완료 (draft) |
 | [12-01](./12-01.Ingress%EB%A1%9C%20%EC%97%AC%EB%9F%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%EB%A5%BC%20%ED%95%9C%20IP%EC%97%90%20%EB%85%B8%EC%B6%9C%ED%95%98%EA%B8%B0.md) | Ingress로 여러 서비스를 한 IP에 노출하기 (Ch12 §12.1~12.2) | 완료 (draft) |
-| [12-02](./12-02.Ingress%20TLS%C2%B7%EC%84%A4%EC%A0%95%C2%B7IngressClass.md) | Ingress TLS·설정·IngressClass (Ch12 §12.3~12.6) | 완료 (draft) |
+| [12-02](./12-02.Ingress%20TLS%C2%B7SNI.md) | Ingress TLS·SNI (Ch12 §12.3) | 완료 (draft) |
+| [12-03](./12-03.%ED%94%84%EB%A1%9D%EC%8B%9C%20%EC%84%A4%EC%A0%95%C2%B7IngressClass.md) | 프록시 설정·IngressClass (Ch12 §12.4~12.6) | 완료 (draft) |
 | [13-01](./13-01.Gateway%20API%20%EA%B0%9C%EB%85%90%EA%B3%BC%20Gateway%20%EB%B0%B0%ED%8F%AC.md) | Gateway API 개념과 Gateway 배포 (Ch13 §13.1~13.2) | 완료 (draft) |
 | [13-02](./13-02.HTTPRoute%20%E2%80%94%20%EB%9D%BC%EC%9A%B0%ED%8C%85%EA%B3%BC%20%ED%95%84%ED%84%B0.md) | HTTPRoute — 라우팅과 필터 (Ch13 §13.3) | 완료 (draft) |
 | [13-03](./13-03.TLS%C2%B7%EA%B8%B0%ED%83%80%20%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C%C2%B7%ED%81%AC%EB%A1%9C%EC%8A%A4%20%EB%84%A4%EC%9E%84%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7mesh.md) | TLS·기타 프로토콜·크로스 네임스페이스·mesh (Ch13 §13.4~13.7) | 완료 (draft) |

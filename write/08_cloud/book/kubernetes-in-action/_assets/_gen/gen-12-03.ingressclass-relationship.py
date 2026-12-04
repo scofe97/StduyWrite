@@ -1,4 +1,4 @@
-# 12-02 §4 — 이름으로 맞물린다
+# 12-03 §2 — 이름으로 맞물린다
 # 캡션이 "한 Ingress 에서 나가는 화살표는 언제나 하나"를 못박는다. 그러니 여러 Ingress 가
 # 각자 클래스 하나를 지목하는 그림이어야 하고, 개수 관계가 함께 보여야 한다.
 # 타입 스펙: type-dependency.md — Ingress 셋 → IngressClass 둘 → 컨트롤러 둘의 참조 팬인. 흐르는 것이 아니라 가리키는
@@ -7,7 +7,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
 import ddx
 
-d = D(1200, 654, "KUBERNETES IN ACTION · 12-02",
+d = D(1200, 654, "KUBERNETES IN ACTION · 12-03",
       "이름 하나가 처리 주체를 정한다",
       "Ingress 는 클래스 이름만 알고, 그 클래스가 어느 컨트롤러인지 안다. 컨트롤러를 여럿 두는 의미는 "
       "트래픽을 나눠 갖는 것이 아니라 Ingress 집합, 곧 일감을 나눠 갖는 것이다.",
@@ -45,5 +45,5 @@ d.t(24, 540, "클래스 생략: 기본 IngressClass 적용 · 기본 부재: 처
 d.t(24, 562, "반대 경우, 기본 둘 이상: 같은 Ingress 를 여럿이 각자 처리 → 로드밸런서 중복 생성",
      11, MUTED, KR, "start")
 d.legend(590, [("Ingress", INFO), ("클래스가 잇는다", ACC), ("처리 주체", OK)])
-d.save("12-02-ingressclass-relationship.svg")
+d.save("12-03-ingressclass-relationship.svg")
 print("ok")

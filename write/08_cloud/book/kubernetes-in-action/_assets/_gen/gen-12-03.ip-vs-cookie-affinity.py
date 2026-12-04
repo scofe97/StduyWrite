@@ -1,4 +1,4 @@
-# 12-02 §3 — 실패가 양방향이다
+# 12-03 §1 — 실패가 양방향이다
 # 상황 둘 × 기준 둘의 교차라 행렬. IP 기준 열에서만 깨지므로 그 열이 판정 축이다.
 # "IP 는 사람이 아니라 경로의 속성"이라는 본문의 한 줄이 아래에 붙는다.
 # 타입 스펙: type-dp-security-matrix.md — 행은 두 상황, 열은 실제 인원·IP 기준·쿠키 기준. 같은 상황에서 두 기준이 갈리는 칸이 논지다.
@@ -6,7 +6,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, INFO, OK, BAD, MUTED, SOFT, KR
 import ddx
 
-d = D(1216, 512, "KUBERNETES IN ACTION · 12-02",
+d = D(1216, 512, "KUBERNETES IN ACTION · 12-03",
       "IP 는 사람이 아니라 경로의 속성이다",
       "IP 기준 어피니티는 양쪽으로 깨진다. 여럿을 한 명으로 합치기도 하고, 한 명을 여럿으로 쪼개기도 한다. "
       "쿠키는 서버가 그 사용자에게 발급한 표식이라 경로가 아니라 사람에 묶인다.",
@@ -27,5 +27,5 @@ ddx.matrix(
 d.t(24, 396, "쿠키가 묶이는 대상: 사람 · 같은 회선의 100 명 구별 · 회선이 바뀐 1 명도 같은 사람으로 식별 · L7 인 Ingress 의 능력",
      11, MUTED, KR, "start")
 d.legend(422, [("깨지는 자리", BAD)])
-d.save("12-02-ip-vs-cookie-affinity.svg")
+d.save("12-03-ip-vs-cookie-affinity.svg")
 print("ok")

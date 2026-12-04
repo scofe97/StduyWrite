@@ -14,7 +14,7 @@ import ddx
 d = D(1240, 560, "KUBERNETES IN ACTION · 12-02",
       "검증하는 쪽이 클러스터 밖에 있다",
       "쿠버네티스는 인증서 내용과 host 규칙이 맞는지 보지 않는다. 배포 파이프라인은 전부 초록불인데 "
-      "브라우저가 CN·SAN 을 접속한 도메인과 비교해 스스로 끊는다.",
+      "브라우저가 SAN 을 접속한 도메인과 비교해 스스로 끊는다.",
       "인증서는 *.example.com, host 규칙은 kiada.other.com")
 
 STEP = [("kubectl apply", "성공"), ("kubectl get ingress", "정상 표시"),
