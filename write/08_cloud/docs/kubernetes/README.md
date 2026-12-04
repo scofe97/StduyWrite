@@ -6,10 +6,10 @@ related:
   - ../README.md
   - ../../README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
-# 08_cloud/docs/kubernetes — 쿠버네티스 공식문서 정독
+# 쿠버네티스 공식문서 정독
 
 ---
 
@@ -54,6 +54,7 @@ updated: 2026-12-04
 | [컨테이너 런타임 인터페이스·crictl](architecture/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) | kubelet 이 CRI 소켓으로 containerd 를 부르는 경로를 따라가고, `crictl`·`ctr`·`nerdctl` 이 각각 무엇을 보는지와 cgroup 드라이버를 맞춰야 하는 이유를 봅니다. |
 | [이미지 pull과 폐쇄망 반입](architecture/%EC%9D%B4%EB%AF%B8%EC%A7%80%20pull%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EB%B0%98%EC%9E%85.md) | kubelet 에서 레지스트리까지의 pull 경로와 `imagePullPolicy`, `imagePullSecrets` 와 노드 containerd 설정이라는 자격 두 자리를 가르고, 사설 CA·미러와 폐쇄망 반입, 이벤트 메시지별 진단 순서를 봅니다. |
 | [pause 컨테이너·Pod 샌드박스](architecture/pause%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%C2%B7Pod%20%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4.md) | `RunPodSandbox` 로 netns 와 `pause` 가 먼저 서고 앱이 합류하는 과정과 `shareProcessNamespace: true` 일 때 좀비 회수는 맡고 `SIGTERM` 은 넘기지 않는 경계를 kind 실측으로 봅니다. |
+| [kubelet 기초](architecture/kubelet%20%EA%B8%B0%EC%B4%88.md) | kubelet 이 읽는 세 곳과 말을 거는 두 곳, 노드 등록과 static pod, kubeconfig 의 `server:` 칸을 봅니다. |
 
 ### 스케줄링·축출 (`scheduling/`)
 
@@ -107,7 +108,7 @@ updated: 2026-12-04
 
 
 
-## 확장 인터페이스 — CRD·Operator·CNI·CSI·CRI 는 어디서 다루나
+## 확장 인터페이스의 정본 자리
 
 > 쿠버네티스를 확장하는 다섯 주제의 정본 자리를 정해 둔 표입니다. 정본은 이 폴더(docs)에 두고, 책 정독 노트는 근거와 심화 링크로 내립니다.
 

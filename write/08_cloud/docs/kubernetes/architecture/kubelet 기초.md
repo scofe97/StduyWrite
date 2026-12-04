@@ -2,14 +2,14 @@
 title: kubelet 기초 — 노드에서 파드를 실행하는 주체와 api-server 주소
 tags: [kubelet, kubeconfig, static-pod, k8s, infra-learning]
 source: 쿠버네티스 공식 문서(kubelet·kubeadm·nodes·static pod·kubeconfig) + 라이브 실측(kubectl get 읽기 전용, 2026-11-09)
-updated: 2026-11-09
+updated: 2026-12-05
 ---
 
-# kubelet 기초 — 노드에서 파드를 실행하는 주체와 api-server 주소
+# kubelet 기초
 
 ---
 
-> kubelet 은 노드에서 파드를 실제로 실행하는 에이전트이고, 시작할 때 읽는 kubeconfig 의 `server:` 칸이 api-server 주소를 정합니다. 이 칸에 무엇을 적느냐가 [02-01편](02-01.api-loadbalancer.md#api-주소-한-칸과-세-가지-해결)의 세 해결로 갈라집니다.
+> kubelet 은 노드에서 파드를 실제로 실행하는 에이전트이고, 시작할 때 읽는 kubeconfig 의 `server:` 칸이 api-server 주소를 정합니다. 이 칸에 무엇을 적느냐가 [프록시 02-01편](../../../../02_os/docs/proxy/02-01.api-loadbalancer.md#api-주소-한-칸과-세-가지-해결)의 세 해결로 갈라집니다.
 
 ## 노드에서 파드를 실행하는 주체
 
@@ -27,7 +27,7 @@ api-server 는 파드 정의를 저장하는 곳이고, 컨테이너를 직접 �
 
 해결은 kubelet 을 파드 밖의 systemd 유닛으로 먼저 띄우고, 나머지 모든 파드를 그 위에 올리는 것입니다.
 
-> 더 깊게: [kubelet은 왜 DaemonSet이 아닌가 (kubernetes-in-action 17-01)](../../../08_cloud/book/kubernetes-in-action/17-01.DaemonSet%20기초%20—%20노드마다%20하나·node%20selector·업데이트.md#kubelet은-왜-daemonset이-아닌가)
+> 더 깊게: [kubelet은 왜 DaemonSet이 아닌가 (kubernetes-in-action 17-01)](../../../book/kubernetes-in-action/17-01.DaemonSet%20기초%20—%20노드마다%20하나·node%20selector·업데이트.md#kubelet은-왜-daemonset이-아닌가)
 
 
 
@@ -59,7 +59,7 @@ manifests 디렉터리는 설정의 `staticPodPath` 필드가 가리킵니다. k
 
 kubelet 은 입력을 읽은 뒤 두 곳에 말을 겁니다. 하나는 api-server 입니다. kubelet.conf 의 `server:` 칸이 가리키는 주소로 접속해 노드와 파드의 상태를 보고하고, api-server 가 내려주는 파드 정의를 받습니다. 다른 하나는 컨테이너 런타임입니다. 환경 Y master-1 의 kubelet 은 `containerd` 소켓으로 파드를 실행시킵니다. 소켓 경로는 `unix:///var/run/containerd/containerd.sock` 입니다.
 
-![kubelet 이 읽는 세 곳과 말을 거는 두 곳](_assets/02-04.kubelet-inputs-outputs.svg)
+![kubelet 이 읽는 세 곳과 말을 거는 두 곳](_assets/kubelet%20기초.inputs-outputs.svg)
 
 
 
@@ -69,7 +69,7 @@ kubelet 은 입력을 읽은 뒤 두 곳에 말을 겁니다. 하나는 api-serv
 
 ### 등록과 상태 보고
 
-`--register-node` 플래그가 기본값 true 이면 kubelet 은 api-server 에 자기를 등록하려고 시도합니다.[^nodes] 등록되면 api-server 안에 Node 오브젝트가 생기고, 이 노드가 그 클러스터에 속하게 됩니다. 소속이 생기는 순서는 [노드와 클러스터의 소속 §3](../../../08_cloud/docs/kubernetes/architecture/노드·클러스터%20소속.md#3-kubelet-은-자기를-api-서버-하나에-등록합니다)에 정리돼 있습니다.
+`--register-node` 플래그가 기본값 true 이면 kubelet 은 api-server 에 자기를 등록하려고 시도합니다.[^nodes] 등록되면 api-server 안에 Node 오브젝트가 생기고, 이 노드가 그 클러스터에 속하게 됩니다. 소속이 생기는 순서는 [노드와 클러스터의 소속 §3](노드·클러스터%20소속.md#3-kubelet-은-자기를-api-서버-하나에-등록합니다)에 정리돼 있습니다.
 
 등록 뒤에는 두 종류의 heartbeat 로 살아 있음을 알립니다. Node 의 `.status` 를 갱신하는 방식과 Node 마다 하나씩 있는 Lease 오브젝트를 갱신하는 방식입니다.[^nodes] 환경 Y master-1 의 `nodeStatusUpdateFrequency` 는 `10s` 였습니다.
 
@@ -81,47 +81,15 @@ api-server 에 연결할 수 없는 동안에도 kubelet 은 manifests 디렉터
 
 kubelet 은 static pod 를 띄운 뒤 api-server 에 mirror Pod 를 하나 만듭니다. 그래서 static pod 도 `kubectl get pods` 에 보입니다.[^static-pod] `kubectl` 로 mirror Pod 를 지워도 kubelet 은 static pod 를 지우지 않습니다.
 
-02-01편에서 haproxy·keepalived 가 `kubectl get pods` 에 보인 것도 이 mirror Pod 덕분입니다. 두 파드는 `openshift-openstack-infra` 네임스페이스에 있습니다.
+프록시 02-01편에서 haproxy·keepalived 가 `kubectl get pods` 에 보인 것도 이 mirror Pod 덕분입니다. 두 파드는 `openshift-openstack-infra` 네임스페이스에 있습니다.
 
 
 
-## kubeconfig 의 server 칸과 세 해결
+## kubeconfig server 칸
 
-> kubeconfig 는 clusters·users·contexts 세 부분이고, kubelet 이 api-server 를 찾는 곳은 `clusters` 의 `server:` 한 칸입니다. 이 칸이 하나뿐이라서 02-01편의 세 해결이 생겼습니다.
+> kubelet 이 api-server 를 찾는 곳은 kubeconfig 의 `server:` 한 칸입니다.
 
-### kubeconfig 의 세 부분
-
-kubeconfig 파일은 클러스터, 사용자, 컨텍스트를 한 파일에 담습니다.[^kubeconfig] `clusters` 는 api-server 주소와 CA 인증서, `users` 는 인증 정보, `contexts` 는 클러스터와 사용자를 한 쌍으로 묶은 이름입니다. kubectl 은 `current-context` 로 어느 쌍을 쓸지 고릅니다. 구조만 보이려고 줄인 예시입니다.
-
-```yaml
-clusters:
-- name: <클러스터 이름>
-  cluster:
-    certificate-authority-data: <CA 인증서>
-    server: https://k8s-api.env-y.example.internal:9443   # api-server 주소 한 칸
-users:
-- name: <사용자 이름>
-  user:
-    client-certificate: <클라이언트 인증서>
-contexts:
-- name: <컨텍스트 이름>
-  context:
-    cluster: <클러스터 이름>
-    user: <사용자 이름>
-current-context: <컨텍스트 이름>
-```
-
-### 한 칸이 세 해결로 이어지는 지점
-
-마스터가 셋이어도 `server:` 칸은 하나입니다. 마스터 한 대의 IP 를 적으면 그 마스터가 죽을 때 이 칸을 쓰는 노드가 모두 api-server 를 잃습니다. 그래서 칸에는 주소 하나를 적고, 그 뒤에 살아 있는 api-server 로 이어 주는 장치를 둡니다.
-
-02-01편의 세 해결은 그 장치를 어디에 두느냐로 갈립니다.
-
-- A: 노드 밖에 HAProxy 를 둡니다. 환경 Y·X·W 가 씁니다.
-- B: keepalived 가 VIP 를 붙여 준 마스터의 haproxy 를 씁니다. 환경 Z 가 씁니다.
-- C: 노드마다 `localhost` 의 nginx 를 둡니다. 세 환경 어디에도 없습니다.
-
-세 방식의 비교와 실측은 02-01편 [API 주소 한 칸과 세 가지 해결](02-01.api-loadbalancer.md#api-주소-한-칸과-세-가지-해결)에서 봅니다.
+마스터가 셋이어도 kubeconfig `clusters` 항목의 `server:` 칸에는 주소가 하나만 들어갑니다.[^kubeconfig] 그 주소 뒤에 무엇을 두는지는 프록시 02-01편 [API 주소 한 칸과 세 가지 해결](../../../../02_os/docs/proxy/02-01.api-loadbalancer.md#api-주소-한-칸과-세-가지-해결)에 정리돼 있습니다.
 
 
 
@@ -138,9 +106,9 @@ current-context: <컨텍스트 이름>
 
 ## 관련 문서
 
-- [계층 1 — API 로드밸런서, 새 절 API 주소 한 칸과 세 가지 해결](02-01.api-loadbalancer.md#api-주소-한-칸과-세-가지-해결)
-- [노드와 클러스터의 소속, §3 kubelet 은 자기를 API 서버 하나에 등록합니다](../../../08_cloud/docs/kubernetes/architecture/노드·클러스터%20소속.md#3-kubelet-은-자기를-api-서버-하나에-등록합니다)
-- [kubelet은 왜 DaemonSet이 아닌가 (kubernetes-in-action 17-01)](../../../08_cloud/book/kubernetes-in-action/17-01.DaemonSet%20기초%20—%20노드마다%20하나·node%20selector·업데이트.md#kubelet은-왜-daemonset이-아닌가)
+- [계층 1 — API 로드밸런서, API 주소 한 칸과 세 가지 해결](../../../../02_os/docs/proxy/02-01.api-loadbalancer.md#api-주소-한-칸과-세-가지-해결)
+- [노드와 클러스터의 소속, §3 kubelet 은 자기를 API 서버 하나에 등록합니다](노드·클러스터%20소속.md#3-kubelet-은-자기를-api-서버-하나에-등록합니다)
+- [kubelet은 왜 DaemonSet이 아닌가 (kubernetes-in-action 17-01)](../../../book/kubernetes-in-action/17-01.DaemonSet%20기초%20—%20노드마다%20하나·node%20selector·업데이트.md#kubelet은-왜-daemonset이-아닌가)
 
 [^kubelet-ref]: [kubelet 명령 참조](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 의 설명입니다. kubelet 은 각 노드에서 도는 주된 "node agent" 이고, PodSpec 을 받아 컨테이너가 돌고 건강한지 확인합니다.
 [^kubeadm-kubelet]: [Configuring each kubelet in your cluster using kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/kubelet-integration/) 에서 확인한 경로 `/etc/kubernetes/kubelet.conf`·`/var/lib/kubelet/config.yaml`·`kubelet-config` ConfigMap·`bootstrap-kubelet.conf`.

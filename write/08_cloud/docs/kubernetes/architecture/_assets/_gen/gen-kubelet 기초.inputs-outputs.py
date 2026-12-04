@@ -67,6 +67,6 @@ d.t(RX + RW / 2, YS[2] + 54, "containerd", 12, MUTED, MONO)
 d.legend(412, [("실선 — kubelet 이 읽거나 말을 건다", MUTED), ("점선 — api-server 가 파드 정의를 내려준다", SOFT)])
 d.t(12, 484, "환경 Y master-1 의 kubelet 설정(configz): staticPodPath /etc/kubernetes/manifests · containerd · 실측 2026-11-09", 12, MUTED, KR, "start")
 
-out_path = Path(__file__).resolve().parent.parent / "02-04.kubelet-inputs-outputs.svg"
+out_path = Path(__file__).resolve().parent.parent / "kubelet 기초.inputs-outputs.svg"
 d.save(str(out_path))
 print(f"saved {out_path.name}")

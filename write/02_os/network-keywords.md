@@ -23,6 +23,8 @@ updated: 2026-11-30
 
 ## 1단계 · 연결
 
+> 소켓·TCP·DNS·HTTP·TLS 처럼 두 끝이 연결을 맺고 주고받는 데 필요한 키워드입니다.
+
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | socket · `bind` · `listen` · `accept` · `connect` | 필수 | [포트와 이름](../02_os/book/learning-modern-linux/07-02.%ED%8F%AC%ED%8A%B8%EA%B0%80%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%EB%A5%BC%20%EA%B0%80%EB%A6%AC%ED%82%AC%20%EC%88%98%20%EC%9E%88%EA%B3%A0%20%EC%9D%B4%EB%A6%84%EC%9D%B4%20%EC%9E%88%EC%96%B4%EC%95%BC%20%EC%82%AC%EB%9E%8C%EC%9D%B4%20%EA%B8%B0%EC%96%B5%ED%95%9C%EB%8B%A4.md) · [앱이 고르는 것](../02_os/book/cntd_computer-networking-top-down/02-01.%EC%95%B1%EC%9D%80%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EA%B3%A0%EB%A5%B4%EA%B3%A0%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%AA%BB%20%EA%B3%A0%EB%A5%B4%EB%8A%94%EA%B0%80.md) | TCP/IP Illustrated 12·13장 · Network Programming with Go 3장 · Learning Modern Linux 7장 |
@@ -94,6 +96,8 @@ updated: 2026-11-30
 
 ## 2단계 · Linux 경로
 
+> 패킷이 리눅스 호스트 안팎에서 지나는 길을 링크·주소·라우팅·NAT 순으로 모았습니다.
+
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | interface · MAC · ARP · NDP · neighbor | 필수 | [랩 L2·ARP](../02_os/project/network-fundamentals-lab/02-01.%EA%B0%99%EC%9D%80%20%EC%84%B8%EA%B7%B8%EB%A8%BC%ED%8A%B8%20%EC%95%88%EC%97%90%EC%84%9C%EB%A7%8C%20%ED%86%B5%ED%95%9C%EB%8B%A4.md) · [소켓·veth·브리지](../08_cloud/book/networking-and-kubernetes/02-01.%EC%BB%A4%EB%84%90%EC%9D%B4%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%EC%A3%BC%EA%B3%A0%EB%B0%9B%EB%8A%94%20%EC%9E%90%EB%A6%AC%20%E2%80%94%20%EC%86%8C%EC%BC%93%C2%B7%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7veth%C2%B7%EB%B8%8C%EB%A6%AC%EC%A7%80.md) · [Netfilter·Conntrack](../08_cloud/book/networking-and-kubernetes/02-02.%EC%BB%A4%EB%84%90%EC%9D%B4%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%ED%8C%90%EC%A0%95%ED%95%98%EB%8A%94%20%EC%B8%B5%20%E2%80%94%20Netfilter%C2%B7Conntrack%C2%B7%EB%9D%BC%EC%9A%B0%ED%8C%85.md) · [주소가 둘인 이유](../02_os/book/cntd_computer-networking-top-down/06-03.%EC%A3%BC%EC%86%8C%EA%B0%80%20%EB%91%98%EC%9D%B8%20%EC%9D%B4%EC%9C%A0%EC%99%80%20%EC%9D%B4%EB%8D%94%EB%84%B7.md) · [선과 공기를 타는 비트](../02_os/book/learning-modern-linux/07-01.%EA%B2%B0%EA%B5%AD%EC%9D%80%20%EC%84%A0%EA%B3%BC%20%EA%B3%B5%EA%B8%B0%EB%A5%BC%20%ED%83%80%EA%B3%A0%20%EB%8B%A4%EB%8B%88%EB%8A%94%20%EB%B9%84%ED%8A%B8%EB%8B%A4.md) | TCP/IP Illustrated 3·4장 · Learning Modern Linux 7장 |
@@ -124,7 +128,7 @@ updated: 2026-11-30
 | NAT traversal · STUN · TURN · ICE | 선택 | [portal 01-01 NAT·conntrack](../02_os/project/portal-tunnel/01-01.NAT%C2%B7conntrack%C2%B7outbound%20connection.md) | TCP/IP Illustrated 7장 |
 | CGNAT — 공인 IP 를 나눠 쓰는 망에서 들어오는 연결이 막히는 이유 | 선택 |  |  |
 | bonding · LACP | 선택 |  | TCP/IP Illustrated 3장 |
-| 게이트웨이 이중화 — VRRP · keepalived · 가상 IP · gratuitous ARP | 추천 | | CompTIA Network+ 16장 · [keepalived](https://keepalived.readthedocs.io/) |
+| 게이트웨이 이중화 — VRRP · keepalived · 가상 IP · gratuitous ARP | 추천 | [API 주소 해결 B (proxy 02-01)](../02_os/docs/proxy/02-01.api-loadbalancer.md#해결-b-vip-와-keepalived) | CompTIA Network+ 16장 · [keepalived](https://keepalived.readthedocs.io/) |
 | policy routing · `ip rule` · VRF | 선택 |  | [ip-rule(8)](https://man7.org/linux/man-pages/man8/ip-rule.8.html) · [VRF](https://docs.kernel.org/networking/vrf.html) |
 | 동적 라우팅 · OSPF · BGP 인접과 광고 | 선택 | [랩 동적 라우팅](../02_os/project/network-fundamentals-lab/03-02.%EB%9D%BC%EC%9A%B0%ED%8A%B8%EA%B0%80%20%EC%8A%A4%EC%8A%A4%EB%A1%9C%20%EA%B1%B8%EC%96%B4%EC%98%A4%EA%B2%8C%20%ED%95%9C%EB%8B%A4.md) · [길의 계산](../02_os/book/cntd_computer-networking-top-down/05-01.%EA%B8%B8%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EA%B3%84%EC%82%B0%EB%90%98%EB%8A%94%EA%B0%80.md) | Computer Networking 5장 |
 | iBGP 풀메시 · 경로 반사기 | 선택 | [AS 안과 AS 사이](../02_os/book/cntd_computer-networking-top-down/05-02.AS%20%EC%95%88%EA%B3%BC%20AS%20%EC%82%AC%EC%9D%B4.md) · [진단 개념](../troubleshooting/_concepts/kubernetes-%EB%85%B8%EB%93%9C-%EA%B0%84-%EA%B2%BD%EB%A1%9C%EB%A5%BC-%EB%88%84%EA%B0%80-%ED%8D%BC%EB%9C%A8%EB%A6%AC%EB%8A%94%EA%B0%80.md) | Computer Networking 5장 |
@@ -134,6 +138,8 @@ updated: 2026-11-30
 
 ## 3단계 · 관측
 
+> 캡처와 카운터로 패킷이 어디서 늦어지거나 사라지는지 보는 키워드입니다.
+
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | 캡처 위치 · 캡처 필터 · 디스플레이 필터 | 필수 | [패킷을 잡는 법](../02_os/book/paw_packet-analysis-wireshark/02-01.%ED%8C%A8%ED%82%B7%EC%9D%84%20%EC%9E%A1%EB%8A%94%20%EB%B2%95.md) · [패킷 읽는 법](../02_os/book/paw_packet-analysis-wireshark/02-02.%EC%9E%A1%EC%9D%80%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%EC%9D%BD%EB%8A%94%20%EB%B2%95.md) · [패킷 분석기](../02_os/book/paw_packet-analysis-wireshark/01-01.%ED%8C%A8%ED%82%B7%20%EB%B6%84%EC%84%9D%EA%B8%B0%EC%99%80%20Wireshark.md) · [분석을 돕는 기능](../02_os/book/paw_packet-analysis-wireshark/02-03.%EB%B6%84%EC%84%9D%EC%9D%84%20%EB%8F%95%EB%8A%94%20%EA%B8%B0%EB%8A%A5%EB%93%A4.md) | Packet Analysis 2장 |
@@ -142,7 +148,7 @@ updated: 2026-11-30
 | 패킷이 사라지는 네 자리 — 드롭 카운터 | 필수 | [진단 개념](../troubleshooting/_concepts/os-%ED%8C%A8%ED%82%B7%EC%9D%B4-%EC%82%AC%EB%9D%BC%EC%A7%80%EB%8A%94-%EB%84%A4-%EC%9E%90%EB%A6%AC.md) | |
 | conntrack 경합 · `insert_failed` | 필수 | [사례](../troubleshooting/kubernetes/2026-09-12_%EC%A0%95%ED%99%95%ED%9E%88%201%EC%B4%88%EC%94%A9%20%EB%8A%A6%EB%8A%94%20%EC%9A%94%EC%B2%AD.md) |  |
 | TCP 이상 판독 · RST · 재전송 · 중복 ACK | 필수 | [TCP 연결의 생애](../02_os/book/paw_packet-analysis-wireshark/03-01.TCP%20%EC%97%B0%EA%B2%B0%EC%9D%98%20%EC%83%9D%EC%95%A0.md) · [TCP가 어긋날 때](../02_os/book/paw_packet-analysis-wireshark/03-02.TCP%EA%B0%80%20%EC%96%B4%EA%B8%8B%EB%82%A0%20%EB%95%8C.md) | Packet Analysis 3장 |
-| TLS 핸드셰이크 판독 · 실패 원인 | 필수 | [TLS 핸드셰이크 읽기](../02_os/book/paw_packet-analysis-wireshark/04-01.TLS%20%ED%95%B8%EB%93%9C%EC%85%B0%EC%9D%B4%ED%81%AC%20%EC%9D%BD%EA%B8%B0.md) · [TLS 키와 실패](../02_os/book/paw_packet-analysis-wireshark/04-03.%EC%97%B4%EC%87%A0%EC%99%80%20%EC%8B%A4%ED%8C%A8.md) | Packet Analysis 4장 |
+| TLS 핸드셰이크 판독 · 실패 원인 | 필수 | [TLS 핸드셰이크 읽기](../02_os/book/paw_packet-analysis-wireshark/04-01.TLS%20%ED%95%B8%EB%93%9C%EC%85%B0%EC%9D%B4%ED%81%AC%20%EC%9D%BD%EA%B8%B0.md) · [TLS 키와 실패](../02_os/book/paw_packet-analysis-wireshark/04-03.%EC%97%B4%EC%87%A0%EC%99%80%20%EC%8B%A4%ED%8C%A8.md) · [암호화 시작과 Alert](../02_os/book/paw_packet-analysis-wireshark/04-05.%EC%95%94%ED%98%B8%ED%99%94%20%EC%8B%9C%EC%9E%91%EA%B3%BC%20Alert.md) | Packet Analysis 4장 |
 | 계층 순서 진단 — `ss` · `ip` · `ethtool` · `conntrack -L` | 필수 | [계층별 진단 도구](../08_cloud/book/networking-and-kubernetes/02-04.Linux%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20%EC%A7%84%EB%8B%A8%20%EB%8F%84%EA%B5%AC%20%E2%80%94%20%EA%B3%84%EC%B8%B5%20%EC%88%9C%EC%84%9C%EB%8C%80%EB%A1%9C%20%EC%88%98%EC%82%AC%ED%95%98%EA%B8%B0.md) | Networking and Kubernetes 2장 |
 | `nstat` · tcpretrans · tcplife | 추천 | [네트워크 관측 도구](../02_os/book/systems-performance/10-04.%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20%E2%80%94%20%EA%B4%80%EC%B8%A1%20%EB%8F%84%EA%B5%AC.md) | Systems Performance 10장 |
 | nmap — 열린 포트와 서비스 확인 | 추천 | | CompTIA Network+ 19장 · [nmap](https://nmap.org/book/man.html) |
@@ -162,6 +168,8 @@ updated: 2026-11-30
 
 
 ## 4단계 · Kubernetes
+
+> Pod 주소, CNI, Service, DNS, Ingress 처럼 클러스터 네트워크를 이루는 키워드입니다.
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
@@ -184,7 +192,7 @@ updated: 2026-11-30
 | ExternalDNS(External DNS) — Service·Ingress 를 보고 DNS 제공자에 레코드 만들기 | 선택 |  | [ExternalDNS](https://kubernetes-sigs.github.io/external-dns/) |
 | Gateway API · GatewayClass · HTTPRoute — 설정 관계(GatewayClass ← Gateway ← HTTPRoute → Service)와 데이터 경로(client → 프록시·LB → endpoint)는 다름 | 추천 | [Gateway API](../08_cloud/book/kubernetes-in-action/13-01.Gateway%20API%20%EA%B0%9C%EB%85%90%EA%B3%BC%20Gateway%20%EB%B0%B0%ED%8F%AC.md) | Kubernetes in Action 13장 · Cilium 7장 · [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/) |
 | L4 로드밸런싱 — health check · round-robin · least connections · draining | 추천 |  | System Design on AWS 5장 |
-| L4 와 L7 의 갈림 — 연결(IP·port) 단위 처리와 요청(HTTP host·path·header) 단위 라우팅 | 선택 |  | [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/) |
+| L4 와 L7 의 갈림 — 연결(IP·port) 단위 처리와 요청(HTTP host·path·header) 단위 라우팅 | 선택 | [L4 와 L7 (proxy 02-02)](../02_os/docs/proxy/02-02.ingress-reverse-proxy.md#개념--l4-로드밸런서와-무엇이-다른가) | [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/) |
 | 연결 단위와 요청 단위 분산 — HTTP/2 · gRPC 장기 연결 편중 | 추천 |  | [gRPC Load Balancing](https://grpc.io/blog/grpc-load-balancing/) |
 | LB idle timeout 과 keepalive 수명 불일치 | 추천 |  | [ALB idle timeout](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html) |
 | 인증서 만료와 TLS 실패 구분 | 추천 | [TLS 키와 실패](../02_os/book/paw_packet-analysis-wireshark/04-03.%EC%97%B4%EC%87%A0%EC%99%80%20%EC%8B%A4%ED%8C%A8.md) |  |
@@ -193,6 +201,8 @@ updated: 2026-11-30
 
 
 ## 5단계 · 클라우드 네트워크
+
+> VPC, 방화벽, 로드밸런서, 전용 연결처럼 클라우드 쪽 경계의 키워드입니다.
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
@@ -230,6 +240,8 @@ updated: 2026-11-30
 
 ## 6단계 · 데이터패스와 정책
 
+> NetworkPolicy 와 eBPF 로 데이터패스에서 통신을 통제하고 관측하는 키워드입니다.
+
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | NetworkPolicy · ingress · egress · default deny | 필수 | [NetworkPolicy와 DNS](../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy%EC%99%80%20DNS%20%E2%80%94%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%95%88%EC%9D%98%20%EB%B0%A9%ED%99%94%EB%B2%BD%EA%B3%BC%20%EC%9D%B4%EB%A6%84.md) | Cilium 12장 |
@@ -251,6 +263,8 @@ updated: 2026-11-30
 
 
 ## 7단계 · 운영 경계
+
+> 서비스 메시, 신원과 인증, 레이트 리밋처럼 운영에서 만나는 경계의 키워드입니다.
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
@@ -309,6 +323,8 @@ updated: 2026-11-30
 
 ## 8단계 · 오버레이와 신뢰
 
+> 오버레이 망에서 피어를 찾고 키와 신뢰를 나누는 방식의 키워드입니다.
+
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | traffic correlation · metadata · timing side-channel | 필수 |  | [Tor 설계 논문](https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router) |
@@ -339,6 +355,8 @@ updated: 2026-11-30
 
 
 ## 9단계 · 터널과 경로
+
+> 터널을 여러 홉으로 엮고 경로를 고르며 실패를 견디는 키워드입니다.
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|

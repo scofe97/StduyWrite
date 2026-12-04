@@ -38,9 +38,8 @@ ddx.matrix(
           ("docker exec + crictl", "노드가 컨테이너라서"), ("여러 노드", "컨테이너를 늘리면 된다")], OK),
     ])
 
-d.t(36, NOTE_Y, "kind 의 노드는 컨테이너이므로 02장의 원리가 그대로 적용된다 — 컨테이너 안 프로세스는 "
-             "호스트 OS 의 프로세스다.", 12, MUTED, KR, "start")
-d.t(36, NOTE2_Y, "그래서 노드 안 컨테이너는 Docker 가 아니라 CRI-O 를 crictl 로 조회한다.",
+d.t(36, NOTE_Y, "kind 노드 안 프로세스 = 호스트 OS 의 프로세스 (02장 원리)", 12, MUTED, KR, "start")
+d.t(36, NOTE2_Y, "kind 노드 안 컨테이너 조회 = containerd 대상 crictl (Docker 아님)",
      12, MUTED, KR, "start")
 d.legend(LEG_Y, [("VM 층이 있다", WARN), ("VM 층이 없다 — 호스트에 더 가깝다", OK)])
 d.save("03-01-local-cluster-architectures.svg")

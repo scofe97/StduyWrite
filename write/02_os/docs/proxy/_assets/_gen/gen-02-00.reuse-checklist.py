@@ -81,7 +81,7 @@ fbox(580, 112, 148, 40, "직접 세우지 않음", "플랫폼 자동 관리")
 fbox(580, 174, 380, 42, "바스티온 HAProxy (자가구축)", "mode tcp · 9443→6443 · keepalived VIP/kube-vip", is_focal=True)
 
 # Arrow labels (존 라벨 및 꺾인 선과 충분한 간격 확보)
-flabel(200, 120, "아니오")
+flabel(172, 140, "아니오")
 flabel(270, 160, "예")
 flabel(515, 120, "예")
 flabel(515, 184, "아니오", ACC)
@@ -100,7 +100,7 @@ d.path("M 476 328 H 506 V 300", MUTED, 1.4)
 # 머지 포인트 점
 d.o.append(f'<circle cx="506" cy="300" r="3.5" fill="{INK}"/>')
 # 머지 점 -> NodePort 상자 (dx = 78px 로 short advice 및 text-box 방지)
-d.arrow([(506, 300), (584, 300)], MUTED, "ar", 1.4)
+d.arrow([(506, 300), (600, 300)], MUTED, "ar", 1.4)
 
 # Diamond
 diamond(130, 302, 160, 48, "진입 라우팅 수준은?", "host·경로 vs 메시")
@@ -109,7 +109,7 @@ diamond(130, 302, 160, 48, "진입 라우팅 수준은?", "host·경로 vs 메�
 fbox(276, 252, 200, 40, "nginx ingress controller", "단순 host · 경로 라우팅")
 fbox(276, 308, 200, 40, "Istio", "서비스 간 통신 메시", is_focal=True)
 # (5) NodePort 부제 축약: '온프렘 노출'
-fbox(584, 280, 376, 42, "NodePort · MetalLB 노출", "온프렘 노출")
+fbox(600, 280, 360, 42, "NodePort · MetalLB 노출", "온프렘 노출")
 
 # Arrow labels
 flabel(240, 258, "host·경로")
