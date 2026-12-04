@@ -6,7 +6,7 @@ related:
   - ../README.md
   - ../galera/README.md
   - ../galera/01-02.State Transfers·Restarting the Cluster.md
-  - ../../../08_cloud/docs/kubernetes/operations/클러스터 업그레이드·ETCD 백업·복구.md
+  - ../../../08_cloud/docs/kubernetes/operations/02-02.클러스터 업그레이드·ETCD 백업·복구.md
 review:
   status: pending
 updated: 2026-11-17
@@ -84,4 +84,4 @@ MariaDB Knowledge Base 주소(mariadb.com/kb)는 일부가 문서 첫 화면으�
 - [docs MOC](../README.md) — 05_data/docs 폴더 규칙과 전체 목록
 - [Backup·Restore](./Backup·Restore.md) — MariaDB Operator 백업 및 복구 단독 편
 - [01-02.State Transfers·Restarting the Cluster](../galera/01-02.State%20Transfers·Restarting%20the%20Cluster.md) — Galera 복구 및 단일 백업 연계
-- [클러스터 업그레이드와 ETCD 백업·복구](../../../08_cloud/docs/kubernetes/operations/클러스터%20업그레이드·ETCD%20백업·복구.md) — Kubernetes 상태 백업
+- [클러스터 업그레이드와 ETCD 백업·복구](../../../08_cloud/docs/kubernetes/operations/02-02.클러스터%20업그레이드·ETCD%20백업·복구.md) — Kubernetes 상태 백업

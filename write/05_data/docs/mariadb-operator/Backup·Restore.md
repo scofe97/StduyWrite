@@ -17,7 +17,7 @@ related:
   - ./README.md
   - ../galera/README.md
   - ../galera/01-02.State Transfers·Restarting the Cluster.md
-  - ../../../08_cloud/docs/kubernetes/operations/클러스터 업그레이드·ETCD 백업·복구.md
+  - ../../../08_cloud/docs/kubernetes/operations/02-02.클러스터 업그레이드·ETCD 백업·복구.md
 review:
   status: pending
 updated: 2026-11-17

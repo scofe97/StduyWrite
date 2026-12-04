@@ -84,7 +84,7 @@ updated: 2026-11-29
 - [Kubernetes: Up and Running 정독 인덱스](../kubernetes-up-and-running/README.md) — 서비스 디스커버리·RBAC 기초 위임 대상
 - [Container Security 정독 인덱스](../container-security/README.md) — 컨테이너 이미지·X.509·TLS 기초 위임 대상
 - [06_observability MOC](../../../06_observability/README.md) — Prometheus·Grafana·Tempo 관측 기초 위임 대상
-- [99_ETC/security MOC](../../../99_ETC/security/README.md) — 인증·인가·JWT·OIDC 기초 위임 대상
+- [99_ETC/security MOC](../../../_archive/99_ETC/security/README.md) — 인증·인가·JWT·OIDC 기초 위임 대상
 - [08_cloud MOC](../../README.md) — 상위 카테고리 경계
 
 > 아래 세 자리는 정독 노트에 링크가 없어서 여기에만 남깁니다. 메시와 무관한 기초로 넘기는 지점입니다.

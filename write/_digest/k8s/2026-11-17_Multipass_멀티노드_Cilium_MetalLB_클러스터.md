@@ -20,8 +20,8 @@
 | :--- | :--- | :--- |
 | Multipass | 명령 한 줄로 Ubuntu VM 을 띄우는 Canonical 의 VM 도구. `launch`·`exec`·`transfer`·`stop`·`delete --purge` 로 다룸 | |
 | cloud-init 노드 부트스트랩 | 첫 부팅 때 패키지·파일·명령을 적용하는 설정. 여기서는 `overlay`·`br_netfilter` 모듈, sysctl, swap 끄기를 맡음 | [커널이 패킷을 판정하는 층](../../08_cloud/book/networking-and-kubernetes/02-02.커널이 패킷을 판정하는 층 — Netfilter·Conntrack·라우팅.md) (일부: `br_netfilter` 를 sysctl 보다 먼저 올리는 이유 한 문단, cloud-init 명세·swap 없음) |
-| containerd `SystemdCgroup` | kubelet 과 컨테이너 런타임의 cgroup 드라이버를 systemd 로 맞추는 설정 | [컨테이너 런타임 인터페이스·crictl](../../08_cloud/docs/kubernetes/architecture/컨테이너 런타임 인터페이스·crictl.md) |
-| kubeadm init·join (`--print-join-command`) | 컨트롤 플레인을 세우고, 토큰과 CA 해시가 든 조인 명령을 뽑아 워커를 붙이는 절차 | [노드 추가·제거](../../08_cloud/docs/kubernetes/operations/노드 추가·제거.md) |
+| containerd `SystemdCgroup` | kubelet 과 컨테이너 런타임의 cgroup 드라이버를 systemd 로 맞추는 설정 | [컨테이너 런타임 인터페이스·crictl](../../08_cloud/docs/kubernetes/architecture/02-01.컨테이너 런타임 인터페이스·crictl.md) |
+| kubeadm init·join (`--print-join-command`) | 컨트롤 플레인을 세우고, 토큰과 CA 해시가 든 조인 명령을 뽑아 워커를 붙이는 절차 | [노드 추가·제거](../../08_cloud/docs/kubernetes/operations/01-02.노드 추가·제거.md) |
 | Cilium kube-proxy 대체 (`kubeProxyReplacement`·`k8sServiceHost`) | kube-proxy 를 빼고 에이전트가 API 서버 실제 주소로 붙어 서비스 로드밸런싱을 eBPF 로 하는 모드. `kubeadm init --skip-phases=addon/kube-proxy` 와 짝 | [Cilium 은 kube-proxy 를 eBPF 로 대신한다](../../08_cloud/book/cilium-up-and-running/06-01.Cilium 은 kube-proxy 를 eBPF 로 대신하고 외부 서비스에 IP 와 경로를 붙인다.md) (일부: kind 설치 기준, kubeadm 단계 생략 없음) |
 | Cilium cluster-pool IPAM | operator 가 `clusterPoolIPv4PodCIDRList` 대역을 노드별 PodCIDR 로 나눠 주는 Cilium 기본 IPAM | [Cilium IPAM 모드](../../08_cloud/book/cilium-up-and-running/04-01.Cilium IPAM 모드는 Pod 대역을 누가 나눠 주는지로 갈린다.md) |
 | BPF 서비스 맵 vs `KUBE-SERVICES` | 서비스→백엔드 변환을 iptables 체인 대신 eBPF 맵 조회로 하는 구조 | [iptables·IPVS·eBPF](../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF — kube-proxy를 이해하는 세 기술.md) |

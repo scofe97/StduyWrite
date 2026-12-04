@@ -50,7 +50,7 @@ updated: 2026-11-21
 | [docker 그룹과 소켓 권한 감사](container/docker%20%EA%B7%B8%EB%A3%B9%EA%B3%BC%20%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md) | `getent group` | `docker` 그룹이 왜 호스트 root 와 같은 권한인지 재현하고, `gpasswd -d` 로 회수하고, 허용 목록과 멤버를 비교해 감사할 때 |
 | [podman](container/podman.md) | `podman` | 데몬 없이 rootless 컨테이너·pod 를 띄우고, UID 매핑·저장소 분리·short-name 해석·Kubernetes YAML 생성·Quadlet 등록을 다룰 때 |
 | [nerdctl](../../../02_os/docs/cmd/isolate/nerdctl.md) | `nerdctl` | containerd 위의 컨테이너·이미지를 docker 문법으로 보고 실행하고, namespace 를 가르고, tar 로 반입한 이미지를 저장소에 올릴 때 |
-| [컨테이너 런타임 인터페이스·crictl](../kubernetes/architecture/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) | `crictl` | 워커 노드에서 `docker ps` 로 보이지 않는 Pod 컨테이너와 샌드박스를 CRI 소켓으로 볼 때 |
+| [컨테이너 런타임 인터페이스·crictl](../kubernetes/architecture/02-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) | `crictl` | 워커 노드에서 `docker ps` 로 보이지 않는 Pod 컨테이너와 샌드박스를 CRI 소켓으로 볼 때 |
 
 
 
@@ -62,9 +62,9 @@ updated: 2026-11-21
 
 | 문서 | 다루는 명령 | 이런 때 찾습니다 |
 |------|------------|----------------|
-| [kubectl 출력 형식](../kubernetes/api/kubectl%20%EC%B6%9C%EB%A0%A5%20%ED%98%95%EC%8B%9D.md) | `kubectl get -o` | 기본 표·`-o wide`·`-o yaml`·`-o json` 가운데 목적에 맞는 출력 형식을 고를 때 |
-| [JSONPath·kubectl 고급 조회](../kubernetes/api/JSONPath%C2%B7kubectl%20%EA%B3%A0%EA%B8%89%20%EC%A1%B0%ED%9A%8C.md) | `kubectl get -o jsonpath` | 필요한 필드만 뽑아 점검 루틴이나 스크립트에 넣을 때 |
-| [kubeconfig·여러 클러스터 접근](../kubernetes/api/kubeconfig%C2%B7%EC%97%AC%EB%9F%AC%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%A0%91%EA%B7%BC.md) | `kubectl config` | context 를 바꾸거나 kubeconfig 파일 여럿을 합쳐 쓸 때. `kubectx`·`kubens` 도 여기서 다룹니다 |
+| [kubectl 출력 형식](../kubernetes/api/02-01.kubectl%20%EC%B6%9C%EB%A0%A5%20%ED%98%95%EC%8B%9D.md) | `kubectl get -o` | 기본 표·`-o wide`·`-o yaml`·`-o json` 가운데 목적에 맞는 출력 형식을 고를 때 |
+| [JSONPath·kubectl 고급 조회](../kubernetes/api/02-02.JSONPath%C2%B7kubectl%20%EA%B3%A0%EA%B8%89%20%EC%A1%B0%ED%9A%8C.md) | `kubectl get -o jsonpath` | 필요한 필드만 뽑아 점검 루틴이나 스크립트에 넣을 때 |
+| [kubeconfig·여러 클러스터 접근](../kubernetes/api/01-01.kubeconfig%C2%B7%EC%97%AC%EB%9F%AC%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%A0%91%EA%B7%BC.md) | `kubectl config` | context 를 바꾸거나 kubeconfig 파일 여럿을 합쳐 쓸 때. `kubectx`·`kubens` 도 여기서 다룹니다 |
 
 
 
