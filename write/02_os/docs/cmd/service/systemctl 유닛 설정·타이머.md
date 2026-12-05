@@ -1,5 +1,5 @@
 ---
-title: systemctl 유닛 설정과 타이머
+title: systemctl 유닛 설정·타이머
 tags: [linux, cheatsheet, systemctl, systemd, unit, drop-in, timer, reference]
 status: draft
 source:
@@ -11,7 +11,7 @@ related:
 updated: 2026-11-13
 ---
 
-# systemctl 유닛 설정과 타이머
+# systemctl 유닛 설정·타이머
 
 ---
 

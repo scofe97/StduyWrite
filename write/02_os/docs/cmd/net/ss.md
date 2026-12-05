@@ -9,7 +9,7 @@ source:
 related:
   - ../README.md
   - ../resource/lsof.md
-  - ../resource/lsof 포트와 스크립트용 출력.md
+  - ../resource/lsof 포트·스크립트용 출력.md
   - ../resource/watch.md
   - ../ssh/ssh.md
   - ../../../book/learning-modern-linux/08-02.%EC%9E%90%EC%9B%90%EB%A7%88%EB%8B%A4%20%EC%B0%BD%EC%9D%B4%20%EB%94%B0%EB%A1%9C%20%EB%82%98%20%EC%9E%88%EC%96%B4%20%EC%96%B4%EB%8A%90%20%EC%B0%BD%EC%9D%84%20%EC%97%AC%EB%8A%90%EB%83%90%EA%B0%80%20%EA%B3%A7%20%EC%A7%84%EB%8B%A8%EC%9D%B4%EB%8B%A4.md
@@ -688,7 +688,7 @@ bash: -c: line 1: `ss -tn ( sport = :80 or dport = :80 )'
 > 이 시트의 예와 이어지는 시트입니다.
 
 - [lsof 참조 시트](../resource/lsof.md) — 소켓에서 출발하는 `ss -p` 와 달리 열린 파일 목록에서 소켓을 거르는 법
-- [lsof 포트와 스크립트용 출력](../resource/lsof%20포트와%20스크립트용%20출력.md) — 포트에서 출발해 그 포트를 쥔 프로세스를 찾는 법
+- [lsof 포트·스크립트용 출력](../resource/lsof%20포트·스크립트용%20출력.md) — 포트에서 출발해 그 포트를 쥔 프로세스를 찾는 법
 - [watch 참조 시트](../resource/watch.md) — `ss` 같은 명령을 일정 간격으로 다시 실행해 큐가 쌓이는 모양을 볼 때
 - [ssh 접속·config·포트 포워딩 참조 시트](../ssh/ssh.md) — 포트 포워딩 뒤 `ss -ltn` 으로 열린 포트를 확인하는 예
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록

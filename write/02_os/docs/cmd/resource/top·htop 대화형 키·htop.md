@@ -1,5 +1,5 @@
 ---
-title: top·htop 대화형 키와 htop
+title: top·htop 대화형 키·htop
 tags: [linux, cheatsheet, top, htop, process, monitoring, cli, reference]
 status: draft
 source:
@@ -11,7 +11,7 @@ related:
 updated: 2026-11-13
 ---
 
-# top·htop 대화형 키와 htop
+# top·htop 대화형 키·htop
 
 ---
 

@@ -130,9 +130,9 @@ updated: 2026-12-01
 | 시트 | 다루는 명령 | 이런 때 찾습니다 |
 |------|------------|----------------|
 | [top·htop](./resource/top%C2%B7htop.md) | `top` · `htop` | 머리줄의 부하·CPU·메모리와 VIRT·RES·SHR 열을 읽거나, `top -b` 로 기록을 남길 때 |
-| [top·htop 대화형 키와 htop](./resource/top%C2%B7htop%20대화형%20키와%20htop.md) | `top` · `htop` | 스레드·명령줄을 펼치거나, 화면 키로 정렬·필터하거나, 같은 일을 `htop` 으로 할 때 |
+| [top·htop 대화형 키·htop](./resource/top%C2%B7htop%20대화형%20키·htop.md) | `top` · `htop` | 스레드·명령줄을 펼치거나, 화면 키로 정렬·필터하거나, 같은 일을 `htop` 으로 할 때 |
 | [lsof](./resource/lsof.md) | `lsof` | 파일을 쥔 프로세스를 찾거나, 지운 파일이 붙든 디스크 공간을 찾을 때 |
-| [lsof 포트와 스크립트용 출력](./resource/lsof%20포트와%20스크립트용%20출력.md) | `lsof` | 포트를 듣는 프로세스와 연결 상태를 보거나, 스크립트에 넘길 PID·필드 출력을 만들 때 |
+| [lsof 포트·스크립트용 출력](./resource/lsof%20포트·스크립트용%20출력.md) | `lsof` | 포트를 듣는 프로세스와 연결 상태를 보거나, 스크립트에 넘길 PID·필드 출력을 만들 때 |
 | [watch](./resource/watch.md) | `watch` | 명령을 몇 초마다 다시 돌려 바뀐 곳을 강조해 보거나, 출력이 바뀌면 멈출 때 |
 | [uptime·free](./resource/uptime%C2%B7free.md) | `uptime` · `free` | 부하 평균을 CPU 수와 견주거나, 메모리 열(`used`·`buff/cache`·`available`)을 `/proc/meminfo` 필드와 맞춰 읽을 때 |
 | [vmstat](./resource/vmstat.md) | `vmstat` | 프로세스·메모리·스왑·입출력·CPU 를 간격 표본으로 찍고 `r`·`si`·`so`·`bi`·`bo`·`wa` 를 읽을 때 |
@@ -175,11 +175,11 @@ resource 는 쓰이는 양을 재고, 여기는 쓸 수 있는 양에 한도를 
 | 시트 | 다루는 명령 | 이런 때 찾습니다 |
 |------|------------|----------------|
 | [systemctl](./service/systemctl.md) | `systemctl` | 서비스 상태를 읽고, 지금·부팅 때 켜고 끄고, 실패한 서비스를 추적할 때 |
-| [systemctl 유닛 설정과 타이머](./service/systemctl%20유닛%20설정과%20타이머.md) | `systemctl` | drop-in 으로 유닛 설정을 바꾸고 반영하거나 타이머로 서비스를 주기 실행할 때 |
-| [systemctl 함정과 동작 원리](./service/systemctl%20함정과%20동작%20원리.md) | `systemctl` | `mask` 가 실패하거나, ssh 서비스 이름과 소켓이 헷갈리거나, `Alias=` 별칭이 어떻게 생기는지 볼 때 |
+| [systemctl 유닛 설정·타이머](./service/systemctl%20유닛%20설정·타이머.md) | `systemctl` | drop-in 으로 유닛 설정을 바꾸고 반영하거나 타이머로 서비스를 주기 실행할 때 |
+| [systemctl 함정·동작 원리](./service/systemctl%20함정·동작%20원리.md) | `systemctl` | `mask` 가 실패하거나, ssh 서비스 이름과 소켓이 헷갈리거나, `Alias=` 별칭이 어떻게 생기는지 볼 때 |
 | [journalctl](./service/journalctl.md) | `journalctl` | 유닛·시각·부팅·심각도·필드로 로그를 좁혀 읽을 때 |
-| [journalctl 저장 공간과 읽기 권한](./service/journalctl%20저장%20공간과%20읽기%20권한.md) | `journalctl` | 저널 크기·저장 위치·복사본 정리와 일반 사용자의 읽기 권한을 볼 때 |
-| [journalctl 출력 모양과 jq](./service/journalctl%20출력%20모양과%20jq.md) | `journalctl` · `jq` | 로그를 ISO 시각·필드·JSON 으로 바꿔 보거나, `-o json` 을 `jq` 로 넘겨 필드를 뽑을 때 |
+| [journalctl 저장 공간·읽기 권한](./service/journalctl%20저장%20공간·읽기%20권한.md) | `journalctl` | 저널 크기·저장 위치·복사본 정리와 일반 사용자의 읽기 권한을 볼 때 |
+| [journalctl 출력 모양·jq](./service/journalctl%20출력%20모양·jq.md) | `journalctl` · `jq` | 로그를 ISO 시각·필드·JSON 으로 바꿔 보거나, `-o json` 을 `jq` 로 넘겨 필드를 뽑을 때 |
 | [rsyslog·logger](./service/rsyslog·logger.md) | `logger` · `rsyslogd` | 시설·심각도를 붙여 시험 줄을 보내고, rsyslog 분배 규칙을 더하고 문법을 검사할 때 |
 | [logrotate](./service/logrotate.md) | `logrotate` | 텍스트 로그를 회전·압축하는 설정을 시험하고, 회전 뒤 앱이 옛 파일에 쓰는 문제를 막을 때 |
 

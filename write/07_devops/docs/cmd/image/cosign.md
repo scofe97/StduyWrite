@@ -15,7 +15,7 @@ source:
 related:
   - "../README.md"
   - "../../../../08_cloud/book/cks-study-guide/06-02.%EB%AF%BF%EC%9D%84%20%EC%88%98%20%EC%9E%88%EB%8A%94%20%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A7%8C%20%EB%93%A4%EC%9D%B4%EA%B8%B0%20%E2%80%94%20%EC%84%9C%EB%AA%85%C2%B7digest%C2%B7%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%97%88%EC%9A%A9%20%EB%AA%A9%EB%A1%9D%C2%B7Trivy.md"
-  - "../../artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%EC%99%80%20digest.md"
+  - "../../artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md"
   - "./crane.md"
   - "./trivy.md"
 updated: "2026-11-23"
@@ -745,7 +745,7 @@ CHANGELOG 의 v3.0.0 항목은 새 묶음 형식과 서명 설정이 "on by defa
 
 - [DevOps 명령어 시트](../README.md) — 다른 명령 시트 목록
 - [믿을 수 있는 이미지만 들이기 — 서명·digest·레지스트리 허용 목록·Trivy](../../../../08_cloud/book/cks-study-guide/06-02.%EB%AF%BF%EC%9D%84%20%EC%88%98%20%EC%9E%88%EB%8A%94%20%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A7%8C%20%EB%93%A4%EC%9D%B4%EA%B8%B0%20%E2%80%94%20%EC%84%9C%EB%AA%85%C2%B7digest%C2%B7%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%97%88%EC%9A%A9%20%EB%AA%A9%EB%A1%9D%C2%B7Trivy.md) — 왜 서명과 digest 를 검증하는지
-- [이미지 구조와 digest](../../artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%EC%99%80%20digest.md) — 서명이 묶이는 digest 의 구조
+- [이미지 구조·digest](../../artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md) — 서명이 묶이는 digest 의 구조
 - [crane 참조 시트](./crane.md) — 서명이 놓인 태그와 객체를 `crane ls`·`crane manifest` 로 읽는 방법
 - [trivy 참조 시트](./trivy.md) — 서명과 별개로 이미지의 취약점을 검사하는 방법
 

@@ -22,7 +22,7 @@
 | 유저스페이스 커널 (Sentry) | 시스템 콜을 사용자 공간 런타임이 가로채 처리하는 구조 | [container-security 08-01 §4](../../08_cloud/book/container-security/08-01.컨테이너 격리 강화 — 샌드박싱의 세 갈래.md) |
 | 유저스페이스 VFS | Sentry 안에 둔 독자 VFS 계층과 inode·dentry 캐시 | |
 | `xattr`·화이트아웃 | 확장 속성, 그리고 오버레이에서 삭제를 표시하는 문자 디바이스 | [LML 05-01](../../02_os/book/learning-modern-linux/05-01.모든 것이 파일이라는 말은 손잡이가 하나라는 뜻이다.md) (일부: 화이트아웃만, `xattr` 없음) |
-| CoW 레이어링·overlayfs | 읽기 전용 하위 층 위에 쓰기 가능한 상위 층을 겹쳐 변경분만 기록 | [LML 05-01](../../02_os/book/learning-modern-linux/05-01.모든 것이 파일이라는 말은 손잡이가 하나라는 뜻이다.md), [OverlayFS 와 idmapped mount](../../02_os/docs/kernel/OverlayFS%20와%20idmapped%20mount%20—%20Netflix%20사례.md) (일부: lowerdir·upperdir 와 마운트 비용만, 화이트아웃 없음) |
+| CoW 레이어링·overlayfs | 읽기 전용 하위 층 위에 쓰기 가능한 상위 층을 겹쳐 변경분만 기록 | [LML 05-01](../../02_os/book/learning-modern-linux/05-01.모든 것이 파일이라는 말은 손잡이가 하나라는 뜻이다.md), [OverlayFS·idmapped mount](../../02_os/docs/kernel/OverlayFS·idmapped%20mount%20—%20Netflix%20사례.md) (일부: lowerdir·upperdir 와 마운트 비용만, 화이트아웃 없음) |
 | reflink (`FICLONERANGE`) | 파일 복사 때 데이터 블록을 복제하지 않고 같은 블록을 공유 | [LML 05-01](../../02_os/book/learning-modern-linux/05-01.모든 것이 파일이라는 말은 손잡이가 하나라는 뜻이다.md) |
 | LFS·CoW 파일시스템 | 모든 쓰기를 순차 로그로 바꾸는 파일시스템 설계 | [OSTEP README](../../02_os/book/ostep_operating-systems-three-easy-pieces/README.md) (일부: 43장 계획 표만, 정독 노트 없음) |
 | Git worktree | 같은 저장소에 작업 트리를 여러 개 두는 기능 | [claude-code 05-04](../../10_AI/docs/claude-code/05-04.Session Management·Git Worktrees·Agent Teams·Remote Control.md) (일부: `claude --worktree` 사용법만, 내부 구조 없음) |

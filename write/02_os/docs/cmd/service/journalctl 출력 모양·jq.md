@@ -1,17 +1,17 @@
 ---
-title: journalctl 출력 모양과 jq
+title: journalctl 출력 모양·jq
 tags: [linux, cheatsheet, journalctl, systemd, journal, output, json, jq, reference]
 status: draft
 source:
   - systemd 259 journalctl(1) (OrbStack Ubuntu 26.04 VM 의 `man journalctl`·`journalctl --help` 원문, freedesktop.org journalctl(1))
 related:
   - ./journalctl.md
-  - ./journalctl%20저장%20공간과%20읽기%20권한.md
+  - ./journalctl%20저장%20공간·읽기%20권한.md
   - ../README.md
 updated: 2026-11-14
 ---
 
-# journalctl 출력 모양과 jq
+# journalctl 출력 모양·jq
 
 ---
 
@@ -212,7 +212,7 @@ journalctl \
 > 이 시트의 예와 이어지는 시트입니다.
 
 - [journalctl 참조 시트](./journalctl.md) — 이 시트가 이어받는 실습 준비와 「출력 모드」 목록, 로그를 좁혀 읽는 예
-- [journalctl 저장 공간과 읽기 권한](./journalctl%20저장%20공간과%20읽기%20권한.md) — 저널 크기·저장 위치·정리와 읽기 권한
+- [journalctl 저장 공간·읽기 권한](./journalctl%20저장%20공간·읽기%20권한.md) — 저널 크기·저장 위치·정리와 읽기 권한
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
 
 

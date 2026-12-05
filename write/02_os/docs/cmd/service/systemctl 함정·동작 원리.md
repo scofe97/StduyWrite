@@ -1,5 +1,5 @@
 ---
-title: systemctl 함정과 동작 원리
+title: systemctl 함정·동작 원리
 tags: [linux, cheatsheet, systemctl, systemd, service, unit, mask, alias, socket]
 status: draft
 source:
@@ -12,7 +12,7 @@ related:
 updated: 2026-11-13
 ---
 
-# systemctl 함정과 동작 원리
+# systemctl 함정·동작 원리
 
 ---
 

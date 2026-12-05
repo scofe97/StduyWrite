@@ -7,7 +7,7 @@ source:
   - procps-ng 4.0.2 ps(1) (Debian 12 `man ps` 원문)
 related:
   - ../README.md
-  - ./top·htop 대화형 키와 htop.md
+  - ./top·htop 대화형 키·htop.md
 updated: 2026-11-13
 ---
 
@@ -21,7 +21,7 @@ updated: 2026-11-13
 
 > `top` 은 지금 순간의 부하와 프로세스를 갱신하며 보이고, 배치 모드로 받으면 파이프와 파일로 읽을 수 있습니다.
 
-`top` 은 procps 패키지의 외부 바이너리이고 이 시트는 Debian 12 컨테이너(procps-ng 4.0.2)로 실측했습니다. macOS 의 `top` 은 BSD 판이라 옵션이 다르고 이 시트의 출력과 열도 맞지 않습니다. 대화형 화면은 글로 옮길 수 없어서 출력은 모두 `top -b` 로 받았고, 스레드·명령줄 옵션과 대화형 키, `htop` 은 [top·htop 대화형 키와 htop 시트](./top·htop%20대화형%20키와%20htop.md)로 나눴습니다.
+`top` 은 procps 패키지의 외부 바이너리이고 이 시트는 Debian 12 컨테이너(procps-ng 4.0.2)로 실측했습니다. macOS 의 `top` 은 BSD 판이라 옵션이 다르고 이 시트의 출력과 열도 맞지 않습니다. 대화형 화면은 글로 옮길 수 없어서 출력은 모두 `top -b` 로 받았고, 스레드·명령줄 옵션과 대화형 키, `htop` 은 [top·htop 대화형 키·htop 시트](./top·htop%20대화형%20키·htop.md)로 나눴습니다.
 
 
 
@@ -124,7 +124,7 @@ top \
 
 > `top` 은 인자 값이 틀리면 1 을 돌려주지만 모르는 옵션에는 메시지만 내고 0 으로 끝납니다.
 
-`man top` 에는 종료 코드 절이 없어 뜻은 적지 않고 Debian 12 컨테이너에서 잰 값만 싣습니다.[^no-exit] `htop` 의 실측값은 [top·htop 대화형 키와 htop 시트](./top·htop%20대화형%20키와%20htop.md)의 「종료 코드」 에 있습니다.
+`man top` 에는 종료 코드 절이 없어 뜻은 적지 않고 Debian 12 컨테이너에서 잰 값만 싣습니다.[^no-exit] `htop` 의 실측값은 [top·htop 대화형 키·htop 시트](./top·htop%20대화형%20키·htop.md)의 「종료 코드」 에 있습니다.
 
 ```bash
 # 0  프레임을 찍고 끝났을 때. 모르는 옵션을 줘도 0 이다
@@ -294,7 +294,7 @@ top -V    # top from procps-ng 4.0.2
 
 > 요약 영역은 `uptime`·`free`·`vmstat` 가 따로 알려 주던 값을 한 번에 보입니다.
 
-각 줄의 뜻은 man 의 「SUMMARY Display」 를 옮긴 것이고 CPU 항목은 「요약 영역 CPU 항목」 에 있습니다.[^sum] 2행의 `-H` 는 [top·htop 대화형 키와 htop 시트](./top·htop%20대화형%20키와%20htop.md)의 「스레드와 명령줄까지 보기」 에서 다룹니다.
+각 줄의 뜻은 man 의 「SUMMARY Display」 를 옮긴 것이고 CPU 항목은 「요약 영역 CPU 항목」 에 있습니다.[^sum] 2행의 `-H` 는 [top·htop 대화형 키·htop 시트](./top·htop%20대화형%20키·htop.md)의 「스레드와 명령줄까지 보기」 에서 다룹니다.
 
 ```bash
 # 둘째 프레임의 머리 다섯 줄. 값은 실행마다 다르다
@@ -703,7 +703,7 @@ ps -eo pid,ni,pcpu,rss,comm --sort=-pcpu | head -3
 
 > 실습이 끝나면 아래 블록으로 띄운 프로세스를 정리합니다.
 
-컨테이너를 나가면 모두 사라지므로 VM 에서 했을 때만 필요하고, 이어서 [top·htop 대화형 키와 htop 시트](./top·htop%20대화형%20키와%20htop.md)를 돌릴 때는 그 시트를 마친 뒤에 돌립니다. 출력은 `Killed` 알림뿐이라 싣지 않았습니다.
+컨테이너를 나가면 모두 사라지므로 VM 에서 했을 때만 필요하고, 이어서 [top·htop 대화형 키·htop 시트](./top·htop%20대화형%20키·htop.md)를 돌릴 때는 그 시트를 마친 뒤에 돌립니다. 출력은 `Killed` 알림뿐이라 싣지 않았습니다.
 
 ```bash
 # 실습 준비가 띄운 프로세스를 이름으로 골라 끈다
@@ -779,7 +779,7 @@ MiB Swap:   9028.2 total,   9028.2 free,      0.0 used.   7033.6 avail Mem
 > 이 시트의 예와 이어지는 시트입니다.
 
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
-- [top·htop 대화형 키와 htop 시트](./top·htop%20대화형%20키와%20htop.md) — 스레드·명령줄 옵션, 대화형 키, `htop`
+- [top·htop 대화형 키·htop 시트](./top·htop%20대화형%20키·htop.md) — 스레드·명령줄 옵션, 대화형 키, `htop`
 - [ps 참조 시트](../process/ps.md) — 한 시점의 스냅숏으로 프로세스를 고르고 정렬하는 법
 - [자원마다 창이 따로 나 있어 어느 창을 여느냐가 곧 진단이다](../../../book/learning-modern-linux/08-02.%EC%9E%90%EC%9B%90%EB%A7%88%EB%8B%A4%20%EC%B0%BD%EC%9D%B4%20%EB%94%B0%EB%A1%9C%20%EB%82%98%20%EC%9E%88%EC%96%B4%20%EC%96%B4%EB%8A%90%20%EC%B0%BD%EC%9D%84%20%EC%97%AC%EB%8A%90%EB%83%90%EA%B0%80%20%EA%B3%A7%20%EC%A7%84%EB%8B%A8%EC%9D%B4%EB%8B%A4.md#5-top-화면-구역과-배치-모드) — `top` 화면 네 구역과 배치 모드
 - [프로세스 메모리는 세그먼트와 페이지로 나뉜다](../../../book/tlpi_the-linux-programming-interface/06-02.%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%20%EB%A9%94%EB%AA%A8%EB%A6%AC%EB%8A%94%20%EC%84%B8%EA%B7%B8%EB%A8%BC%ED%8A%B8%EC%99%80%20%ED%8E%98%EC%9D%B4%EC%A7%80%EB%A1%9C%20%EB%82%98%EB%89%9C%EB%8B%A4.md#참조의-지역성과-요구-페이징) — `VIRT` 와 `RES` 가 갈리는 원리

@@ -8,8 +8,8 @@ source:
   - Debian 12 `openssh-server` 1:9.2p1-2+deb12u10 패키지 파일 (`apt-get download` 로 받아 푼 내용)
 related:
   - ../README.md
-  - ./systemctl%20함정과%20동작%20원리.md
-  - ./systemctl%20유닛%20설정과%20타이머.md
+  - ./systemctl%20함정·동작%20원리.md
+  - ./systemctl%20유닛%20설정·타이머.md
   - ../../../book/learning-modern-linux/06-01.먼저%20켜지는%20것%20하나가%20나머지%20전부를%20켠다.md
   - ../sysinfo/uname%C2%B7os-release%C2%B7lsb_release.md
 updated: 2026-11-17
@@ -191,7 +191,7 @@ EOF
 systemctl daemon-reload
 ```
 
-주석에 적은 종료 코드는 명령을 실행한 직후 `$?` 로 읽은 값입니다. 설치 파일을 풀어 보는 [함정 문서](./systemctl%20함정과%20동작%20원리.md)의 「ssh 서비스 이름과 ssh.socket」 둘째 부분만 Debian 12 컨테이너에서 받았습니다.
+주석에 적은 종료 코드는 명령을 실행한 직후 `$?` 로 읽은 값입니다. 설치 파일을 풀어 보는 [함정 문서](./systemctl%20함정·동작%20원리.md)의 「ssh 서비스 이름과 ssh.socket」 둘째 부분만 Debian 12 컨테이너에서 받았습니다.
 
 ### 서비스 상태 읽기
 
@@ -421,7 +421,7 @@ Alias=cmd-lab-nick.service
 # /run/systemd/system/service.d/zzz-lxc-service.conf
 ```
 
-첫 줄 `# /usr/lib/systemd/system/cmd-lab-demo.service` 가 본 파일 경로입니다. drop-in 이 있으면 이 뒤에 파일마다 이어 붙는데 [유닛 설정과 타이머 시트](./systemctl%20유닛%20설정과%20타이머.md)의 「설정 바꾸기와 daemon-reload」 에서 봅니다.
+첫 줄 `# /usr/lib/systemd/system/cmd-lab-demo.service` 가 본 파일 경로입니다. drop-in 이 있으면 이 뒤에 파일마다 이어 붙는데 [유닛 설정·타이머 시트](./systemctl%20유닛%20설정·타이머.md)의 「설정 바꾸기와 daemon-reload」 에서 봅니다.
 
 ### 지금 켜고 끄기
 
@@ -706,7 +706,7 @@ systemctl start cmd-lab-demo
 Removed '/etc/systemd/system/cmd-lab-demo.service'.
 ```
 
-`/etc/systemd/system/` 에 같은 이름의 파일이 이미 있는 유닛에는 `mask` 가 실패합니다. 그 경우는 [함정 문서](./systemctl%20함정과%20동작%20원리.md)의 「mask 가 실패하는 경우」 에서 봅니다.
+`/etc/systemd/system/` 에 같은 이름의 파일이 이미 있는 유닛에는 `mask` 가 실패합니다. 그 경우는 [함정 문서](./systemctl%20함정·동작%20원리.md)의 「mask 가 실패하는 경우」 에서 봅니다.
 
 ### 실패한 서비스 추적
 
@@ -802,7 +802,7 @@ systemctl is-failed cmd-lab-fail    # inactive (종료 코드 1)
 
 > 실습이 끝나면 아래 블록으로 만든 유닛 셋과 실습 폴더를 지우고 systemd 를 원래대로 되돌립니다.
 
-[유닛 설정과 타이머 시트](./systemctl%20유닛%20설정과%20타이머.md)의 예까지 돌렸다면 그 시트의 「실습 정리」 도 돌립니다.
+[유닛 설정·타이머 시트](./systemctl%20유닛%20설정·타이머.md)의 예까지 돌렸다면 그 시트의 「실습 정리」 도 돌립니다.
 
 ```bash
 systemctl disable --now cmd-lab-demo; systemctl stop cmd-lab-plain cmd-lab-fail
@@ -818,7 +818,7 @@ cd ~ && rm -rf ~/cmd-lab/systemctl
 
 ## 주의사항과 동작 원리
 
-> 이름과 파일 자리가 만드는 함정은 [systemctl 함정과 동작 원리](./systemctl%20함정과%20동작%20원리.md)에 따로 두었습니다.
+> 이름과 파일 자리가 만드는 함정은 [systemctl 함정·동작 원리](./systemctl%20함정·동작%20원리.md)에 따로 두었습니다.
 
 - `/etc/systemd/system/` 에 같은 이름의 파일이 있으면 `mask` 가 실패합니다.
 - ssh 서비스의 이름이 `ssh` 와 `sshd` 로 갈리고 `ssh.socket` 이 포트를 쥐는 방식이 따로 있습니다.
@@ -831,10 +831,10 @@ cd ~ && rm -rf ~/cmd-lab/systemctl
 > 이 시트와 이어지는 문서입니다.
 
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
-- [systemctl 함정과 동작 원리](./systemctl%20함정과%20동작%20원리.md) — `mask` 실패, ssh 이름과 소켓, `Alias=` 별칭
+- [systemctl 함정·동작 원리](./systemctl%20함정·동작%20원리.md) — `mask` 실패, ssh 이름과 소켓, `Alias=` 별칭
 - [책 노트 6장 4절, 단위로 말하기](../../../book/learning-modern-linux/06-01.먼저%20켜지는%20것%20하나가%20나머지%20전부를%20켠다.md#4-무엇을-언제-어떻게-돌릴지는-단위로-말한다) — 유닛 종류와 유닛 파일이 놓이는 세 자리
 - [책 노트 6장 5절, 손으로 만지는 도구들](../../../book/learning-modern-linux/06-01.먼저%20켜지는%20것%20하나가%20나머지%20전부를%20켠다.md#5-손으로-만지는-도구들) — `enable`·`daemon-reload` 의 기본 흐름
-- [유닛 설정과 타이머 시트](./systemctl%20유닛%20설정과%20타이머.md) — `edit`·`daemon-reload` 로 drop-in 쓰기, 타이머로 서비스 주기 실행
+- [유닛 설정·타이머 시트](./systemctl%20유닛%20설정·타이머.md) — `edit`·`daemon-reload` 로 drop-in 쓰기, 타이머로 서비스 주기 실행
 - [uname·os-release·lsb_release 참조 시트](../sysinfo/uname%C2%B7os-release%C2%B7lsb_release.md) — 실습 VM 의 배포판과 커널 버전 확인
 - [journalctl 참조 시트](./journalctl.md) — `status` 꼬리 로그보다 길게, 시각·부팅·심각도로 좁혀 읽기
 

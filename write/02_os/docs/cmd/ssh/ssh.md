@@ -818,7 +818,7 @@ Exit request sent.
 - [ssh-keygen·ssh-copy-id·ssh-agent 참조 시트](./ssh-keygen·ssh-copy-id·ssh-agent.md) — 키를 만들고 서버에 올리고 에이전트로 쓰는 방법
 - [scp·sftp 참조 시트](./scp·sftp.md) — 같은 접속으로 파일을 주고받는 방법
 - [sshd·sshd_config 참조 시트](./sshd·sshd_config.md) — 이 시트의 접속이 닿는 서버 쪽 설정과 로그
-- [systemctl 함정과 동작 원리](../service/systemctl%20함정과%20동작%20원리.md) — ssh 서비스 이름과 `ssh.socket`
+- [systemctl 함정·동작 원리](../service/systemctl%20함정·동작%20원리.md) — ssh 서비스 이름과 `ssh.socket`
 - [포트 포워딩 — local·remote·dynamic 과 리버스 터널의 최소 모형](../../../book/sshm_ssh-mastery/09-01.포트%20포워딩%20—%20local·remote·dynamic%20과%20리버스%20터널의%20최소%20모형.md) — 「포트 포워딩」 의 세 방향이 연결을 어떻게 중계하는지의 원리
 - [TLS 는 키를 어떻게 안전하게 나누는가 — 핸드셰이크·세션 인증·HTTPS·SSH](../../../book/ostep_operating-systems-three-easy-pieces/45-02.TLS%20는%20키를%20어떻게%20안전하게%20나누는가%20—%20핸드셰이크·세션%20인증·HTTPS·SSH.md) — 호스트 키와 세션 키가 하는 일
 - [주고받는 일은 결국 몇 개의 명령으로 줄어든다](../../../book/learning-modern-linux/07-03.주고받는%20일은%20결국%20몇%20개의%20명령으로%20줄어든다.md) — ssh·scp 가 속한 원격 작업 명령의 지도

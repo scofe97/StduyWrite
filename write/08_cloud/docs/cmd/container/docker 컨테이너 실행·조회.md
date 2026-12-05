@@ -1,5 +1,5 @@
 ---
-title: "docker 컨테이너 실행과 조회"
+title: "docker 컨테이너 실행·조회"
 tags: ["cloud", "command", "container", "docker", "run", "logs", "exec"]
 status: draft
 source:
@@ -12,7 +12,7 @@ related:
 updated: "2026-11-29"
 ---
 
-# docker 컨테이너 실행과 조회
+# docker 컨테이너 실행·조회
 
 ---
 

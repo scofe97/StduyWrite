@@ -1,19 +1,19 @@
 ---
-title: journalctl 저장 공간과 읽기 권한
+title: journalctl 저장 공간·읽기 권한
 tags: [linux, cheatsheet, journalctl, systemd, journal, storage, vacuum, permission, reference]
 status: draft
 source:
   - systemd 259 journalctl(1)·journald.conf(5) (OrbStack Ubuntu 26.04 VM 의 `man journalctl`·`journalctl --help` 원문, freedesktop.org journalctl(1))
 related:
   - ./journalctl.md
-  - ./journalctl%20출력%20모양과%20jq.md
+  - ./journalctl%20출력%20모양·jq.md
   - ./systemctl.md
   - ../README.md
   - ../../../book/learning-modern-linux/08-01.재는%20것은%20바깥이고%20알고%20싶은%20것은%20안이다.md
 updated: 2026-11-14
 ---
 
-# journalctl 저장 공간과 읽기 권한
+# journalctl 저장 공간·읽기 권한
 
 ---
 
@@ -358,7 +358,7 @@ sudo -u appuser journalctl -u lab-backup -o cat; echo $?    # 0
 > 이 시트의 예와 이어지는 시트와 책 노트입니다.
 
 - [journalctl 참조 시트](./journalctl.md) — 저널을 읽는 유스케이스와 「실습 준비」
-- [journalctl 출력 모양과 jq](./journalctl%20출력%20모양과%20jq.md) — 출력 모양 바꾸기와 `jq` 와 잇기
+- [journalctl 출력 모양·jq](./journalctl%20출력%20모양·jq.md) — 출력 모양 바꾸기와 `jq` 와 잇기
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
 - [systemctl 참조 시트](./systemctl.md) — 유닛 상태와 `status` 의 꼬리 로그
 - [책 노트 8장 4절, 로그가 디스크를 먹지 않게 한다](../../../book/learning-modern-linux/08-01.재는%20것은%20바깥이고%20알고%20싶은%20것은%20안이다.md#4-로그가-디스크를-먹지-않게-한다) — 저널 크기 한도와 정리의 배경

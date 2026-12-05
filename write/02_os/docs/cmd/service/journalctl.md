@@ -6,12 +6,12 @@ source:
   - systemd 259 journalctl(1)·journald.conf(5) (OrbStack Ubuntu 26.04 VM 의 `man journalctl`·`journalctl --help` 원문, freedesktop.org journalctl(1))
   - syslog(3)·timeout(1) (man7.org)
 related:
-  - ./journalctl%20저장%20공간과%20읽기%20권한.md
-  - ./journalctl%20출력%20모양과%20jq.md
+  - ./journalctl%20저장%20공간·읽기%20권한.md
+  - ./journalctl%20출력%20모양·jq.md
   - ../README.md
   - ./systemctl.md
-  - ./systemctl%20유닛%20설정과%20타이머.md
-  - ./systemctl%20함정과%20동작%20원리.md
+  - ./systemctl%20유닛%20설정·타이머.md
+  - ./systemctl%20함정·동작%20원리.md
   - ../../../book/learning-modern-linux/08-01.재는%20것은%20바깥이고%20알고%20싶은%20것은%20안이다.md
   - ../../../book/learning-modern-linux/06-01.먼저%20켜지는%20것%20하나가%20나머지%20전부를%20켠다.md
 updated: 2026-11-14
@@ -29,7 +29,7 @@ updated: 2026-11-14
 
 systemd 패키지의 외부 바이너리(`/usr/bin/journalctl`)이며 macOS 에는 없습니다.[^env] 이 시트의 출력은 OrbStack Ubuntu 26.04 VM(systemd 259.9)에서 root 셸로 받았고 시각은 KST, 호스트 이름은 `ubuntu` 입니다.
 
-저널의 크기·저장 위치·정리와 읽기 권한은 [journalctl 저장 공간과 읽기 권한](./journalctl%20저장%20공간과%20읽기%20권한.md)으로 나눴습니다. 출력 모양을 바꾸고 `jq` 로 잇는 예는 [journalctl 출력 모양과 jq](./journalctl%20출력%20모양과%20jq.md)로 나눴습니다.
+저널의 크기·저장 위치·정리와 읽기 권한은 [journalctl 저장 공간·읽기 권한](./journalctl%20저장%20공간·읽기%20권한.md)으로 나눴습니다. 출력 모양을 바꾸고 `jq` 로 잇는 예는 [journalctl 출력 모양·jq](./journalctl%20출력%20모양·jq.md)로 나눴습니다.
 
 
 
@@ -827,12 +827,12 @@ lab-report.service: Deactivated successfully.
 
 > 이 시트의 예와 이어지는 시트와 책 노트입니다.
 
-- [journalctl 저장 공간과 읽기 권한](./journalctl%20저장%20공간과%20읽기%20권한.md) — 저널 크기·저장 위치·정리와 읽기 권한
-- [journalctl 출력 모양과 jq](./journalctl%20출력%20모양과%20jq.md) — 출력 모양 바꾸기, `jq` 와 잇기, `-T` 가 `-o cat` 에서 듣지 않는 함정
+- [journalctl 저장 공간·읽기 권한](./journalctl%20저장%20공간·읽기%20권한.md) — 저널 크기·저장 위치·정리와 읽기 권한
+- [journalctl 출력 모양·jq](./journalctl%20출력%20모양·jq.md) — 출력 모양 바꾸기, `jq` 와 잇기, `-T` 가 `-o cat` 에서 듣지 않는 함정
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
 - [systemctl 참조 시트](./systemctl.md) — `status` 의 꼬리 로그와 실패한 서비스 추적
-- [systemctl 유닛 설정과 타이머](./systemctl%20유닛%20설정과%20타이머.md) — 유닛을 만들고 주기 실행으로 로그를 쌓는 법
-- [systemctl 함정과 동작 원리](./systemctl%20함정과%20동작%20원리.md) — 서비스 이름과 파일 자리가 만드는 함정
+- [systemctl 유닛 설정·타이머](./systemctl%20유닛%20설정·타이머.md) — 유닛을 만들고 주기 실행으로 로그를 쌓는 법
+- [systemctl 함정·동작 원리](./systemctl%20함정·동작%20원리.md) — 서비스 이름과 파일 자리가 만드는 함정
 - [책 노트 8장 3절, 필요한 줄을 찾는다](../../../book/learning-modern-linux/08-01.재는%20것은%20바깥이고%20알고%20싶은%20것은%20안이다.md#journalctl-로-좁히기) — 저널이 필드의 묶음인 이유와 신뢰 필드
 - [책 노트 6장 5절, 손으로 만지는 도구들](../../../book/learning-modern-linux/06-01.먼저%20켜지는%20것%20하나가%20나머지%20전부를%20켠다.md#5-손으로-만지는-도구들) — journald 가 systemd 의 구성요소인 배경
 

@@ -8,7 +8,7 @@ source:
 related:
   - ../README.md
   - ../resource/lsof.md
-  - ../service/journalctl 저장 공간과 읽기 권한.md
+  - ../service/journalctl 저장 공간·읽기 권한.md
   - ../text/sort·uniq·wc.md
   - ../../../book/learning-modern-linux/08-01.%EC%9E%AC%EB%8A%94%20%EA%B2%83%EC%9D%80%20%EB%B0%94%EA%B9%A5%EC%9D%B4%EA%B3%A0%20%EC%95%8C%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B2%83%EC%9D%80%20%EC%95%88%EC%9D%B4%EB%8B%A4.md
   - ../../../book/learning-modern-linux/08-02.%EC%9E%90%EC%9B%90%EB%A7%88%EB%8B%A4%20%EC%B0%BD%EC%9D%B4%20%EB%94%B0%EB%A1%9C%20%EB%82%98%20%EC%9E%88%EC%96%B4%20%EC%96%B4%EB%8A%90%20%EC%B0%BD%EC%9D%84%20%EC%97%AC%EB%8A%90%EB%83%90%EA%B0%80%20%EA%B3%A7%20%EC%A7%84%EB%8B%A8%EC%9D%B4%EB%8B%A4.md
@@ -440,7 +440,7 @@ journalctl --disk-usage
 Archived and active journals take up 72M in the file system.
 ```
 
-저널을 줄이는 `--vacuum-*` 는 [journalctl 저장 공간과 읽기 권한](../service/journalctl%20저장%20공간과%20읽기%20권한.md)에 있습니다.
+저널을 줄이는 `--vacuum-*` 는 [journalctl 저장 공간·읽기 권한](../service/journalctl%20저장%20공간·읽기%20권한.md)에 있습니다.
 
 ### 지운 파일이 붙든 공간
 
@@ -567,7 +567,7 @@ du -sh -x /tmp/lab-du/tree
 
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
 - [lsof 참조 시트](../resource/lsof.md) — 지운 파일을 연 프로세스를 `lsof +L1` 로 찾는 법
-- [journalctl 저장 공간과 읽기 권한](../service/journalctl%20저장%20공간과%20읽기%20권한.md) — 저널이 디스크를 쓰는 양과 `--vacuum-*` 로 줄이는 법
+- [journalctl 저장 공간·읽기 권한](../service/journalctl%20저장%20공간·읽기%20권한.md) — 저널이 디스크를 쓰는 양과 `--vacuum-*` 로 줄이는 법
 - [sort·uniq·wc 참조 시트](../text/sort%C2%B7uniq%C2%B7wc.md) — `du` 출력을 크기순으로 정렬하는 `sort -h`
 - [재는 것은 바깥이고 알고 싶은 것은 안이다](../../../book/learning-modern-linux/08-01.%EC%9E%AC%EB%8A%94%20%EA%B2%83%EC%9D%80%20%EB%B0%94%EA%B9%A5%EC%9D%B4%EA%B3%A0%20%EC%95%8C%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B2%83%EC%9D%80%20%EC%95%88%EC%9D%B4%EB%8B%A4.md) — `/var/log` 의 파일과 `du -sh` 로 크기를 확인하는 절
 - [자원마다 창이 따로 나 있어 어느 창을 여느냐가 곧 진단이다](../../../book/learning-modern-linux/08-02.%EC%9E%90%EC%9B%90%EB%A7%88%EB%8B%A4%20%EC%B0%BD%EC%9D%B4%20%EB%94%B0%EB%A1%9C%20%EB%82%98%20%EC%9E%88%EC%96%B4%20%EC%96%B4%EB%8A%90%20%EC%B0%BD%EC%9D%84%20%EC%97%AC%EB%8A%90%EB%83%90%EA%B0%80%20%EA%B3%A7%20%EC%A7%84%EB%8B%A8%EC%9D%B4%EB%8B%A4.md) — 지워도 공간이 안 돌아오는 파일

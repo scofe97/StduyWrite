@@ -58,7 +58,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 | 제품 | 폴더 | 묶음·번호 | 제목 |
 |------|------|------|------|
 | openshift | (바로 아래) | 01-01 | [OpenShift TLS 인증서 전파](openshift/01-01.Ingress%C2%B7Route%20TLS%20%EC%9D%B8%EC%A6%9D%EC%84%9C%20%EC%A0%84%ED%8C%8C.md) |
-| cncf-certification | (바로 아래) | 01-01 | [CKA 대비와 문제 풀이 전략](cncf-certification/01-01.CKA%20%EB%8C%80%EB%B9%84%EC%99%80%20%EB%AC%B8%EC%A0%9C%20%ED%92%80%EC%9D%B4%20%EC%A0%84%EB%9E%B5.md) |
+| cncf-certification | (바로 아래) | 01-01 | [CKA 대비·문제 풀이 전략](cncf-certification/01-01.CKA%20%EB%8C%80%EB%B9%84%C2%B7%EB%AC%B8%EC%A0%9C%20%ED%92%80%EC%9D%B4%20%EC%A0%84%EB%9E%B5.md) |
 | istio | (바로 아래) | — | [Ambient 모드·ztunnel·waypoint](istio/01-03.Ambient%20%EB%AA%A8%EB%93%9C%C2%B7ztunnel%C2%B7waypoint.md) |
 | istio | (바로 아래) | — | [Gateway·TLS 종료·ext-authz](istio/03-02.Gateway%C2%B7TLS%20%EC%A2%85%EB%A3%8C%C2%B7ext-authz.md) |
 

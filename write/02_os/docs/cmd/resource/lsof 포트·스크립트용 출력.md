@@ -1,5 +1,5 @@
 ---
-title: lsof 포트와 스크립트용 출력
+title: lsof 포트·스크립트용 출력
 tags: [linux, cheatsheet, lsof, socket, port, script, cli, reference]
 status: draft
 source:
@@ -10,7 +10,7 @@ related:
 updated: 2026-11-13
 ---
 
-# lsof 포트와 스크립트용 출력
+# lsof 포트·스크립트용 출력
 
 ---
 

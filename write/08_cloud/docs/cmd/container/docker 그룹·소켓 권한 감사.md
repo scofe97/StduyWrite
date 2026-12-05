@@ -1,5 +1,5 @@
 ---
-title: "docker 그룹과 소켓 권한 감사 참조 시트"
+title: "docker 그룹·소켓 권한 감사"
 tags: ["cloud", "command", "container", "docker", "security"]
 status: draft
 source:
@@ -16,7 +16,7 @@ related:
 updated: "2026-11-29"
 ---
 
-# docker 그룹과 소켓 권한 감사 참조 시트
+# docker 그룹·소켓 권한 감사
 
 ---
 

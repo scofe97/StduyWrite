@@ -47,7 +47,7 @@ updated: 2026-11-29
 |------|--------|------|
 | [01-01 컨테이너 안 빌드가 문제가 되는 이유](container/01-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%95%88%20%EB%B9%8C%EB%93%9C%EA%B0%80%20%EB%AC%B8%EC%A0%9C%EA%B0%80%20%EB%90%98%EB%8A%94%20%EC%9D%B4%EC%9C%A0.md) | 컨테이너 이미지 | CI 에이전트를 VM 에서 Pod 로 옮겼더니 `docker build` 가 데몬을 못 찾을 때 |
 | [01-02 rootless 빌드의 조건](container/01-02.rootless%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EC%A1%B0%EA%B1%B4.md) | 컨테이너 이미지 | 특권 없이 빌드하려는데 RUN 단계가 권한 오류로 멈출 때 |
-| [01-03 이미지 빌더 종류와 선택](container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%EC%99%80%20%EC%84%A0%ED%83%9D.md) | 컨테이너 이미지 | BuildKit·Buildah·Jib·Buildpacks 가운데 무엇을 쓸지 정할 때 |
+| [01-03 이미지 빌더 종류·선택](container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%C2%B7%EC%84%A0%ED%83%9D.md) | 컨테이너 이미지 | BuildKit·Buildah·Jib·Buildpacks 가운데 무엇을 쓸지 정할 때 |
 | [01-04 데몬 없는 이미지 빌드의 등장 배경](container/01-04.%EB%8D%B0%EB%AA%AC%20%EC%97%86%EB%8A%94%20%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EB%93%B1%EC%9E%A5%20%EB%B0%B0%EA%B2%BD.md) | 컨테이너 이미지 | kaniko·Buildah 같은 데몬 없는 빌더가 왜 나왔는지, 러너를 빌드마다 지우는 일회용 러너가 DooD·DinD 위험을 어디까지 줄이는지 따질 때 |
 
 ### 2장 JDK 이미지
@@ -65,10 +65,10 @@ JDK 를 담은 이미지가 왜 제각각인지, JDK 배포판이 왜 여럿인�
 
 | 문서 | 산출물 | 언제 |
 |------|--------|------|
-| [03-01 이미지 구조와 digest](container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%EC%99%80%20digest.md) | 컨테이너 이미지 | 같은 이미지인데 머신마다 이미지 ID 가 다르거나, 레지스트리를 옮긴 뒤 digest 가 달라져 같은 이미지인지 가려야 할 때 |
-| [03-02 layer 변경분과 whiteout](container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%EA%B3%BC%20whiteout.md) | 컨테이너 이미지 | Dockerfile 뒤 단계에서 지운 파일 때문에 이미지 크기가 줄지 않거나, 지운 줄 알았던 파일이 tar 에서 꺼내질 때 |
-| [03-03 레지스트리 통신과 오프라인 반입](container/03-03.%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%86%B5%EC%8B%A0%EA%B3%BC%20%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%20%EB%B0%98%EC%9E%85.md) | 컨테이너 이미지 | HTTP 사내 레지스트리에서 이미지를 받아 폐쇄망으로 옮겨 올리는데 로그인·pull·push 가 막힐 때 |
-| `03-04.번들과 컨테이너 생애 주기.md` (작성 중) | 번들·런타임 | runtime-spec 번들 구조(config.json + rootfs)와 컨테이너 생애 주기(created·running·stopped)를 파악할 때 |
+| [03-01 이미지 구조·digest](container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md) | 컨테이너 이미지 | 같은 이미지인데 머신마다 이미지 ID 가 다르거나, 레지스트리를 옮긴 뒤 digest 가 달라져 같은 이미지인지 가려야 할 때 |
+| [03-02 layer 변경분·whiteout](container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%C2%B7whiteout.md) | 컨테이너 이미지 | Dockerfile 뒤 단계에서 지운 파일 때문에 이미지 크기가 줄지 않거나, 지운 줄 알았던 파일이 tar 에서 꺼내질 때 |
+| [03-03 레지스트리 통신·오프라인 반입](container/03-03.%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%86%B5%EC%8B%A0%C2%B7%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%20%EB%B0%98%EC%9E%85.md) | 컨테이너 이미지 | HTTP 사내 레지스트리에서 이미지를 받아 폐쇄망으로 옮겨 올리는데 로그인·pull·push 가 막힐 때 |
+| `03-04.번들·컨테이너 생애 주기.md` (작성 중) | 번들·런타임 | runtime-spec 번들 구조(config.json + rootfs)와 컨테이너 생애 주기(created·running·stopped)를 파악할 때 |
 
 ### 레지스트리 운영
 
@@ -82,7 +82,7 @@ JDK 를 담은 이미지가 왜 제각각인지, JDK 배포판이 왜 여럿인�
 
 | 번호·제목(예정) | 다룰 질문 | 근거 키워드 행(우선순위) | 겹치지 않게 둘 경계 |
 |------|------|------|------|
-| `01-02.같은 digest 로 환경 승격` | staging 에서 검증한 이미지를 다시 빌드하지 않고 prod 로 넘기려면 무엇을 같은 값으로 고정해야 하는가 | 「Build Once, Deploy Many — 같은 digest 를 staging 에서 prod 로 승격」(필수) | 태그와 digest 는 [03-01](container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%EC%99%80%20digest.md), 레지스트리 사이 복제는 01-01 링크. 승격을 이미 다루는 곳: [Nexus Promotion 패턴](../../03_Nexus/05-04.%ED%94%84%EB%A1%9C%EB%8D%95%EC%85%98%20%EC%9A%B4%EC%98%81%20%ED%8C%A8%ED%84%B4.md#31-promotion-패턴), [Artifact Promotion Pattern](../../book/cicd_cicd-patterns/03-01.Advancing%20CICD%20Testing%20to%20Deployment.md#62-artifact-promotion-pattern), [fdsd Promotion](../../book/fdsd_fundamentals-devops/05-01.How%20to%20Set%20Up%20CI%20CD.md#promotion-환경-승격), [Argo CD 승격 도구](../../book/argocd-up-and-running/14-01.GitOps%20%EB%8B%A4%EC%9D%8C%20%EA%B1%B8%EC%9D%8C%20%E2%80%94%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B5%AC%EC%A1%B0%C2%B7Rendered%20Manifests%C2%B7%EC%8A%B9%EA%B2%A9.md#5-점진-배포와-승격-도구) |
+| `01-02.같은 digest 로 환경 승격` | staging 에서 검증한 이미지를 다시 빌드하지 않고 prod 로 넘기려면 무엇을 같은 값으로 고정해야 하는가 | 「Build Once, Deploy Many — 같은 digest 를 staging 에서 prod 로 승격」(필수) | 태그와 digest 는 [03-01](container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md), 레지스트리 사이 복제는 01-01 링크. 승격을 이미 다루는 곳: [Nexus Promotion 패턴](../../03_Nexus/05-04.%ED%94%84%EB%A1%9C%EB%8D%95%EC%85%98%20%EC%9A%B4%EC%98%81%20%ED%8C%A8%ED%84%B4.md#31-promotion-패턴), [Artifact Promotion Pattern](../../book/cicd_cicd-patterns/03-01.Advancing%20CICD%20Testing%20to%20Deployment.md#62-artifact-promotion-pattern), [fdsd Promotion](../../book/fdsd_fundamentals-devops/05-01.How%20to%20Set%20Up%20CI%20CD.md#promotion-환경-승격), [Argo CD 승격 도구](../../book/argocd-up-and-running/14-01.GitOps%20%EB%8B%A4%EC%9D%8C%20%EA%B1%B8%EC%9D%8C%20%E2%80%94%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B5%AC%EC%A1%B0%C2%B7Rendered%20Manifests%C2%B7%EC%8A%B9%EA%B2%A9.md#5-점진-배포와-승격-도구) |
 | `01-03.Harbor 프로젝트 격리와 접근 제어` | 여러 팀과 파이프라인이 Harbor 하나를 같이 쓸 때 프로젝트를 어디서 나누고 push·pull 권한을 누구에게 주는가 | 「클라우드 네이티브 레지스트리 — Harbor 프로젝트 격리와 복제」(추천) | 복제는 01-01 링크. 지금 이 행이 가리키는 노트는 [보관본 Harbor 개요](../../../_archive/08_cloud/kubernetes/11_devtools/11-04.Harbor.md)입니다 |
 | `01-04.Artifactory 와 build-info 추적` | 저장된 산출물이 어느 빌드에서 어떤 입력으로 나왔는지 build-info 로 어디까지 되짚는가 | 「엔터프라이즈 산출물 관리 — Artifactory 와 build-info 추적」(선택) | 제품 선택 비교는 [Nexus 아티팩트 관리의 기초](../../03_Nexus/01-01.%EC%95%84%ED%8B%B0%ED%8C%A9%ED%8A%B8%20%EA%B4%80%EB%A6%AC%EC%9D%98%20%EA%B8%B0%EC%B4%88.md) 링크 |
 | `01-05.객체 스토리지 산출물 보관` | MinIO 같은 객체 스토리지를 산출물 보관소로 쓰면 전용 레지스트리가 맡던 일 가운데 무엇을 따로 챙겨야 하는가 | 「객체 스토리지 산출물 보관 — MinIO 아티팩트 레지스트리」(선택) | Nexus 의 Blob Store 운영은 [03_Nexus](../../03_Nexus/README.md) 링크 |
@@ -90,8 +90,8 @@ JDK 를 담은 이미지가 왜 제각각인지, JDK 배포판이 왜 여럿인�
 같은 주제라도 이미 정본이 있는 행은 새 편을 만들지 않고 링크로 둡니다.
 
 - hosted·proxy·group 과 Nexus Docker 레지스트리: [아티팩트 관리의 기초](../../03_Nexus/01-01.%EC%95%84%ED%8B%B0%ED%8C%A9%ED%8A%B8%20%EA%B4%80%EB%A6%AC%EC%9D%98%20%EA%B8%B0%EC%B4%88.md), [Docker Registry로서의 Nexus](../../03_Nexus/04-02.Docker%20Registry%EB%A1%9C%EC%84%9C%EC%9D%98%20Nexus.md)
-- tag 와 digest: [03-01 이미지 구조와 digest](container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%EC%99%80%20digest.md)
-- 레지스트리 인증과 오프라인 반입: [03-03 레지스트리 통신과 오프라인 반입](container/03-03.%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%86%B5%EC%8B%A0%EA%B3%BC%20%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%20%EB%B0%98%EC%9E%85.md). 노드의 미러 설정은 [이미지 pull·폐쇄망 반입](../../../08_cloud/docs/kubernetes/architecture/02-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20pull%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EB%B0%98%EC%9E%85.md)
+- tag 와 digest: [03-01 이미지 구조·digest](container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md)
+- 레지스트리 인증과 오프라인 반입: [03-03 레지스트리 통신·오프라인 반입](container/03-03.%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%86%B5%EC%8B%A0%C2%B7%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%20%EB%B0%98%EC%9E%85.md). 노드의 미러 설정은 [이미지 pull·폐쇄망 반입](../../../08_cloud/docs/kubernetes/architecture/02-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20pull%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EB%B0%98%EC%9E%85.md)
 - 이미지 서명: [이미지 공급망 보안](../../../08_cloud/book/container-security/06-02.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B3%B5%EA%B8%89%EB%A7%9D%20%EB%B3%B4%EC%95%88%20%E2%80%94%20%EB%B9%8C%EB%93%9C%EB%B6%80%ED%84%B0%20%EB%B0%B0%ED%8F%AC%EA%B9%8C%EC%A7%80.md). SBOM 개념은 [이미지 속 소프트웨어 취약점](../../../08_cloud/book/container-security/07-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%86%8D%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%E2%80%94%20CVE%EB%B6%80%ED%84%B0%20%EC%8A%A4%EC%BA%94%20%EC%9A%B4%EC%98%81%EA%B9%8C%EC%A7%80.md), SBOM 같은 문서를 서명해 이미지에 붙이는 명령은 [cosign 시트](../cmd/image/cosign.md)
 - 취약점 스캔의 원리: [이미지 속 소프트웨어 취약점](../../../08_cloud/book/container-security/07-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%86%8D%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%E2%80%94%20CVE%EB%B6%80%ED%84%B0%20%EC%8A%A4%EC%BA%94%20%EC%9A%B4%EC%98%81%EA%B9%8C%EC%A7%80.md). 도구 사용법은 [trivy 시트](../cmd/image/trivy.md)
 
@@ -120,9 +120,9 @@ OCI(Open Container Initiative)는 컨테이너 이미지 형식과 실행 규격
 
 | 명세 | 정하는 것 | 원문 | 먼저 읽을 파일 | 지금 닿아 있는 문서 |
 |------|-----------|------|----------------|---------------------|
-| image-spec | 이미지를 이루는 파일(index·manifest·config·layer)의 형식과 digest | [v1.1.1 (2025-03-03)](https://github.com/opencontainers/image-spec/tree/v1.1.1) | `spec.md` 에서 시작해 `manifest.md`·`image-index.md`·`descriptor.md`·`config.md`·`layer.md`·`image-layout.md` | [03-01 이미지 구조와 digest](container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%EC%99%80%20digest.md), [03-02 layer 변경분과 whiteout](container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%EA%B3%BC%20whiteout.md) |
-| distribution-spec | 레지스트리와 이미지를 주고받는 HTTP API | [v1.1.1 (2025-01-29)](https://github.com/opencontainers/distribution-spec/blob/v1.1.1/spec.md) | `spec.md` 한 편. 「Workflow Categories」 의 Pull·Push·Content Discovery·Content Management 네 갈래와 「Endpoints」·「Error Codes」 | [03-03 레지스트리 통신과 오프라인 반입](container/03-03.%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%86%B5%EC%8B%A0%EA%B3%BC%20%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%20%EB%B0%98%EC%9E%85.md) |
-| runtime-spec | 풀어 놓은 이미지를 컨테이너로 실행하는 설정과 생명주기 | [v1.3.0 (2025-11-04)](https://github.com/opencontainers/runtime-spec/tree/v1.3.0) | `spec.md` 에서 시작해 `bundle.md`·`runtime.md`·`config.md`·`config-linux.md` | `container/03-04.번들과 컨테이너 생애 주기.md` (작성 중). 가장 가까운 문서는 [컨테이너 런타임 인터페이스·crictl](../../../08_cloud/docs/kubernetes/architecture/02-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) |
+| image-spec | 이미지를 이루는 파일(index·manifest·config·layer)의 형식과 digest | [v1.1.1 (2025-03-03)](https://github.com/opencontainers/image-spec/tree/v1.1.1) | `spec.md` 에서 시작해 `manifest.md`·`image-index.md`·`descriptor.md`·`config.md`·`layer.md`·`image-layout.md` | [03-01 이미지 구조·digest](container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md), [03-02 layer 변경분·whiteout](container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%C2%B7whiteout.md) |
+| distribution-spec | 레지스트리와 이미지를 주고받는 HTTP API | [v1.1.1 (2025-01-29)](https://github.com/opencontainers/distribution-spec/blob/v1.1.1/spec.md) | `spec.md` 한 편. 「Workflow Categories」 의 Pull·Push·Content Discovery·Content Management 네 갈래와 「Endpoints」·「Error Codes」 | [03-03 레지스트리 통신·오프라인 반입](container/03-03.%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%86%B5%EC%8B%A0%C2%B7%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%20%EB%B0%98%EC%9E%85.md) |
+| runtime-spec | 풀어 놓은 이미지를 컨테이너로 실행하는 설정과 생명주기 | [v1.3.0 (2025-11-04)](https://github.com/opencontainers/runtime-spec/tree/v1.3.0) | `spec.md` 에서 시작해 `bundle.md`·`runtime.md`·`config.md`·`config-linux.md` | `container/03-04.번들·컨테이너 생애 주기.md` (작성 중). 가장 가까운 문서는 [컨테이너 런타임 인터페이스·crictl](../../../08_cloud/docs/kubernetes/architecture/02-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) |
 
 사용자 결정(2026-11-27): OCI 세 명세를 한 흐름으로 읽도록 `container/03-04` 에 둔다. 원문 링크를 `main` 브랜치 대신 릴리스 태그로 건 까닭은 판마다 문장이 바뀌어 인용이 어긋나기 때문입니다.
 

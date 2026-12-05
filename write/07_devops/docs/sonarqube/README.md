@@ -59,25 +59,25 @@ Jenkins 파이프라인 문법 자체는 `../jenkins/` 가 담당합니다. 다�
 | 편 | 다룰 내용 | 상태 |
 |----|----------|------|
 | [01-01 정적 분석이 푸는 결함](01-01.정적 분석이 푸는 결함.md) | 실행 없이 잡아내는 결함, 규칙과 이슈, 품질 분포 실측 | draft |
-| [01-02 서버 구성 요소와 분석 흐름](01-02.서버 구성 요소와 분석 흐름.md) | 프로세스 넷, 데이터 위치, CI 호스트와 서버의 분업 | draft |
-| [01-03 Clean as You Code와 MQR](01-03.Clean as You Code와 MQR.md) | New Code 정의 네 가지, MQR 과 Standard 의 분류 차이 | draft |
+| [01-02 서버 구성 요소·분석 흐름](01-02.서버 구성 요소·분석 흐름.md) | 프로세스 넷, 데이터 위치, CI 호스트와 서버의 분업 | draft |
+| [01-03 Clean as You Code·MQR](01-03.Clean as You Code·MQR.md) | New Code 정의 네 가지, MQR 과 Standard 의 분류 차이 | draft |
 
 ### 2장 분석 파이프라인
 
 | 편 | 다룰 내용 | 상태 |
 |----|----------|------|
-| [02-01 Scanner 종류와 선택](02-01.Scanner 종류와 선택.md) | 빌드 시스템별 선택, 최소 버전, JRE 자동 프로비저닝 | draft |
+| [02-01 Scanner 종류·선택](02-01.Scanner 종류·선택.md) | 빌드 시스템별 선택, 최소 버전, JRE 자동 프로비저닝 | draft |
 | [02-02 분석 한 번의 흐름](02-02.분석 한 번의 흐름.md) | 스캐너와 Compute Engine 의 비동기 경계, 파라미터 우선순위 | draft |
-| [02-03 Rule과 Quality Profile](02-03.Rule과 Quality Profile.md) | 내장 프로파일, 상속과 재정의 실측 | draft |
+| [02-03 Rule·Quality Profile](02-03.Rule·Quality Profile.md) | 내장 프로파일, 상속과 재정의 실측 | draft |
 | [02-04 Quality Gate](02-04.Quality Gate.md) | Sonar way 네 조건, 브랜치와 PR 차이, fudge factor | draft |
 
 ### 3장 결과 모델
 
 | 편 | 다룰 내용 | 상태 |
 |----|----------|------|
-| [03-01 Issue 라이프사이클과 추적](03-01.Issue%20라이프사이클과%20추적.md) | 두 상태 축, 줄 해시 매칭, 백데이팅, Sandbox | draft |
+| [03-01 Issue 라이프사이클·추적](03-01.Issue%20라이프사이클·추적.md) | 두 상태 축, 줄 해시 매칭, 백데이팅, Sandbox | draft |
 | [03-02 Security Hotspot](03-02.Security%20Hotspot.md) | 이슈와의 차이, 네 상태, OWASP·CWE 우선순위 | draft |
-| [03-03 Coverage와 Duplication](03-03.Coverage와%20Duplication.md) | 커버리지 세 지표와 공식, 언어별 중복 임계 | draft |
+| [03-03 Coverage·Duplication](03-03.Coverage·Duplication.md) | 커버리지 세 지표와 공식, 언어별 중복 임계 | draft |
 
 ### 4장 CI 통합
 
@@ -85,23 +85,23 @@ Jenkins 파이프라인 문법 자체는 `../jenkins/` 가 담당합니다. 다�
 |----|----------|------|
 | [04-01 Jenkins 연계](04-01.Jenkins%20연계.md) | 등록 셋, 두 스테이지, 웹훅 필수 조건, 첫 분석의 함정 | draft |
 | [04-02 Web API 구조](04-02.Web%20API%20구조.md) | 실측 카탈로그 39·229, Bearer 인증, v2 이행 | draft |
-| [04-03 인증과 토큰](04-03.인증과%20토큰.md) | 세 종류 접두어, 최소 권한, 만료와 회전 | draft |
+| [04-03 인증·토큰](04-03.인증·토큰.md) | 세 종류 접두어, 최소 권한, 만료와 회전 | draft |
 | [04-04 Webhook](04-04.Webhook.md) | 두 개의 상태, 최선 노력 전달, HMAC 서명 | draft |
 
 ### 5장 운영
 
 | 편 | 다룰 내용 | 상태 |
 |----|----------|------|
-| [05-01 설치와 용량 산정](05-01.설치와%20용량%20산정.md) | 기동 순서 실측, Elasticsearch 가 정하는 요구사항, 빈 인스턴스의 바닥 비용 | draft |
-| [05-02 업그레이드와 LTA 정책](05-02.업그레이드와%20LTA%20정책.md) | 두 제품의 릴리스 주기, active version, LTA 경유 규칙, 폐기 달력 | draft |
-| [05-03 모니터링과 트러블슈팅](05-03.모니터링과%20트러블슈팅.md) | 로그 여섯 갈래, 상태 엔드포인트 셋, 지표 두 경로, 적체 판정 | draft |
+| [05-01 설치·용량 산정](05-01.설치·용량%20산정.md) | 기동 순서 실측, Elasticsearch 가 정하는 요구사항, 빈 인스턴스의 바닥 비용 | draft |
+| [05-02 업그레이드·LTA 정책](05-02.업그레이드·LTA%20정책.md) | 두 제품의 릴리스 주기, active version, LTA 경유 규칙, 폐기 달력 | draft |
+| [05-03 모니터링·트러블슈팅](05-03.모니터링·트러블슈팅.md) | 로그 여섯 갈래, 상태 엔드포인트 셋, 지표 두 경로, 적체 판정 | draft |
 
 ### 6장 에디션과 확장
 
 | 편 | 다룰 내용 | 상태 |
 |----|----------|------|
-| [06-01 에디션 경계와 branch plugin](06-01.에디션%20경계와%20branch%20plugin.md) | 경계가 부재로 구현되는 방식, 플러그인이 메우는 자리와 그 대가 | draft |
-| [06-02 Advanced Security와 AI 기능](06-02.Advanced%20Security와%20AI%20기능.md) | Enterprise 위의 별도 제품, AI 기능 네 갈래, 문서 간 불일치 | draft |
+| [06-01 에디션 경계·branch plugin](06-01.에디션%20경계·branch%20plugin.md) | 경계가 부재로 구현되는 방식, 플러그인이 메우는 자리와 그 대가 | draft |
+| [06-02 Advanced Security·AI 기능](06-02.Advanced%20Security·AI%20기능.md) | Enterprise 위의 별도 제품, AI 기능 네 갈래, 문서 간 불일치 | draft |
 
 
 

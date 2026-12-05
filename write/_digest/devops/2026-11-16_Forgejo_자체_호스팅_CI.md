@@ -39,7 +39,7 @@
 | 의존성을 담은 빌드 이미지 | 런타임과 의존성을 미리 설치한 이미지로 빌드해 네트워크 의존을 줄이는 방식 | |
 | uv 선택 의존성 그룹 | `pyproject.toml` 의 `optional-dependencies` 를 `--extra` 로 골라 설치하는 방식 | |
 | 재현 가능한 빌드 | 같은 입력이면 같은 결과물이 나오게 입력을 모두 고정하는 빌드 | [컨테이너 이미지 해부](../../08_cloud/book/container-security/06-01.컨테이너 이미지 해부 — 두 부분과 층과 식별자.md) (일부: Bazel 이 결정론적 이미지를 낸다는 한 줄, 재현 조건 없음) |
-| BuildKit 캐시 | 레이어 캐시와 cache mount 로 반복 빌드의 다운로드를 줄이는 빌드 엔진 기능 | [이미지 빌더 종류와 선택](../../07_devops/docs/artifact/container/01-03.이미지 빌더 종류와 선택.md) (일부: BuildKit 과 빌더별 캐시 비교, `--mount=type=cache` 없음) |
+| BuildKit 캐시 | 레이어 캐시와 cache mount 로 반복 빌드의 다운로드를 줄이는 빌드 엔진 기능 | [이미지 빌더 종류·선택](../../07_devops/docs/artifact/container/01-03.이미지 빌더 종류·선택.md) (일부: BuildKit 과 빌더별 캐시 비교, `--mount=type=cache` 없음) |
 | SBOM | 이미지·소프트웨어에 든 구성 요소와 버전을 기계가 읽는 목록으로 남긴 것 | [이미지 속 소프트웨어 취약점](../../08_cloud/book/container-security/07-01.이미지 속 소프트웨어 취약점 — CVE부터 스캔 운영까지.md) |
 | SLSA·provenance | 빌드 출처와 과정을 증명하고 그 신뢰 수준을 단계로 나눈 공급망 프레임워크 | [배포 전략](../../07_devops/book/cicd_cicd-patterns/06-01.Deployment Strategies for Structural Patterns.md) |
 | 이미지 서명 (Cosign) | 이미지가 믿을 만한 주체가 서명한 뒤 바뀌지 않았음을 검증하는 방식 | [이미지 공급망 보안](../../08_cloud/book/container-security/06-02.이미지 공급망 보안 — 빌드부터 배포까지.md) |

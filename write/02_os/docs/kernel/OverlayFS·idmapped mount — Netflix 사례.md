@@ -1,5 +1,5 @@
 ---
-title: OverlayFS 와 idmapped mount — Netflix 사례
+title: OverlayFS·idmapped mount — Netflix 사례
 tags: [linux, overlayfs, user-namespace, idmap, mount, kubernetes, containerd, case-study]
 status: final
 source:
@@ -18,7 +18,7 @@ related:
   - ../../../08_cloud/book/container-security/06-01.컨테이너 이미지 해부 — 두 부분과 층과 식별자.md
 updated: 2026-11-16
 ---
-# OverlayFS 와 idmapped mount — Netflix 사례
+# OverlayFS·idmapped mount — Netflix 사례
 ---
 > Netflix 는 컨테이너마다 사용자 ID 구간을 나누려고 idmapped mount(마운트 단위로 파일 소유자 ID 를 바꿔 보이게 하는 커널 기능)를 썼다. 레이어 50개 컨테이너 100개를 동시에 띄우자 마운트 연산 20,200회가 커널의 전역 마운트 락에 몰려 노드가 30초 넘게 멈췄고 부모 디렉터리를 한 번만 idmap 하는 containerd 수정으로 풀었다.[^netflix]
 

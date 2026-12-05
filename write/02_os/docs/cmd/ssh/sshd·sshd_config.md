@@ -8,7 +8,7 @@ related:
   - ./ssh.md
   - ./ssh-keygen·ssh-copy-id·ssh-agent.md
   - ./scp·sftp.md
-  - ../service/systemctl 함정과 동작 원리.md
+  - ../service/systemctl 함정·동작 원리.md
   - ../README.md
 updated: 2026-11-14
 ---
@@ -23,7 +23,7 @@ updated: 2026-11-14
 
 > `sshd` 는 서버에서 ssh 접속을 받는 데몬이고, 동작은 `sshd_config` 설정 파일이 정합니다.
 
-`sshd` 는 Debian 12 의 `openssh-server` 1:9.2p1 패키지가 `/usr/sbin/sshd` 로 설치하는 외부 바이너리입니다. 출력은 `OpenSSH_9.2, OpenSSL 3.0.22` 로 답하는 컨테이너 `srv` 에서 받았고, 클라이언트는 `cli` 입니다. 이 컨테이너에는 systemd 가 없어 `/usr/sbin/sshd -D -e` 로 직접 띄웠습니다. 서비스 이름과 `ssh.socket` 은 [systemctl 함정과 동작 원리](../service/systemctl%20함정과%20동작%20원리.md) 가 맡으므로 다루지 않습니다.[^sshd-D]
+`sshd` 는 Debian 12 의 `openssh-server` 1:9.2p1 패키지가 `/usr/sbin/sshd` 로 설치하는 외부 바이너리입니다. 출력은 `OpenSSH_9.2, OpenSSL 3.0.22` 로 답하는 컨테이너 `srv` 에서 받았고, 클라이언트는 `cli` 입니다. 이 컨테이너에는 systemd 가 없어 `/usr/sbin/sshd -D -e` 로 직접 띄웠습니다. 서비스 이름과 `ssh.socket` 은 [systemctl 함정·동작 원리](../service/systemctl%20함정·동작%20원리.md) 가 맡으므로 다루지 않습니다.[^sshd-D]
 
 이 시트는 `ssh` 시트의 「실습 준비」 를 이어받습니다. 컨테이너 셋(`srv`·`jump`·`cli`)과 `srv` 의 sshd 가 이미 떠 있어야 하므로 [ssh 접속·config·포트 포워딩 참조 시트](./ssh.md) 의 준비 블록을 먼저 돌려 둡니다. 서버 쪽 인증 파일(`authorized_keys`)은 [ssh-keygen·ssh-copy-id·ssh-agent 참조 시트](./ssh-keygen·ssh-copy-id·ssh-agent.md) 가 다룹니다.
 
@@ -527,7 +527,7 @@ docker exec jump bash -c '
 - [ssh 접속·config·포트 포워딩 참조 시트](./ssh.md) — 이 시트가 이어받는 「실습 준비」 와 클라이언트 쪽 `ssh_config`
 - [ssh-keygen·ssh-copy-id·ssh-agent 참조 시트](./ssh-keygen·ssh-copy-id·ssh-agent.md) — 서버가 읽는 `authorized_keys` 를 만드는 방법
 - [scp·sftp 참조 시트](./scp·sftp.md) — 서버의 `Subsystem sftp` 를 쓰는 파일 전송
-- [systemctl 함정과 동작 원리](../service/systemctl%20함정과%20동작%20원리.md) — ssh 서비스 이름과 `ssh.socket`
+- [systemctl 함정·동작 원리](../service/systemctl%20함정·동작%20원리.md) — ssh 서비스 이름과 `ssh.socket`
 - [TLS 는 키를 어떻게 안전하게 나누는가 — 핸드셰이크·세션 인증·HTTPS·SSH](../../../book/ostep_operating-systems-three-easy-pieces/45-02.TLS%20는%20키를%20어떻게%20안전하게%20나누는가%20—%20핸드셰이크·세션%20인증·HTTPS·SSH.md) — 호스트 키와 사용자 인증이 하는 일
 
 

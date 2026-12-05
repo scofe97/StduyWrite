@@ -7,7 +7,7 @@ source:
   - Linux man-pages proc(5), unlink(2), pid_namespaces(7), capabilities(7) (Debian 12 manpages)
   - coreutils df(1), du(1) (Debian 12 manpages)
 related:
-  - ./lsof 포트와 스크립트용 출력.md
+  - ./lsof 포트·스크립트용 출력.md
   - ../README.md
   - ../../../book/learning-modern-linux/08-02.%EC%9E%90%EC%9B%90%EB%A7%88%EB%8B%A4%20%EC%B0%BD%EC%9D%B4%20%EB%94%B0%EB%A1%9C%20%EB%82%98%20%EC%9E%88%EC%96%B4%20%EC%96%B4%EB%8A%90%20%EC%B0%BD%EC%9D%84%20%EC%97%AC%EB%8A%90%EB%83%90%EA%B0%80%20%EA%B3%A7%20%EC%A7%84%EB%8B%A8%EC%9D%B4%EB%8B%A4.md
 updated: 2026-11-13
@@ -27,7 +27,7 @@ updated: 2026-11-13
 
 Debian 의 `lsof` 패키지(`/usr/bin/lsof`)를 썼고, 이 시트는 `--cap-add SYS_PTRACE` 를 준 Debian 12 컨테이너의 root 에서 lsof 4.95.0 으로 실측했습니다. macOS 의 `lsof` 는 Apple 이 따로 낸 판이라 열과 옵션 일부가 다릅니다.
 
-포트와 연결, 스크립트용 출력은 [lsof 포트와 스크립트용 출력](./lsof%20포트와%20스크립트용%20출력.md)에 있습니다.
+포트와 연결, 스크립트용 출력은 [lsof 포트·스크립트용 출력](./lsof%20포트·스크립트용%20출력.md)에 있습니다.
 
 
 
@@ -754,7 +754,7 @@ python3 3161 appuser    3   unknown                      /proc/3161/fd/3 (readli
 
 > 이 시트의 예와 이어지는 시트입니다.
 
-- [lsof 포트와 스크립트용 출력](./lsof%20포트와%20스크립트용%20출력.md) — 이 시트의 「실습 준비」 를 돌린 상태에서 이어지는 포트와 연결 보기, `-t`·`-F`·`-r` 스크립트용 출력
+- [lsof 포트·스크립트용 출력](./lsof%20포트·스크립트용%20출력.md) — 이 시트의 「실습 준비」 를 돌린 상태에서 이어지는 포트와 연결 보기, `-t`·`-F`·`-r` 스크립트용 출력
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
 - [자원마다 창이 따로 나 있어 어느 창을 여느냐가 곧 진단이다](../../../book/learning-modern-linux/08-02.%EC%9E%90%EC%9B%90%EB%A7%88%EB%8B%A4%20%EC%B0%BD%EC%9D%B4%20%EB%94%B0%EB%A1%9C%20%EB%82%98%20%EC%9E%88%EC%96%B4%20%EC%96%B4%EB%8A%90%20%EC%B0%BD%EC%9D%84%20%EC%97%AC%EB%8A%90%EB%83%90%EA%B0%80%20%EA%B3%A7%20%EC%A7%84%EB%8B%A8%EC%9D%B4%EB%8B%A4.md#lsof-의-두-방향) — `lsof` 로 포트에서 출발하는 법과 프로세스에서 출발하는 법의 원리
 - [지워도 공간이 안 돌아오는 파일](../../../book/learning-modern-linux/08-02.%EC%9E%90%EC%9B%90%EB%A7%88%EB%8B%A4%20%EC%B0%BD%EC%9D%B4%20%EB%94%B0%EB%A1%9C%20%EB%82%98%20%EC%9E%88%EC%96%B4%20%EC%96%B4%EB%8A%90%20%EC%B0%BD%EC%9D%84%20%EC%97%AC%EB%8A%90%EB%83%90%EA%B0%80%20%EA%B3%A7%20%EC%A7%84%EB%8B%A8%EC%9D%B4%EB%8B%A4.md#지워도-공간이-안-돌아오는-파일) — 지운 로그가 디스크를 붙드는 원리와 logrotate 와의 관계
