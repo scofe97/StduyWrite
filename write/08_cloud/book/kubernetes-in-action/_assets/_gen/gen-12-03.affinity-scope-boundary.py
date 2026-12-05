@@ -7,27 +7,27 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, INFO, OK, WARN, MUTED, SOFT, INK, KR, MONO
 import ddx
 
-d = D(1220, 596, "KUBERNETES IN ACTION · 12-03",
+d = D(1000, 596, "KUBERNETES IN ACTION · 12-03",
       "소관이 겹치는 곳은 한 군데뿐이다",
       "프록시는 cluster IP 를 건너뛰고 파드로 직접 보내므로, 프록시→백엔드 구간에는 Service 가 개입할 자리가 없다. "
       "externalTrafficPolicy 도 sessionAffinity 도 거기에는 닿지 않는다.",
       "요청 하나를 구간으로 갈라 보면")
 
-NODE = [("클라이언트", "브라우저", 140), ("로드밸런서", "Service 소관", 430),
-        ("L7 프록시", "여기서 TLS·라우팅", 720), ("백엔드 파드", "직접 닿는다", 1010)]
+NODE = [("클라이언트", "브라우저", 124), ("로드밸런서", "Service 소관", 375),
+        ("L7 프록시", "여기서 TLS·라우팅", 625), ("백엔드 파드", "직접 닿는다", 876)]
 for t, s, cx in NODE:
-    ddx.node(d, cx, 240, t, s, 220, 84, INFO, focal=(t == "로드밸런서"))
+    ddx.node(d, cx, 240, t, s, 200, 84, INFO, focal=(t == "로드밸런서"))
 for a, b in zip([n[2] for n in NODE], [n[2] for n in NODE][1:]):
-    d.path(f"M {a+112} 240 L {b-116} 240", MUTED, 1.5, m="ar")
+    d.path(f"M {a+102} 240 L {b-106} 240", MUTED, 1.5, m="ar")
 
-d.t(430, 322, "여기서만 서로를 망칠 수 있다", 11, ACC, KR)
+d.t(375, 322, "여기서만 서로를 망칠 수 있다", 11, ACC, KR)
 
 def span(x0, x1, y, label, c):
     d.path(f"M {x0} {y-8} L {x0} {y} L {x1} {y} L {x1} {y-8}", c, 1.3)
     d.t((x0 + x1) / 2, y + 20, label, 11, c, KR)
 
-span(140, 720, 372, "Service 소관 — externalTrafficPolicy · sessionAffinity", SOFT)
-span(720, 1010, 424, "프록시 소관 — 쿠키 어피니티 · 헤더 · 재작성", OK)
+span(124, 625, 372, "Service 소관 — externalTrafficPolicy · sessionAffinity", SOFT)
+span(625, 876, 424, "프록시 소관 — 쿠키 어피니티 · 헤더 · 재작성", OK)
 
 d.t(24, 486, "LB→프록시 구간의 Cluster 정책 · SNAT → 프록시가 보는 클라이언트 IP 가 노드 IP 로 오염 · IP 기반 어피니티 무력화 · 접근 로그 출발지도 전부 노드 주소",
      11, MUTED, KR, "start")

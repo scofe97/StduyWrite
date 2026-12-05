@@ -7,7 +7,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
 import ddx
 
-d = D(1200, 654, "KUBERNETES IN ACTION · 12-03",
+d = D(1000, 654, "KUBERNETES IN ACTION · 12-03",
       "이름 하나가 처리 주체를 정한다",
       "Ingress 는 클래스 이름만 알고, 그 클래스가 어느 컨트롤러인지 안다. 컨트롤러를 여럿 두는 의미는 "
       "트래픽을 나눠 갖는 것이 아니라 Ingress 집합, 곧 일감을 나눠 갖는 것이다.",
@@ -17,29 +17,29 @@ ING = [("사내 관리자 페이지", "ingressClassName: nginx", 190, 0),
        ("외부 공개 API", "ingressClassName: alb-public", 320, 1),
        ("사내 API", "ingressClassName: alb-public", 450, 1)]
 for t, s, cy, _ in ING:
-    ddx.node(d, 180, cy, t, s, 280, 84, INFO)
+    ddx.node(d, 144, cy, t, s, 240, 84, INFO)
 
 CLS = [("IngressClass  nginx", "controller: k8s.io/ingress-nginx", 220),
        ("IngressClass  alb-public", "controller: ingress.k8s.aws/alb", 400)]
 for t, s, cy in CLS:
-    d.box(500, cy - 42, 320, 84, PAPER2, ACC, 1.2, 6)
-    d.t(660, cy - 12, t, 12, ACC, MONO, "middle", 600)
-    d.t(660, cy + 12, s, 10, MUTED, MONO)
+    d.box(380, cy - 42, 280, 84, PAPER2, ACC, 1.2, 6)
+    d.t(520, cy - 12, t, 12, ACC, MONO, "middle", 600)
+    d.t(520, cy + 12, s, 11, MUTED, MONO)
 
 CTL = [("ingress-nginx 컨트롤러", "프록시 파드를 세운다", 220),
        ("AWS Load Balancer 컨트롤러", "ALB 를 프로비저닝한다", 400)]
 for t, s, cy in CTL:
-    ddx.node(d, 1010, cy, t, s, 300, 84, OK)
+    ddx.node(d, 846, cy, t, s, 260, 84, OK)
 
 for i, (_, _, cy, idx) in enumerate(ING):
     ty = CLS[idx][2]
     ay = ty + (0 if cy == ty else (-12 if cy < ty else 12))
-    bx = 380 + i * 24
-    d.path(f"M 322 {cy} L {bx} {cy} L {bx} {ay} L 494 {ay}", ACC, 1.4, m="acc")
+    bx = 292 + i * 24
+    d.path(f"M 266 {cy} L {bx} {cy} L {bx} {ay} L 374 {ay}", ACC, 1.4, m="acc")
 for _, _, cy in CLS:
-    d.path(f"M 822 {cy} L 854 {cy}", OK, 1.4, m="ok")
+    d.path(f"M 662 {cy} L 710 {cy}", OK, 1.4, m="ok")
 
-d.t(660, 496, "한 Ingress 에서 나가는 화살표는 언제나 하나다", 11, ACC, KR)
+d.t(520, 496, "한 Ingress 에서 나가는 화살표는 언제나 하나다", 11, ACC, KR)
 d.t(24, 540, "클래스 생략: 기본 IngressClass 적용 · 기본 부재: 처리하는 컨트롤러 없음, ADDRESS 영구 공백",
      11, MUTED, KR, "start")
 d.t(24, 562, "반대 경우, 기본 둘 이상: 같은 Ingress 를 여럿이 각자 처리 → 로드밸런서 중복 생성",

@@ -7,7 +7,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, INFO, OK, WARN, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
 import ddx
 
-d = D(1160, 684, "KUBERNETES IN ACTION · 12-02",
+d = D(1000, 684, "KUBERNETES IN ACTION · 12-02",
       "SNI 는 첫 메시지 안에 있다",
       "TLS 1.3 에서는 ServerHello 직후 키 교환이 끝나 그 뒤로는 서버 인증서마저 암호화되어 전송된다. "
       "프록시가 passthrough 에서 건질 수 있는 것은 맨 앞 두 메시지뿐이다.",
@@ -22,19 +22,19 @@ Y0, H, GP = 168, 62, 14
 for i, (t, s, c, focal) in enumerate(MSG):
     y = Y0 + i * (H + GP)
     if focal:
-        d.o.append(f'<rect x="220" y="{y}" width="560" height="{H}" rx="6" '
+        d.o.append(f'<rect x="140" y="{y}" width="540" height="{H}" rx="6" '
                    f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>'); tc = ACC
     else:
-        d.box(220, y, 560, H, PAPER2, c or RULE, 1.1, 6); tc = c or INK
-    d.t(260, y + 26, t, 13, tc, MONO, "start", 600)
-    d.t(260, y + 47, s, 11, MUTED, KR, "start")
+        d.box(140, y, 540, H, PAPER2, c or RULE, 1.1, 6); tc = c or INK
+    d.t(180, y + 26, t, 13, tc, MONO, "start", 600)
+    d.t(180, y + 47, s, 11, MUTED, KR, "start")
 
-ddx.bracket(d, 180, Y0, Y0 + 2 * H + GP, "평문", SOFT)
-ddx.bracket(d, 180, Y0 + 2 * (H + GP), Y0 + 5 * H + 4 * GP, "암호화", WARN)
-d.t(812, 200, "여기 실린 server_name 을", 11, ACC, KR, "start")
-d.t(812, 222, "프록시가 암호 없이 읽는다", 11, ACC, KR, "start")
-d.t(812, 400, "TLS 1.3 에서는 인증서까지", 11, WARN, KR, "start")
-d.t(812, 422, "암호화되어 실린다", 11, WARN, KR, "start")
+ddx.bracket(d, 40, Y0, Y0 + 2 * H + GP, "평문", SOFT)
+ddx.bracket(d, 40, Y0 + 2 * (H + GP), Y0 + 5 * H + 4 * GP, "암호화", WARN)
+d.t(712, 200, "여기 실린 server_name 을", 11, ACC, KR, "start")
+d.t(712, 222, "프록시가 암호 없이 읽는다", 11, ACC, KR, "start")
+d.t(712, 400, "TLS 1.3 에서는 인증서까지", 11, WARN, KR, "start")
+d.t(712, 422, "암호화되어 실린다", 11, WARN, KR, "start")
 
 d.t(24, 570, "Host 헤더와 값이 같아 헷갈리기 쉬운데 층이 다르다. SNI 는 TLS 의 필드라 암호화 전에 오가고, "
              "Host 는 HTTP 의 헤더라 암호화 후에 실린다.", 11, MUTED, KR, "start")

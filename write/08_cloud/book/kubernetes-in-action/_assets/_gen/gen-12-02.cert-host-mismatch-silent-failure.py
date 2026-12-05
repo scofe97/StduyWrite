@@ -11,7 +11,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, INFO, OK, BAD, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
 import ddx
 
-d = D(1240, 560, "KUBERNETES IN ACTION · 12-02",
+d = D(1000, 560, "KUBERNETES IN ACTION · 12-02",
       "검증하는 쪽이 클러스터 밖에 있다",
       "쿠버네티스는 인증서 내용과 host 규칙이 맞는지 보지 않는다. 배포 파이프라인은 전부 초록불인데 "
       "브라우저가 SAN 을 접속한 도메인과 비교해 스스로 끊는다.",
@@ -19,8 +19,8 @@ d = D(1240, 560, "KUBERNETES IN ACTION · 12-02",
 
 STEP = [("kubectl apply", "성공"), ("kubectl get ingress", "정상 표시"),
         ("컨트롤러 로그", "에러 없음"), ("프록시 설정 반영", "정상")]
-BW, GP = 232, 26
-X0 = 40
+BW, GP = 170, 28
+X0 = 24
 CX = [X0 + BW // 2 + i * (BW + GP) for i in range(4)]
 for cx, (t, s) in zip(CX, STEP):
     d.box(cx - BW // 2, 220, BW, 84, PAPER2, OK, 1.1, 6)
@@ -28,15 +28,15 @@ for cx, (t, s) in zip(CX, STEP):
     d.t(cx, 276, s, 11, MUTED, KR)
 for a, b in zip(CX, CX[1:]):
     d.path(f"M {a+BW//2+5} 262 L {b-BW//2-9} 262", MUTED, 1.4, m="ar")
-d.path(f"M {CX[3]+BW//2+5} 262 L 1052 262", BAD, 1.5, m="bad")
+d.path(f"M {CX[3]+BW//2+5} 262 L 816 262", BAD, 1.5, m="bad")
 
-d.o.append(f'<rect x="1058" y="214" width="150" height="96" rx="6" '
+d.o.append(f'<rect x="822" y="214" width="154" height="96" rx="6" '
            f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-d.t(1133, 246, "브라우저 접속", 12, ACC, KR, "middle", 600)
-d.t(1133, 270, "ERR_CERT_", 10, ACC, MONO)
-d.t(1133, 286, "COMMON_NAME_INVALID", 8, ACC, MONO)
+d.t(899, 246, "브라우저 접속", 12, ACC, KR, "middle", 600)
+d.t(899, 270, "ERR_CERT_", 11, ACC, MONO)
+d.t(899, 288, "COMMON_NAME_INVALID", 11, ACC, MONO)
 
-ddx.bracket(d, 40, 330, 336, "여기까지 아무도 검증하지 않는다", SOFT)
+ddx.bracket(d, 24, 330, 336, "여기까지 아무도 검증하지 않는다", SOFT)
 d.t(24, 424, "검증 주체: 서버가 아닌 클라이언트 · 서버는 잘못된 인증서도 그대로 제시 · 배포 파이프라인은 전부 초록불, 사용자만 접속 실패",
      11, MUTED, KR, "start")
 d.t(24, 446, "와일드카드에도 12-01 §5 의 요소 단위 규칙 · *.example.com 의 범위: api.example.com 포함, foo.api.example.com 제외",

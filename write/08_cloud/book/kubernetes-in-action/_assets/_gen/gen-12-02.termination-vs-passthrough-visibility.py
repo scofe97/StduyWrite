@@ -6,7 +6,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, INFO, OK, BAD, MUTED, SOFT, KR
 import ddx
 
-d = D(1216, 512, "KUBERNETES IN ACTION · 12-02",
+d = D(1000, 512, "KUBERNETES IN ACTION · 12-02",
       "TLS 가 감추는 것이 프록시가 읽어야 할 그 부분이다",
       "passthrough 에서 프록시가 보는 것은 17 03 03 으로 시작하는 암호문 바이트뿐이라, "
       "경로가 어디에 적혀 있는지조차 알 수 없다.",
@@ -14,7 +14,7 @@ d = D(1216, 512, "KUBERNETES IN ACTION · 12-02",
 
 ddx.matrix(
     d, x0=24, hdr_y=140, row_h=92, gap=12, focal_col=2,
-    cols=[(230, "방식"), (300, "프록시가 보는 것"), (280, "경로 분기"), (330, "호스트 분기")],
+    cols=[(210, "방식"), (240, "프록시가 보는 것"), (200, "경로 분기"), (266, "호스트 분기")],
     rows=[
         ([("termination", "프록시가 인증서를 쥔다"), ("평문 HTTP", "GET /quote  Host: ..."),
           ("가능", "pathType 이 작동한다"),

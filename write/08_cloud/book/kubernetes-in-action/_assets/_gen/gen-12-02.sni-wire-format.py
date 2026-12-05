@@ -7,39 +7,39 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
 import ddx
 
-d = D(1200, 620, "KUBERNETES IN ACTION · 12-02",
+d = D(1000, 620, "KUBERNETES IN ACTION · 12-02",
       "길이가 앞에 붙어 있어 세면 된다",
       "server_name 한 줄이 껍질 셋에 싸여 실린다. 껍질마다 길이를 앞에 다는 형식이라, "
       "암호를 풀지 않아도 어디부터 어디까지가 호스트명인지 셀 수 있다.",
       "Extension → ServerNameList → ServerName → host_name")
 
-ddx.band(d, 100, 396, "중첩 — 바깥부터 안으로", x=24, w=560)
+ddx.band(d, 100, 396, "중첩 — 바깥부터 안으로", x=24, w=456)
 # 부제를 제목 아래에 두면 한 겹 안쪽 상자가 그 줄을 덮는다 — 같은 줄 오른쪽 끝에 붙인다
-SHELL = [("Extension", "type=0x0000", 56, 148, 496, 216),
-         ("ServerNameList", "이름을 여럿 담게", 88, 180, 432, 152),
-         ("ServerName", "type=0", 120, 212, 368, 88)]
+SHELL = [("Extension", "type=0x0000", 44, 148, 416, 216),
+         ("ServerNameList", "이름을 여럿 담게", 68, 180, 368, 152),
+         ("ServerName", "type=0", 92, 212, 320, 88)]
 for t, sub, x, y, w, h in SHELL:
     d.box(x, y, w, h, PAPER, RULE, 1.0, 6)
     d.t(x + 16, y + 22, t, 12, SOFT, MONO, "start", 600)
-    d.t(x + w - 16, y + 22, sub, 10, SOFT, MONO, "end")
-d.o.append(f'<rect x="152" y="244" width="304" height="44" rx="5" '
+    d.t(x + w - 16, y + 22, sub, 11, SOFT, MONO if sub.isascii() else KR, "end")
+d.o.append(f'<rect x="116" y="244" width="272" height="44" rx="5" '
            f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-d.t(304, 272, "api.example.com", 13, ACC, MONO)
-d.t(304, 384, "실제로는 host_name 하나만 쓰인다", 11, MUTED, KR)
+d.t(252, 272, "api.example.com", 13, ACC, MONO)
+d.t(252, 384, "실제로는 host_name 하나만 쓰인다", 11, MUTED, KR)
 
-ddx.band(d, 100, 396, "바이트로 펴면", x=604, w=572)
-CELL = [("00 00", "확장 타입", 78, SOFT), ("00 14", "길이", 60, INFO),
-        ("00 12", "리스트 길이", 78, INFO), ("00", "이름 타입", 48, SOFT),
-        ("00 0F", "이름 길이", 66, INFO), ("api.example.com", "값", 148, ACC)]
-x = 632
+ddx.band(d, 100, 396, "바이트로 펴면", x=492, w=484)
+CELL = [("00 00", "확장 타입", 68, SOFT), ("00 14", "길이", 56, INFO),
+        ("00 12", "리스트 길이", 78, INFO), ("00", "이름 타입", 60, SOFT),
+        ("00 0F", "이름 길이", 64, INFO), ("api.example.com", "값", 116, ACC)]
+x = 498
 for v, lab, w, c in CELL:
     d.box(x, 216, w, 56, PAPER2, c, 1.1, 5)
-    d.t(x + w / 2, 240, v, 10, c, MONO)
-    d.t(x + w / 2, 258, lab, 9, MUTED, KR)
-    x += w + 8
-d.t(890, 306, "파란 칸이 길이다 — 이 셋만 읽으면", 11, INFO, KR)
-d.t(890, 328, "호스트명이 어디서 끝나는지 안다", 11, INFO, KR)
-d.t(890, 366, "프록시가 하는 일이 정확히 이것이다", 11, SOFT, KR)
+    d.t(x + w / 2, 240, v, 11, c, MONO)
+    d.t(x + w / 2, 258, lab, 11, MUTED, KR)
+    x += w + 6
+d.t(734, 306, "파란 칸이 길이다 — 이 셋만 읽으면", 11, INFO, KR)
+d.t(734, 328, "호스트명이 어디서 끝나는지 안다", 11, INFO, KR)
+d.t(734, 366, "프록시가 하는 일이 정확히 이것이다", 11, SOFT, KR)
 
 d.t(24, 440, "껍질이 셋인 이유: 이름 여럿을 담는 설계(ServerNameList 가 그 흔적) · 쓰지 않는 유연성의 대가로 껍질 한 겹 추가",
      11, MUTED, KR, "start")

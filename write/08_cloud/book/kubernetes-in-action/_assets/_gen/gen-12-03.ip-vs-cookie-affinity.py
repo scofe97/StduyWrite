@@ -6,7 +6,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, INFO, OK, BAD, MUTED, SOFT, KR
 import ddx
 
-d = D(1216, 512, "KUBERNETES IN ACTION · 12-03",
+d = D(1000, 512, "KUBERNETES IN ACTION · 12-03",
       "IP 는 사람이 아니라 경로의 속성이다",
       "IP 기준 어피니티는 양쪽으로 깨진다. 여럿을 한 명으로 합치기도 하고, 한 명을 여럿으로 쪼개기도 한다. "
       "쿠키는 서버가 그 사용자에게 발급한 표식이라 경로가 아니라 사람에 묶인다.",
@@ -14,7 +14,7 @@ d = D(1216, 512, "KUBERNETES IN ACTION · 12-03",
 
 ddx.matrix(
     d, x0=24, hdr_y=140, row_h=92, gap=12, focal_col=2,
-    cols=[(250, "상황"), (280, "실제로는"), (320, "IP 기준"), (290, "쿠키 기준")],
+    cols=[(200, "상황"), (220, "실제로는"), (270, "IP 기준"), (226, "쿠키 기준")],
     rows=[
         ([("여럿이 한 명으로", "사무실 NAT"), ("100 명", "출발지가 하나로 합쳐진다"),
           ("전부 같은 파드로", "어피니티를 켠 대가로 분산을 잃는다"),
