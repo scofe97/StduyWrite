@@ -1,4 +1,4 @@
-# 사실 출처: 06-02.빌드 격리와 공격 표면.md 74~92행
+# 사실 출처: 06-02.빌드 격리·공격 표면.md 74~92행
 # 타입 스펙: type-sequence
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))

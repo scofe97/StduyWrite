@@ -82,7 +82,7 @@ updated: 2026-11-03
 | JSON-MessagePack 직렬화 · 스트리밍 응답 | 선택 | | |
 | 오프셋 페이지네이션 · 커서 기반 페이지네이션 · 배치 API | 선택 | | |
 | 키셋 페이지네이션 · 안정 정렬 키 | 선택 | | |
-| 웹훅 검증 · 웹훅 재시도 | 선택 | [웹훅 검증](../07_devops/docs/jenkins/08-02.stage%20%EC%83%81%ED%83%9C%EC%99%80%20%EB%A1%9C%EA%B7%B8%EB%A5%BC%20%EA%B0%80%EC%A0%B8%EC%98%A4%EB%8A%94%20wfapi.md#5-jenkins-%ED%98%B8%EC%B6%9C%EC%9E%90%EC%9D%98-%EC%84%B8-%EA%B0%80%EC%A7%80-%EC%84%A4%EA%B3%84-%ED%8C%90%EB%8B%A8) | |
+| 웹훅 검증 · 웹훅 재시도 | 선택 | [웹훅 검증](../07_devops/docs/jenkins/08-02.stage%20%EC%83%81%ED%83%9C%C2%B7%EB%A1%9C%EA%B7%B8%EB%A5%BC%20%EA%B0%80%EC%A0%B8%EC%98%A4%EB%8A%94%20wfapi.md#5-jenkins-%ED%98%B8%EC%B6%9C%EC%9E%90%EC%9D%98-%EC%84%B8-%EA%B0%80%EC%A7%80-%EC%84%A4%EA%B3%84-%ED%8C%90%EB%8B%A8) | |
 
 
 
@@ -190,12 +190,12 @@ updated: 2026-11-03
 | 리프레시 토큰 · 토큰 로테이션 | 선택 |  | |
 | OpenID Connect · 인가 코드 그랜트 · 클라이언트 자격 증명 그랜트 · 디바이스 코드 플로우 | 선택 | [OpenID Connect](../07_devops/book/argocd-up-and-running/06-02.SSO%20%EC%97%B0%EA%B2%B0%EA%B3%BC%20RBAC%20%E2%80%94%20Dex%C2%B7%EC%A7%81%EC%A0%91%20OIDC%C2%B7%EC%97%AD%ED%95%A0%EA%B3%BC%20%EC%A0%95%EC%B1%85.md) · [인가 코드 그랜트](../_archive/99_ETC/security/01_concepts/2026-05-29_OAuth2%EC%99%80%20OIDC%20%E2%80%94%20%EC%9C%84%EC%9E%84%20%EC%9D%B8%EA%B0%80%EC%99%80%20%EA%B7%B8%20%EC%9C%84%EC%9D%98%20%EC%9D%B8%EC%A6%9D.md) | |
 | 비밀번호 해싱 · bcrypt · scrypt · Argon2 · PBKDF2 · 비밀번호 스트레칭 · 솔트·솔팅 · 페퍼 · 레인보우 테이블 | 선택 | [비밀번호 해싱](../02_os/book/ostep_operating-systems-three-easy-pieces/45-01.%EC%9B%90%EA%B2%A9%20%EA%B8%B0%EA%B3%84%EB%8A%94%20%EB%AC%B4%EC%97%87%EC%9C%BC%EB%A1%9C%20%EB%AF%BF%EB%8A%94%EA%B0%80%20%E2%80%94%20%EC%9D%B8%EC%A6%9D%EC%84%9C%EC%9D%98%20%EC%84%9C%EB%AA%85%EA%B3%BC%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%ED%95%B4%EC%8B%9C.md) · [솔트·솔팅](../02_os/book/ostep_operating-systems-three-easy-pieces/45-01.%EC%9B%90%EA%B2%A9%20%EA%B8%B0%EA%B3%84%EB%8A%94%20%EB%AC%B4%EC%97%87%EC%9C%BC%EB%A1%9C%20%EB%AF%BF%EB%8A%94%EA%B0%80%20%E2%80%94%20%EC%9D%B8%EC%A6%9D%EC%84%9C%EC%9D%98%20%EC%84%9C%EB%AA%85%EA%B3%BC%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%ED%95%B4%EC%8B%9C.md) | |
-| 입력 유효성 검사 · SQL 인젝션 방지 · 준비된 문장 · XSS 방지 · CSRF 방지 | 선택 | [준비된 문장](../01_language/book/jpf_java-performance/11-01.JDBC%20%EA%B8%B0%EC%B4%88%20%E2%80%94%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B2%84%C2%B7connection%20pool%C2%B7prepared%20statement.md) · [XSS 방지](../07_devops/docs/jenkins/06-02.%EB%B9%8C%EB%93%9C%20%EA%B2%A9%EB%A6%AC%EC%99%80%20%EA%B3%B5%EA%B2%A9%20%ED%91%9C%EB%A9%B4.md#4-%EC%9B%B9-%EA%B3%84%EC%B8%B5%EC%9D%98-crumb-%ED%86%A0%ED%81%B0%EA%B3%BC-csp) · [CSRF 방지](../07_devops/docs/jenkins/06-02.%EB%B9%8C%EB%93%9C%20%EA%B2%A9%EB%A6%AC%EC%99%80%20%EA%B3%B5%EA%B2%A9%20%ED%91%9C%EB%A9%B4.md#4-%EC%9B%B9-%EA%B3%84%EC%B8%B5%EC%9D%98-crumb-%ED%86%A0%ED%81%B0%EA%B3%BC-csp) · [CSRF 방지(Spring)](../09_spring/docs/spring-security/02-01.CsrfFilter·CookieCsrfTokenRepository·SecurityContextRepository.md) | |
+| 입력 유효성 검사 · SQL 인젝션 방지 · 준비된 문장 · XSS 방지 · CSRF 방지 | 선택 | [준비된 문장](../01_language/book/jpf_java-performance/11-01.JDBC%20%EA%B8%B0%EC%B4%88%20%E2%80%94%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B2%84%C2%B7connection%20pool%C2%B7prepared%20statement.md) · [XSS 방지](../07_devops/docs/jenkins/06-02.%EB%B9%8C%EB%93%9C%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B3%B5%EA%B2%A9%20%ED%91%9C%EB%A9%B4.md#4-%EC%9B%B9-%EA%B3%84%EC%B8%B5%EC%9D%98-crumb-%ED%86%A0%ED%81%B0%EA%B3%BC-csp) · [CSRF 방지](../07_devops/docs/jenkins/06-02.%EB%B9%8C%EB%93%9C%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B3%B5%EA%B2%A9%20%ED%91%9C%EB%A9%B4.md#4-%EC%9B%B9-%EA%B3%84%EC%B8%B5%EC%9D%98-crumb-%ED%86%A0%ED%81%B0%EA%B3%BC-csp) · [CSRF 방지(Spring)](../09_spring/docs/spring-security/02-01.CsrfFilter·CookieCsrfTokenRepository·SecurityContextRepository.md) | |
 | API 게이트웨이 보안 · 레이트 리밋 바이패스 | 선택 | | |
 | 요청 필터링 | 선택 | | |
 | 봇 탐지 · 캡차 · 디바이스 핑거프린팅 · 행동 분석 · 이상 탐지 | 선택 | | |
 | 액세스 토큰 | 선택 | | |
-| CSP | 선택 | [CSP](../07_devops/docs/jenkins/06-02.%EB%B9%8C%EB%93%9C%20%EA%B2%A9%EB%A6%AC%EC%99%80%20%EA%B3%B5%EA%B2%A9%20%ED%91%9C%EB%A9%B4.md#4-%EC%9B%B9-%EA%B3%84%EC%B8%B5%EC%9D%98-crumb-%ED%86%A0%ED%81%B0%EA%B3%BC-csp) | |
+| CSP | 선택 | [CSP](../07_devops/docs/jenkins/06-02.%EB%B9%8C%EB%93%9C%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B3%B5%EA%B2%A9%20%ED%91%9C%EB%A9%B4.md#4-%EC%9B%B9-%EA%B3%84%EC%B8%B5%EC%9D%98-crumb-%ED%86%A0%ED%81%B0%EA%B3%BC-csp) | |
 
 
 

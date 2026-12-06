@@ -1,4 +1,4 @@
-# 사실 출처: 06-02.빌드 격리와 공격 표면.md 57~71행
+# 사실 출처: 06-02.빌드 격리·공격 표면.md 57~71행
 # 타입 스펙: type-layers
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
