@@ -138,9 +138,9 @@ PR, RL, RR = PX + PW, RX, RX + RW
 # 왼쪽 여백으로 돌아가는 같은 Pod 안 참조. 안쪽부터 짧은 구간 순으로 바깥 x 를 준다.
 # 초록: fieldRef.fieldPath -> metadata.name
 link([(PX + HL_INSET, rc(PY, 12)), (PX - 14, rc(PY, 12)), (PX - 14, rc(PY, 4)), (PX + HL_INSET - 2, rc(PY, 4))], C_NAME)
-# 빨강(ACC): resourceFieldRef.containerName -> containers[].name
+# 주황(ACC): resourceFieldRef.containerName -> containers[].name
 link([(PX + HL_INSET, rc(PY, 15)), (PX - 28, rc(PY, 15)), (PX - 28, rc(PY, 19)), (PX + HL_INSET - 2, rc(PY, 19))], C_RES)
-# 빨강(ACC): resourceFieldRef.resource -> containers[].resources.limits.cpu
+# 주황(ACC): resourceFieldRef.resource -> containers[].resources.limits.cpu
 link([(PX + HL_INSET, rc(PY, 16)), (PX - 42, rc(PY, 16)), (PX - 42, rc(PY, 23)), (PX + HL_INSET - 2, rc(PY, 23))], C_RES)
 # 파랑: volumeMounts[].name -> volumes[].name
 link([(PX + HL_INSET, rc(PY, 25)), (PX - 56, rc(PY, 25)), (PX - 56, rc(PY, 7)), (PX + HL_INSET - 2, rc(PY, 7))], C_MNT)

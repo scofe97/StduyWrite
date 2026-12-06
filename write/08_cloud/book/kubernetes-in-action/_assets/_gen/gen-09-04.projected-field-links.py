@@ -4,6 +4,7 @@
 #       projected 안에서는 name 이다. kube-api-access 볼륨은 같은 모양에 serviceAccountToken·downwardAPI 소스가 더해진다.
 #       화살표는 찾는 쪽 -> 찾아지는 쪽이다.
 # 값 출처: 위 Pod(kiada-ssl)와 kube-api-access 조각은 09-04 §4 본문 YAML 이다. 줄인 것은 행말 주석뿐이다.
+#       ConfigMap 의 status-message 행은 items 에 없어 뺐다.
 #       ConfigMap kiada-ssl-config·kube-root-ca.crt 와 Secret kiada-tls 는 §4 본문에 매니페스트가 없어 이름·키만 본문 값을 쓰고
 #       나머지 줄(apiVersion·kind·type·긴 값 생략 표기)은 09-03 §1 도식과 §1 secret 도식의 모양을 따랐다.
 # 타입 스펙: type-er — 엔티티(리소스)·필드·관계(이름·키 참조). 선마다 색 하나, 양 끝 필드에 같은 색 테두리.
@@ -42,10 +43,10 @@ def box_h(n):
 
 
 # ---- 레이아웃 (D 를 만들기 전에 캔버스 높이를 정해야 한다) ----
-POD_N, CM_N, SEC_N, KUBE_N, CA_N = 31, 6, 8, 18, 6
+POD_N, CM_N, SEC_N, KUBE_N, CA_N = 31, 7, 8, 18, 6
 PX, PY = 24, 112
 RX = 430
-CMY = PY + 126
+CMY = PY
 SY = CMY + box_h(CM_N) + 30
 FY = SY + box_h(SEC_N) + 30
 BY = PY + box_h(POD_N) + 64
@@ -198,13 +199,6 @@ PW = width(POD, "Pod · kiada-ssl")
 RW = max(width(CM, "ConfigMap · kiada-ssl-config"), width(SECRET, "Secret · kiada-tls"), 320)
 d.t(PX, PY - 10, "A. 직접 정의한 projected 볼륨 — kiada-ssl", 12, MUTED, KR, "start", 600)
 
-# 같은 Secret 이 §1 에서는 secretName, 여기서는 name 이라는 점을 초록(리소스 이름 쌍)과 같은 색으로 짚는다.
-d.o.append(f'<rect x="{RX}" y="{PY}" width="{RW}" height="92" rx="6" fill="{C_NAME}{HL_FILL_ALPHA}" stroke="{C_NAME}" stroke-width="{HL_SW}"/>')
-d.t(RX + TEXT_X, PY + 22, "같은 Secret 을 가리키는 필드 이름", 12, INK, KR, "start", 600)
-d.t(RX + TEXT_X, PY + 46, "§1  volumes[].secret.secretName: kiada-tls", FS, MUTED, MONO, "start")
-d.t(RX + TEXT_X, PY + 64, "§4  sources[].secret.name:       kiada-tls", FS, INK, MONO, "start")
-d.t(RX + TEXT_X, PY + 82, "configMap 소스 · name", 11, MUTED, KR, "start")
-
 res(PX, PY, PW, "Pod · kiada-ssl", POD, {9: C_VOL, 29: C_VOL, 13: C_NAME, 18: C_NAME, 15: C_KEY, 20: C_KEY, 22: C_KEY,
                                         16: C_PATH, 21: C_PATH, 23: C_PATH, 30: C_DIR})
 res(RX, CMY, RW, "ConfigMap · kiada-ssl-config", CM, {4: C_NAME, 6: C_KEY})
@@ -213,6 +207,8 @@ plain(RX, FY, RW, "컨테이너 envoy 의 /etc/envoy", ["envoy.yaml", "example-c
       {1: C_PATH, 2: C_PATH, 3: C_PATH}, head_col=C_DIR)
 
 PR, RL = PX + PW, RX
+
+assert CM_N == CM.strip("\n").count("\n") + 1, "CM_N 이 CM 행 수와 다르다"
 assert PR + 126 < RL, (PR, RL)
 HDR = FY + 17                              # 제목 행 중심 y
 # 파랑: volumeMounts[].name -> volumes[].name (같은 Pod 안, 왼쪽 여백으로 돌아간다)
