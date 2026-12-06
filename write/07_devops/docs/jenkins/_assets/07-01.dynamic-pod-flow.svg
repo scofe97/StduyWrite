@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">동적 Pod Agent 생성과 역연결 흐름</title><desc id="dd">Controller 의 Pod 생성 요청부터 Worker 노드의 Pod 기동, Agent 에서 Controller 로의 역연결, 도구 컨테이너 실행, Pod 정리까지의 순서</desc>
+<rect width="960" height="540" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">JENKINS · DYNAMIC POD AGENT SEQUENCE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">동적 Pod Agent 생성과 역연결 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Controller 가 Pod 에 들어가지 않고, Pod 안의 Agent 컨테이너(jnlp)가 Controller 로 먼저 역연결합니다</text>
+<rect x="24.0" y="100" width="192" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="120.0" y="121" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">Controller</text>
+<text x="120.0" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Kubernetes Plugin</text>
+<rect x="264.0" y="100" width="192" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="360.0" y="121" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">K8s API</text>
+<text x="360.0" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Scheduler · Node</text>
+<rect x="504.0" y="100" width="192" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="600.0" y="121" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">Agent Pod</text>
+<text x="600.0" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">jnlp (inbound)</text>
+<rect x="744.0" y="100" width="192" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="840.0" y="121" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">Tool Container</text>
+<text x="840.0" y="140" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">emptyDir 공유</text>
+<line x1="120.0" y1="154" x2="120.0" y2="472" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="360.0" y1="154" x2="360.0" y2="472" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="600.0" y1="154" x2="600.0" y2="472" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="840.0" y1="154" x2="840.0" y2="472" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="116.0" y="172" width="8" height="288" fill="#F5F5F30F" stroke="#6A95D8" stroke-width="0.8"/>
+<rect x="356.0" y="180" width="8" height="60" fill="#F5F5F30F" stroke="#6A95D8" stroke-width="0.8"/>
+<rect x="596.0" y="232" width="8" height="212" fill="#F5F5F30F" stroke="#F08A59" stroke-width="0.8"/>
+<rect x="836.0" y="392" width="8" height="40" fill="#F5F5F30F" stroke="#3FB98C" stroke-width="0.8"/>
+<path d="M 128.0 184 L 350.0 184" fill="none" stroke="#6A95D8" stroke-width="1.6" marker-end="url(#info)"/>
+<text x="240.0" y="175" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1. Pod 생성 요청</text>
+<text x="240.0" y="202" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">PodTemplate 명세</text>
+<path d="M 368.0 236 L 590.0 236" fill="none" stroke="#6A95D8" stroke-width="1.6" marker-end="url(#info)"/>
+<text x="480.0" y="227" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2. 스케줄링 · 기동</text>
+<text x="480.0" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">jnlp + 도구 컨테이너</text>
+<path d="M 592.0 292 L 130.0 292" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<rect x="298" y="269" width="124" height="18" rx="3" fill="#0D1117"/>
+<text x="360.0" y="283" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">3. Agent 역연결</text>
+<rect x="276" y="297" width="168" height="18" rx="3" fill="#0D1117"/>
+<text x="360.0" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">TCP 50000 · WebSocket</text>
+<path d="M 128.0 344 L 590.0 344" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<rect x="295" y="321" width="130" height="18" rx="3" fill="#0D1117"/>
+<text x="360.0" y="335" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">4. 단계 실행 지시</text>
+<rect x="305" y="349" width="111" height="18" rx="3" fill="#0D1117"/>
+<text x="360.0" y="362" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Executor 배정</text>
+<path d="M 608.0 396 L 830.0 396" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="720.0" y="387" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">5. container() 실행</text>
+<text x="720.0" y="414" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">emptyDir 작업 공유</text>
+<path d="M 128.0 448 L 350.0 448" fill="none" stroke="#E3B341" stroke-width="1.6" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="240.0" y="439" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">6. Pod 정리</text>
+<text x="240.0" y="466" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">podRetention 정책</text>
+<line x1="12" y1="492" x2="912" y2="492" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="514" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="504" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Pod 프로비저닝</text>
+<rect x="261" y="504" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="283" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Agent 역연결 (핵심)</text>
+<rect x="487" y="504" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="509" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">빌드 단계 실행</text>
+<rect x="635" y="504" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="657" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">완료 후 정리</text>
+</svg>
