@@ -32,7 +32,7 @@ updated: 2026-11-29
 
 ## 작성 현황
 
-> 1~18장 정독 노트 49편과 오답 노트 1편(총 50편)의 목록입니다.
+> 1~18장 정독 노트 50편과 오답 노트 1편(총 51편)의 목록입니다.
 
 | 편 | 제목과 한 줄 요약 | 상태 |
 |----|------------------|------|
@@ -60,7 +60,8 @@ updated: 2026-11-29
 | [08-03](./08-03.Secret%EA%B3%BC%20Downward%20API.md) | Secret과 Downward API (Ch8 §8.3~8.4) | 완료 (draft) |
 | [09-01](./09-01.%EB%B3%BC%EB%A5%A8%20%EC%9D%B4%ED%95%B4%EC%99%80%20emptyDir%EB%A1%9C%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%B3%B4%EC%A1%B4%ED%95%98%EA%B8%B0.md) | 볼륨 이해와 emptyDir로 데이터 보존하기 (Ch9 §9.1~9.2) | 완료 (draft) |
 | [09-02](./09-02.image%C2%B7hostPath%20%EB%B3%BC%EB%A5%A8.md) | image·hostPath 볼륨 (Ch9 §9.3~9.4) | 완료 (draft) |
-| [09-03](./09-03.ConfigMap%C2%B7Secret%C2%B7Downward%20API%C2%B7projected%20%EB%B3%BC%EB%A5%A8.md) | ConfigMap·Secret·Downward API·projected 볼륨 (Ch9 §9.5~9.6) | 완료 (draft) |
+| [09-03](./09-03.configMap%20%EB%B3%BC%EB%A5%A8%EA%B3%BC%20%EC%8B%AC%EB%B3%BC%EB%A6%AD%20%EB%A7%81%ED%81%AC%20%EA%B0%B1%EC%8B%A0.md) | configMap 볼륨과 심볼릭 링크 갱신 (Ch9 §9.5~9.6) | 완료 (draft) |
+| [09-04](./09-04.Secret%C2%B7fsGroup%C2%B7Downward%20API%C2%B7projected%20%EB%B3%BC%EB%A5%A8.md) | Secret·fsGroup·Downward API·projected 볼륨 (Ch9 §9.5~9.6) | 완료 (draft) |
 | [10-01](./10-01.PV%C2%B7PVC%C2%B7StorageClass%EC%99%80%20%EB%8F%99%EC%A0%81%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%A0%80%EB%8B%9D.md) | PV·PVC·StorageClass와 동적 프로비저닝 (Ch10 §10.1~10.2) | 완료 (draft) |
 | [10-02](./10-02.%EC%A0%95%EC%A0%81%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%A0%80%EB%8B%9D%EA%B3%BC%20node-local%20%EB%B3%BC%EB%A5%A8.md) | 정적 프로비저닝과 node-local 볼륨 (Ch10 §10.3) | 완료 (draft) |
 | [10-03](./10-03.PV%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EB%A6%AC%EC%82%AC%EC%9D%B4%EC%A6%88%C2%B7%EC%8A%A4%EB%83%85%EC%83%B7%C2%B7ephemeral.md) | PV 관리 — 리사이즈·스냅샷·ephemeral (Ch10 §10.4~10.5) | 완료 (draft) |
@@ -96,7 +97,7 @@ updated: 2026-11-29
 
 | 항목 | 현재 값 |
 |------|--------|
-| 진행률 | 18/18장 완주 — 장별 노트 49편(final 2 · draft 47) + 오답 노트 1편 |
+| 진행률 | 18/18장 완주 — 장별 노트 50편(final 2 · draft 48) + 오답 노트 1편 |
 | 현재 상태 | 난이도 `내림 유지` (2026-09-10 기준). 1~7·9~13장 Phase 4 완료(대기), 8장 재학습(표적 재확인 대기), 14~18장 Phase 1 완료(Phase 4 미실시) |
 | 실습 코드 | `~/study/runners-lab/k8s/k8s-in-action/` (`02-isolation/` ~ `18-job/`) |
 | 복습·오답 | [복습 대기 큐](../../../_review/_queue.md) (`kia` ch01~ch18) · [오답 노트](./_mistakes.md) |
