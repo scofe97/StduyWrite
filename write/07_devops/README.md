@@ -3,7 +3,7 @@ title: 07_devops MOC
 tags: [moc, devops, jenkins, nexus]
 status: final
 related: []
-updated: 2026-11-29
+updated: 2026-12-07
 ---
 
 # 07_devops
@@ -44,7 +44,7 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
 - [`book/`](book/) — 단행본 정독 노트
   - [`argocd-up-and-running/`](book/argocd-up-and-running/README.md) — 《Argo CD: Up and Running》 정독 노트 16편 (5단계 GitOps)
 - [`docs/`](docs/) — 공식 문서 기반 노트
-  - [`jenkins/`](docs/jenkins/README.md) — Jenkins 구조·엔진·Pipeline·Groovy 확장·보안·운영·REST API 를 원리 중심으로 다룬 21편
+  - [`jenkins/`](docs/jenkins/README.md) — Jenkins 구조·엔진·Pipeline·Groovy 확장·보안·운영·REST API 를 원리 중심으로 다룬 22편
   - [`artifact/`](docs/artifact/README.md) — 빌드 산출물·OCI 명세(`container/`)와 레지스트리 복제·프록시 캐시(`registry/`) 운영 개념
   - [`sonarqube/`](docs/sonarqube/README.md) — 정적 분석, Quality Gate, CI 연계, Web API (2026.1 LTA 기준 19편)
   - [`helm/`](docs/helm/README.md) — Helm 개념 폴더. 주제별 여덟 편과 Helmfile (4단계 패키징·7단계 인프라를 코드로)

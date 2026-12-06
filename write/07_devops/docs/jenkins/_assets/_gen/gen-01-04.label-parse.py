@@ -1,8 +1,8 @@
-# 사실 출처: 01-02.정적 Agent 와 동적 Agent.md 「6. Label 은 관리자가 붙인 약속」 238~242행
+# 사실 출처: 01-04.정적·동적 Agent 와 Label·실행환경.md 「3. Label 은 관리자가 붙인 약속」 111~115행
 # 타입 스펙: type-data-flow
-"""01-02 라벨 칸 문자열이 이름표 집합이 되고 잡의 라벨 식과 맞는지 갈리는 흐름 — 도식 생성기.
+"""01-04 라벨 칸 문자열이 이름표 집합이 되고 잡의 라벨 식과 맞는지 갈리는 흐름 — 도식 생성기.
 
-실행: cd ~/runners-high/write/07_devops/docs/jenkins/_assets && python3 -B _gen/gen-01-02.label-parse.py
+실행: cd ~/runners-high/write/07_devops/docs/jenkins/_assets && python3 -B _gen/gen-01-04.label-parse.py
 """
 import pathlib
 import sys
@@ -77,6 +77,6 @@ d.legend(364, [
     ("일치 · 배정", OK),
 ])
 
-out_path = pathlib.Path(__file__).resolve().parent.parent / "01-02.label-parse.svg"
+out_path = pathlib.Path(__file__).resolve().parent.parent / "01-04.label-parse.svg"
 d.save(str(out_path))
 print("saved", out_path)

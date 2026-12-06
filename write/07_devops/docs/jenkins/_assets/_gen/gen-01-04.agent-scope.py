@@ -1,8 +1,8 @@
 # 타입 스펙: type-gantt
-# 7절 agent 를 둔 자리에 따라 Executor 슬롯을 잡는 구간 — stage 를 가로로 놓고 점유 구간을 띠로 보인다
-"""01-02 agent 지시어 위치와 슬롯 점유 구간 — 도식 생성기.
+# 4절 agent 를 둔 자리에 따라 Executor 슬롯을 잡는 구간 — stage 를 가로로 놓고 점유 구간을 띠로 보인다
+"""01-04 agent 지시어 위치와 슬롯 점유 구간 — 도식 생성기.
 
-실행: cd ~/runners-high/write/07_devops/docs/jenkins/_assets && python3 -B _gen/gen-01-02.agent-scope.py
+실행: cd ~/runners-high/write/07_devops/docs/jenkins/_assets && python3 -B _gen/gen-01-04.agent-scope.py
 """
 import pathlib
 import sys
@@ -84,6 +84,6 @@ d.legend(LEG_Y, [
     ("대기 중 점유", ACC),
 ])
 
-out_path = pathlib.Path(__file__).resolve().parent.parent / "01-02.agent-scope.svg"
+out_path = pathlib.Path(__file__).resolve().parent.parent / "01-04.agent-scope.svg"
 d.save(str(out_path))
 print("saved", out_path)
