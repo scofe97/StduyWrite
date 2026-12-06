@@ -88,6 +88,6 @@ d.legend(LEG_Y, [
     ("라이브 · 합산 변화", WARN),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "03-03.Helm 드리프트 진단과 상태 비교.three-states.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "03-03.Helm 드리프트 진단·상태 비교.three-states.svg")
 d.save(out_path)
 print("ok gen-Helm 드리프트 진단과 상태 비교.three-states")

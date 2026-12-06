@@ -45,7 +45,7 @@ Terraform 처럼 클라우드 자원(VPC·로드밸런서·DB)을 만드는 도�
 | [Helm 렌더 테스트](02-03.Helm%20%EB%A0%8C%EB%8D%94%20%ED%85%8C%EC%8A%A4%ED%8A%B8.md) | <https://helm.sh/docs/helm/helm_template/> | 클러스터 없이 `helm template` 출력을 단언해 의도치 않은 매니페스트 변경을 막고, `helm lint`·`helm-unittest` 의 역할을 비교합니다. |
 | [Helm Hook](03-01.Helm%20Hook.md) | <https://helm.sh/docs/topics/charts_hooks/> | 배포 작업의 순서 의존성을 Helm Hook 으로 제어하고 장애 상황에서 안전하게 복구하는 역량을 갖춥니다. |
 | [Helm 차트 의존성과 저장소](03-02.Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9D%98%EC%A1%B4%EC%84%B1%EA%B3%BC%20%EC%A0%80%EC%9E%A5%EC%86%8C.md) | <https://helm.sh/docs/topics/charts/> | 원격 저장소 관리와 폐쇄망 차트 반입, OCI 배포 및 서브차트 의존성 제어 전 과정을 다룹니다. |
-| [Helm 드리프트 진단과 상태 비교](03-03.Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%EA%B3%BC%20%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md) | <https://helm.sh/docs/helm/helm_get/> | 차트 수정과 클러스터 수동 변경을 명령 조합으로 갈라내고 어느 도구가 필드를 바꿨는지 근거를 모을 수 있습니다. |
+| [Helm 드리프트 진단·상태 비교](03-03.Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%C2%B7%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md) | <https://helm.sh/docs/helm/helm_get/> | 차트 수정과 클러스터 수동 변경을 명령 조합으로 갈라내고 어느 도구가 필드를 바꿨는지 근거를 모을 수 있습니다. |
 | [Helmfile](03-04.Helmfile.md) | <https://helmfile.readthedocs.io/en/latest/> | 여러 릴리스를 묶은 `helmfile.yaml.gotmpl` 저장소를 읽고, 점검과 배포 명령을 안전하게 고를 수 있습니다. |
 
 각 본문 끝의 `면접 질문` 과 `정답` 절로 스스로 점검합니다.
