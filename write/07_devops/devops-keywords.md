@@ -103,6 +103,7 @@ updated: 2026-11-29
 | Kustomize 오버레이 · base 와 overlays · 리소스 패치 | 필수 | [Kustomize](docs/kustomize/Kustomize.md) | [Kustomize 공식 문서](https://kubectl.docs.kubernetes.io/) |
 | Helm · Kustomize | 추천 | [Helm](docs/helm/README.md) · [Kustomize](docs/kustomize/README.md) |  |
 | Helmfile — 여러 Helm 릴리스를 파일 하나로 선언 | 추천 | [Helmfile](../07_devops/docs/helm/03-04.Helmfile.md) | [Helmfile](https://helmfile.readthedocs.io/) |
+| 배포된 Java 서비스에 JVM 옵션 주입 — `JAVA_TOOL_OPTIONS`·`JDK_JAVA_OPTIONS`·Helm values·배포 스크립트·Jenkins 노드·이미지 교체와 임시 완화 옵션 걷기 | 추천 | [JVM 옵션을 배포 경로마다 넣는 법](docs/deploy/01-01.JVM%20%EC%98%B5%EC%85%98%EC%9D%84%20%EB%B0%B0%ED%8F%AC%20%EA%B2%BD%EB%A1%9C%EB%A7%88%EB%8B%A4%20%EB%84%A3%EB%8A%94%20%EB%B2%95.md) | [java 명령](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [JVM TI](https://docs.oracle.com/en/java/javase/21/docs/specs/jvmti.html) |
 
 
 

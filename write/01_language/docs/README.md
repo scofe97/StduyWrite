@@ -23,6 +23,7 @@ updated: 2026-11-25
 | [go/net/](go/net/README.md) | `pkg.go.dev/net` |
 | [go/net-http/](go/net-http/README.md) | `pkg.go.dev/net/http` |
 | [go/concurrency/](go/concurrency/README.md) | 대응하는 공식문서 섹션 없음(패턴 정리) |
+| [jvm/](jvm/README.md) | 대응하는 공식문서 섹션 없음(OpenJDK 공지·HotSpot 동작 보강) |
 
 새 주제를 쓸 때는 그 문서의 1차 근거가 가장 많이 나오는 섹션 폴더에 넣습니다. 한 문서가 여러 섹션을 가로지르는 일은 흔하므로, 나머지 섹션은 프론트매터 `source` 와 본문 각주로 남깁니다. 해당 섹션 폴더가 아직 없으면 그때 만들고 이 표에 한 줄을 더합니다.
 
@@ -54,6 +55,7 @@ updated: 2026-11-25
 | go/net-http | 03-04 | [SSE·Flusher·ResponseController](go/net-http/03-04.SSE%C2%B7Flusher%C2%B7ResponseController.md) |
 | go/net-http | 03-05 | [Cookie·SameSite·HMAC 서명](go/net-http/03-05.Cookie%C2%B7SameSite%C2%B7HMAC%20%EC%84%9C%EB%AA%85.md) |
 | go/concurrency | 01-01 | [최신값만 전달하는 채널·drop-oldest](go/concurrency/01-01.%EC%B5%9C%EC%8B%A0%EA%B0%92%EB%A7%8C%20%EC%A0%84%EB%8B%AC%ED%95%98%EB%8A%94%20%EC%B1%84%EB%84%90%C2%B7drop-oldest.md) |
+| jvm | 01-01 | [HotSpot intrinsic](jvm/01-01.HotSpot%20intrinsic.md) |
 
 
 
