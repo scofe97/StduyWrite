@@ -10,7 +10,7 @@ related:
   - ./sources.md
   - ./log.md
   - ../README.md
-updated: 2026-09-08
+updated: 2026-12-07
 ---
 
 # write 트러블슈팅 드릴
@@ -40,7 +40,7 @@ updated: 2026-09-08
 ```bash
 write/troubleshooting/
 ├── README.md              # 계층 지도와 여는 절차
-├── os/  kubernetes/  mesh/  cloud/  runtime/
+├── 01_language/  02_os/  08_cloud/    # write/ 의 주제 폴더와 같은 번호·이름, 사례가 있는 번호만
 │   └── YYYY-MM-DD_{증상}.md    # 푼 문항 하나가 파일 하나
 ├── _concepts/             # 문항에서 갈라져 나온 이론 — 주제별로 한 번만
 ├── _assets/               # 도식 SVG 와 생성기

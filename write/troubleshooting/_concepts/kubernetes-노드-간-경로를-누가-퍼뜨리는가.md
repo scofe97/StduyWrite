@@ -6,8 +6,8 @@ source:
   - experience
 related:
   - ./README.md
-  - ../kubernetes/2026-09-14_업그레이드 2분 뒤 멈춘 클러스터.md
-updated: 2026-09-16
+  - ../08_cloud/2026-09-14_업그레이드 2분 뒤 멈춘 클러스터.md
+updated: 2026-12-07
 ---
 
 # 노드 간 경로를 누가 퍼뜨리는가
@@ -143,8 +143,8 @@ journalctl -u kubelet
 
 > 이 개념이 갈라져 나온 회차입니다.
 
-- [업그레이드 2분 뒤 멈춘 클러스터](../kubernetes/2026-09-14_%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%202%EB%B6%84%20%EB%92%A4%20%EB%A9%88%EC%B6%98%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md) — B 2026-09-14. 라벨 하나가 반사기 집합을 비웠습니다
-- [Pod 로는 되고 이름으로는 안 되는 호출](../kubernetes/2026-09-07_Pod%20%EB%A1%9C%EB%8A%94%20%EB%90%98%EA%B3%A0%20%EC%9D%B4%EB%A6%84%EC%9C%BC%EB%A1%9C%EB%8A%94%20%EC%95%88%20%EB%90%98%EB%8A%94%20%ED%98%B8%EC%B6%9C.md) — B 2026-09-07. 같은 손잡이가 Service selector에서 나왔습니다
+- [업그레이드 2분 뒤 멈춘 클러스터](../08_cloud/2026-09-14_%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%202%EB%B6%84%20%EB%92%A4%20%EB%A9%88%EC%B6%98%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md) — B 2026-09-14. 라벨 하나가 반사기 집합을 비웠습니다
+- [Pod 로는 되고 이름으로는 안 되는 호출](../02_os/2026-09-07_Pod%20%EB%A1%9C%EB%8A%94%20%EB%90%98%EA%B3%A0%20%EC%9D%B4%EB%A6%84%EC%9C%BC%EB%A1%9C%EB%8A%94%20%EC%95%88%20%EB%90%98%EB%8A%94%20%ED%98%B8%EC%B6%9C.md) — B 2026-09-07. 같은 손잡이가 Service selector에서 나왔습니다
 
 
 

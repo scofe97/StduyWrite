@@ -8,9 +8,9 @@ source:
   - https://netflixtechblog.com/java-21-virtual-threads-dude-wheres-my-lock-3052540e231d
 related:
   - ./README.md
-  - ../runtime/2026-09-10_CPU 는 노는데 응답이 끊긴 서비스.md
+  - ../01_language/2026-09-10_CPU 는 노는데 응답이 끊긴 서비스.md
   - ../../01_language/book/Inside the Java Virtual Machine JVM Advanced Features and Best Practices/ch05_efficient-concurrency/01-04.자바와 가상 스레드 — Virtual Threads.md
-updated: 2026-09-13
+updated: 2026-12-07
 ---
 
 # 가상 스레드가 내려오지 못할 때
@@ -143,7 +143,7 @@ jfr print --events jdk.VirtualThreadPinned /tmp/pin.jfr
 ## 관련 문서
 
 - [개념 노트 진입점](./README.md)
-- [CPU 는 노는데 응답이 끊긴 서비스](../runtime/2026-09-10_CPU%20는%20노는데%20응답이%20끊긴%20서비스.md) — 이 개념이 나온 문항
+- [CPU 는 노는데 응답이 끊긴 서비스](../01_language/2026-09-10_CPU%20는%20노는데%20응답이%20끊긴%20서비스.md) — 이 개념이 나온 문항
 - [자바와 가상 스레드](../../01_language/book/Inside%20the%20Java%20Virtual%20Machine%20JVM%20Advanced%20Features%20and%20Best%20Practices/ch05_efficient-concurrency/01-04.자바와%20가상%20스레드%20—%20Virtual%20Threads.md) — mount·unmount 의 원리
 
 ---

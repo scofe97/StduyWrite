@@ -12,7 +12,7 @@ related:
   - ../container-security/README.md
   - ../../docs/istio/README.md
   - ../../README.md
-  - ../../../troubleshooting/mesh/README.md
+  - ../../../troubleshooting/02_os/README.md
 learning:
   topic: istio-in-action
   scope: durable
@@ -78,7 +78,7 @@ updated: 2026-11-29
 
 - [Istio 공식문서 정독](../../docs/istio/README.md) — Istio 1.32 기준 Ambient·xDS·iptables·시동 순서 보강
 - [Istio 학습 문서 읽기 순서](../../../99_ETC/2026-11-27_Istio%20%ED%95%99%EC%8A%B5%20%EB%AC%B8%EC%84%9C%20%EC%9D%BD%EA%B8%B0%20%EC%88%9C%EC%84%9C.md) — 선행 문서·정독본·공식문서 통합 읽기 경로
-- [mesh 트러블슈팅](../../../troubleshooting/mesh/README.md) — 커넥션 풀·서킷 브레이커 503 장애 사례
+- [mesh 트러블슈팅](../../../troubleshooting/02_os/README.md) — 커넥션 풀·서킷 브레이커 503 장애 사례
 - [Networking and Kubernetes 정독 인덱스](../networking-and-kubernetes/README.md) — 커널·CNI·Service·Ingress 아래층 짝
 - [Kubernetes in Action 정독 인덱스](../kubernetes-in-action/README.md) — 오브젝트 중심 관점의 짝
 - [Kubernetes: Up and Running 정독 인덱스](../kubernetes-up-and-running/README.md) — 서비스 디스커버리·RBAC 기초 위임 대상

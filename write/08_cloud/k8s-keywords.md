@@ -190,8 +190,8 @@ updated: 2026-11-29
 | kubelet 지표 엔드포인트 — `/stats/summary` 직접 호출 · `nodes/stats` 와 `nodes/proxy` RBAC | 추천 | [kubelet 이 재는 것](docs/kubernetes/operations/03-02.%EC%9E%90%EC%9B%90%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8.md#nodesstats-%EC%99%80-nodesproxy-%EA%B6%8C%ED%95%9C) | Kubernetes Best Practices 3장 · [Node metrics](https://kubernetes.io/docs/reference/instrumentation/node-metrics/) · [Kubelet 인증·인가](https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/) |
 | ephemeral container · `kubectl debug` | 추천 | | [Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) |
 | OOMKilled · exit code 137 · CPU throttling | 필수 | [OOMKilled 사례](docs/kubernetes/workloads/02-01.OOMKilled%20%EC%82%AC%EB%A1%80%20%E2%80%94%20Endowus%20Rebalance%20%EC%84%9C%EB%B9%84%EC%8A%A4.md) · [OS 로드맵](../02_os/os-keywords.md) | |
-| SIGTERM · PID 1 · PreStop · `terminationGracePeriodSeconds` | 필수 | [Kubernetes 장애 기록](../troubleshooting/kubernetes/README.md) | |
-| node pressure · eviction · NodeNotReady | 추천 | [Kubernetes 장애 기록](../troubleshooting/kubernetes/README.md) | |
+| SIGTERM · PID 1 · PreStop · `terminationGracePeriodSeconds` | 필수 | [Kubernetes 장애 기록](../troubleshooting/08_cloud/README.md) | |
+| node pressure · eviction · NodeNotReady | 추천 | [Kubernetes 장애 기록](../troubleshooting/08_cloud/README.md) | |
 | 노드 추가·제거 — cordon · drain · PDB 와의 맞물림 | 필수 | | [Safely Drain a Node](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/) |
 | 노드 회수를 막는 PDB · `maxSurge` 로 배포 중 노드 급증 제어 | 추천 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | [Karpenter Disruption](https://karpenter.sh/docs/concepts/disruption/) |
 | OS 자동 업데이트 — 파이프라인 밖에서 노드를 바꾸는 장치 | 선택 | [진단 개념](../troubleshooting/_concepts/os-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EB%B0%96%EC%97%90%EC%84%9C-%EB%85%B8%EB%93%9C%EB%A5%BC-%EB%B0%94%EA%BE%B8%EB%8A%94-%EC%9E%A5%EC%B9%98.md) |  |

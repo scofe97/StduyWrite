@@ -35,7 +35,7 @@
 | `OOMKilled`·cgroup `memory.max` | 컨테이너 메모리가 한도를 넘으면 커널이 `SIGKILL` 로 끝내고 종료 코드 137 을 남기는 동작 | [OOMKilled 사례](../../08_cloud/docs/kubernetes/workloads/02-01.OOMKilled 사례 — Endowus Rebalance 서비스.md), [container-security 03-01](../../08_cloud/book/container-security/03-01.Control Group — 자원을 제한해 굶기기를 막다.md) |
 | Off-Heap (Metaspace·Direct Buffer·Thread Stack·Code Cache) | 힙 밖에서 JVM 이 쓰는 메모리로, 힙이 여유로워도 컨테이너 RSS 를 키움 | [힙 밖에서 쌓이는 메모리](../../troubleshooting/_concepts/runtime-힙-밖에서-쌓이는-메모리.md) |
 | Native Memory Tracking (NMT) | `-XX:NativeMemoryTracking=summary` 와 `jcmd <pid> VM.native_memory summary` 로 영역별 네이티브 메모리를 보는 기능 | [jpf 08-02](../../01_language/book/jpf_java-performance/08-02.Native Memory Tracking — NMT와 shared library 한계.md) |
-| `MaxDirectMemorySize`·`MaxMetaspaceSize` | Off-Heap 영역마다 상한을 걸어, 커널 강제 종료 대신 JVM `OutOfMemoryError` 로 바꾸는 플래그 | [힙은 평평한데 몇 시간마다 죽는 컨테이너](../../troubleshooting/runtime/2026-09-14_힙은 평평한데 몇 시간마다 죽는 컨테이너.md) (일부: MaxDirectMemorySize 만, Metaspace 없음) |
+| `MaxDirectMemorySize`·`MaxMetaspaceSize` | Off-Heap 영역마다 상한을 걸어, 커널 강제 종료 대신 JVM `OutOfMemoryError` 로 바꾸는 플래그 | [힙은 평평한데 몇 시간마다 죽는 컨테이너](../../troubleshooting/01_language/2026-09-14_힙은 평평한데 몇 시간마다 죽는 컨테이너.md) (일부: MaxDirectMemorySize 만, Metaspace 없음) |
 
 
 
