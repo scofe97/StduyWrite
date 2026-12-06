@@ -23,7 +23,7 @@ related:
   - ../08_cloud/book/container-security/README.md
   - ../08_cloud/book/networking-and-kubernetes/README.md
   - ../08_cloud/book/learning-coredns/README.md
-updated: 2026-12-04
+updated: 2026-12-07
 ---
 
 # 02_os
@@ -131,7 +131,24 @@ updated: 2026-12-04
 - 권한의 정기 검토 절차와 증적: [`07_devops/docs/governance/`](../07_devops/docs/governance/README.md) 가 맡습니다.
 - 클라우드 공급자의 IAM 설정: [`08_cloud/docs/public-cloud/`](../08_cloud/docs/public-cloud/README.md) 가 맡습니다.
 
+## 보강 후보 — troubleshooting 사례에서 온 개념
 
+> troubleshooting 사례를 정리하다 나왔지만 이 폴더에 아직 설명이 없는 개념입니다. 문서를 쓰면 행을 지우고 사례 쪽에서 그 문서로 링크합니다.
+
+| 개념 | 나온 사례 | 들어갈 자리 | 상태 |
+|---|---|---|---|
+| 커널 stable page write·저널 커밋이 쓰기를 디스크 대기에 묶는 경로 | [수거량에 비해 지나치게 긴 멈춤](../troubleshooting/01_language/2026-09-08_%EC%88%98%EA%B1%B0%EB%9F%89%EC%97%90%20%EB%B9%84%ED%95%B4%20%EC%A7%80%EB%82%98%EC%B9%98%EA%B2%8C%20%EA%B8%B4%20%EB%A9%88%EC%B6%A4.md) | 파일시스템 쓰기 경로(writeback·stable page·저널) 문서 | 없음 |
+| conntrack 한도의 기본값이 메모리(하드웨어)에서 유도됨, 범위는 노드 전체 | [아무것도 안 바꿨는데 늘어난 커넥션 리셋](../troubleshooting/02_os/2026-09-08_%EC%95%84%EB%AC%B4%EA%B2%83%EB%8F%84%20%EC%95%88%20%EB%B0%94%EA%BF%A8%EB%8A%94%EB%8D%B0%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EC%BB%A4%EB%84%A5%EC%85%98%20%EB%A6%AC%EC%85%8B.md) | conntrack 한도 문서 | 일부 — 기본값 유도식·노드 전체 범위 |
+| conntrack insert_failed — 같은 흐름 두 번 집기(SNAT 커널 경쟁)와 conntrack -C/-S 의 구분 | [정확히 1초씩 늦는 요청](../troubleshooting/02_os/2026-09-12_%EC%A0%95%ED%99%95%ED%9E%88%201%EC%B4%88%EC%94%A9%20%EB%8A%A6%EB%8A%94%20%EC%9A%94%EC%B2%AD.md) | conntrack 문서 | 일부 — 경쟁 조건 기전, `-C`/`-S` 구분 |
+| NAT 는 새 연결의 첫 패킷에서만 정해지고 기존 항목이 따른다 — UDP 항목은 질의가 이어지면 되살아나 새 규칙을 못 탐 | [저절로 풀리지 않는 일부 Pod 의 DNS 타임아웃](../troubleshooting/02_os/2026-09-22_%EC%A0%80%EC%A0%88%EB%A1%9C%20%ED%92%80%EB%A6%AC%EC%A7%80%20%EC%95%8A%EB%8A%94%20%EC%9D%BC%EB%B6%80%20Pod%20%EC%9D%98%20DNS%20%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83.md) | conntrack 문서 | 일부 — 규칙이 바뀌어도 기존 항목은 옛 변환 유지, 항목 갱신, `conntrack -D` |
+| NIC 링 버퍼 넘침 — rx_missed_errors 와 rx_dropped 의 구분, 컨테이너 안에서는 안 보임 | [초당 한 번 규칙적으로 늘어나는 드롭](../troubleshooting/02_os/2026-09-10_%EC%B4%88%EB%8B%B9%20%ED%95%9C%20%EB%B2%88%20%EA%B7%9C%EC%B9%99%EC%A0%81%EC%9C%BC%EB%A1%9C%20%EB%8A%98%EC%96%B4%EB%82%98%EB%8A%94%20%EB%93%9C%EB%A1%AD.md) | NIC 수신 경로(링 버퍼·카운터) 문서 | 일부 — 링 버퍼 한도, `rx_missed_errors` 정의 |
+| ECMP — 다음 홉을 흐름 해시로 고정(5-tuple), 바깥 헤더만 해시 | [몇몇 사용자만 들어오지 못하는 사이트](../troubleshooting/02_os/2026-09-14_%EB%AA%87%EB%AA%87%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A7%8C%20%EB%93%A4%EC%96%B4%EC%98%A4%EC%A7%80%20%EB%AA%BB%ED%95%98%EB%8A%94%20%EC%82%AC%EC%9D%B4%ED%8A%B8.md) | 라우팅(ECMP) 문서 | 일부 — 해시 키 구성, 조각·ICMP 오류가 다른 경로로 가는 문제 |
+| IP 조각화 — 비선두 조각에는 포트가 없고 재조립 실패는 IpReasmFails 로 센다 | [긴 로그만 간헐적으로 사라지는 수집기](../troubleshooting/02_os/2026-09-21_%EA%B8%B4%20%EB%A1%9C%EA%B7%B8%EB%A7%8C%20%EA%B0%84%ED%97%90%EC%A0%81%EC%9C%BC%EB%A1%9C%20%EC%82%AC%EB%9D%BC%EC%A7%80%EB%8A%94%20%EC%88%98%EC%A7%91%EA%B8%B0.md) | IP 단편화 문서 | 일부 — 포트가 첫 조각에만 있음, 재조립 타임아웃·`IpReasm*` 카운터 |
+| ICMP 오류는 원본 패킷 앞부분을 인용하고, 받는 호스트는 인용에서 흐름을 찾는다 | [몇몇 사용자만 들어오지 못하는 사이트](../troubleshooting/02_os/2026-09-14_%EB%AA%87%EB%AA%87%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A7%8C%20%EB%93%A4%EC%96%B4%EC%98%A4%EC%A7%80%20%EB%AA%BB%ED%95%98%EB%8A%94%20%EC%82%AC%EC%9D%B4%ED%8A%B8.md) | ICMP 오류 메시지 문서 | 일부 — IPv6 PTB 인용(04-04)·traceroute 인용 길이(05-03)만 있고 ICMP 오류 일반의 인용 규칙 설명이 없음 |
+| ICMPv6 Packet Too Big 이 소켓 조회로 가는 길(Icmp6InPktTooBigs)·RFC 7690 완화책 | [몇몇 사용자만 들어오지 못하는 사이트](../troubleshooting/02_os/2026-09-14_%EB%AA%87%EB%AA%87%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A7%8C%20%EB%93%A4%EC%96%B4%EC%98%A4%EC%A7%80%20%EB%AA%BB%ED%95%98%EB%8A%94%20%EC%82%AC%EC%9D%B4%ED%8A%B8.md) | PMTUD 문서 | 일부 — 소켓 매칭 실패 시 카운터, RFC 7690 완화책 |
+| systemd-networkd 는 자기 설정에 없는 경로를 지움(ManageForeignRoutes)·부팅과 재시작 순서 | [배포하지 않은 아침에 끊긴 리전 다섯 곳](../troubleshooting/02_os/2026-09-21_%EB%B0%B0%ED%8F%AC%ED%95%98%EC%A7%80%20%EC%95%8A%EC%9D%80%20%EC%95%84%EC%B9%A8%EC%97%90%20%EB%81%8A%EA%B8%B4%20%EB%A6%AC%EC%A0%84%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3.md) | 네트워크 설정 데몬(systemd-networkd) 문서 | 없음 |
+| 라우팅 표의 proto 칸이 줄의 소유자를 적고 여러 주체가 한 표에 쓴다 | [배포하지 않은 아침에 끊긴 리전 다섯 곳](../troubleshooting/02_os/2026-09-21_%EB%B0%B0%ED%8F%AC%ED%95%98%EC%A7%80%20%EC%95%8A%EC%9D%80%20%EC%95%84%EC%B9%A8%EC%97%90%20%EB%81%8A%EA%B8%B4%20%EB%A6%AC%EC%A0%84%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3.md) | 라우팅 표 읽기 문서 | 일부 — `proto` 값과 소유 개념 |
+| 자동 보안 업데이트(unattended-upgrades)와 systemd 타이머가 파이프라인 밖에서 노드를 바꿈 | [배포하지 않은 아침에 끊긴 리전 다섯 곳](../troubleshooting/02_os/2026-09-21_%EB%B0%B0%ED%8F%AC%ED%95%98%EC%A7%80%20%EC%95%8A%EC%9D%80%20%EC%95%84%EC%B9%A8%EC%97%90%20%EB%81%8A%EA%B8%B4%20%EB%A6%AC%EC%A0%84%20%EB%8B%A4%EC%84%AF%20%EA%B3%B3.md) | 패키지 자동 갱신 문서 | 일부 — unattended-upgrades·apt 타이머, 같은 이미지가 같은 창을 공유하는 이유 |
 
 ## 추천 읽기 경로
 

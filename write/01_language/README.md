@@ -3,7 +3,7 @@ title: 01_language MOC
 tags: [moc, language]
 status: final
 related: []
-updated: 2026-11-25
+updated: 2026-12-07
 ---
 
 # 01_language
@@ -63,3 +63,15 @@ Kotlin·Scala 문서가 5개 이상 쌓이는 시점에 `02_runtime/`을 다시 
   - [book/waiig_writing-an-interpreter-in-go/](book/waiig_writing-an-interpreter-in-go/README.md) — Go 로 짜는 인터프리터(Writing An Interpreter In Go) — 렉서·Pratt 파서·AST·트리 워킹 평가기
   - [book/wacig_writing-a-compiler-in-go/](book/wacig_writing-a-compiler-in-go/README.md) — 후속작(Writing A Compiler In Go) — 바이트코드 컴파일러·스택 VM·심볼 테이블·클로저
   - [docs/go/](docs/README.md) — Go 표준 라이브러리 공식문서 정독(pkg.go.dev + go1.25.1 소스) — net · net/http · 동시성 패턴
+
+## 보강 후보 — troubleshooting 사례에서 온 개념
+
+> troubleshooting 사례를 정리하다 나왔지만 이 폴더에 아직 설명이 없는 개념입니다. 문서를 쓰면 행을 지우고 사례 쪽에서 그 문서로 링크합니다.
+
+| 개념 | 나온 사례 | 들어갈 자리 | 상태 |
+|---|---|---|---|
+| pinning 이 캐리어 풀을 비워 교착까지 가는 기전(스케줄러 병렬도·maxPoolSize) | [CPU 는 노는데 응답이 끊긴 서비스](../troubleshooting/01_language/2026-09-10_CPU%20%EB%8A%94%20%EB%85%B8%EB%8A%94%EB%8D%B0%20%EC%9D%91%EB%8B%B5%EC%9D%B4%20%EB%81%8A%EA%B8%B4%20%EC%84%9C%EB%B9%84%EC%8A%A4.md) | 가상 스레드 문서에 교착·스케줄러 병렬도 절 보강 | 일부 — 교착, `jdk.virtualThreadScheduler.*` |
+| 가상 스레드 덤프 — jcmd Thread.dump_to_file (jstack 에 안 보임) | [CPU 는 노는데 응답이 끊긴 서비스](../troubleshooting/01_language/2026-09-10_CPU%20%EB%8A%94%20%EB%85%B8%EB%8A%94%EB%8D%B0%20%EC%9D%91%EB%8B%B5%EC%9D%B4%20%EB%81%8A%EA%B8%B4%20%EC%84%9C%EB%B9%84%EC%8A%A4.md) | 가상 스레드 관측(스레드 덤프) 문서 | 없음 |
+| glibc malloc arena — 스레드가 늘면 arena 도 늘고(코어 수에서 유도된 상한), 해제해도 RSS 가 안 줄어듦 | [힙은 평평한데 몇 시간마다 죽는 컨테이너](../troubleshooting/01_language/2026-09-14_%ED%9E%99%EC%9D%80%20%ED%8F%89%ED%8F%89%ED%95%9C%EB%8D%B0%20%EB%AA%87%20%EC%8B%9C%EA%B0%84%EB%A7%88%EB%8B%A4%20%EC%A3%BD%EB%8A%94%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88.md) | 네이티브 메모리 문서에 arena 절 보강 | 일부 — arena 가 쌓이는 단계, 상한이 코어 수에서 유도되는 계산, 지연과 메모리 교환 |
+| JVM 은 cgroup 을 읽고 C 라이브러리(glibc)는 기계의 코어 수를 읽는다 — 환경 값을 누가 읽느냐 | [힙은 평평한데 몇 시간마다 죽는 컨테이너](../troubleshooting/01_language/2026-09-14_%ED%9E%99%EC%9D%80%20%ED%8F%89%ED%8F%89%ED%95%9C%EB%8D%B0%20%EB%AA%87%20%EC%8B%9C%EA%B0%84%EB%A7%88%EB%8B%A4%20%EC%A3%BD%EB%8A%94%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88.md) | 네이티브 메모리 문서 | 일부 — C 라이브러리 쪽이 cgroup 을 읽지 않는다는 점 |
+| DNS 캐시는 런타임마다 다르다(JVM 은 오래 붙들고 Node.js 는 안 함) | [한 하위 서비스에서 시작된 전면 오류](../troubleshooting/02_os/2026-09-08_%ED%95%9C%20%ED%95%98%EC%9C%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%EC%84%9C%20%EC%8B%9C%EC%9E%91%EB%90%9C%20%EC%A0%84%EB%A9%B4%20%EC%98%A4%EB%A5%98.md) | JVM 네트워킹(`networkaddress.cache.ttl`) 문서 | 일부 — 런타임마다 정책이 갈린다는 대비(JVM 쪽은 `02_os` 07-02·`08_cloud` 07-01 에 단락이 있음) |

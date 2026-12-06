@@ -6,7 +6,7 @@ related:
   - ../README.md
   - ../../README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 
 # 쿠버네티스 공식문서 정독
@@ -121,7 +121,19 @@ updated: 2026-12-05
 - 01 — 인가와 정책
   - 후보 01-01 · 우선순위 중 · [Validating Admission Policy](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/)
 
+## 보강 후보 — troubleshooting 사례에서 온 개념
 
+> troubleshooting 사례를 정리하다 나왔지만 이 폴더에 아직 설명이 없는 개념입니다. 문서를 쓰면 행을 지우고 사례 쪽에서 그 문서로 링크합니다.
+
+| 개념 | 나온 사례 | 들어갈 자리 | 상태 |
+|---|---|---|---|
+| kube-proxy 규칙 동기화 — 재시작 직후 첫 적용과 Service 수 | [저절로 풀리지 않는 일부 Pod 의 DNS 타임아웃](../../../troubleshooting/02_os/2026-09-22_%EC%A0%80%EC%A0%88%EB%A1%9C%20%ED%92%80%EB%A6%AC%EC%A7%80%20%EC%95%8A%EB%8A%94%20%EC%9D%BC%EB%B6%80%20Pod%20%EC%9D%98%20DNS%20%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83.md) | kube-proxy 동기화 문서 | 일부 — 재시작 직후 첫 규칙 적용이 Service 캐시가 차기 전에 도는 틈, `minSyncPeriod` 는 각주뿐 |
+| GKE alias IP 노드당 Pod 대역 크기가 노드 수 상한을 정함(문서 최대치≠실제 상한) | [절반만 뜨고 멈춘 배포](../../../troubleshooting/02_os/2026-09-09_%EC%A0%88%EB%B0%98%EB%A7%8C%20%EB%9C%A8%EA%B3%A0%20%EB%A9%88%EC%B6%98%20%EB%B0%B0%ED%8F%AC.md) | 클러스터 주소 계획 문서 | 일부 — 노드당 CIDR 크기 → 노드 수 상한 계산 |
+| Cluster Autoscaler 는 확장 실패 이유를 ConfigMap(status)에 남김 | [절반만 뜨고 멈춘 배포](../../../troubleshooting/02_os/2026-09-09_%EC%A0%88%EB%B0%98%EB%A7%8C%20%EB%9C%A8%EA%B3%A0%20%EB%A9%88%EC%B6%98%20%EB%B0%B0%ED%8F%AC.md) | Cluster Autoscaler 문서 | 일부 — status ConfigMap 에서 확장 실패 사유를 읽는 법(`29-01` 은 ConfigMap 이름과 한 문장뿐) |
+| BGP 경로 반사기와 풀메시 — 세션 수가 노드 수의 제곱, 반사기를 라벨로 고름 | [업그레이드 2분 뒤 멈춘 클러스터](../../../troubleshooting/08_cloud/2026-09-14_%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%202%EB%B6%84%20%EB%92%A4%20%EB%A9%88%EC%B6%98%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md) | BGP 경로 반사기 문서 | 일부 — 반사기·`routeReflectorClusterID`, BGPPeer 의 노드 셀렉터 |
+| 라벨 셀렉터는 링크가 아니라 질의이며 빈 집합은 에러가 아님 | [업그레이드 2분 뒤 멈춘 클러스터](../../../troubleshooting/08_cloud/2026-09-14_%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%202%EB%B6%84%20%EB%92%A4%20%EB%A9%88%EC%B6%98%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md) | 라벨·셀렉터 문서 | 일부 — 빈 결과가 경고 없이 정상 처리됨 |
+| kubeadm 이 버전 업그레이드에서 노드 라벨을 바꿈(master → control-plane, 1.24) | [업그레이드 2분 뒤 멈춘 클러스터](../../../troubleshooting/08_cloud/2026-09-14_%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%202%EB%B6%84%20%EB%92%A4%20%EB%A9%88%EC%B6%98%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md) | 업그레이드 시 노드 라벨·테인트 변경 절(`operations/02-02` 보강) | 없음 |
+| Service 셀렉터는 즉시 바뀌고 Pod 라벨은 롤아웃 속도로 바뀜 — 새 판에만 있는 라벨이 셀렉터에 새면 트래픽이 갱신된 Pod 로 쏠림 | [롤아웃 중 일부 Pod 에만 몰린 쓰기](../../../troubleshooting/08_cloud/2026-09-22_%EB%A1%A4%EC%95%84%EC%9B%83%20%EC%A4%91%20%EC%9D%BC%EB%B6%80%20Pod%20%EC%97%90%EB%A7%8C%20%EB%AA%B0%EB%A6%B0%20%EC%93%B0%EA%B8%B0.md) | Service·Deployment 상호작용 문서 | 일부 — 롤아웃 중 라벨 변경이 셀렉터에 미치는 영향 |
 
 ## 관련 문서
 

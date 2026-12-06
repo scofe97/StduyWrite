@@ -8,7 +8,7 @@ related:
   - ../03_architecture/README.md
   - ../04_messaging/README.md
   - ../05_data/README.md
-updated: 2026-11-14
+updated: 2026-12-07
 ---
 
 # Spring 학습 통합 MOC
@@ -84,6 +84,13 @@ updated: 2026-11-14
 
 경계: 매니페스트·클러스터 운영은 [`08_cloud/`](../08_cloud/README.md) 몫이고, 여기에는 *Spring 애플리케이션이 그 위에서 돌 때 필요한 Spring 스택*만 둡니다.
 
+## 보강 후보 — troubleshooting 사례에서 온 개념
+
+> troubleshooting 사례를 정리하다 나왔지만 이 폴더에 아직 설명이 없는 개념입니다. 문서를 쓰면 행을 지우고 사례 쪽에서 그 문서로 링크합니다.
+
+| 개념 | 나온 사례 | 들어갈 자리 | 상태 |
+|---|---|---|---|
+| 톰캣의 세 상한 — maxThreads·acceptCount·maxConnections 와 accept 큐의 관계 | [실패율 0.3%가 사라지지 않는 서버](../troubleshooting/02_os/2026-09-07_%EC%8B%A4%ED%8C%A8%EC%9C%A8%200.3%25%EA%B0%80%20%EC%82%AC%EB%9D%BC%EC%A7%80%EC%A7%80%20%EC%95%8A%EB%8A%94%20%EC%84%9C%EB%B2%84.md) | WAS 문서에 상한 셋 보강 | 일부 — `maxConnections`, accept 큐와의 층 관계 |
 
 ## 학습 경로 추천
 

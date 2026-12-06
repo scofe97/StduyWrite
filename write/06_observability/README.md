@@ -3,7 +3,7 @@ title: 06_observability MOC
 tags: [moc, observability, grafana, tempo, loki, opentelemetry, 305p]
 status: published
 related: []
-updated: 2026-11-29
+updated: 2026-12-07
 ---
 
 # 06_observability
@@ -110,3 +110,11 @@ RED·USE 는 [01-03.시그널 모델](01_Foundations/01-03.%EC%8B%9C%EA%B7%B8%EB
 - 개별 장애 사례: 최상위 [`troubleshooting/`](../troubleshooting/README.md) 에 둡니다.
 - 런북 자동화: [`10_AI/`](../10_AI/README.md) 몫이며 런북 작성법은 다시 쓰지 않습니다.
 - 사내 사례와 사내 양식: 넣지 않고 일반 양식만 씁니다.
+
+## 보강 후보 — troubleshooting 사례에서 온 개념
+
+> troubleshooting 사례를 정리하다 나왔지만 이 폴더에 아직 설명이 없는 개념입니다. 문서를 쓰면 행을 지우고 사례 쪽에서 그 문서로 링크합니다.
+
+| 개념 | 나온 사례 | 들어갈 자리 | 상태 |
+|---|---|---|---|
+| 모니터링 경로가 감시 대상과 자원을 공유하면 필요할 때 눈이 멂(관측 경로 분리) | [수거량에 비해 지나치게 긴 멈춤](../troubleshooting/01_language/2026-09-08_%EC%88%98%EA%B1%B0%EB%9F%89%EC%97%90%20%EB%B9%84%ED%95%B4%20%EC%A7%80%EB%82%98%EC%B9%98%EA%B2%8C%20%EA%B8%B4%20%EB%A9%88%EC%B6%A4.md) | 관측 시스템의 의존 분리(메타 모니터링) 문서 | 없음 |
