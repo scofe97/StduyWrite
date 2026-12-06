@@ -22,12 +22,12 @@ updated: 2026-11-29
 
 | 폴더 | 산출물 | 지금 상태 |
 |------|--------|-----------|
-| `container/` | 컨테이너 이미지 | 개념 편 여덟 |
+| `container/` | 컨테이너 이미지 | 개념 편 12편 |
 | `package/` | JAR·바이너리 같은 실행 패키지 | 아직 없음. 정본은 아래 「다른 폴더가 맡는 것」 |
 | `vm/` | VM 이미지 | 폴더를 만들지 않았습니다. 아래 「다른 폴더가 맡는 것」 의 fdsd 두 절이 지금의 자리입니다 |
 | `registry/` | 아티팩트·이미지 레지스트리 운영 | 개념 편 하나(01-01 복제·프록시 캐시). 뒤이을 네 편은 「레지스트리 운영」 의 계획 표 |
 
-개념 편은 `{장}-{절}.{제목}.md` 로 번호를 받습니다. 장 번호는 주제 묶음입니다. `container/` 의 1장은 빌드, 2장은 JDK 이미지, 3장은 OCI 이미지입니다. `registry/` 는 장 번호를 따로 매기며 1장이 레지스트리 운영입니다.
+개념 편은 `{장}-{절}.{제목}.md` 로 번호를 받습니다. 장 번호는 주제 묶음입니다. `container/` 의 1장은 빌드, 2장은 JDK 이미지, 3장은 OCI 이미지, 4장은 조립과 격리입니다. `registry/` 는 장 번호를 따로 매기며 1장이 레지스트리 운영입니다.
 
 장끼리는 서로를 전제하지 않아 필요한 장만 골라 읽어도 됩니다. 한 장 안에서는 절 번호 순서로 읽습니다. 새 편은 맞는 장의 끝 번호로 더하고, 맞는 장이 없으면 장을 새로 엽니다. 여러 도구에 걸친 질문(왜 컨테이너 안 빌드가 어려운가, rootless 는 무엇을 요구하는가)을 장으로 묶어 두기 때문입니다.
 
@@ -68,7 +68,16 @@ JDK 를 담은 이미지가 왜 제각각인지, JDK 배포판이 왜 여럿인�
 | [03-01 이미지 구조·digest](container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md) | 컨테이너 이미지 | 같은 이미지인데 머신마다 이미지 ID 가 다르거나, 레지스트리를 옮긴 뒤 digest 가 달라져 같은 이미지인지 가려야 할 때 |
 | [03-02 layer 변경분·whiteout](container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%C2%B7whiteout.md) | 컨테이너 이미지 | Dockerfile 뒤 단계에서 지운 파일 때문에 이미지 크기가 줄지 않거나, 지운 줄 알았던 파일이 tar 에서 꺼내질 때 |
 | [03-03 레지스트리 통신·오프라인 반입](container/03-03.%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%86%B5%EC%8B%A0%C2%B7%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%20%EB%B0%98%EC%9E%85.md) | 컨테이너 이미지 | HTTP 사내 레지스트리에서 이미지를 받아 폐쇄망으로 옮겨 올리는데 로그인·pull·push 가 막힐 때 |
-| `03-04.번들·컨테이너 생애 주기.md` (작성 중) | 번들·런타임 | runtime-spec 번들 구조(config.json + rootfs)와 컨테이너 생애 주기(created·running·stopped)를 파악할 때 |
+| [03-04 번들·컨테이너 생애 주기](container/03-04.%EB%B2%88%EB%93%A4%C2%B7%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%83%9D%EC%95%A0%20%EC%A3%BC%EA%B8%B0.md) | 번들·런타임 | runtime-spec 번들 구조(config.json + rootfs)와 컨테이너 생애 주기(created·running·stopped)를 파악할 때 |
+
+### 4장 조립과 격리
+
+컨테이너를 런타임 없이 손으로 조립해 보며 rootfs·namespace 와 cgroup 상한이 하는 일을 다룹니다.
+
+| 문서 | 산출물 | 언제 |
+|------|--------|------|
+| [04-01 rootfs·namespace·pivot_root 로 컨테이너 조립](container/04-01.rootfs%C2%B7namespace%C2%B7pivot_root%20%EB%A1%9C%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%A1%B0%EB%A6%BD.md) | 컨테이너 런타임 | 컨테이너 안에서 `/`·PID·hostname 이 호스트와 다르게 보이는 이유를 조립 단계마다 확인할 때 |
+| [04-02 cgroup v2 로 자원 직접 제한](container/04-02.cgroup%20v2%20%EB%A1%9C%20%EC%9E%90%EC%9B%90%20%EC%A7%81%EC%A0%91%20%EC%A0%9C%ED%95%9C.md) | 컨테이너 런타임 | 메모리·CPU 상한이 어떤 파일 값이고, 상한에 걸리면 어떤 흔적이 남는지 읽어야 할 때 |
 
 ### 레지스트리 운영
 
@@ -122,7 +131,7 @@ OCI(Open Container Initiative)는 컨테이너 이미지 형식과 실행 규격
 |------|-----------|------|----------------|---------------------|
 | image-spec | 이미지를 이루는 파일(index·manifest·config·layer)의 형식과 digest | [v1.1.1 (2025-03-03)](https://github.com/opencontainers/image-spec/tree/v1.1.1) | `spec.md` 에서 시작해 `manifest.md`·`image-index.md`·`descriptor.md`·`config.md`·`layer.md`·`image-layout.md` | [03-01 이미지 구조·digest](container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md), [03-02 layer 변경분·whiteout](container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%C2%B7whiteout.md) |
 | distribution-spec | 레지스트리와 이미지를 주고받는 HTTP API | [v1.1.1 (2025-01-29)](https://github.com/opencontainers/distribution-spec/blob/v1.1.1/spec.md) | `spec.md` 한 편. 「Workflow Categories」 의 Pull·Push·Content Discovery·Content Management 네 갈래와 「Endpoints」·「Error Codes」 | [03-03 레지스트리 통신·오프라인 반입](container/03-03.%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%86%B5%EC%8B%A0%C2%B7%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%20%EB%B0%98%EC%9E%85.md) |
-| runtime-spec | 풀어 놓은 이미지를 컨테이너로 실행하는 설정과 생명주기 | [v1.3.0 (2025-11-04)](https://github.com/opencontainers/runtime-spec/tree/v1.3.0) | `spec.md` 에서 시작해 `bundle.md`·`runtime.md`·`config.md`·`config-linux.md` | `container/03-04.번들·컨테이너 생애 주기.md` (작성 중). 가장 가까운 문서는 [컨테이너 런타임 인터페이스·crictl](../../../08_cloud/docs/kubernetes/architecture/02-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) |
+| runtime-spec | 풀어 놓은 이미지를 컨테이너로 실행하는 설정과 생명주기 | [v1.3.0 (2025-11-04)](https://github.com/opencontainers/runtime-spec/tree/v1.3.0) | `spec.md` 에서 시작해 `bundle.md`·`runtime.md`·`config.md`·`config-linux.md` | [번들·컨테이너 생애 주기](container/03-04.%EB%B2%88%EB%93%A4%C2%B7%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%83%9D%EC%95%A0%20%EC%A3%BC%EA%B8%B0.md). 함께 볼 문서는 [컨테이너 런타임 인터페이스·crictl](../../../08_cloud/docs/kubernetes/architecture/02-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) |
 
 사용자 결정(2026-11-27): OCI 세 명세를 한 흐름으로 읽도록 `container/03-04` 에 둔다. 원문 링크를 `main` 브랜치 대신 릴리스 태그로 건 까닭은 판마다 문장이 바뀌어 인용이 어긋나기 때문입니다.
 

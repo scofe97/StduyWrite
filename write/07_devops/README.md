@@ -29,7 +29,7 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
 | 1단계 · 전달 모델 | 7편 | — |
 | 2단계 · CI 파이프라인 | 27편 | 머지 게이트 — branch protection · required status checks 로 실패한 PR 병합 차단 |
 | 3단계 · 산출물 | 7편 | 컨테이너 실행과 점검 — `docker run` · `logs` · `exec` · `inspect` · 포트 · 볼륨 · 네트워크 · Build Once, Deploy Many — 같은 digest 를 staging 에서 prod 로 승격 |
-| 4단계 · 패키징 | 0편 | — |
+| 4단계 · 패키징 | 11편 | — |
 | 5단계 · GitOps | 5편 | — |
 | 6단계 · 점진 배포 | 5편 | Expand and Contract — DB 스키마 변경과 버전 공존 · dual write · backfill |
 | 7단계 · 인프라를 코드로 | 2편 | — |
@@ -44,9 +44,9 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
 - [`book/`](book/) — 단행본 정독 노트
   - [`argocd-up-and-running/`](book/argocd-up-and-running/README.md) — 《Argo CD: Up and Running》 정독 노트 16편 (5단계 GitOps)
 - [`docs/`](docs/) — 공식 문서 기반 노트
-  - [`jenkins/`](docs/jenkins/README.md) — Jenkins 구조·엔진·Pipeline·Groovy 확장·보안·운영·REST API 를 원리 중심으로 다룬 20편
+  - [`jenkins/`](docs/jenkins/README.md) — Jenkins 구조·엔진·Pipeline·Groovy 확장·보안·운영·REST API 를 원리 중심으로 다룬 21편
   - [`artifact/`](docs/artifact/README.md) — 빌드 산출물·OCI 명세(`container/`)와 레지스트리 복제·프록시 캐시(`registry/`) 운영 개념
-  - [`sonarqube/`](docs/sonarqube/) — 정적 분석, Quality Gate, CI 연계, Web API (2026.1 LTA 기준 19편)
+  - [`sonarqube/`](docs/sonarqube/README.md) — 정적 분석, Quality Gate, CI 연계, Web API (2026.1 LTA 기준 19편)
   - [`helm/`](docs/helm/README.md) — Helm 개념 폴더. 주제별 여덟 편과 Helmfile (4단계 패키징·7단계 인프라를 코드로)
   - [`kustomize/`](docs/kustomize/README.md) — Kustomize 개념 폴더. 환경별 차이를 patch 로 관리하는 한 편 (4단계 패키징·7단계 인프라를 코드로)
   - [`gitops/`](docs/gitops/README.md) — GitOps·Argo Rollouts 배포 전략·검증·롤백 정책 시리즈 네 편

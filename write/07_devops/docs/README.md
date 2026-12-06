@@ -1,0 +1,115 @@
+---
+title: 07_devops/docs — 공식 문서 기반 노트
+tags: [moc, devops, jenkins, sonarqube, helm, kustomize, gitops, container, official-docs]
+status: draft
+source:
+  - https://www.jenkins.io/doc/
+  - https://docs.sonarsource.com/sonarqube-server/2026.1/
+  - https://helm.sh/docs/
+  - https://argo-rollouts.readthedocs.io/en/stable/
+  - https://github.com/opencontainers/image-spec/tree/v1.1.1
+related:
+  - ../README.md
+  - ../devops-keywords.md
+review:
+  status: pending
+updated: 2026-12-07
+---
+
+# 공식 문서 기반 DevOps 노트
+---
+> CI 서버가 빌드를 받아 실행하는 길, 빌드가 만든 산출물의 구조, 산출물을 환경에 올려 점진적으로 배포하고 되돌리는 길을 공식 문서와 소스 기준으로 풀어 쓴 폴더 아홉 개의 지도입니다. 폴더마다 README 가 있어 자세한 순서는 거기서 봅니다.
+
+## 번호별 주제
+
+> 폴더 이름이 곧 주제 묶음이고, 번호는 폴더 안의 읽기 순서입니다. 편 수는 디스크에서 센 값입니다.
+
+- [jenkins/](jenkins/README.md) 21편. Jenkins 를 원리 중심으로 다룹니다.
+  - 01 구조: Controller·Agent·Executor 와 `JENKINS_HOME`, 정적·동적 Agent, Executor·Agent JVM 의 일 나누기
+  - 02 요청이 실행되기까지: Stapler 라우팅, Queue 상태 전이, Executor 배정과 동적 Pod, `podRetention`·GC
+  - 03 Pipeline: Pipeline as Code 와 Declarative 평가 규칙, 병렬·승인·재시도, `sh` step 이 실패를 삼키는 이유
+  - 04 내구성: 재기동을 견디는 Pipeline
+  - 05 Groovy 확장: Groovy 가 도는 위치, Shared Library, 전역 Hook·Listener·Extension Point
+  - 06 보안: 인증·인가와 시크릿, 빌드 격리와 공격 표면
+  - 07 운영: Kubernetes 에 올리기, JCasC, 용량 산정과 모니터링
+  - 08 API: REST API 로 빌드 호출·추적, `wfapi` 로 stage 상태·로그 읽기
+- [sonarqube/](sonarqube/README.md) 19편. 2026.1 LTA 기준입니다.
+  - 01 입문: 정적 분석이 푸는 결함, 서버 구성과 분석 흐름, Clean as You Code·MQR
+  - 02 분석 파이프라인: Scanner 선택, 분석 한 번의 흐름, Rule·Quality Profile, Quality Gate
+  - 03 결과 모델: Issue 라이프사이클, Security Hotspot, Coverage·Duplication
+  - 04 CI 통합: Jenkins 연계, Web API, 인증·토큰, Webhook
+  - 05 운영: 설치·용량 산정, 업그레이드·LTA 정책, 모니터링·트러블슈팅
+  - 06 에디션과 확장: 에디션 경계, Advanced Security·AI 기능
+- [artifact/](artifact/README.md) 컨테이너 12편, 레지스트리 1편. 빌드 산출물과 보관소를 다룹니다.
+  - container 01 컨테이너 안 빌드: 문제가 되는 이유, rootless 조건, 빌더 선택, 데몬 없는 빌드의 등장 배경
+  - container 02 JDK 이미지: 이미지마다 JDK 모양이 다른 이유, JDK 배포판이 여럿인 이유
+  - container 03 OCI 이미지: 구조와 digest, layer 변경분, 레지스트리 통신과 오프라인 반입, 번들과 생애 주기
+  - container 04 조립과 격리: rootfs·namespace·`pivot_root`, cgroup v2 자원 제한
+  - registry 01 레지스트리 운영: 복제와 프록시 캐시
+- [helm/](helm/README.md) 9편.
+  - 01 릴리스 운영과 values·렌더 검증
+  - 02 차트 작성, 템플릿 값 검증, 렌더 테스트
+  - 03 Hook, 차트 의존성과 저장소, 드리프트 진단, Helmfile
+- [kustomize/](kustomize/README.md) 1편. 번호 없는 단독 편입니다. base·overlay·patch 와 Helm 과의 관계를 다룹니다.
+- [gitops/](gitops/README.md) 4편.
+  - 01-01 배포 전략 비교, 01-02 Argo CD·Argo Rollouts 의 역할 나눔, 01-03 배포 검증과 자동 롤백, 01-04 롤백 정책과 메커니즘
+- [deploy/](deploy/README.md) 1편. 01-01 JVM 옵션을 배포 경로마다 넣는 법입니다.
+- [cmd/](cmd/README.md) 시트 6편. `image/` 에 buildkit·buildx·buildah·crane·trivy·cosign 이 있습니다. 나머지 분류는 후보 명령만 있습니다.
+- [governance/](governance/README.md) README 만 있습니다. 본문 다섯 편은 아래 「아직 안 쓴 주제」에 있습니다.
+
+
+
+## 아직 안 쓴 주제
+
+> [devops-keywords.md](../devops-keywords.md) 의 행과 각 폴더 README 의 계획에서 뽑은 후보 16개입니다. 앞 열세 개는 기존 계획이고, 뒤 세 개는 키워드 행을 이번에 대조해 필수인데 정본이 없던 것입니다.
+
+- `artifact/container/01-05` 레이어 캐시와 multi-stage
+- `artifact/container/01-06` 멀티 플랫폼 이미지 빌드
+- `artifact/registry/01-02` 같은 digest 로 환경 승격(Build Once, Deploy Many)
+- `artifact/registry/01-03` Harbor 프로젝트 격리와 접근 제어
+- `artifact/registry/01-04` Artifactory 와 build-info 추적. Xray 게이트도 함께 다룹니다.
+- `artifact/registry/01-05` 객체 스토리지(MinIO) 산출물 보관
+- `gitops/` Flux 편. 기존 Argo CD 시리즈 뒤에 이어 붙입니다.
+- `crossplane/` Provider·XRD·Composition·v2 변경점과 Terraform·kro 비교
+- `policy/` conftest·OPA 로 정책 검사, 변경 영향 분석과 위험 등급 게이트, GitHub Checks API
+- `platform/` DevOps·SRE·플랫폼 엔지니어링의 역할 나눔, IDP, Golden Path, 성과 지표, MVP
+- `backstage/` Software Catalog·Software Templates·TechDocs·Permission Framework
+- `governance/` ISMS 통제와 감사 증적, 변경 관리, 패치 위험도, 접근 권한 정기 검토 다섯 편
+- `load-test/` k6 시나리오·threshold·CI 게이트
+- `vcs/` 머지 게이트(branch protection·required status checks)와 pre-commit·Gitleaks
+- `gitops/01-05` 배포 후 검증. smoke·E2E 를 게이트로 거는 법
+- `gitops/01-06` Expand and Contract. DB 스키마 변경과 버전 공존, dual write·backfill 을 다룹니다. 01-04 의 한 절을 독립 편으로 넓힙니다.
+
+
+
+## 다른 곳에 정본이 있는 주제
+
+> 같은 주제를 다른 폴더가 이미 깊게 다루면 여기서 다시 쓰지 않고 링크만 둡니다.
+
+- Argo CD 원리·Application·Sync·AppProject: [Argo CD: Up and Running 정독 노트](../book/argocd-up-and-running/README.md)
+- 파이프라인 디자인 패턴과 안티패턴: [CI/CD 패턴 정독 노트](../book/cicd_cicd-patterns/)
+- IaC 개념과 OIDC 임시 자격 증명: [Fundamentals of DevOps 정독 노트](../book/fdsd_fundamentals-devops/)
+- 아티팩트 저장소 Nexus: [03_Nexus](../03_Nexus/)
+- 취약점 스캔 원리·SBOM·서명: [Container Security 정독 노트](../../08_cloud/book/container-security/)
+- 컨테이너 실행 명령·Podman·docker 그룹: [08_cloud 명령어 시트](../../08_cloud/docs/cmd/README.md), [nerdctl 시트](../../02_os/docs/cmd/isolate/nerdctl.md)
+- 트래픽 미러링·A/B·피처 플래그: [Istio in Action 정독 노트](../../08_cloud/book/istio-in-action/)
+- Java 빌드와 패키징(Gradle·Maven): [06_Build](../../01_language/java/06_Build/)
+
+
+
+## 1차 자료
+
+> 공식 문서와 명세입니다. 폴더마다 쓴 판은 그 폴더 README 와 노트의 `source` 에 있습니다.
+
+- [Jenkins 문서](https://www.jenkins.io/doc/)
+- [SonarQube Server 2026.1 문서](https://docs.sonarsource.com/sonarqube-server/2026.1/)
+- [Helm 문서](https://helm.sh/docs/)
+- [Argo Rollouts 문서](https://argo-rollouts.readthedocs.io/en/stable/)
+- [OCI image-spec v1.1.1](https://github.com/opencontainers/image-spec/tree/v1.1.1), [distribution-spec v1.1.1](https://github.com/opencontainers/distribution-spec/blob/v1.1.1/spec.md), [runtime-spec v1.3.0](https://github.com/opencontainers/runtime-spec/tree/v1.3.0)
+
+
+
+## 관련 문서
+
+- [07_devops MOC](../README.md) — 대분류 지도
+- [DevOps 개발 키워드](../devops-keywords.md) — 단계별 키워드와 노트 연결 표
