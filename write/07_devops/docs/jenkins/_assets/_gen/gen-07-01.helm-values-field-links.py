@@ -1,4 +1,4 @@
-# 사실 출처: 07-01.Kubernetes 에 Jenkins 를 올리는 이유와 방법.md 「2. Helm 차트와 JCasC 경계」의 values 코드 블록과
+# 사실 출처: 07-01.K8s 위 Jenkins·동적 Pod.md 「2. Helm 차트와 JCasC 경계」의 values 코드 블록과
 #           그 값을 `helm template jenkins jenkins/jenkins --version 5.14.10 -n jenkins -f values-07-01.yaml` 로 렌더한 결과
 # 타입 스펙: type-er
 # 렌더 값 출처: jenkins/jenkins 차트 5.14.10 (앱 2.580.3). 상자 안 YAML 은 렌더 결과(rendered.yaml)에서 글자 그대로 옮겼다.

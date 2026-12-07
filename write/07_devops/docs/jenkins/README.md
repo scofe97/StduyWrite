@@ -93,7 +93,7 @@ Jenkins 를 올리는 방법과 설정을 재현하는 방법, 크기를 정하�
 
 | 문서 | 언제 |
 |------|------|
-| [07-01 Kubernetes 에 Jenkins 를 올리는 이유와 방법](07-01.Kubernetes%20%EC%97%90%20Jenkins%20%EB%A5%BC%20%EC%98%AC%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0%EC%99%80%20%EB%B0%A9%EB%B2%95.md) | VM 의 Jenkins 를 Kubernetes 로 옮길지, Helm 차트와 JCasC 가 각각 무엇을 맡는지 볼 때 |
+| [07-01 K8s 위 Jenkins·동적 Pod](07-01.K8s%20%EC%9C%84%20Jenkins%C2%B7%EB%8F%99%EC%A0%81%20Pod.md) | VM 의 Jenkins 를 Kubernetes 로 옮길지, Helm 차트와 JCasC 가 각각 무엇을 맡는지 볼 때 |
 | [07-02 설정을 코드로 관리하는 JCasC](07-02.%EC%84%A4%EC%A0%95%EC%9D%84%20%EC%BD%94%EB%93%9C%EB%A1%9C%20%EA%B4%80%EB%A6%AC%ED%95%98%EB%8A%94%20JCasC.md) | UI 로 바꾼 설정을 다른 서버에 똑같이 재현할 수 없을 때 |
 | [07-03 용량 산정·성능 모니터링](07-03.%EC%9A%A9%EB%9F%89%20%EC%82%B0%EC%A0%95%C2%B7%EC%84%B1%EB%8A%A5%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81.md) | Controller 의 CPU·힙을 얼마로 잡을지, 느려진 원인을 어떤 지표로 찾을지 정할 때 |
 

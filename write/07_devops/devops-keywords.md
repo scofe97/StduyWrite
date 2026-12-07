@@ -50,7 +50,7 @@ updated: 2026-11-29
 | 실패 대응과 셸 실행 위생 — retry · timeout · sh step 위생 | 추천 | [병렬·승인·재시도·실행기 점유](../07_devops/docs/jenkins/03-02.%EB%B3%91%EB%A0%AC%C2%B7%EC%8A%B9%EC%9D%B8%C2%B7%EC%9E%AC%EC%8B%9C%EB%8F%84%C2%B7%EC%8B%A4%ED%96%89%EA%B8%B0%20%EC%A0%90%EC%9C%A0.md) · [sh step 이 실패를 삼키는 이유](../07_devops/docs/jenkins/03-03.sh%20step%20%EC%9D%B4%20%EC%8B%A4%ED%8C%A8%EB%A5%BC%20%EC%82%BC%ED%82%A4%EB%8A%94%20%EC%9D%B4%EC%9C%A0.md) | Software Engineering at Google 18장 |
 | 실행환경으로서의 Agent — 컨트롤러와 에이전트 분리 | 필수 | [실행환경 Agent](../07_devops/docs/jenkins/01-01.Controller%C2%B7Agent%C2%B7Executor%20%EC%99%80%20JENKINS_HOME.md) | Learning Continuous Integration with Jenkins 5장 |
 | Docker with Pipeline — 컨테이너 기반 빌드 격리 | 필수 |  | DevOps Tools for Java Developers 5장 |
-| Kubernetes Jenkins — 동적 Pod 에이전트 프로비저닝 | 추천 | [Kubernetes 에 Jenkins 를 올리는 이유와 방법](../07_devops/docs/jenkins/07-01.Kubernetes%20%EC%97%90%20Jenkins%20%EB%A5%BC%20%EC%98%AC%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0%EC%99%80%20%EB%B0%A9%EB%B2%95.md) |  |
+| Kubernetes Jenkins — 동적 Pod 에이전트 프로비저닝 | 추천 | [K8s 위 Jenkins·동적 Pod](../07_devops/docs/jenkins/07-01.K8s%20%EC%9C%84%20Jenkins%C2%B7%EB%8F%99%EC%A0%81%20Pod.md) |  |
 | GitHub Actions 와 runner 종류 — hosted · self-hosted · ephemeral | 선택 | [CI/CD 설정](../07_devops/book/fdsd_fundamentals-devops/05-01.How%20to%20Set%20Up%20CI%20CD.md) · [일회용 러너와 DooD·DinD 위험](../07_devops/docs/artifact/container/01-04.%EB%8D%B0%EB%AA%AC%20%EC%97%86%EB%8A%94%20%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EB%93%B1%EC%9E%A5%20%EB%B0%B0%EA%B2%BD.md) | Fundamentals of DevOps and Software Delivery 5장 |
 | Pipeline 내구성과 재기동 — CpsFlowExecution 영속화 | 추천 | [Pipeline 내구성과 재기동](../07_devops/docs/jenkins/04-01.%EC%9E%AC%EA%B8%B0%EB%8F%99%EC%9D%84%20%EA%B2%AC%EB%94%94%EB%8A%94%20Pipeline.md) | Learning Continuous Integration with Jenkins 2장 |
 | 공유 라이브러리(Shared Library) — vars 와 src 로 파이프라인 재사용 | 추천 | [공유 라이브러리](../07_devops/docs/jenkins/05-02.Shared%20Library.md) | Learning Continuous Integration with Jenkins 12장 |
@@ -154,7 +154,7 @@ updated: 2026-11-29
 | IaC 와 Immutable Infrastructure — 고치지 않고 다시 만든다 | 추천 | [IaC 관리](../07_devops/book/fdsd_fundamentals-devops/02-01.How%20to%20Manage%20Your%20Infrastructure%20as%20Code.md) | Terraform Up and Running 1장 · Infrastructure as Code 11장 |
 | 선언적 패키지 관리 — Nix Package Manager 로 같은 실행 환경 다시 만들기 | 선택 |  | [nix.dev](https://nix.dev/) |
 | Terraform state · module · 비밀 관리 | 추천 |  | Terraform Up and Running 3·4·6장 |
-| IaC로 배포 파이프라인 프로비저닝 — Terraform · Helm · JCasC 연계 | 추천 | [Helm 차트와 JCasC 의 역할 분담](../07_devops/docs/jenkins/07-01.Kubernetes%20%EC%97%90%20Jenkins%20%EB%A5%BC%20%EC%98%AC%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0%EC%99%80%20%EB%B0%A9%EB%B2%95.md) | Infrastructure as Code 1장 |
+| IaC로 배포 파이프라인 프로비저닝 — Terraform · Helm · JCasC 연계 | 추천 | [Helm 차트와 JCasC 의 역할 분담](../07_devops/docs/jenkins/07-01.K8s%20%EC%9C%84%20Jenkins%C2%B7%EB%8F%99%EC%A0%81%20Pod.md) | Infrastructure as Code 1장 |
 | IaC 의 PR 기반 GitOps — PR 에서 `plan` 결과를 리뷰하고 승인 뒤 `apply` 를 자동 실행(Atlantis) · 같은 state 를 노리는 PR 을 막는 lock · 일반 CI 파이프라인에서 돌리는 방식과의 갈림 | 추천 | | |
 | 클러스터를 오브젝트로 선언 — Cluster API · Crossplane | 선택 |  | Production Kubernetes 2장 · [Cluster API](https://cluster-api.sigs.k8s.io/) |
 | IaC 정책 검사 — Security as Code | 선택 |  | Policy as Code 11·12장 · Infrastructure as Code 21장 |

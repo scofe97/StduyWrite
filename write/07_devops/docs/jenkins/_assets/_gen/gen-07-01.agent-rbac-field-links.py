@@ -1,4 +1,4 @@
-# 사실 출처: 07-01.Kubernetes 에 Jenkins 를 올리는 이유와 방법.md 「4. 빌드 캐시 관리와 Pod 보안 · Pod 격리 세 가지」와
+# 사실 출처: 07-01.K8s 위 Jenkins·동적 Pod.md 「4. 빌드 캐시 관리와 Pod 보안 · Pod 격리 세 가지」와
 #           jenkins/jenkins 차트 5.14.10 렌더 결과 (rendered-rbac.yaml)
 # 타입 스펙: type-er
 # 렌더에 쓴 값: `helm template jenkins jenkins/jenkins --version 5.14.10 -n jenkins -f values-07-01.yaml -f values-rbac.yaml`
