@@ -1,7 +1,7 @@
 # 15-02 §4 — RWO 볼륨과 maxUnavailable 0 의 교착
 # 본문이 "서로 맞물려 progressDeadlineSeconds(600초)를 넘긴다"고 서술한다.
 # 새 파드는 볼륨을 기다리고, 컨트롤러는 새 파드 Ready를 기다리고, 옛 파드는 볼륨을 쥔 채 유지된다.
-# 화살표 셋으로 순환 대기를 닫고, 화살표 3을 끊는 3가지 해소 경로를 함께 보인다.
+# 화살표 셋으로 순환 대기를 닫고, 해소 경로 네 가지를 함께 보인다.
 # 타입 스펙: type-architecture.md — 노드 둘과 볼륨·컨트롤러 배치 및 순환 의존 관계
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, OK, WARN, BAD, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
@@ -85,8 +85,8 @@ d.t(690, 172, "Ready 대기", 12, WARN, KR, "end", 600)
 d.t(690, 188, "새 파드 준비 전", 12, MUTED, KR, "end")
 
 # 5. 하단 안내문 (교착 없음 및 해소 방법)
-d.t(36, 485, "교착 없음: 같은 노드에 스케줄 · NFS 등 attachRequired=false", 12, MUTED, KR, "start")
-d.t(36, 507, "3번을 끊는 세 가지 길: Recreate · maxUnavailable ≥ 1 · 수동 삭제", 12, SOFT, KR, "start")
+d.t(36, 485, "교착 없음: 같은 노드에 스케줄 · attachRequired=false 인 드라이버", 12, MUTED, KR, "start")
+d.t(36, 507, "푸는 네 가지 길: Recreate · maxUnavailable ≥ 1 · replicas 0 → 1 · rollout undo", 12, SOFT, KR, "start")
 
 # 6. 범례 (my_legend 패턴)
 def my_legend(d, y, items):
