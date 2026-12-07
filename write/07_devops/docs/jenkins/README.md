@@ -31,7 +31,7 @@ Jenkins 를 이루는 부품과 상태가 놓이는 자리입니다. 뒤의 모�
 | [01-01 Controller·Agent·Executor 와 JENKINS_HOME](01-01.Controller%C2%B7Agent%C2%B7Executor%20%EC%99%80%20JENKINS_HOME.md) | Controller 와 Agent 가 왜 나뉘는지, `JENKINS_HOME` 의 어떤 파일을 잃으면 안 되는지 알고 싶을 때 |
 | [01-02 Agent 연결·기동과 JVM 두 겹](01-02.Agent%20%EC%97%B0%EA%B2%B0%C2%B7%EA%B8%B0%EB%8F%99%EA%B3%BC%20JVM%20%EB%91%90%20%EA%B2%B9.md) | Launch method 세 가지의 연결 방향, SSH Agent 가 뜨는 순서, Agent JVM 과 빌드 JVM 이 갈리는 두 겹을 볼 때 |
 | [01-03 Executor·Agent JVM 의 일 나누기](01-03.Executor%C2%B7Agent%20JVM%20%EC%9D%98%20%EC%9D%BC%20%EB%82%98%EB%88%84%EA%B8%B0.md) | executor 슬롯이 어느 JVM 에 있는지, step 이 채널을 거쳐 에이전트에서 실행되는 흐름, 재연결 때 돌던 빌드가 어떻게 되는지 볼 때 |
-| [01-04 정적·동적 Agent 와 Label](01-04.%EC%A0%95%EC%A0%81%C2%B7%EB%8F%99%EC%A0%81%20Agent%20%EC%99%80%20Label%C2%B7%EC%8B%A4%ED%96%89%ED%99%98%EA%B2%BD.md) | 상시 노드와 동적 Agent 의 맞교환, 노드 Availability, Label 배정 기준, `agent` 지시어, 빌드 이미지 원칙을 볼 때 |
+| [01-04 정적·동적 Agent 와 Label](01-04.%EC%A0%95%EC%A0%81%C2%B7%EB%8F%99%EC%A0%81%20Agent%20%EC%99%80%20Label.md) | 상시 노드와 동적 Agent 의 맞교환, 노드 Availability, Label 배정 기준, `agent` 지시어, 빌드 이미지 원칙을 볼 때 |
 
 
 ### 2장 엔진
