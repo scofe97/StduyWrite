@@ -11,7 +11,7 @@ related:
   - ../08_cloud/k8s-keywords.md
   - ../06_observability/observability-keywords.md
   - ../02_os/project/network-fundamentals-lab/README.md
-updated: 2026-11-30
+updated: 2026-12-08
 ---
 
 # 네트워크 개발 키워드
@@ -45,17 +45,17 @@ updated: 2026-11-30
 | HTTP/1.1 · HTTP/2 · 멀티플렉싱 | 필수 | [웹 프로토콜](../02_os/book/cntd_computer-networking-top-down/02-02.%EC%9B%B9%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%A3%BC%EA%B3%A0%EB%B0%9B%EB%8A%94%EA%B0%80.md) · [Transport 계층](../08_cloud/book/networking-and-kubernetes/01-02.HTTP%EC%97%90%EC%84%9C%20TCP%C2%B7TLS%C2%B7UDP%EA%B9%8C%EC%A7%80%20%E2%80%94%20Transport%20%EA%B3%84%EC%B8%B5%20%ED%95%B4%EB%B6%80.md) · [주고받는 명령](../02_os/book/learning-modern-linux/07-03.%EC%A3%BC%EA%B3%A0%EB%B0%9B%EB%8A%94%20%EC%9D%BC%EC%9D%80%20%EA%B2%B0%EA%B5%AD%20%EB%AA%87%20%EA%B0%9C%EC%9D%98%20%EB%AA%85%EB%A0%B9%EC%9C%BC%EB%A1%9C%20%EC%A4%84%EC%96%B4%EB%93%A0%EB%8B%A4.md) | HTTP/2 in Action 2·4장 · Learning Modern Linux 7장 |
 | HTTP 캐시 — Cache-Control · ETag · 조건부 요청 · Vary | 추천 |  | [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) |
 | HSTS · mixed content — HTTPS 를 강제하는 법 | 선택 |  | [RFC 6797](https://www.rfc-editor.org/rfc/rfc6797) |
-| TLS 핸드셰이크 · SNI | 필수 | [TLS 핸드셰이크 읽기](../02_os/book/paw_packet-analysis-wireshark/04-01.TLS%20%ED%95%B8%EB%93%9C%EC%85%B0%EC%9D%B4%ED%81%AC%20%EC%9D%BD%EA%B8%B0.md) · [TLS와 인증](../02_os/book/cntd_computer-networking-top-down/08-03.%EC%82%B4%EC%95%84%20%EC%9E%88%EB%8A%94%20%EC%83%81%EB%8C%80%EB%A5%BC%20%ED%99%95%EC%9D%B8%ED%95%98%EA%B3%A0%20%EB%A9%94%EC%9D%BC%EA%B3%BC%20TCP%20%EC%97%90%20%EB%B6%99%EC%9E%85%EB%8B%88%EB%8B%A4.md) · [portal 02-01 TLS 1.3](../02_os/project/portal-tunnel/02-01.TLS%201.3%20handshake%C2%B7SNI%C2%B7ECDHE.md) | High Performance Browser Networking 4장 · Real-World Cryptography 9장 |
+| TLS 핸드셰이크 · SNI | 필수 | [TLS 핸드셰이크 읽기](../02_os/book/paw_packet-analysis-wireshark/04-01.TLS%20%ED%95%B8%EB%93%9C%EC%85%B0%EC%9D%B4%ED%81%AC%20%EC%9D%BD%EA%B8%B0.md) · [TLS와 인증](../02_os/book/cntd_computer-networking-top-down/08-03.%EC%82%B4%EC%95%84%20%EC%9E%88%EB%8A%94%20%EC%83%81%EB%8C%80%EB%A5%BC%20%ED%99%95%EC%9D%B8%ED%95%98%EA%B3%A0%20%EB%A9%94%EC%9D%BC%EA%B3%BC%20TCP%20%EC%97%90%20%EB%B6%99%EC%9E%85%EB%8B%88%EB%8B%A4.md) · [portal 02-01 TLS 1.3](../02_os/project/portal-tunnel/02-01.TLS%201.3%20handshake%C2%B7SNI%C2%B7ECDHE.md) · [TLS 1.2·1.3 비교](docs/network/01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md) | High Performance Browser Networking 4장 · Real-World Cryptography 9장 |
 | 인증서 체인 · SAN 호스트명 검증 · 유효 기간 · 서명 키 붕괴 → 도청보다 신원 위조·신뢰 붕괴가 더 큰 위험 | 필수 | [인증서와 두 서명](../02_os/book/paw_packet-analysis-wireshark/04-02.%EC%9D%B8%EC%A6%9D%EC%84%9C%EC%99%80%20%EB%91%90%20%EC%84%9C%EB%AA%85.md) | High Performance Browser Networking 4장 |
-| ClientHello · ServerHello · 확장 협상 | 필수 |  | Real-World Cryptography 9장 · High Performance Browser Networking 4장 |
-| key_share · supported_groups · HelloRetryRequest | 추천 |  | Real-World Cryptography 5·9장 |
-| ECDHE · X25519 · secp256r1 · forward secrecy · 정적 RSA 키 교환은 PFS 가 없어 TLS 1.3 에서 제거 | 필수 |  | Real-World Cryptography 5장 · [RFC 8446 §1.2](https://www.rfc-editor.org/rfc/rfc8446#section-1.2) |
+| ClientHello · ServerHello · 확장 협상 | 필수 | [TLS 1.2·1.3 비교](docs/network/01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md) | Real-World Cryptography 9장 · High Performance Browser Networking 4장 |
+| key_share · supported_groups · HelloRetryRequest | 추천 | [TLS 1.2·1.3 비교](docs/network/01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md) | Real-World Cryptography 5·9장 |
+| ECDHE · X25519 · secp256r1 · forward secrecy · 정적 RSA 키 교환은 PFS 가 없어 TLS 1.3 에서 제거 | 필수 | [TLS 1.2·1.3 비교](docs/network/01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md) | Real-World Cryptography 5장 · [RFC 8446 §1.2](https://www.rfc-editor.org/rfc/rfc8446#section-1.2) |
 | 양자 내성 키 교환 — ML-KEM · X25519MLKEM768 하이브리드 | 추천 |  | Real-World Cryptography 14장 |
 | Noise Protocol Framework — TLS 밖의 handshake 패턴 | 선택 |  | Real-World Cryptography 5·9장 |
 | HKDF · 키 스케줄 · 트래픽 비밀 분리 | 추천 |  | Real-World Cryptography 3장 |
-| AEAD · AES-GCM · ChaCha20-Poly1305 · cipher suite | 필수 |  | Real-World Cryptography 4장 |
+| AEAD · AES-GCM · ChaCha20-Poly1305 · cipher suite | 필수 | [TLS 1.2·1.3 비교](docs/network/01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md) | Real-World Cryptography 4장 |
 | 암호 기초 — 대칭키 · 공개키 · RSA · RSA 의 안전 근거는 소인수분해 난제 · 역할 분담 — 키 교환(ECDHE) · 상대 인증(RSA·ECDSA 등의 서명) · 데이터 암호화(AES 등) · TLS 1.3 핸드셰이크는 키 교환 뒤에 인증 | 선택 | [무엇을 지키나](../02_os/book/cntd_computer-networking-top-down/08-01.%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%A7%80%ED%82%A4%EC%9E%90%EB%8A%94%20%EA%B2%83%EC%9D%B4%EA%B3%A0%2C%20%EB%B9%84%EB%B0%80%EC%9D%80%20%EC%96%B4%EB%94%94%EC%97%90%20%EC%9E%88%EB%8A%94%EA%B0%80.md) · [RSA](../02_os/book/cntd_computer-networking-top-down/08-02.%EC%97%B4%EC%87%A0%EB%A5%BC%20%EB%82%98%EB%88%A0%20%EA%B0%96%EC%A7%80%20%EC%95%8A%EA%B3%A0%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B9%84%EB%B0%80%EC%9D%84%20%EB%A7%8C%EB%93%9C%EB%8A%94%EA%B0%80.md) | Computer Networking 8장 |
-| 0-RTT 재전송 위험 — 멱등 요청만 | 추천 |  | Real-World Cryptography 9장 |
+| 0-RTT 재전송 위험 — 멱등 요청만 | 추천 | [TLS 1.2·1.3 비교](docs/network/01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md) | Real-World Cryptography 9장 |
 | ECH · ClientHelloOuter · HPKE | 추천 |  | RFC 9180 · draft-ietf-tls-esni |
 | SNI 가 남기는 것 — ECH 와 DNS 암호화는 함께 간다 | 추천 |  | Real-World Cryptography 9장 |
 | session resumption · PSK · ALPN | 추천 |  | Real-World Cryptography 9장 · High Performance Browser Networking 4장 |

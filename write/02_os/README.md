@@ -8,6 +8,7 @@ related:
   - ./docs/kernel/README.md
   - ./docs/filesystem/README.md
   - ./docs/cmd/README.md
+  - ./docs/network/README.md
   - ./book/learning-modern-linux/README.md
   - ./book/linux-kernel-programming/README.md
   - ./book/tlpi_the-linux-programming-interface/README.md
@@ -23,7 +24,7 @@ related:
   - ../08_cloud/book/container-security/README.md
   - ../08_cloud/book/networking-and-kubernetes/README.md
   - ../08_cloud/book/learning-coredns/README.md
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 02_os
@@ -38,7 +39,7 @@ updated: 2026-12-07
 
 - 출간된 책을 읽고 정리한 정독본은 `book/` 에 둡니다. 남의 랩 저장소를 따라 하거나 직접 만든 도구로 배운 기록은 책이 아니므로 `project/` 에 둡니다.
 - GitHub 에 저장소가 있고 실제로 돌려 볼 수 있는 프로젝트는 남의 오픈소스여도 `project/` 입니다. 공식문서처럼 개념만 정리한 노트는 `docs/` 에 둡니다.
-- 커널 네트워크 자료구조(netns, veth, conntrack, netfilter)는 `08_cloud/book/networking-and-kubernetes/` 정독본이 정본입니다. 질문을 그 편으로 보내는 라우팅표는 해당 README 의 「질문별 정본」 절에 있습니다. 본 카테고리에는 네트워크 메커니즘 본문을 새로 쓰지 않습니다.
+- 커널 네트워크 자료구조(netns, veth, conntrack, netfilter)는 `08_cloud/book/networking-and-kubernetes/` 정독본이 정본입니다. 질문을 그 편으로 보내는 라우팅표는 해당 README 의 「질문별 정본」 절에 있습니다. 커널 네트워크 메커니즘(netns·veth·conntrack·netfilter) 본문은 이 카테고리에 새로 쓰지 않습니다. TLS 같은 프로토콜 주제는 [`docs/network/`](docs/network/README.md) 가 정본입니다.
 - 컨테이너 런타임 격리·자원 제한(namespace, cgroup, seccomp) 기초는 `container-security/`(namespace)와 `kubernetes-in-action/` 02-03(cgroup)에 둡니다. cgroup v2 깊이·마운트 propagation·사례는 `docs/kernel/` 에 둡니다.
 - 시스템 콜 인터페이스, /proc, VFS, 메모리 관리는 `learning-modern-linux/` (운영자 관점) 또는 `linux-kernel-programming/` (커널 모듈 작성자 관점)에 둡니다.
 - 커널 모듈(LKM) 개발, 커널 소스 빌드, 메모리 할당 API, 스케줄러·동기화 내부는 `linux-kernel-programming/` 에 둡니다.
@@ -74,7 +75,7 @@ updated: 2026-12-07
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
-| 1단계 · 연결 | 37편 | 4-tuple · 듣는 소켓과 연결 소켓의 구분 · ClientHello · ServerHello · 확장 협상 · ECDHE · X25519 · secp256r1 · forward secrecy · AEAD · AES-GCM · ChaCha20-Poly1305 · cipher suite |
+| 1단계 · 연결 | 37편 | 4-tuple · 듣는 소켓과 연결 소켓의 구분 |
 | 2단계 · Linux 경로 | 23편 | — |
 | 3단계 · 관측 | 15편 | — |
 | 4단계 · Kubernetes | 2편 | — |
@@ -96,6 +97,7 @@ updated: 2026-12-07
 | [docs/kernel/](./docs/kernel/README.md) | cgroup v2, 마운트 propagation, OverlayFS 사례 (공통 개념 2편 + 사례 1편) |
 | [docs/filesystem/](./docs/filesystem/README.md) | 디렉터리 배치(FHS 두 축·`/opt` 번들·OSTree 불변 OS)와 파일시스템 구현(예정) — OverlayFS·mount propagation 은 `docs/kernel/` 이 정본 |
 | [docs/mail/](./docs/mail/README.md) | 인터넷 메일이 지금 모양이 된 이유를 RFC 로 따라가는 9편(역사·역할·배달·메일함·전송 보안·발신자 인증·대형 서비스·MTA·앱 발송) |
+| [docs/network/](./docs/network/README.md) | 책 한 권에 묶이지 않는 네트워크 주제를 번호 묶음으로 — `01` TLS(1.2·1.3 비교, 버전 설정의 영향, 사례). TLS 는 이 폴더가 정본 (RFC·공식 문서 기반) |
 | [docs/identity-access/](./docs/identity-access/README.md) | 계정·접근 제어 개념 노트(OpenLDAP·`base DN` 설계 등) |
 | [learning-modern-linux/](./book/learning-modern-linux/README.md) | 클라우드 네이티브 환경을 전제로 리눅스를 한 바퀴 도는 개론 — 커널·셸·접근 제어·파일시스템·네트워크·관측 (책 기반) |
 | [tlpi_the-linux-programming-interface/](./book/tlpi_the-linux-programming-interface/README.md) | 명령 아래의 시스템 콜 층 — 파일 I/O·파일 속성·ACL·시그널·세션·자원 제한·데몬·IPC·소켓을 시스템 콜과 glibc 함수로. `learning-modern-linux/` 가 명령, `linux-kernel-programming/` 이 커널 구현을 맡는다 (책 기반) |
