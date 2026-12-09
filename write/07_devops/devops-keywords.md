@@ -10,7 +10,7 @@ related:
   - ../06_observability/observability-keywords.md
   - ../10_AI/ai-keywords.md
   - ../09_spring/spring-keywords.md
-updated: 2026-11-29
+updated: 2026-12-07
 ---
 
 # DevOps 개발 키워드
@@ -25,7 +25,7 @@ updated: 2026-11-29
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | 배포 단위 · 서버 배포와 로컬의 한계 | 필수 | [앱 배포 방법](../07_devops/book/fdsd_fundamentals-devops/01-01.How%20to%20Deploy%20Your%20App.md) | Fundamentals of DevOps and Software Delivery 1장 |
-| 버전 관리 · 변경 추적 · Git | 필수 | [코드 버전 관리와 빌드](../07_devops/book/fdsd_fundamentals-devops/04-01.How%20to%20Version%20Build%20and%20Test%20Your%20Code.md) | Fundamentals of DevOps and Software Delivery 4장 · DevOps Tools for Java Developers 2장 |
+| 버전 관리 · 변경 추적 · Git | 필수 | [코드 버전 관리와 빌드](../07_devops/book/fdsd_fundamentals-devops/04-01.How%20to%20Version%20Build%20and%20Test%20Your%20Code.md), [git 덮어쓰기와 복구](../07_devops/docs/git/01-01.git%20덮어쓰기와%20복구.md) | Fundamentals of DevOps and Software Delivery 4장 · DevOps Tools for Java Developers 2장 |
 | 브랜치 전략 · trunk-based development · 짧은 브랜치 수명 · GitHub Flow | 필수 |  | Software Engineering at Google 16장 |
 | 다른 저장소 코드 끌어오기 — submodule 과 subtree 의 차이 | 선택 |  |  |
 | 커밋 옮기기 — cherry-pick 이 diff 를 적용하는 원리와 충돌 | 선택 |  |  |
@@ -71,7 +71,7 @@ updated: 2026-11-29
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
-| 컨테이너 실행과 점검 — `docker run` · `logs` · `exec` · `inspect` · 포트 · 볼륨 · 네트워크 · containerd 용 CLI 인 nerdctl | 필수 | [nerdctl 시트](../02_os/docs/cmd/isolate/nerdctl.md) | DevOps Tools for Java Developers 3장 |
+| 컨테이너 실행과 점검 — `docker run` · `logs` · `exec` · `inspect` · 포트 · 볼륨 · 네트워크 · containerd 용 CLI 인 nerdctl | 필수 | [docker 와 nerdctl 차이](docs/artifact/container/03-05.docker%20%EC%99%80%20nerdctl%20%EC%9D%98%20%EC%B0%A8%EC%9D%B4.md), [nerdctl 시트](../02_os/docs/cmd/isolate/nerdctl.md) | DevOps Tools for Java Developers 3장 |
 | Docker Compose — 여러 컨테이너를 한 파일로 띄우는 로컬 환경 | 추천 |  | [Compose 공식 문서](https://docs.docker.com/compose/) |
 | 빌드 도구 선택과 컨테이너화 — Gradle · Maven · npm | 필수 |  | DevOps Tools for Java Developers 6장 |
 | 컨테이너 이미지 빌드 — multi-stage · BuildKit · Kaniko | 필수 | [이미지 빌더 종류·선택](../07_devops/docs/artifact/container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%C2%B7%EC%84%A0%ED%83%9D.md) · [layer 변경분·whiteout](../07_devops/docs/artifact/container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%C2%B7whiteout.md) | Container Security 6장 · DevOps Tools for Java Developers 3장 |
@@ -100,10 +100,11 @@ updated: 2026-11-29
 | Helm `.Files.Get` — 차트 안 파일 읽기 | 선택 | [Helm 템플릿 값 검증](docs/helm/02-02.Helm%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EA%B0%92%20%EA%B2%80%EC%A6%9D.md#3-files-%EB%A1%9C-%EC%B0%A8%ED%8A%B8-%EC%95%88-%ED%8C%8C%EC%9D%BC-%EC%9D%BD%EA%B8%B0) | [Accessing Files](https://helm.sh/docs/chart_template_guide/accessing_files/) |
 | `helm upgrade --reset-then-reuse-values` · `--reuse-values` 와의 갈림 | 추천 | [Helm values와 렌더 검증](docs/helm/01-02.Helm%20values%EC%99%80%20%EB%A0%8C%EB%8D%94%20%EA%B2%80%EC%A6%9D.md#6-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C-%EC%8B%9C-values-%EC%9C%A0%EC%A7%80%EC%99%80-%EC%B4%88%EA%B8%B0%ED%99%94) | [helm upgrade](https://helm.sh/docs/helm/helm_upgrade/) |
 | Helm 렌더 결과 테스트 — `helm template` + 셸·단위 테스트로 RBAC·매니페스트 고정 · helm-unittest | 추천 | [Helm 렌더 테스트](docs/helm/02-03.Helm%20%EB%A0%8C%EB%8D%94%20%ED%85%8C%EC%8A%A4%ED%8A%B8.md) | [helm template](https://helm.sh/docs/helm/helm_template/) · [helm-unittest](https://github.com/helm-unittest/helm-unittest) |
+| Helm 드리프트 진단 — 차트 렌더 · 릴리스 기록 · 라이브 상태 비교 · `helm get manifest` · `kubectl diff` 가 놓치는 추가 필드 · `managedFields` | 추천 | [Helm 드리프트 진단·상태 비교](docs/helm/03-03.Helm%20%EB%93%9C%EB%A6%AC%ED%94%84%ED%8A%B8%20%EC%A7%84%EB%8B%A8%C2%B7%EC%83%81%ED%83%9C%20%EB%B9%84%EA%B5%90.md) | [helm get](https://helm.sh/docs/helm/helm_get/) · [kubectl diff](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/) |
 | Kustomize 오버레이 · base 와 overlays · 리소스 패치 | 필수 | [Kustomize](docs/kustomize/Kustomize.md) | [Kustomize 공식 문서](https://kubectl.docs.kubernetes.io/) |
 | Helm · Kustomize | 추천 | [Helm](docs/helm/README.md) · [Kustomize](docs/kustomize/README.md) |  |
 | Helmfile — 여러 Helm 릴리스를 파일 하나로 선언 | 추천 | [Helmfile](../07_devops/docs/helm/03-04.Helmfile.md) | [Helmfile](https://helmfile.readthedocs.io/) |
-| 배포된 Java 서비스에 JVM 옵션 주입 — `JAVA_TOOL_OPTIONS`·`JDK_JAVA_OPTIONS`·Helm values·배포 스크립트·Jenkins 노드·이미지 교체와 임시 완화 옵션 걷기 | 추천 | [JVM 옵션을 배포 경로마다 넣는 법](docs/deploy/01-01.JVM%20%EC%98%B5%EC%85%98%EC%9D%84%20%EB%B0%B0%ED%8F%AC%20%EA%B2%BD%EB%A1%9C%EB%A7%88%EB%8B%A4%20%EB%84%A3%EB%8A%94%20%EB%B2%95.md) | [java 명령](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [JVM TI](https://docs.oracle.com/en/java/javase/21/docs/specs/jvmti.html) |
+| 배포된 Java 서비스에 JVM 옵션 주입 — `JAVA_TOOL_OPTIONS`·`JDK_JAVA_OPTIONS`·Helm values·배포 스크립트·Jenkins 노드·이미지 교체와 임시 완화 옵션 걷기 | 추천 | [JVM 옵션을 배포 경로마다 넣는 법](../01_language/docs/jvm/01-02.JVM%20%EC%98%B5%EC%85%98%EC%9D%84%20%EB%B0%B0%ED%8F%AC%20%EA%B2%BD%EB%A1%9C%EB%A7%88%EB%8B%A4%20%EB%84%A3%EB%8A%94%20%EB%B2%95.md) | [java 명령](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [JVM TI](https://docs.oracle.com/en/java/javase/21/docs/specs/jvmti.html) |
 
 
 
@@ -122,6 +123,9 @@ updated: 2026-11-29
 | CI-CD 파이프라인 통합 — values 갱신 · ArgoCD 헬스체크 게이트 | 추천 | [푸시 배포의 한계와 ArgoCD](../07_devops/book/aic_ai-infra-claude/03-01.%ED%91%B8%EC%8B%9C%20%EB%B0%B0%ED%8F%AC%EC%9D%98%20%ED%95%9C%EA%B3%84%EC%99%80%20ArgoCD%20GitOps%20%E2%80%94%20%EC%84%A4%EC%B9%98%C2%B7%EC%97%B0%EA%B2%B0%C2%B7%EB%A1%A4%EB%A7%81%C2%B7%EB%A1%A4%EB%B0%B1.md) | Learning Continuous Integration with Jenkins 11장 |
 | Flux — source · kustomize · helm 컨트롤러와 Argo CD 와의 차이 | 선택 | [Argo CD 가 푸는 문제](book/argocd-up-and-running/01-01.Argo%20CD%20%EA%B0%80%20%ED%91%B8%EB%8A%94%20%EB%AC%B8%EC%A0%9C%20%E2%80%94%20GitOps%20%EC%9B%90%EC%B9%99%EA%B3%BC%20Argo%20%EC%83%9D%ED%83%9C%EA%B3%84.md) | [Flux 공식 문서](https://fluxcd.io/flux/) |
 | Image Updater — 컨테이너 레지스트리 새 이미지 감지와 Git 자동 커밋 | 추천 | [Image Updater 설정과 write-back](book/argocd-up-and-running/14-01.GitOps%20%EB%8B%A4%EC%9D%8C%20%EA%B1%B8%EC%9D%8C%20%E2%80%94%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B5%AC%EC%A1%B0%C2%B7Rendered%20Manifests%C2%B7%EC%8A%B9%EA%B2%A9.md#image-updater-%EC%84%A4%EC%A0%95%EA%B3%BC-write-back) |  |
+| Kargo — 환경 간 승격 오케스트레이션 · Argo CD 는 동기화, Kargo 는 어떤 버전을 언제 다음 환경으로 올릴지 | 추천 | [02-01](docs/gitops/02-01.%ED%99%98%EA%B2%BD%20%EC%8A%B9%EA%B2%A9%EA%B3%BC%20Kargo%20%E2%80%94%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%EC%8A%B9%EA%B2%A9%EC%9D%98%20%EC%97%AD%ED%95%A0%20%EB%82%98%EB%88%94.md) · [GitOps 다음 걸음](book/argocd-up-and-running/14-01.GitOps%20%EB%8B%A4%EC%9D%8C%20%EA%B1%B8%EC%9D%8C%20%E2%80%94%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B5%AC%EC%A1%B0%C2%B7Rendered%20Manifests%C2%B7%EC%8A%B9%EA%B2%A9.md) | Argo CD: Up and Running 14장 · [Kargo 공식 문서](https://docs.kargo.io/) |
+| Kargo 핵심 개념 — Warehouse(이미지·Git·Helm 차트 소스 감시) · Freight(승격되는 아티팩트 묶음) · Stage(환경 단계와 Git 갱신) | 추천 | [02-02 §1](docs/gitops/02-02.Kargo%20Warehouse%C2%B7Freight%C2%B7Stage%20%E2%80%94%20%EC%86%8C%EC%8A%A4%20%EA%B0%90%EC%8B%9C%EC%97%90%EC%84%9C%20%EC%8A%B9%EA%B2%A9%20%EA%B2%80%EC%A6%9D%EA%B9%8C%EC%A7%80.md#1-warehouse--%EB%AC%B4%EC%97%87%EC%9D%84-%EC%A7%80%EC%BC%9C%EB%B3%B4%EB%82%98)~[§3](docs/gitops/02-02.Kargo%20Warehouse%C2%B7Freight%C2%B7Stage%20%E2%80%94%20%EC%86%8C%EC%8A%A4%20%EA%B0%90%EC%8B%9C%EC%97%90%EC%84%9C%20%EC%8A%B9%EA%B2%A9%20%EA%B2%80%EC%A6%9D%EA%B9%8C%EC%A7%80.md#3-stage--%ED%99%98%EA%B2%BD-%EB%8B%A8%EA%B3%84%EC%99%80-%EC%8A%B9%EA%B2%A9-%EB%8B%A8%EA%B3%84) | [Kargo 공식 문서](https://docs.kargo.io/) |
+| Kargo Verification — 승격 뒤 AnalysisTemplate 으로 검증하고 통과하면 다음 Stage 로 넘기기 | 선택 | [02-02 §5](docs/gitops/02-02.Kargo%20Warehouse%C2%B7Freight%C2%B7Stage%20%E2%80%94%20%EC%86%8C%EC%8A%A4%20%EA%B0%90%EC%8B%9C%EC%97%90%EC%84%9C%20%EC%8A%B9%EA%B2%A9%20%EA%B2%80%EC%A6%9D%EA%B9%8C%EC%A7%80.md#5-%EC%8A%B9%EA%B2%A9-%EB%92%A4-verification) | [Kargo 공식 문서](https://docs.kargo.io/) |
 | 폐쇄망(air-gapped) 배포 — 미러 레지스트리 · 차트·플러그인 버전 고정 · 업데이트 채널 차단 | 추천 | | |
 
 
@@ -209,8 +213,10 @@ updated: 2026-11-29
 | 플랫폼 팀과 인지 부하 — 네 팀 유형 · 세 상호작용 모드 · X-as-a-Service | 추천 | [구성 패턴 배포 전략](book/cicd_cicd-patterns/10-01.Deployment%20Strategies%20Creational%20CICD%20with%20Cloud%20Providers.md) | Team Topologies |
 | Platform as a Product — 내부 개발자를 고객으로 보기 | 추천 | | [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/) |
 | IDP 구성 요소 — 포털 · 카탈로그 · 템플릿 · 프로비저닝 · 배포 · 정책 · 관측 | 추천 | [DevOps의 미래](book/fdsd_fundamentals-devops/11-01.The%20Future%20of%20DevOps%20and%20Software%20Delivery.md) · [안티패턴 탐색](book/cicd_cicd-patterns/13-01.Exploring%20Anti-Patterns%20for%20CICD%20Design%20Pattern%20Deployments.md) | [CNCF Platforms White Paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/) |
+| DevOps · 플랫폼 엔지니어링 · IDP 의 관계 — 협업 문화, 플랫폼을 만드는 활동, 그 결과물. Backstage 는 IDP 의 포털일 뿐 IDP 전체가 아니다 | 추천 | | Fundamentals of DevOps 11장 · Infrastructure as Code 3판 3장 |
+| IDP 배포 흐름 — 포털 요청 → CI 빌드 → 레지스트리 푸시 → Kargo 가 GitOps 저장소 갱신 → Argo CD 동기화 → 관측 | 추천 | | |
 | 셀프서비스 — 티켓 대기에서 API 요청으로 | 추천 | | |
-| Golden Path — 표준 경로와 벗어날 자유 | 추천 | | |
+| Golden Path — 표준 경로와 벗어날 자유 | 추천 | | Site Reliability Engineering 2판 17장 |
 | Backstage Software Catalog — `catalog-info.yaml` · Component · API · Resource · System · Domain · 관계 | 추천 | | [Software Catalog](https://backstage.io/docs/features/software-catalog/) |
 | Backstage Software Templates — Scaffolder · 커스텀 action | 추천 | | [Software Templates](https://backstage.io/docs/features/software-templates/) |
 | TechDocs — Docs as Code | 선택 | | [TechDocs](https://backstage.io/docs/features/techdocs/) |
