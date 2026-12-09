@@ -9,14 +9,14 @@ related:
   - cncf-certification/README.md
   - istio/README.md
   - cmd/README.md
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 
-# 08_cloud/docs — 공식 문서·제품 사이트 정독
+# 08_cloud/docs
 
 ---
 
-> 공식 문서나 제품 사이트를 1차 자료로 삼아 궁금한 주제만 한 편씩 파고드는 자리입니다. 전체 개념을 순서대로 훑는 일은 [book/](../book/)의 정독 노트와 [kubernetes/](../../_archive/08_cloud/kubernetes/README.md)의 주제별 노트가 맡습니다.
+> 공식 문서나 제품 사이트를 1차 자료로 삼아 공통 개념 정본을 한 편씩 쌓는 자리입니다. 책 고유의 흐름과 심화 사례는 [book/](../book/) 정독 노트로 잇습니다.
 
 ## 폴더 규칙
 
@@ -31,7 +31,7 @@ updated: 2026-12-05
 
 Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫폼보다 전달 절차에 속해서 [07_devops](../../07_devops/README.md) 로 옮겼습니다. 각각 [`helm/`](../../07_devops/docs/helm/README.md)·[`kustomize/`](../../07_devops/docs/kustomize/README.md) 개념 폴더와 [Blue/Green 무중단 전환과 아키텍처 결정 기록](../../07_devops/book/aic_ai-infra-claude/05-02.Blue-Green%20%EB%AC%B4%EC%A4%91%EB%8B%A8%20%EC%A0%84%ED%99%98%EA%B3%BC%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%EA%B2%B0%EC%A0%95%20%EA%B8%B0%EB%A1%9D.md)·[점진적 배포 Canary와 claude-context](../../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) 정독 노트에 있습니다.
 
-[`cmd/`](cmd/README.md) 는 제품 폴더가 아니라 컨테이너·쿠버네티스 명령어 시트 자리입니다. 지금은 docker 이미지 반입 시트 한 편이 있고, 나머지는 분류와 후보 명령만 정해 두었습니다.
+[`cmd/`](cmd/README.md) 는 제품 폴더가 아니라 컨테이너·쿠버네티스 명령어 시트 자리입니다. 지금은 `container/` 에 docker·podman 시트 네 편이 있고, 나머지는 분류와 후보 명령만 정해 두었습니다.
 
 제품 안의 하위 폴더 규칙은 그 폴더의 README 가 정합니다. `kubernetes/` 는 문서를 묶음 폴더 여덟 개에 나눠 두고 파일명에 `{장}-{절}.` 번호를 붙입니다. 지금 있는 일곱은 `architecture/`·`scheduling/`·`operations/`·`api/`·`workloads/`·`networking/`·`storage/` 이고, 예약 하나는 `security/` 입니다. 새 제품을 다루게 되면 그 제품 폴더를 만들고 이 표에 한 줄을 더합니다. 제품 단위의 예외는 [`public-cloud/`](public-cloud/README.md) 하나입니다. 규칙은 아래 「예정 주제」에 있습니다.
 
@@ -49,8 +49,8 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 - 스케줄링·축출 — 01 노드 압박 축출과 디스크 관리
 - 클러스터 운영 — 01 설치와 노드 수명 · 02 etcd 와 업그레이드 · 03 관측과 진단
 - API — 01 접속과 인증 · 02 조회와 출력 · 03 API 서버 상태
-- 워크로드 — 01 파드 템플릿 변경과 재기동 · 02 자원 한도와 장애 사례
-- 네트워킹 — 01 Ingress TLS 와 Secret 갱신 · 02 접속 진단
+- 워크로드 — 01 파드 수명과 갱신(파드 템플릿 변경·재기동) · 02 자원 한도와 장애 사례
+- 네트워킹 — 01 Service·Ingress 운영과 진단
 - 스토리지 — 01 PVC 수명과 장애
 
 ### 그 밖 제품
@@ -113,5 +113,5 @@ AWS 를 먼저 쓰되 GCP(BigQuery·Cloud Composer 등)와 Azure 도 같은 폴�
 > 이 폴더가 딛고 서거나 이어지는 이웃입니다.
 
 - [08_cloud MOC](../README.md) — 대분류 지도
-- [kubernetes/](../../_archive/08_cloud/kubernetes/README.md) — 주제별 학습 노트. 공식 문서 정독과 겹치는 주제는 서로 링크로 잇습니다
-- [book/](../book/) — 책 정독 노트. 전체 개념의 뼈대는 이쪽에서 잡습니다
+- [kubernetes 아카이브](../../_archive/08_cloud/kubernetes/README.md) — 데브툴스 운영(Jenkins·SonarQube·Harbor) 3편 아카이브
+- [book/](../book/) — 책 정독 노트. 공통 개념 정본은 이 폴더가 맡고, 책 고유의 흐름과 심화 사례를 링크합니다

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 486" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">OpenShift TLS Secret 갱신 전파와 미도달 경계</title><desc id="dd">OpenShift 에서 kubernetes.io/tls Secret 을 갱신할 때 route-controller-manager 가 파생 Route 에 인라인 복사해 HAProxy 로 전파하는 경로와, 자동 전파되지 않는 세 영역을 구분한다.</desc>
+<rect width="960" height="486" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">OPENSHIFT · INGRESS-TO-ROUTE TLS PROPAGATION</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">OpenShift TLS Secret 갱신 전파와 미도달 경계</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">위쪽은 Ingress 참조 Secret 의 자동 전파 경로, 아래쪽은 같은 명령으로 바뀌지 않는 세 영역이다</text>
+<rect x="18" y="94" width="924" height="152" rx="8" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="32" y="114" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="600" fill="#3FB98C">자동 전파 경로 (secretName 일치)</text>
+<rect x="36" y="132" width="198" height="94" rx="6" fill="#F08A5916" stroke="#F08A59" stroke-width="1.2"/>
+<text x="135.0" y="156" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">1. TLS Secret</text>
+<text x="135.0" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">kubectl apply</text>
+<text x="135.0" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">tls.crt · tls.key</text>
+<path d="M 236 179.0 L 262 179.0" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="266" y="132" width="198" height="94" rx="6" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="365.0" y="156" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">2. route-controller</text>
+<text x="365.0" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">Secret Informer</text>
+<text x="365.0" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Ingress 재조정 실행</text>
+<path d="M 466 179.0 L 492 179.0" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="496" y="132" width="198" height="94" rx="6" fill="#E3B34116" stroke="#E3B341" stroke-width="1.2"/>
+<text x="595.0" y="156" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">3. 파생 Route</text>
+<text x="595.0" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#F5F5F3">spec.tls 인라인 복사</text>
+<text x="595.0" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">어노테이션도 덮어씀</text>
+<path d="M 696 179.0 L 722 179.0" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="726" y="132" width="198" height="94" rx="6" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="825.0" y="156" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">4. openshift-router</text>
+<text x="825.0" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#F5F5F3">HAProxy 무중단 리로드</text>
+<text x="825.0" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">앱 파드 재기동 불필요</text>
+<line x1="18" y1="264" x2="942" y2="264" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="6,4"/>
+<rect x="18" y="280" width="924" height="134" rx="8" fill="#161B22" stroke="#F0616D" stroke-width="1.0"/>
+<text x="32" y="300" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="600" fill="#F0616D">자동 전파 미도달 영역 (별도 확인·갱신 필요)</text>
+<rect x="36" y="316" width="282" height="82" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="177.0" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">미참조 Secret</text>
+<text x="177.0" y="362" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#F5F5F3">secretName 이름 불일치</text>
+<text x="177.0" y="384" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">apply 성공 · Route 반영 0건</text>
+<rect x="338" y="316" width="282" height="82" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="479.0" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">기본 라우터 인증서</text>
+<text x="479.0" y="362" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">openshift-ingress / defaultCertificate</text>
+<text x="479.0" y="384" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">*.apps · 웹 콘솔 · OAuth 별도 갱신</text>
+<rect x="640" y="316" width="282" height="82" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="781.0" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">클러스터 · 앱 신뢰 CA</text>
+<text x="781.0" y="362" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#F5F5F3">proxy/cluster · 앱 truststore</text>
+<text x="781.0" y="384" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">CA 변경 시 신뢰 저장소 따로 갱신</text>
+<line x1="12" y1="432" x2="912" y2="432" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="454" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="444" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Secret 갱신</text>
+<rect x="261" y="444" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="283" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">컨트롤러 재조정</text>
+<rect x="409" y="444" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="431" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Route 복사·어노테이션</text>
+<rect x="635" y="444" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="657" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">무중단 반영</text>
+<rect x="757" y="444" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="779" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">미도달 영역</text>
+</svg>

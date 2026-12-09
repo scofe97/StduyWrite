@@ -11,7 +11,7 @@ related:
   - ./book/cilium-up-and-running/README.md
   - ./book/cks-study-guide/README.md
   - ./book/production-kubernetes/README.md
-updated: 2026-11-29
+updated: 2026-12-07
 ---
 
 # 08_cloud
@@ -42,13 +42,13 @@ Helm·Kustomize·Argo Rollouts·Argo CD 는 쿠버네티스 위에서 쓰지만 
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
-| 1단계 · 오브젝트 | 26편 | kubectl 기본 조회 |
-| 2단계 · 워크로드 | 24편 | — |
-| 3단계 · 연결 | 12편 | — |
-| 4단계 · 자원과 저장 | 14편 | — |
-| 5단계 · 내부 구조 | 6편 | 조정 루프 · watch · informer · client-go · List·Watch 와 resourceVersion · 410 Gone · level-driven 과 edge-driven 의 차이 |
-| 6단계 · 보안과 확장 | 23편 | — |
-| 7단계 · 운영 | 7편 | 노드 추가·제거 — cordon · drain · PDB 와의 맞물림 |
+| 1단계 · 오브젝트 | 33편 | kubectl 기본 조회 |
+| 2단계 · 워크로드 | 28편 | — |
+| 3단계 · 연결 | 14편 | — |
+| 4단계 · 자원과 저장 | 18편 | — |
+| 5단계 · 내부 구조 | 14편 | 조정 루프 · watch · informer · client-go · List·Watch 와 resourceVersion · 410 Gone · level-driven 과 edge-driven 의 차이 |
+| 6단계 · 보안과 확장 | 26편 | — |
+| 7단계 · 운영 | 21편 | — |
 
 
 
@@ -57,7 +57,7 @@ Helm·Kustomize·Argo Rollouts·Argo CD 는 쿠버네티스 위에서 쓰지만 
 | 서브카테고리 | 범위 | 문서 |
 |--------------|------|------|
 | [kubernetes/](../_archive/08_cloud/kubernetes/README.md) | 데브툴스 운영(Jenkins·SonarQube·Harbor) | 11_devtools (3편) |
-| [docs/](./docs/README.md) | 공식 문서·제품 사이트 정독 — 제품(kubernetes·cncf-certification·istio)마다 폴더를 두고 궁금한 주제만 한 편씩 | 16편 |
+| [docs/](./docs/README.md) | 공식 문서·제품 사이트 정독 — 공통 개념 정본(`kubernetes`·`istio`·`openshift`·`cncf-certification`)과 명령어 시트(`cmd`) | 38편 |
 | [book/networking-and-kubernetes/](./book/networking-and-kubernetes/README.md) | 《Networking and Kubernetes》 정독 — OSI/TCP-IP, Linux 네트워킹, 컨테이너·K8s 네트워킹, Service 추상화, AWS/GCP/Azure | 정독 노트 27편 + 용어집·결정 치트시트 |
 | [book/container-security/](./book/container-security/README.md) | 《Container Security》(Liz Rice, 1판) 정독 — 위협 모델, syscall·capability·cgroup·namespace가 세우는 격리 경계, 이미지·공급망 보안, 취약점 스캐닝, 샌드박싱과 격리 파괴 | 정독 노트 17편 (본문 14/14 + 부록 완독) |
 | [book/learning-coredns/](./book/learning-coredns/README.md) | 《Learning CoreDNS》(Belamaric·Liu) 정독 — 컨테이너 환경의 서비스 디스커버리를 떠받치는 DNS 서버 편. Corefile·플러그인 체인, 존 데이터, 쿠버네티스 연동, 완전 재귀를 포기한 교환 | 정독 노트 18편 / 9장 |
@@ -67,7 +67,7 @@ Helm·Kustomize·Argo Rollouts·Argo CD 는 쿠버네티스 위에서 쓰지만 
 
 
 
-## 예정 주제 — 플랫폼을 받치는 쿠버네티스 확장
+## 예정 주제 — 플랫폼 확장
 
 > 플랫폼 엔지니어링의 아래층입니다. 키워드는 [k8s-keywords.md](k8s-keywords.md) 4단계(GPU 노드, HPA 와 VPA 의 충돌)와 5·6단계(조정 루프, CRD, Controller)에 있습니다.
 
