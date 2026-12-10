@@ -107,7 +107,7 @@ updated: 2026-12-08
 - IaC 개념과 OIDC 임시 자격 증명: [Fundamentals of DevOps 정독 노트](../book/fdsd_fundamentals-devops/)
 - 아티팩트 저장소 Nexus: [03_Nexus](../03_Nexus/)
 - 취약점 스캔 원리·SBOM·서명: [Container Security 정독 노트](../../08_cloud/book/container-security/)
-- 컨테이너 실행 명령·Podman·docker 그룹: [08_cloud 명령어 시트](../../08_cloud/docs/cmd/README.md), [nerdctl 시트](../../02_os/docs/cmd/isolate/nerdctl.md)
+- 컨테이너 실행 명령·Podman·docker 그룹: [08_cloud 명령어 시트](../../08_cloud/docs/cmd/README.md), [nerdctl 시트](../../08_cloud/docs/cmd/container/03-01.nerdctl.md)
 - 트래픽 미러링·A/B·피처 플래그: [Istio in Action 정독 노트](../../08_cloud/book/istio-in-action/)
 - Java 빌드와 패키징(Gradle·Maven): [06_Build](../../01_language/java/06_Build/)
 

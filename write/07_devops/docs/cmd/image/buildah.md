@@ -16,8 +16,8 @@ related:
   - "../../artifact/container/01-02.rootless%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EC%A1%B0%EA%B1%B4.md"
   - "../../artifact/container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%C2%B7%EC%84%A0%ED%83%9D.md"
   - "buildkit.md"
-  - "../../../../08_cloud/docs/cmd/container/podman.md"
-  - "../../../../08_cloud/docs/cmd/container/docker.md"
+  - "../../../../08_cloud/docs/cmd/container/02-01.podman.md"
+  - "../../../../08_cloud/docs/cmd/container/01-01.docker.md"
 updated: "2026-11-23"
 ---
 
@@ -870,8 +870,8 @@ cd ~ && rm -rf ~/sheet-buildah
 - [rootless 빌드의 조건](../../artifact/container/01-02.rootless%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EC%A1%B0%EA%B1%B4.md) — 일반 사용자 빌드가 되는 사용자 namespace 와 매핑의 원리
 - [이미지 빌더 종류·선택](../../artifact/container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%C2%B7%EC%84%A0%ED%83%9D.md) — buildah 와 다른 빌더 중 무엇을 고를지
 - [buildctl·buildkitd 참조 시트](buildkit.md) — BuildKit 으로 같은 이미지를 빌드할 때
-- [podman 참조 시트](../../../../08_cloud/docs/cmd/container/podman.md) — 같은 저장소의 이미지를 실행하고 관리할 때
-- [docker 참조 시트](../../../../08_cloud/docs/cmd/container/docker.md) — tar 로 내보낸 이미지를 docker 로 불러올 때
+- [podman 참조 시트](../../../../08_cloud/docs/cmd/container/02-01.podman.md) — 같은 저장소의 이미지를 실행하고 관리할 때
+- [docker 참조 시트](../../../../08_cloud/docs/cmd/container/01-01.docker.md) — tar 로 내보낸 이미지를 docker 로 불러올 때
 
 
 

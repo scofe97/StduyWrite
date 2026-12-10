@@ -421,7 +421,7 @@ alpine319.tar (alpine 3.19.9)
 Total: 10 (UNKNOWN: 0, LOW: 3, MEDIUM: 5, HIGH: 2, CRITICAL: 0)
 ```
 
-tar 안에는 이미지 이름이 대상으로 잡히지 않아 요약 표의 대상 이름이 파일 이름으로 나옵니다. 폐쇄망 반입 절차는 [이미지 구조·digest](../../artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md) 와 [docker 참조 시트](../../../../08_cloud/docs/cmd/container/docker.md) 가 맡습니다.
+tar 안에는 이미지 이름이 대상으로 잡히지 않아 요약 표의 대상 이름이 파일 이름으로 나옵니다. 폐쇄망 반입 절차는 [이미지 구조·digest](../../artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md) 와 [docker 참조 시트](../../../../08_cloud/docs/cmd/container/01-01.docker.md) 가 맡습니다.
 
 ### Dockerfile·YAML·디렉터리 스캔하기
 
