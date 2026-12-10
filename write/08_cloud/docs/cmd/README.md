@@ -54,6 +54,33 @@ updated: 2026-11-21
 
 
 
+### 남은 작업
+
+container 시트는 writing-method 기준으로 다시 쓰는 중입니다. `01-02.docker 컨테이너 실행·조회` 편은 끝났고, 나머지 네 편이 남았습니다. 명령은 자리 표시(`<저장소>`, `<이미지>`, `<namespace>`)로 일반화해 적습니다.
+
+- [docker](container/01-01.docker.md)
+  - 재작성: writing-method 기준으로 다시 씁니다.
+  - 보강할 명령: `docker info` (엔진 설정을 확인하는 절이 없습니다), `docker login <저장소>`·`docker logout` (로그인 절이 없습니다. 비밀 표준입력 옵션도 함께 적습니다), `docker manifest inspect <이미지>` (명령이 없습니다), `docker pull --platform <플랫폼> <이미지>` (플랫폼 옵션이 없습니다).
+- [docker 그룹·소켓 권한 감사](container/01-03.docker%20%EA%B7%B8%EB%A3%B9%C2%B7%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md)
+  - 재작성: writing-method 기준으로 다시 씁니다.
+  - 보강할 명령: 없음. 재작성만 합니다.
+- [podman](container/02-01.podman.md)
+  - 재작성: writing-method 기준으로 다시 씁니다.
+  - 보강할 명령: 없음. 재작성만 합니다.
+- [nerdctl](container/03-01.nerdctl.md)
+  - 재작성: writing-method 기준으로 다시 씁니다.
+  - 보강할 명령:
+    - `nerdctl -n <namespace> …` (전역 옵션): docker 에 없는 옵션입니다. 뜻을 한 문단으로 요약합니다.
+    - `nerdctl load -i <파일>`, `nerdctl tag`, `nerdctl push --quiet`, `nerdctl images`: docker 대응은 있으나 `-n` 같은 옵션 차이가 빠졌습니다.
+    - `nerdctl inspect`: `-n` 에 따라 컨테이너와 이미지를 찾는 차이가 빠졌습니다.
+    - `nerdctl rmi`: 사용 중 이미지의 rmi 거부 절이 이미 있습니다. 확인만 합니다.
+    - `nerdctl namespace ls`: 없음. 이 편의 namespace 절이 이미 설명하는지 확인합니다.
+    - `nerdctl login <저장소>`: 없음. docker login 절과 함께 적습니다.
+    - `nerdctl -n <namespace> version`: 없음. 전용 확인 용법이 이 편에 있는지 확인합니다.
+- 이 다섯 편 밖에 둘 명령: `docker build -t <이름:태그> .` 는 이미지 빌드 도구라 [DevOps 명령어 시트](../../../07_devops/docs/cmd/README.md)의 image 분류 후보로 두고, `docker compose up -d --build`·`docker compose down -v` 는 이 폴더 container 분류의 새 편 후보로 둡니다.
+
+
+
 ## k8s — 클러스터 조작
 
 > 클러스터의 리소스를 보고, 고치고, 파드 안에서 원인을 찾는 도구입니다. 후보는 `kubectl`·`kubectl debug`·`oc`·`kubectx`·`kubens`·`stern` 입니다.
