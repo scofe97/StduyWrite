@@ -35,6 +35,7 @@ updated: 2026-11-17
 | 번호 | 제목 | 다룰 내용 | 주 1차 자료 |
 |---|---|---|---|
 | [단독](./Backup·Restore.md) | [Backup·Restore](./Backup·Restore.md) | Operator 리콘사일 루프, Backup CR 과 스토리지 구성, Restore CR 과 복구 흐름, 시나리오별 복구 전략(물리 백업 기반 PITR 과 그 지원 토폴로지 포함), Galera 단일 백업 원칙 | MariaDB Operator 공식 문서(Logical Backup, Physical Backup, PITR), CRD API Reference, MariaDB Galera 백업 문서 |
+| 예정 | VM 위 단일 MariaDB 의 Kubernetes 이관 (작성 예정) | 이관 절차, 이관 뒤 데이터 정합성 검증 | 작성할 때 정함 |
 
 
 

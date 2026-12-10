@@ -57,12 +57,17 @@ updated: 2026-12-07
 - 01 — 설치와 노드 수명: [설치 전 점검](operations/01-01.%EC%84%A4%EC%B9%98%20%EC%A0%84%20%EC%84%9C%EB%B2%84%20%EC%A0%90%EA%B2%80.md), [노드 추가·제거](operations/01-02.%EB%85%B8%EB%93%9C%20%EC%B6%94%EA%B0%80%C2%B7%EC%A0%9C%EA%B1%B0.md), [NotReady 장애 복구](operations/01-03.%EB%85%B8%EB%93%9C%20NotReady%C2%B7%EC%9E%A5%EC%95%A0%20%EB%B3%B5%EA%B5%AC.md)
   - 후보 · 우선순위 상 · [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
   - 후보 · 우선순위 하 · [Node Shutdowns](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)
-  - 후보 · 우선순위 미정 · `Installing Kubernetes with Kubespray` (kubernetes-sigs/kubespray)
+  - 후보 · 우선순위 상 · `Installing Kubernetes with Kubespray` (kubernetes-sigs/kubespray) (작성 예정)
     - Ansible 로 설치 자동화
+    - 인벤토리로 HA 클러스터를 세우는 절차와 kubeadm 과의 차이
   - 후보 · 우선순위 미정 · `폐쇄망 설치·업그레이드` — 반입 → 설치 → 업그레이드 → 장애 진단을 잇는 길잡이
     - 이미지 반입은 [이미지 pull·폐쇄망 반입](architecture/02-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20pull%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EB%B0%98%EC%9E%85.md) 에 링크하고 명령을 다시 쓰지 않습니다
     - OS 패키지 미러(`createrepo` 등)는 [리눅스 명령어 시트](../../../02_os/docs/cmd/README.md) 의 pkg 후보가 맡습니다
 - 02 — etcd 와 업그레이드: [etcd 헬스와 유지보수](operations/02-01.etcd%20%ED%97%AC%EC%8A%A4%C2%B7%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98.md), [클러스터 업그레이드와 백업·복구](operations/02-02.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7ETCD%20%EB%B0%B1%EC%97%85%C2%B7%EB%B3%B5%EA%B5%AC.md)
+  - 후보 · 우선순위 중 · 인증서 갱신 뒤 이어지는 것 — kubeconfig 교체와 Argo CD 클러스터 자격 재등록까지 이어지는 연쇄
+    - 근거 [인증서 만료 점검과 갱신](api/01-02.TLS%C2%B7API%20%EC%A0%91%EA%B7%BC%20%EB%B3%B4%EC%95%88.md#3-%EC%9D%B8%EC%A6%9D%EC%84%9C-%EB%A7%8C%EB%A3%8C-%EC%A0%90%EA%B2%80%EA%B3%BC-%EA%B0%B1%EC%8B%A0) · [Argo CD 원격 클러스터 등록과 삭제](../../../07_devops/book/argocd-up-and-running/07-01.%EC%97%AC%EB%9F%AC%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EA%B4%80%EB%A6%AC%ED%95%98%EA%B8%B0%20%E2%80%94%20%ED%97%88%EB%B8%8C%20%EC%95%A4%20%EC%8A%A4%ED%8F%AC%ED%81%AC%C2%B7%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20Secret%C2%B7%EB%A9%80%ED%8B%B0%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EB%B0%B0%ED%8F%AC.md#2-%EC%9B%90%EA%B2%A9-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EB%93%B1%EB%A1%9D%EA%B3%BC-%EC%82%AD%EC%A0%9C)
+  - 후보 · 우선순위 중 · Velero 네임스페이스 백업·복구 — CSI snapshot·data mover. etcd 백업은 [etcd 스냅샷과 복구](operations/02-02.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7ETCD%20%EB%B0%B1%EC%97%85%C2%B7%EB%B3%B5%EA%B5%AC.md#3-etcd-%EC%8A%A4%EB%83%85%EC%83%B7%EA%B3%BC-%EB%B3%B5%EA%B5%AC) 가 정본입니다
+    - 근거 [Velero 로 네임스페이스 옮기기](../../book/production-kubernetes/02-02.Deployment%20Models%20%E2%80%94%20%EB%A8%B8%EC%8B%A0%20%EC%9E%90%EB%8F%99%ED%99%94%EC%99%80%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C.md#%EC%84%B8-%EA%B0%80%EC%A7%80-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C-%EC%A0%84%EB%9E%B5%EC%9D%98-%EB%B9%84%EC%9A%A9%EA%B3%BC-%EC%9C%84%ED%97%98)
 - 03 — 관측과 진단: [모니터링 개요와 트러블슈팅 루틴](operations/03-01.%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%EA%B0%9C%EC%9A%94%C2%B7%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%20%EB%A3%A8%ED%8B%B4.md), [자원 모니터링 파이프라인](operations/03-02.%EC%9E%90%EC%9B%90%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8.md)
   - 후보 · 우선순위 상 · [Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)
   - 후보 · 우선순위 중 · [Logging Architecture](https://kubernetes.io/docs/concepts/cluster-administration/logging/)
@@ -92,6 +97,8 @@ updated: 2026-12-07
 
 - 01 — 파드 수명과 갱신: [파드 템플릿 변경·재기동](workloads/01-01.%ED%8C%8C%EB%93%9C%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EB%B3%80%EA%B2%BD%C2%B7%EC%9E%AC%EA%B8%B0%EB%8F%99.md)
 - 02 — 자원 한도와 장애 사례: [OOMKilled 사례](workloads/02-01.OOMKilled%20%EC%82%AC%EB%A1%80%20%E2%80%94%20Endowus%20Rebalance%20%EC%84%9C%EB%B9%84%EC%8A%A4.md)
+- 후보 — 파드 종료와 교체
+  - 후보 · 우선순위 하 · Completed 상태 Pod 가 남아 보이는데도 서비스가 Running 인 이유 — restartPolicy 와 Deployment·ReplicaSet 의 Pod 교체. Running 과 Ready 의 차이는 [Pod STATUS 열 계산](api/02-03.Pod%20STATUS%20%EC%97%B4%20%EA%B3%84%EC%82%B0.md#4-status-%EB%A7%8C-%EB%B3%B4%EA%B3%A0-%ED%8C%90%EB%8B%A8%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%83) 가 정본입니다
 - 후보 — 오토스케일
   - 후보 · 우선순위 미정 · `Horizontal Pod Autoscaling`
     - CPU·사용자 지정 지표로 파드 수를 늘리고 줄이는 규칙 (VPA 와의 충돌 포함)
@@ -100,6 +107,9 @@ updated: 2026-12-07
 
 - 01 — Service·Ingress 운영과 진단: [Ingress TLS 와 Secret 갱신](networking/01-01.Ingress%20TLS%C2%B7Secret%20%EA%B0%B1%EC%8B%A0.md), [Service·Ingress 접속 불가 진단](networking/01-02.Service%C2%B7Ingress%20%EC%A0%91%EC%86%8D%20%EB%B6%88%EA%B0%80%20%EC%A7%84%EB%8B%A8.md)
   - 후보 · 우선순위 중 · [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/)
+- 후보 — Ingress 이전과 외부 연결
+  - 후보 · 우선순위 상 · Ingress NGINX 은퇴 대응 — Gateway API 나 다른 컨트롤러로 옮기는 길 ([k8s-keywords.md](../../k8s-keywords.md) 3단계)
+  - 후보 · 우선순위 중 · selector 없는 Service 와 EndpointSlice 로 클러스터 밖 VM 을 Ingress 뒤에 두기
 - 후보 — CNI
   - 후보 · 우선순위 상 · [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)
     - 근거 [CNI와 kube-proxy — Pod 네트워크의 배선공과 로드밸런서](../../book/networking-and-kubernetes/04-02.CNI%EC%99%80%20kube-proxy%20%E2%80%94%20Pod%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%9D%98%20%EB%B0%B0%EC%84%A0%EA%B3%B5%EA%B3%BC%20%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C.md) · [쿠버네티스 CNI 깊게 공부하는 순서](../../../99_ETC/2026-11-24_%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20CNI%20%EA%B9%8A%EA%B2%8C%20%EA%B3%B5%EB%B6%80%ED%95%98%EB%8A%94%20%EC%88%9C%EC%84%9C.md)

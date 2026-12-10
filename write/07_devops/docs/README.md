@@ -63,12 +63,12 @@ updated: 2026-12-08
 
 ## 아직 안 쓴 주제
 
-> [devops-keywords.md](../devops-keywords.md) 의 행과 각 폴더 README 의 계획에서 뽑은 후보 18개입니다. 앞 열두 개는 기존 계획, 그다음 세 개는 키워드 행 대조에서 필수인데 정본이 없던 것, 마지막 세 개는 [git/](git/README.md) 번호 묶음에서 뽑은 것입니다.
+> [devops-keywords.md](../devops-keywords.md) 의 행과 각 폴더 README 의 계획에서 뽑은 후보 23개입니다. 앞 열두 개는 기존 계획, 열세 번째는 구성 자동화 주제, 그다음 세 개는 키워드 행 대조에서 필수인데 정본이 없던 것, 그 뒤 세 개는 [git/](git/README.md) 번호 묶음에서 뽑은 것, 마지막 네 개는 운영에서 자주 나는 문제를 일반화해 뽑은 것입니다.
 
 - `artifact/container/01-05` 레이어 캐시와 multi-stage
 - `artifact/container/01-06` 멀티 플랫폼 이미지 빌드
-- `artifact/registry/01-02` 같은 digest 로 환경 승격(Build Once, Deploy Many)
-- `artifact/registry/01-03` Harbor 프로젝트 격리와 접근 제어
+- `artifact/registry/01-02` 같은 digest 로 환경 승격(Build Once, Deploy Many). 환경마다 다른 값을 이미지에 굽지 않고 배포 단계에서 주입하는 방법도 함께 다룹니다.
+- `artifact/registry/01-03` Harbor 프로젝트 격리와 접근 제어. 프로젝트 단위 CVE Allowlist 가 시스템 전체 목록과 어떻게 다르게 적용되는지, 스캔 게이트가 기대대로 막지 않거나 막는 이유도 함께 다룹니다.
 - `artifact/registry/01-04` Artifactory 와 build-info 추적. Xray 게이트도 함께 다룹니다.
 - `artifact/registry/01-05` 객체 스토리지(MinIO) 산출물 보관
 - `gitops/` Flux 편. 기존 Argo CD 시리즈 뒤에 이어 붙입니다.
@@ -82,12 +82,19 @@ updated: 2026-12-08
   - 02-02 Backstage TechDocs·플러그인(Kubernetes 포함)·Permission Framework
 - `governance/` ISMS 통제와 감사 증적, 변경 관리, 패치 위험도, 접근 권한 정기 검토 다섯 편
 - `load-test/` k6 시나리오·threshold·CI 게이트
+- `ansible/` 구성 자동화 (작성 예정)
+  - 01 구조와 변수: inventory·group_vars·host_vars, 변수 우선순위, playbook·role·task·handler
+  - 02 안전한 실행: 멱등성과 command·shell 모듈의 위험, Vault 로 민감한 값 다루기, `serial` 로 노드를 한 대씩 고치는 롤링
 - `git/02-02` 머지 게이트(branch protection·required status checks)
 - `gitops/01-05` 배포 후 검증. smoke·E2E 를 게이트로 거는 법
 - `gitops/01-06` Expand and Contract. DB 스키마 변경과 버전 공존, dual write·backfill 을 다룹니다. 01-04 의 한 절을 독립 편으로 넓힙니다.
 - `git/01-02` cherry-pick 이 diff 를 적용하는 원리
 - `git/02-01` trunk-based development·GitHub Flow
 - `git/03-01` pre-commit·Gitleaks·CI 재검사
+- `jenkins/06-03` plugin 보안 업데이트 절차. 권고가 요구하는 core 최소 버전 확인, core 를 먼저 올리는 순서, Script Security·Groovy plugin 업데이트 뒤 Sandbox 승인 확인
+- `jenkins/01-05` inbound agent 연결 끊김 진단. JNLP(TCP 포트)와 WebSocket 연결의 차이, 끊길 때 Controller·Agent 양쪽에서 볼 곳
+- `artifact/container/03-06` 서드파티 이미지 안 소프트웨어(nginx·JDK)의 CVE 대상 판단과 베이스 이미지 패치 흐름
+- `secrets/` CI/CD 자격증명 교체. Jenkins credential·Argo CD repository secret·시크릿 저장소 값을 바꾸는 순서와 영향 범위 점검표
 
 
 
