@@ -12,44 +12,49 @@ d = D(W, H, "KUBERNETES IN ACTION · 09-03",
       "..data 를 새 디렉터리로 틀어도 교체는 ..data 경유 파일에만 전파된다.",
       "같은 볼륨을 /etc/live 와 /etc/frozen/app.conf 에 함께 마운트")
 
+# 열 좌표: 마운트 경로 · 중간 링크 · 실파일 디렉터리 · 판정 태그. 두 밴드가 같은 열을 쓴다.
+AX, AW = 44, 204
+BX, BW = 320, 172
+CX, CW = 564, 232
+TX = 872
+
+def dir_box(y, name, val, c):
+    d.box(CX, y, CW, 76, PAPER2, INFO, 1.1, 6)
+    d.t(CX + CW // 2, y + 30, name, 12, INFO, MONO, "middle", 600)
+    d.t(CX + CW // 2, y + 56, f"app.conf = {val}", 12, c, MONO)
+
 # 위 밴드: 일반 마운트 2단 체인
 ddx.band(d, 112, 304, "일반 마운트 — 2단 심링크 체인", x=24, w=912)
-d.box(44, 168, 204, 76, PAPER2, INFO, 1.1, 6)
-d.t(146, 198, "/etc/live/app.conf", 12, INFO, MONO, "middle", 600)
-d.t(146, 224, "심링크", 12, MUTED, KR)
+d.box(AX, 168, AW, 76, PAPER2, INFO, 1.1, 6)
+d.t(AX + AW // 2, 198, "/etc/live/app.conf", 12, INFO, MONO, "middle", 600)
+d.t(AX + AW // 2, 224, "심링크", 12, MUTED, KR)
 
-d.path("M 252 206 L 320 206", ACC, 1.5, m="acc")
+d.path(f"M {AX+AW+4} 206 L {BX-8} 206", ACC, 1.5, m="acc")
 
-d.o.append(f'<rect x="328" y="168" width="188" height="76" rx="6" '
+d.o.append(f'<rect x="{BX}" y="168" width="{BW}" height="76" rx="6" '
            f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-d.t(422, 198, "..data", 13, ACC, MONO, "middle", 600)
-d.t(422, 224, "심링크 · 전환점", 12, ACC, KR)
-d.t(422, 272, "..data 대상 전환 지점", 12, ACC, KR)
+d.t(BX + BW // 2, 198, "..data", 13, ACC, MONO, "middle", 600)
+d.t(BX + BW // 2, 224, "심링크 · 전환점", 12, ACC, KR)
+d.t(BX + BW // 2, 272, "17_06_20 → 17_07_32", 12, ACC, MONO)
 
-d.path("M 520 206 L 588 206", ACC, 1.5, m="acc")
-
-d.box(596, 168, 208, 76, PAPER2, INFO, 1.1, 6)
-d.t(700, 198, "..17_07_32.211…/app.conf", 11, INFO, MONO, "middle", 600)
-d.t(700, 224, "실파일 · after", 12, MUTED, KR)
-
-ddx.tag(d, 872, 206, "자동 갱신", OK, 100)
+d.path(f"M {BX+BW+4} 206 L {CX-8} 206", ACC, 1.5, m="acc")
+dir_box(168, "..17_07_32.211…", "after", OK)
+ddx.tag(d, TX, 206, "자동 갱신", OK, 100)
 
 # 아래 밴드: subPath 0단 직접 연결
 ddx.band(d, 324, 496, "subPath 마운트 — 0단 직접 연결", x=24, w=912)
-d.box(44, 384, 248, 76, PAPER2, BAD, 1.1, 6)
-d.t(168, 414, "/etc/frozen/app.conf", 12, BAD, MONO, "middle", 600)
-d.t(168, 440, "실파일 · -rw-r--r--", 12, MUTED, MONO)
+d.box(AX, 384, AW, 76, PAPER2, BAD, 1.1, 6)
+d.t(AX + AW // 2, 414, "/etc/frozen/app.conf", 12, BAD, MONO, "middle", 600)
+d.t(AX + AW // 2, 440, "실파일 · -rw-r--r--", 12, MUTED, MONO)
 
-d.path("M 296 422 L 548 422", BAD, 1.5, m="bad")
-d.t(422, 404, "마운트 시점 직접 연결", 12, BAD, KR, "middle", 600)
-d.t(422, 446, "..data 미경유", 12, BAD, KR)
+d.path(f"M {AX+AW+4} 422 L {CX-8} 422", BAD, 1.5, m="bad")
+mid = (AX + AW + CX) // 2
+d.t(mid, 404, "마운트 시점 직접 연결", 12, BAD, KR, "middle", 600)
+d.t(mid, 446, "..data 미경유", 12, BAD, KR)
 
-d.box(556, 384, 248, 76, PAPER2, INFO, 1.1, 6)
-d.t(680, 414, "..17_06_20.300…/app.conf", 11, INFO, MONO, "middle", 600)
-d.t(680, 440, "초기 실파일 · before", 12, MUTED, KR)
-
-ddx.tag(d, 872, 422, "갱신 불가", BAD, 100)
+dir_box(384, "..17_06_20.300…", "before", BAD)
+ddx.tag(d, TX, 422, "갱신 불가", BAD, 100)
 
 d.legend(520, [("체인 심링크", ACC), ("체인 밖 실파일", BAD), ("실파일 원본", INFO), ("자동 갱신", OK)])
-d.save("09-03-subpath-no-update.svg")
+d.save("09-03.subpath-no-update.svg")
 print("ok")

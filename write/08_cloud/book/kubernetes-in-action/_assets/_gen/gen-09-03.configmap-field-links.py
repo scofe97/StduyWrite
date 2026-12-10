@@ -5,7 +5,9 @@
 #       없어 ConfigMap 은 책 예제 저장소 luksa/kubernetes-in-action-2nd-edition 커밋 a511b9e 의
 #       Chapter09/cm.kiada-ssl-config.yaml(9장 원문, 68줄)에서 가져왔고, envoy.yaml 본문(8~68행)을 한 줄로, status-message 값 뒤쪽을 …로 줄였다.
 # 타입 스펙: type-er — 엔티티(리소스)·필드·관계(이름 참조). 선마다 색 하나, 양 끝 필드에 같은 색 테두리.
-#           화살표는 찾는 쪽 -> 찾아지는 쪽.
+#           화살표는 찾는 쪽 -> 찾아지는 쪽. 필드 순서는 원문 그대로(선 교차를 줄이려고 바꾸지 않음).
+#           마운트 경로 선이 파일 이름 선과 한 번 만나는 것은 두 선의 출발 순서(파일 이름이 위)와
+#           도착 순서(마운트 경로가 위)가 엇갈려서 생기며, 순서를 지키는 한 피할 수 없다.
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, OK, WARN, INFO, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
 
@@ -39,7 +41,7 @@ MK = {}
 for _c, _n in ((C_VOL, "vol"), (C_NAME, "name"), (C_KEY, "key"), (C_PATH, "path"), (C_MNT, "mnt")):
     MK[_c] = "p_" + _n
     d.o.insert(d.o.index("</defs>"), f'<marker id="p_{_n}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="{_c}"/></marker>')
-FS, CW = 11, 6.6   # 코드 11px mono: 글자 폭 6.6
+FS, CW = 13, 7.8   # 코드 13px mono: 글자 폭 7.8 (본문 폭 렌더에서 1.3% 목표)
 
 
 def rc(by, n):
@@ -63,7 +65,7 @@ def res(bx, by, bw, kind, yaml, marks):
     rows = yaml.strip("\n").split("\n")
     h = HEAD + len(rows) * ROW + BOT
     d.box(bx, by, bw, h, PAPER2, RULE, 1.0, 6)
-    d.t(bx + TEXT_X, by + 21, kind, 12, INK, MONO, "start", 600)
+    d.t(bx + TEXT_X, by + 21, kind, 13, INK, MONO, "start", 600)
     for n, txt in enumerate(rows, 1):
         cy = rc(by, n)
         col = marks.get(n)
@@ -113,8 +115,8 @@ FILES = """
   envoy.yaml
 """
 
-PX, PY = 60, 110
-RX = 500                                   # 오른쪽 열 x (마지막 연결선 세로 x = PR + 130 보다 커야 한다)
+PX, PY = 52, 110
+RX = 520                                   # 오른쪽 열 x (마지막 연결선 세로 x = PR + 130 보다 커야 한다)
 PW = width(POD, "Pod · kiada-ssl")
 RW = max(width(CM, "ConfigMap · kiada-ssl-config"), width(FILES, "컨테이너 envoy 안"), 360)
 CMY = 110
@@ -134,9 +136,7 @@ link([(PR - HL_INSET, rc(PY, 11)), (PR + 70, rc(PY, 11)), (PR + 70, rc(CMY, 7)),
 link([(PR - HL_INSET, rc(PY, 12)), (PR + 100, rc(PY, 12)), (PR + 100, rc(FY, 2)), (RL + HL_INSET - 2, rc(FY, 2))], C_PATH)
 link([(PR - HL_INSET, rc(PY, 18)), (PR + 130, rc(PY, 18)), (PR + 130, rc(FY, 1)), (RL + HL_INSET - 2, rc(FY, 1))], C_MNT)
 
-d.t(RX, CMY + ch_ + 22, "items 에 없는 status-message 는 파일로 나타나지 않는다", 11, SOFT, KR, "start")
-d.t(PX, PY + ph + 22, "ConfigMap 이 없으면 파드의 모든 컨테이너가 시작되지 못한다", 11, SOFT, KR, "start")
 
 d.legend(H - 50, [("볼륨 이름", C_VOL), ("ConfigMap 이름", C_NAME), ("data 키", C_KEY), ("파일 이름", C_PATH), ("마운트 경로", C_MNT)])
-d.save("09-03-configmap-field-links.svg")
+d.save("09-03.configmap-field-links.svg")
 print("ok", PW, RW)
