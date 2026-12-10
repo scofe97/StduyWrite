@@ -26,15 +26,16 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
-| 1단계 · 전달 모델 | 7편 | — |
-| 2단계 · CI 파이프라인 | 27편 | 머지 게이트 — branch protection · required status checks 로 실패한 PR 병합 차단 |
-| 3단계 · 산출물 | 7편 | 컨테이너 실행과 점검 — `docker run` · `logs` · `exec` · `inspect` · 포트 · 볼륨 · 네트워크 · Build Once, Deploy Many — 같은 digest 를 staging 에서 prod 로 승격 |
+| 1단계 · 전달 모델 | 7편 | 브랜치 전략 · trunk-based development · 짧은 브랜치 수명 · GitHub Flow |
+| 2단계 · CI 파이프라인 | 24편 | Docker with Pipeline — 컨테이너 기반 빌드 격리 · 머지 게이트 — branch protection · required status checks 로 실패한 PR 병합 차단 |
+| 3단계 · 산출물 | 10편 | 빌드 도구 선택과 컨테이너화 — Gradle · Maven · npm · Build Once, Deploy Many — 같은 digest 를 staging 에서 prod 로 승격 · 환경마다 다른 값은 이미지에 굽지 않고 배포 단계에서 환경변수로 주입 |
 | 4단계 · 패키징 | 12편 | — |
-| 5단계 · GitOps | 5편 | — |
-| 6단계 · 점진 배포 | 5편 | Expand and Contract — DB 스키마 변경과 버전 공존 · dual write · backfill |
+| 5단계 · GitOps | 14편 | 환경 승격 파이프라인 — 저장소 분리 · staging→prod 승격 |
+| 6단계 · 점진 배포 | 9편 | 배포 후 검증 — smoke test · E2E(Playwright) · 배포 검증 게이트 · Expand and Contract — DB 스키마 변경과 버전 공존 · dual write · backfill |
 | 7단계 · 인프라를 코드로 | 2편 | — |
-| 8단계 · 파이프라인 보안 | 13편 | — |
+| 8단계 · 파이프라인 보안 | 17편 | 취약점 스캔 게이트 — JFrog Xray 의존성·이미지 CVE 차단 |
 | 9단계 · 플랫폼 엔지니어링 | 3편 | — |
+| 10단계 · 운영 거버넌스 | 10편 | — |
 
 
 

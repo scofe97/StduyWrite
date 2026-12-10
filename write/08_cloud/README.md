@@ -45,10 +45,10 @@ Helm·Kustomize·Argo Rollouts·Argo CD 는 쿠버네티스 위에서 쓰지만 
 | 1단계 · 오브젝트 | 33편 | kubectl 기본 조회 |
 | 2단계 · 워크로드 | 28편 | — |
 | 3단계 · 연결 | 14편 | — |
-| 4단계 · 자원과 저장 | 18편 | — |
+| 4단계 · 자원과 저장 | 19편 | — |
 | 5단계 · 내부 구조 | 14편 | 조정 루프 · watch · informer · client-go · List·Watch 와 resourceVersion · 410 Gone · level-driven 과 edge-driven 의 차이 |
 | 6단계 · 보안과 확장 | 26편 | — |
-| 7단계 · 운영 | 21편 | — |
+| 7단계 · 운영 | 24편 | — |
 
 
 
