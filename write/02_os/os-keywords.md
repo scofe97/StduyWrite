@@ -11,7 +11,7 @@ related:
   - network-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/README.md
-updated: 2026-10-10
+updated: 2026-12-10
 ---
 
 # OS 개발 키워드
@@ -92,6 +92,10 @@ updated: 2026-10-10
 | 컨테이너 = namespace · cgroup · 파일시스템 — 재료가 아니라 조합 | 추천 | [컨테이너는 조합](../02_os/book/learning-modern-linux/06-02.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%EC%9D%98%20%EC%83%88%EB%A1%9C%EC%9B%80%EC%9D%80%20%EC%9E%AC%EB%A3%8C%EA%B0%80%20%EC%95%84%EB%8B%88%EB%9D%BC%20%EC%A1%B0%ED%95%A9%EC%97%90%20%EC%9E%88%EB%8B%A4.md) |  |
 | cgroup namespace | 선택 |  | [cgroup_namespaces(7)](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html) |
 | hugetlbfs | 선택 |  | [HugeTLB Pages](https://docs.kernel.org/admin-guide/mm/hugetlbpage.html) |
+| containerd 스냅샷터 erofs · devmapper thin-pool · blockfile — overlayfs 대신 레이어를 파일시스템 이미지·블록 장치로 저장하고 읽기 요청 수와 페이지 캐시가 달라짐 | 선택 | | [스냅샷터 벤치마크](https://kuberneteslab.dev/ko/blog/snapshotter-benchmark/) |
+| btrfs · zfs · native 스냅샷터 — btrfs 는 커밋마다 부모와 사용량을 비교해 레이어 100개에서 느려지고 native 는 레이어마다 부모 전체를 복사함 | 선택 | [파일 시스템 아키텍처·캐시·유형](../02_os/book/systems-performance/08-02.%ED%8C%8C%EC%9D%BC%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%E2%80%94%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7%EC%BA%90%EC%8B%9C%C2%B7%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%9C%A0%ED%98%95.md) | [스냅샷터 벤치마크](https://kuberneteslab.dev/ko/blog/snapshotter-benchmark/) |
+| 컨테이너 간 페이지 캐시 중복 — erofs·devmapper 는 컨테이너마다 읽은 양만큼, blockfile 은 그 2배만큼 캐시가 더 늘고 kubelet working set 에 잡힘. overlayfs·zfs 는 늘지 않음 | 추천 | [파일 시스템 아키텍처·캐시·유형](../02_os/book/systems-performance/08-02.%ED%8C%8C%EC%9D%BC%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%E2%80%94%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7%EC%BA%90%EC%8B%9C%C2%B7%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%9C%A0%ED%98%95.md) | [스냅샷터 벤치마크](https://kuberneteslab.dev/ko/blog/snapshotter-benchmark/) |
+| 레이어 압축 방식 · gzip 해제 비용 — 언팩 시간의 63~70% 가 스냅샷터와 무관한 해제이고 zstd 로 바꾸면 언팩이 크게 줄어듦 | 선택 | | [스냅샷터 벤치마크](https://kuberneteslab.dev/ko/blog/snapshotter-benchmark/) |
 
 
 
@@ -129,6 +133,8 @@ updated: 2026-10-10
 | blk-cgroup · `io.max` | 선택 |  | [cgroup v2 — IO](https://docs.kernel.org/admin-guide/cgroup-v2.html) |
 | IRQ affinity · `irqbalance` | 선택 |  | [SMP IRQ affinity](https://docs.kernel.org/core-api/irq/irq-affinity.html) |
 | 사건 시점 스냅샷 — 상시 기록하고 경보 때 꺼내기 | 선택 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | |
+| `read_ahead` · thin-pool 데이터 블록 — 미리 읽은 만큼 페이지 캐시가 늘어 읽기 시간은 줄고 남은 메모리도 줄어드는 교환 | 추천 | [디스크 방법론·튜닝](../02_os/book/systems-performance/09-03.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EB%B0%A9%EB%B2%95%EB%A1%A0%C2%B7%EC%8B%9C%EA%B0%81%ED%99%94%C2%B7%EC%8B%A4%ED%97%98%C2%B7%ED%8A%9C%EB%8B%9D.md) | [스냅샷터 벤치마크](https://kuberneteslab.dev/ko/blog/snapshotter-benchmark/) |
+| zfs ARC — 압축된 채 메모리에 두는 캐시. 언팩 중 MemAvailable 이 줄어 `zfs_arc_max` 로 상한을 둠 | 선택 | [파일 시스템 아키텍처·캐시·유형](../02_os/book/systems-performance/08-02.%ED%8C%8C%EC%9D%BC%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%E2%80%94%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7%EC%BA%90%EC%8B%9C%C2%B7%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%9C%A0%ED%98%95.md) | [스냅샷터 벤치마크](https://kuberneteslab.dev/ko/blog/snapshotter-benchmark/) |
 
 
 

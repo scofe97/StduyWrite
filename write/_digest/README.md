@@ -33,7 +33,7 @@ updated: 2026-11-15
 | 폴더 | 분야 | 편수 |
 |---|---|---|
 | `network/` | network-keywords | 8 |
-| `k8s/` | k8s-keywords | 13 |
+| `k8s/` | k8s-keywords | 15 |
 | `devops/` | devops-keywords | 7 |
 | `os/` | os-keywords | 4 |
 | `data/` | data-keywords | 4 |
