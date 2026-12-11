@@ -11,7 +11,7 @@ related:
   - ../08_cloud/k8s-keywords.md
   - ../06_observability/observability-keywords.md
   - ../02_os/project/network-fundamentals-lab/README.md
-updated: 2026-12-08
+updated: 2026-12-11
 ---
 
 # 네트워크 개발 키워드
@@ -307,7 +307,8 @@ updated: 2026-12-08
 | 설정 자동화 — NETCONF · RESTCONF · gNMI | 선택 | | Network Programmability and Automation 10장 |
 | 데이터 모델 — YANG | 선택 | | Network Programmability and Automation 8장 |
 | 자동화 도구 — Ansible · Netmiko · NAPALM · Nornir | 선택 | | Network Programmability and Automation 12장 |
-| Envoy response flag — NC · UH · UF 로 실패 층 가르기 | 추천 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | [Envoy 액세스 로그](https://www.envoyproxy.io/docs/envoy/v1.20.0/configuration/observability/access_log/usage) |
+| Envoy response flag — NC · UH · UF · UT · UC · NR · URX 로 실패 층 가르기 | 추천 | [응답 플래그 풀이](../08_cloud/book/istio-in-action/10-01.%ED%94%84%EB%A1%9D%EC%8B%9C%EB%8A%94%20%EB%8B%A4%20%EC%95%8C%EA%B3%A0%20%EC%9E%88%EA%B3%A0%20%EC%82%AC%EB%9E%8C%EC%9D%80%20%EB%AA%BB%20%EC%9D%BD%EB%8A%94%EB%8B%A4.md#6-%EC%9A%94%EC%B2%AD%EC%9D%B4-%EB%81%9D%EB%82%9C-%EC%9E%90%EB%A6%AC%EA%B0%80-%EB%A1%9C%EA%B7%B8%EC%97%90-%EB%82%A8%EB%8A%94%EB%8B%A4) · [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | [Envoy 액세스 로그](https://www.envoyproxy.io/docs/envoy/v1.20.0/configuration/observability/access_log/usage) |
+| 503 의 출처 가르기 — 사이드카(로컬 응답 본문 `upstream connect error`, `no healthy upstream`) · Ingress · 애플리케이션 | 추천 | [트래픽이 늘 때만 섞여 나오는 503](../troubleshooting/02_os/2026-09-07_%ED%8A%B8%EB%9E%98%ED%94%BD%EC%9D%B4%20%EB%8A%98%20%EB%95%8C%EB%A7%8C%20%EC%84%9E%EC%97%AC%20%EB%82%98%EC%98%A4%EB%8A%94%20503.md) | [Envoy 응답 flag 표](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/advanced/substitution_formatter.html) |
 | ServiceEntry — 메시 밖 목적지를 서비스 목록에 등록 | 추천 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | [ServiceEntry](https://istio.io/latest/docs/reference/config/networking/service-entry/) |
 | 앱과 사이드카의 재시도가 겹칠 때 — RST 뒤 새 SYN · SYN 재전송 · SYN flood 오인 | 추천 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | |
 | traffic mirroring — 응답을 버리는 복제 트래픽 | 추천 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | [Istio Mirroring](https://istio.io/latest/docs/tasks/traffic-management/mirroring/) |

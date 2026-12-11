@@ -36,7 +36,7 @@ d.path(f"M {LX - 44} {Y0 + 8} L {LX - 44} {Y0 + 4 * LH - 8}", MUTED, 1.2, m="ar"
 d.t(LX - 60, Y0 + 24, "애플리케이션", 11, SOFT, KR, "end")
 d.t(LX - 60, Y0 + 4 * LH - 24, "전송", 11, SOFT, KR, "end")
 
-d.t(28, 456, "레벨은 none · error · warning · info · debug 다섯이고 기본은 warning 이다", 11, SOFT, KR, "start")
+d.t(28, 456, "레벨 다섯 · none · error · warning · info · debug · 기본은 warning", 11, SOFT, KR, "start")
 d.t(28, 480, "커넥션 ID 로 한 커넥션을 묶고 스트림 ID 로 그 안의 요청 하나를 묶는다", 11, MUTED, KR, "start")
 d.legend(504, [("타임아웃 판정이 찍히는 층", ACC), ("함께 올리면 도움이 되는 층", MUTED)])
 d.save("10-01.logger-scopes.svg")
