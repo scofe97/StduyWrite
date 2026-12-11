@@ -47,7 +47,7 @@ updated: 2026-12-04
 |------|-------------|---------------|
 | DNS 프록싱 (`istio-agent` 15053·자동 VIP 할당) | https://istio.io/latest/docs/ops/configuration/traffic-management/dns-proxy/ | 데이터 플레인이 파드 DNS 질의를 가로채 `ServiceEntry` 를 푸는 경로입니다. (VM 쪽 기초는 [book 13-01](../../book/istio-in-action/13-01.%EC%9E%90%EB%8F%99%EC%9C%BC%EB%A1%9C%20%EB%90%98%EB%8D%98%20%EC%9D%BC%EC%9D%B4%20%EB%AA%A9%EB%A1%9D%EC%9D%B4%20%EB%90%98%EC%96%B4%20%EB%82%98%ED%83%80%EB%82%9C%EB%8B%A4.md)에 있음) |
 | 프로토콜 선택 (`appProtocol`·포트 명명·server-first) | https://istio.io/latest/docs/ops/configuration/traffic-management/protocol-selection/ | Envoy 리스너가 연결을 L4 로 넘길지 L7 필터로 열지를 데이터 플레인에서 정하는 기준입니다. |
-| Istio CNI 노드 에이전트와 비특권 리디렉션 | https://istio.io/latest/docs/setup/additional-setup/cni/ | `istio-init` 의 특권을 빼고 노드 CNI 가 파드 네트워크 규칙을 거는 방식입니다. (개요는 [book 00-02](../../book/istio-in-action/00-02.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4%EB%A5%BC%20%EC%9D%B4%EB%A3%A8%EB%8A%94%20%EB%84%B7%EA%B3%BC%20VM%20%EC%9D%B4%20%EB%B0%9B%EB%8A%94%20%EB%8B%A4%EC%84%AF%20%ED%8C%8C%EC%9D%BC.md)에 있음) |
+| Istio CNI 노드 에이전트와 비특권 리디렉션 | https://istio.io/latest/docs/setup/additional-setup/cni/ | `istio-init` 의 특권을 빼고 노드 CNI 가 파드 네트워크 규칙을 거는 방식입니다. (개요는 [book 00-02](../../book/istio-in-action/00-02.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4%20%EB%B6%80%ED%92%88%EA%B3%BC%20VM%20%ED%8C%8C%EC%9D%BC.md)에 있음) |
 | 앱 헬스 체크 재작성 (kubelet 프로브와 mTLS) | https://istio.io/latest/docs/ops/configuration/mesh/app-health-check/ | STRICT mTLS 환경에서 kubelet 프로브를 `istio-agent` 가 가로채 앱으로 중계하는 동작입니다. |
 | Waypoint 배치와 적용 범위 | https://istio.io/latest/docs/ambient/usage/waypoint/ | `01-03` 뒤 단계로 waypoint 를 서비스·파드에 붙이는 범위, 네임스페이스를 넘는 사용, waypoint 통과 강제를 다룹니다. |
 

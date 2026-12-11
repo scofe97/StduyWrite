@@ -13,7 +13,7 @@ d = D(W, H, "ISTIO IN ACTION · A0-02 §1",
       "Envoy 는 부품 넷 중 하나이고 스스로 뜨지 않는다",
       "파드 안에 애플리케이션, istio-init, 사이드카 컨테이너가 서고, 사이드카 컨테이너 안에 istio-agent 와 "
       "Envoy 와 로컬 DNS 프록시가 돈다. istio-init 이 iptables 로 요청 경로에 Envoy 를 앉힌다.",
-      lead="점선 테두리는 파드·컨테이너·컨트롤 플레인 경계, 코랄색은 요청 경로에 앉히는 자리입니다.")
+      lead="점선 테두리는 파드·컨테이너·컨트롤 플레인 경계입니다. 컨테이너 안은 부품 셋, 코랄색 istio-init 은 밖에서 앉히는 넷째입니다.")
 
 
 def zone(x, y, w, h, label):
@@ -45,19 +45,20 @@ node(44, 244, 440, 64, "INIT", "istio-init", "먼저 돌아 iptables 규칙을 �
 d.o.append(f'<rect x="44" y="332" width="440" height="128" rx="6" fill="{INK}07" '
            f'stroke="{INK}44" stroke-width="1"/>')
 d.t(60, 354, "SIDECAR CONTAINER", 12, SOFT, MONO, "start", 600)
+d.t(224, 354, "안의 부품 셋", 12, SOFT, KR, "start", 600)
 
 # local dns proxy (optional / disabled by default in sidecar)
-d.o.append(f'<rect x="60" y="366" width="98" height="80" rx="4" fill="{INK}04" '
+d.o.append(f'<rect x="60" y="366" width="80" height="80" rx="4" fill="{INK}04" '
            f'stroke="{MUTED}" stroke-width="1" stroke-dasharray="4 3"/>')
-d.t(109, 392, "DNS 프록시", 13, SOFT, KR, "middle", 600)
-d.t(109, 416, "기본 꺼짐", 13, MUTED, KR, "middle")
-d.t(109, 434, "이름 해석", 13, MUTED, KR, "middle")
+d.t(100, 392, "DNS 프록시", 13, SOFT, KR, "middle", 600)
+d.t(100, 416, "기본 꺼짐", 13, MUTED, KR, "middle")
+d.t(100, 434, "이름 해석", 13, MUTED, KR, "middle")
 
 # envoy
-d.box(172, 366, 108, 80, PAPER2, RULE, 1.0, 4)
-d.t(226, 392, "envoy", 13, INK, MONO, "middle", 600)
-d.t(226, 416, "요청 처리", 13, MUTED, KR, "middle")
-d.t(226, 434, "설정 수신", 13, MUTED, KR, "middle")
+d.box(152, 366, 96, 80, PAPER2, RULE, 1.0, 4)
+d.t(200, 392, "envoy", 13, INK, MONO, "middle", 600)
+d.t(200, 416, "요청 처리", 13, MUTED, KR, "middle")
+d.t(200, 434, "설정 수신", 13, MUTED, KR, "middle")
 
 # istio-agent (istiod 쪽 오른쪽 가장자리에 둔다)
 d.box(294, 366, 176, 80, PAPER2, RULE, 1.0, 4)
@@ -65,7 +66,9 @@ d.t(382, 390, "istio-agent", 13, INK, MONO, "middle", 600)
 d.t(382, 412, "Envoy 기동 · 신원", 13, MUTED, KR, "middle")
 d.t(382, 432, "부트스트랩 · 인증서 순환", 13, MUTED, KR, "middle")
 
-d.arrow([(294, 406), (282, 406)], MUTED, "ar", 1.3)
+d.arrow([(294, 406), (250, 406)], MUTED, "ar", 1.3)
+d.t(272, 398, "기동", 12, MUTED, KR, "middle")
+d.t(272, 428, "설정", 12, MUTED, KR, "middle")
 
 node(580, 156, 336, 68, "CP", "istiod", "설정과 인증서를 내려보낸다", c=INFO)
 
@@ -76,8 +79,8 @@ d.t(558, 290, "양방향 연결", 13, INFO, KR, "start", 600)
 d.t(558, 312, "설정 · 인증서", 13, MUTED, KR, "start")
 
 # istio-init -> envoy (iptables 로 앱 트래픽을 Envoy 로 돌림)
-d.path("M 226 308 L 226 364", ACC, 1.5, m="acc")
-d.t(242, 326, "트래픽을 Envoy 로 돌린다", 13, ACC, KR, "start", 600)
+d.path("M 200 308 L 200 364", ACC, 1.5, m="acc")
+d.t(216, 326, "트래픽을 Envoy 로 돌린다", 13, ACC, KR, "start", 600)
 
 d.legend(504, [("Envoy 를 요청 경로에 앉히는 자리", ACC), ("설정과 인증서가 오는 곳", INFO)])
 d.save("00-02.sidecar-parts.svg")

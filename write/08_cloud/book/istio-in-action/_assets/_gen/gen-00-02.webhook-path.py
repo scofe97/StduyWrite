@@ -22,10 +22,10 @@ class KSeq(Seq):
             s.t(x, y0 + 40, sub, 12, MUTED, fam(sub))
         s.lane_top = y0 + 48
         return s.LX
-    def msg(s, a, b, label, y, c=MUTED, mk="ar", dash=None, sub=None):
+    def msg(s, a, b, label, y, c=MUTED, mk="ar", dash=None, sub=None, at=0.5):
         x1, x2 = s.LX[a], s.LX[b]; d = 1 if x2 > x1 else -1
         s.path(f"M {x1 + 10 * d} {y} L {x2 - 12 * d} {y}", c, 1.5, m=mk, dash=dash)
-        mx = (x1 + x2) / 2
+        mx = x1 + (x2 - x1) * at
         lw = len(label) * (13.5 if fam(label) == KR else 8.2) + 12
         s.o.append(f'<rect x="{mx - lw / 2}" y="{y - 24}" width="{lw}" height="18" fill="{PAPER}"/>')
         s.t(mx, y - 9, label, 13, c, fam(label), "middle", 600)
@@ -61,7 +61,7 @@ d.msg("kubectl", "API 서버", "create Pod", 192, MUTED, "ar", sub="부품 없�
 d.selfmsg("API 서버", "웹훅 설정 확인", 248, MUTED, sub="istio-sidecar-injector")
 d.msg("API 서버", "istiod", "admission review", 316, ACC, "acc", sub="라벨이 맞을 때만 호출")
 d.msg("istiod", "API 서버", "patch 반환", 374, ACC, "acc", sub="istio-proxy + istio-init")
-d.msg("API 서버", "데이터스토어", "저장 완료", 432, MUTED, "ar", sub="이미 고쳐진 파드 정의")
+d.msg("API 서버", "데이터스토어", "저장 완료", 432, MUTED, "ar", sub="이미 고쳐진 파드 정의", at=0.78)
 
 d.state("API 서버", "저장 전", 286, INFO)
 

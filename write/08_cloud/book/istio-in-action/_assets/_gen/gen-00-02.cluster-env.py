@@ -14,16 +14,16 @@ d = D(W, H, "ISTIO IN ACTION · A0-02 §6",
       "열세 줄 안에 메시·클러스터·망 식별자와 신원 재료가 있다",
       "cluster.env 하나가 워크로드의 메타데이터를 전부 진다. 그중 셋이 메시·클러스터·망을 "
       "가르는 식별자이고, 세 줄은 신원 URI 의 재료다.",
-      lead="점선은 변수와 그 변수가 가리키는 것을 잇습니다.")
+      lead="점선은 변수와 그 변수가 가리키는 것을 잇고, 변수 색은 가리키는 상자의 색과 같습니다.")
 
 EX, EY, EW = 24, 116, 488
-# 줄 색: ACC = 원문이 짚은 네 줄, INFO = 식별자 셋 중 나머지(MESH_ID), OK = SPIFFE ID 재료 셋
+# 줄 색 = 그 줄이 가리키는 곳(선·상자 색과 같다): INFO = 메시·클러스터·망 식별자 셋, ACC = DNS 가로채기 스위치, OK = SPIFFE ID 재료 셋
 ROWS = [
-    ("ISTIO_META_AUTO_REGISTER_GROUP", "'forum'", ACC),
-    ("ISTIO_META_CLUSTER_ID", "'west-cluster'", ACC),
+    ("ISTIO_META_AUTO_REGISTER_GROUP", "'forum'", None),
+    ("ISTIO_META_CLUSTER_ID", "'west-cluster'", INFO),
     ("ISTIO_META_DNS_CAPTURE", "'true'", ACC),
     ("ISTIO_META_MESH_ID", "'usmesh'", INFO),
-    ("ISTIO_META_NETWORK", "'vm-network'", ACC),
+    ("ISTIO_META_NETWORK", "'vm-network'", INFO),
     ("ISTIO_META_WORKLOAD_NAME", "'forum'", None),
     ("ISTIO_NAMESPACE", "'forum-services'", None),
     ("ISTIO_SERVICE", "'forum.forum-services'", None),
@@ -73,6 +73,6 @@ for i in (10, 11, 12):
 d.line(540, row_y(10) - 4, 540, row_y(12) - 4, OK, 1.2, "4 3")
 d.arrow([(540, 488), (MX - 2, 488)], OK, "ok", 1.2, "4 3")
 
-d.legend(560, [("원문이 짚은 네 줄", ACC), ("메시·클러스터·망 식별자", INFO), ("SPIFFE ID 재료 셋", OK)])
+d.legend(560, [("DNS 가로채기 스위치", ACC), ("메시·클러스터·망 식별자", INFO), ("SPIFFE ID 재료 셋", OK)])
 d.save("00-02.cluster-env.svg")
 print("ok cluster-env")
