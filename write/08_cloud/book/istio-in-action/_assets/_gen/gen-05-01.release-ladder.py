@@ -42,5 +42,5 @@ for i in (1, 2, 3):
 d.t(RX0 + RW0 / 2, RY + 22, "이전 버전", 14, WARN, KR, "middle", 600)
 d.t(RX0 + RW0 / 2, RY + 42, "롤백 [실사용자 반응이 기대와 다름] — 트래픽을 되돌린다", 13, WARN, KR)
 d.t(xs[0], RY + RH0 + 28, "관찰 = 메트릭·로그로 기대대로 도는지 확인", 12, SOFT, KR, "start")
-d.legend(RY + RH0 + 56, [("카나리 — 작은 몫을 지켜보는 상태", ACC), ("롤백", WARN)])
+d.legend(RY + RH0 + 56, [("카나리 시작 — 작은 몫 관찰", ACC), ("롤백", WARN)])
 d.save("05-01.release-ladder.svg")

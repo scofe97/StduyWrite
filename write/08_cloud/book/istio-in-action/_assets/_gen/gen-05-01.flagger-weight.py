@@ -46,13 +46,15 @@ d.o.append(f'<polyline points="{pts}" fill="none" stroke="{ACC}" stroke-width="1
 for t, st, v in rows:
     d.o.append(f'<circle cx="{X(t):.1f}" cy="{Yv(v):.1f}" r="4" fill="{ACC}"/>')
 # 상태 라벨 — 오렌지 꺾은선과 겹치지 않도록 좌우 여백 쪽으로 정렬
-d.t(X(rows[0][0]), Yv(0) - 14, "Initializing", 10, MUTED, MONO, "start", 600)
-d.t(X(rows[1][0]), Yv(0) - 30, "Initialized", 10, MUTED, MONO, "start", 600)
-d.t(X(rows[2][0]) - 6, Yv(0) - 14, "Progressing", 10, INK, MONO, "end", 600)
+d.t(X(rows[0][0]), Yv(0) - 34, "Initializing", 10, MUTED, MONO, "start", 600)
+d.line(X(rows[0][0]), Yv(0) - 7, X(rows[0][0]), Yv(0) - 26, SOFT, 0.8)
+d.t(X(rows[1][0]), Yv(0) - 14, "Initialized", 10, MUTED, MONO, "middle", 600)
+d.t(X(rows[2][0]), Yv(0) - 34, "Progressing", 10, INK, MONO, "middle", 600)
 d.t(X(rows[8][0]) + 6, Yv(0) - 14, "Promoting", 10, MUTED, MONO, "start", 600)
 d.t(X(rows[9][0]) + 6, Yv(0) - 30, "Finalising", 10, MUTED, MONO, "start", 600)
 d.t(X(rows[10][0]) - 6, Yv(0) - 46, "Succeeded", 10, INK, MONO, "end", 600)
 # 인출선 — 라벨이 가리키는 점을 잇는다
+d.line(X(rows[2][0]), Yv(0) - 7, X(rows[2][0]), Yv(0) - 26, SOFT, 0.8)
 for r, hgt in ((8, 18), (9, 34), (10, 50)):
     d.line(X(rows[r][0]), Yv(0) - 7, X(rows[r][0]), Yv(0) - hgt - 2, SOFT, 0.8)
 # 주석 — 빈 구간과 승격
