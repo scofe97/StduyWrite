@@ -27,10 +27,10 @@ ROWS = [
     ("preview", "실험적 기능, 보장 없음", (1, 1, 0, 0, 0), False),
 ]
 
-LX, CX0, CW, RH, HY = 28, 270, 140, 56, 116
-H = HY + 40 + len(ROWS) * RH + 120
+LX, CX0, CW, RH, HY = 28, 270, 140, 44, 116
+H = HY + 30 + len(ROWS) * RH + 14 + 56
 
-d = D(W, H, "ISTIO IN ACTION · A0-01 §3",
+d = D(W, H, "ISTIO IN ACTION · 00-01 §3",
       "프로파일마다 켜지는 컴포넌트가 다르다",
       "배포 프로파일 일곱을 행으로, 핵심 컴포넌트 다섯을 열로 놓고 켜지는 칸에 점을 찍었다. "
       "default 는 인그레스 게이트웨이와 istiod 를 켜고 demo 는 이그레스 게이트웨이까지 켠다. "
@@ -46,17 +46,14 @@ for i, (name, sub, marks, focal) in enumerate(ROWS):
     if focal:
         d.o.append(f'<rect x="{LX - 8}" y="{y - 8}" width="{CX0 + len(COLS) * CW - LX + 8}" height="{RH - 4}" rx="6" '
                    f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.0"/>')
-    d.t(LX + 4, y + 16, name, 13, ACC if focal else INK, MONO, "start", 600)
-    d.t(LX + 4, y + 34, sub, 11, MUTED, KR, "start")
+    d.t(LX + 4, y + 17, name, 13, ACC if focal else INK, MONO, "start", 600)
     for j, on in enumerate(marks):
         cx = CX0 + j * CW + CW / 2
         if on:
-            d.o.append(f'<circle cx="{cx}" cy="{y + 19}" r="8" fill="{ACC if focal else INFO}" />')
+            d.o.append(f'<circle cx="{cx}" cy="{y + 12}" r="8" fill="{ACC if focal else INFO}" />')
         else:
-            d.line(cx - 6, y + 19, cx + 6, y + 19, SOFT, 1.0)
+            d.line(cx - 6, y + 12, cx + 6, y + 12, SOFT, 1.0)
 
 FY = HY + 30 + len(ROWS) * RH + 14
-d.t(LX, FY, "이그레스 게이트웨이를 켜는 프로파일: demo 하나", 11, INK, KR, "start")
-d.t(LX, FY + 24, "remote 와 empty 의 차이: remote 는 CRD 와 주입 웹훅을 올리고 empty 는 아무것도 올리지 않는다", 11, MUTED, KR, "start")
-d.legend(FY + 50, [("다음 절이 쓰는 프로파일", ACC), ("그 밖의 프로파일", INFO)])
+d.legend(FY + 10, [("다음 절이 쓰는 프로파일", ACC), ("그 밖의 프로파일", INFO)])
 d.save("00-01.profile-map.svg")

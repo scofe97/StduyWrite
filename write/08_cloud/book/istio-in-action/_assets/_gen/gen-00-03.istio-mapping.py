@@ -1,7 +1,8 @@
-# 00-03 §5 규격의 자리와 Istio 의 부품.
-# 값 근거(본문 00-03 §5, 원문 부록 C.2.4·C.2.5):
-#   - 대응: Workload Endpoint = Istio 파일럿 에이전트, Workload API = Istio CA(istiod),
-#     신원을 받는 워크로드 = 서비스 프록시(Envoy).
+# 00-03 §5 SPIFFE 쪽 자리와 Istio 의 부품(이 노트의 역할 비교).
+# 값 근거(본문 00-03 §5, Istio 보안 문서 Identity provisioning):
+#   - 에이전트: 개인 키·CSR 을 만들고 받은 인증서를 Envoy SDS API 로 건넨다.
+#   - Istio CA(istiod): CSR 의 자격 증명을 검증하고 서명해 인증서를 발급한다.
+#   - 서비스 프록시(Envoy): 받은 신원으로 자기를 밝힌다.
 #   - 선택: SVID 형식(X.509·JWT) 중 X.509 선택, SAN URI 확장에 SPIFFE ID 인코딩 → auto mTLS.
 # 타입 스펙: type-swimlane — 같은 자리를 규격과 구현이라는 두 주체로 갈라 나란히 놓는 것이 논점이다.
 #           레인마다 같은 열에 대응하는 항목을 두고 열 사이에 화살표를 둔다.
@@ -16,14 +17,14 @@ def kr(t):
     return KR if any("가" <= c <= "힣" for c in t) else MONO
 
 
-d = D(W, H, "ISTIO IN ACTION · A0-03 §5",
-      "규격의 세 자리에 Istio 의 세 부품이 앉는다",
-      "위 레인이 규격이 정한 자리이고 아래 레인이 Istio 가 거기 앉힌 부품이다. X.509 를 고른 덕에 "
+d = D(W, H, "ISTIO IN ACTION · 00-03 §5",
+      "신원 발급의 세 일을 Istio 의 세 부품이 나눠 맡는다",
+      "위 레인이 SPIFFE 쪽에서 본 역할이고 아래 레인이 그 일을 맡는 Istio 부품이다. X.509 를 고른 덕에 "
       "워크로드끼리 상호 인증까지 되고, 색이 붙은 칸이 그 결과의 이름이다.",
-      "에이전트가 곁에 있어 엔드포인트 자리에, CA 가 istiod 안이라 API 자리에 앉습니다")
+      "에이전트는 곁에서 건네고 CA 는 istiod 안에서 서명합니다")
 
 LANE_H, LANE_Y0 = 124, 140
-lanes = [("SPIFFE 규격", "무엇을 정했나"), ("ISTIO 구현", "무엇을 앉혔나")]
+lanes = [("SPIFFE 쪽 자리", "역할 비교"), ("Istio 구현", "무엇이 맡나")]
 for k, (name, sub) in enumerate(lanes):
     top = LANE_Y0 + k * LANE_H
     d.line(0, top, W, top, RULE, 0.8)
@@ -53,11 +54,11 @@ def cell(k, j, label, sub, c=None):
     d.t(x + SW / 2, y + 54, sub, 13, MUTED, kr(sub), "middle")
 
 
-cell(0, 0, "Workload Endpoint", "신원을 부트스트랩")
-cell(0, 1, "Workload API", "인증서를 발급")
+cell(0, 0, "Workload Endpoint", "워크로드 곁에서 신원을 건넴")
+cell(0, 1, "SVID 를 내주는 쪽", "서명해 인증서를 발급")
 cell(0, 2, "신원을 받는 워크로드", "그 신원으로 자기를 밝힘")
-cell(1, 0, "파일럿 에이전트", "곁에 배포된다", INFO)
-cell(1, 1, "Istio CA", "istiod 의 컴포넌트", INFO)
+cell(1, 0, "파일럿 에이전트", "키 · CSR 을 만들어 전달", INFO)
+cell(1, 1, "Istio CA", "자격 증명 검증 · 발급", INFO)
 cell(1, 2, "서비스 프록시", "Envoy", INFO)
 
 for j in range(3):

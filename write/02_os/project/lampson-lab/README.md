@@ -13,7 +13,7 @@ related:
   - ./05-01.%EC%8B%A4%ED%8C%A8%ED%95%B4%EC%95%BC%20%ED%95%A0%20%EA%B2%83%EC%9D%B4%20%EC%8B%A4%ED%8C%A8%ED%95%98%EB%8A%94%EC%A7%80%20%EB%B3%B8%EB%8B%A4.md
   - ./06-01.%EB%A7%8C%EB%A3%8C%EB%8F%BC%EB%8F%84%20%EC%97%B4%EB%A6%B0%20%EC%97%B0%EA%B2%B0%EC%9D%80%20%EB%82%A8%EB%8A%94%EB%8B%A4.md
   - ../../README.md
-  - ../../../08_cloud/book/istio-in-action/00-03.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%8B%A0%EC%9B%90%EC%9D%84%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%84%A4%20%EA%B7%9C%EA%B2%A9.md
+  - ../../../08_cloud/book/istio-in-action/00-03.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%8B%A0%EC%9B%90%20%EB%AC%B8%EC%84%9C%EB%A5%BC%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%84%A4%20%EA%B7%9C%EA%B2%A9.md
   - ../../book/sshm_ssh-mastery/09-01.%ED%8F%AC%ED%8A%B8%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%E2%80%94%20local%C2%B7remote%C2%B7dynamic%20%EA%B3%BC%20%EB%A6%AC%EB%B2%84%EC%8A%A4%20%ED%84%B0%EB%84%90%EC%9D%98%20%EC%B5%9C%EC%86%8C%20%EB%AA%A8%ED%98%95.md
   - ../../../08_cloud/book/container-security/11-01.TLS%EB%A1%9C%20%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EC%97%B0%EA%B2%B0%ED%95%98%EA%B8%B0%20%E2%80%94%20%ED%82%A4%C2%B7%EC%9D%B8%EC%A6%9D%EC%84%9C%C2%B7CA%EC%9D%98%20%EC%97%AD%ED%95%A0.md
 learning:
@@ -38,7 +38,7 @@ updated: 2026-11-09
 
 SSH 접속은 호스트가 누구를 들여보낼지 정하는 일이라 운영체제 층의 문제입니다. 사용자 계정, `sshd` 의 설정, 접속 기록이 모두 호스트 안에 있고, 이 랩의 마지막 단계도 호스트의 principal 파일과 sudoers 로 끝납니다. 그래서 신원 규격을 다루는 `08_cloud` 가 아니라 이 카테고리에 둡니다.
 
-신원 발급의 규격(SPIFFE ID, SVID, trust bundle)은 [istio 부록](../../../08_cloud/book/istio-in-action/00-03.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%8B%A0%EC%9B%90%EC%9D%84%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%84%A4%20%EA%B7%9C%EA%B2%A9.md) 이 다룹니다. 이 폴더는 그 규격이 **실제로 SSH 접속까지 이어지는 경로**를 따라가며, 규격 자체는 다시 정의하지 않고 링크로 넘깁니다. 인증서와 CA 의 기본은 [container-security 11-01](../../../08_cloud/book/container-security/11-01.TLS%EB%A1%9C%20%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EC%97%B0%EA%B2%B0%ED%95%98%EA%B8%B0%20%E2%80%94%20%ED%82%A4%C2%B7%EC%9D%B8%EC%A6%9D%EC%84%9C%C2%B7CA%EC%9D%98%20%EC%97%AD%ED%95%A0.md) 에 있습니다.
+신원 발급의 규격(SPIFFE ID, SVID, trust bundle)은 [istio 부록](../../../08_cloud/book/istio-in-action/00-03.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%8B%A0%EC%9B%90%20%EB%AC%B8%EC%84%9C%EB%A5%BC%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%84%A4%20%EA%B7%9C%EA%B2%A9.md) 이 다룹니다. 이 폴더는 그 규격이 **실제로 SSH 접속까지 이어지는 경로**를 따라가며, 규격 자체는 다시 정의하지 않고 링크로 넘깁니다. 인증서와 CA 의 기본은 [container-security 11-01](../../../08_cloud/book/container-security/11-01.TLS%EB%A1%9C%20%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%20%EC%95%88%EC%A0%84%ED%95%98%EA%B2%8C%20%EC%97%B0%EA%B2%B0%ED%95%98%EA%B8%B0%20%E2%80%94%20%ED%82%A4%C2%B7%EC%9D%B8%EC%A6%9D%EC%84%9C%C2%B7CA%EC%9D%98%20%EC%97%AD%ED%95%A0.md) 에 있습니다.
 
 `book/` 이 아니라 `project/` 아래에 둔 이유는 원자료가 책이 아니라 저장소이기 때문입니다. `02_os/README` 의 프로젝트 표에서 이 폴더도 `(외부 저장소 기반)` 으로 적습니다.
 
@@ -145,7 +145,7 @@ compose 파일에 공개 포트(`ports:`)가 없고 client 에는 `docker compos
 
 > 겹치는 주제가 많아 경계를 적어 둡니다. 이것이 없으면 같은 내용이 여러 곳에 흩어집니다.
 
-- **SPIFFE 규격 자체**: SPIFFE ID, SVID, trust bundle 의 규격은 [istio 부록](../../../08_cloud/book/istio-in-action/00-03.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%8B%A0%EC%9B%90%EC%9D%84%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%84%A4%20%EA%B7%9C%EA%B2%A9.md) 이 맡습니다. 이 폴더는 규격이 이 랩의 설정으로 내려온 모양만 봅니다
+- **SPIFFE 규격 자체**: SPIFFE ID, SVID, trust bundle 의 규격은 [istio 부록](../../../08_cloud/book/istio-in-action/00-03.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%8B%A0%EC%9B%90%20%EB%AC%B8%EC%84%9C%EB%A5%BC%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%84%A4%20%EA%B7%9C%EA%B2%A9.md) 이 맡습니다. 이 폴더는 규격이 이 랩의 설정으로 내려온 모양만 봅니다
 - **SSH 프로토콜과 포워딩**: SSH 채널과 포트 포워딩의 동작은 [sshm 09-01](../../book/sshm_ssh-mastery/09-01.%ED%8F%AC%ED%8A%B8%20%ED%8F%AC%EC%9B%8C%EB%94%A9%20%E2%80%94%20local%C2%B7remote%C2%B7dynamic%20%EA%B3%BC%20%EB%A6%AC%EB%B2%84%EC%8A%A4%20%ED%84%B0%EB%84%90%EC%9D%98%20%EC%B5%9C%EC%86%8C%20%EB%AA%A8%ED%98%95.md) 이 맡습니다. 이 폴더는 포워딩을 호스트가 왜 막는지만 04편에서 다룹니다
 - **KMS 와 HSM**: 저장소가 CA 키를 암호화 없이 볼륨에 둔다고 알려진 한계로 적어 두었고, 키 보호는 비목표입니다
 - **실습 절차의 전재**: 저장소 README 가 지시서이고 이 노트는 개념 축입니다. 명령은 관전 포인트에 필요한 것만 옮깁니다

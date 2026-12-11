@@ -3,13 +3,13 @@
 #   - 평범한 명세: httpbin Deployment (port 80).
 #   - 수동: istioctl kube-inject -f deployment.yaml (프로토타입은 kubectl apply, 운영은 Git + CD).
 #   - 자동: kubectl apply 로 그대로 올리면 웹훅이 저장 전 주입.
-#   - 결과 동일: 컨테이너 둘(app + istio-proxy) + initContainers(istio-init).
+#   - 결과 동일: 같은 파드 정의(프록시 + istio-init. kubelet 1.33 이상이면 프록시도 initContainers 에 든다).
 # 타입 스펙: type-swimlane — 같은 결과에 이르는 두 경로를 레인으로 갈라 합류시킨다.
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, INK, PAPER2, RULE, KR, MONO
 
 W, H = 960, 460
-d = D(W, H, "ISTIO IN ACTION · A0-02 §2",
+d = D(W, H, "ISTIO IN ACTION · 00-02 §3",
       "손으로 넣든 웹훅이 넣든 결과는 같다",
       "위 레인은 사람이 istioctl 로 명세를 고치는 길이고 아래 레인은 웹훅이 대신 고치는 길이다. "
       "코랄색 칸이 두 길이 같은 파드 정의를 낸다는 합류점이다.",
@@ -46,7 +46,7 @@ cell(0, 2, "고쳐진 명세", "Git · kubectl apply")
 cell(1, 0, "평범한 명세", "Deployment 그대로 둠")
 cell(1, 1, "kubectl apply", "명세를 그냥 올린다")
 cell(1, 2, "웹훅이 가로챈다", "저장 전 파드만 수정")
-cell(0, 3, "같은 파드 정의", "컨테이너 2 + init 1", focal=True)
+cell(0, 3, "같은 파드 정의", "프록시 + istio-init", focal=True)
 
 for k in (0, 1):
     for j in (0, 1):

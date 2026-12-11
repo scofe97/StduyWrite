@@ -8,7 +8,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, BAD, OK, PAPER2, RULE, KR, MONO
 
 W, H = 960, 480
-d = D(W, H, "ISTIO IN ACTION · A0-02 §4",
+d = D(W, H, "ISTIO IN ACTION · 00-02 §4",
       "리디렉션 주체를 노드로 옮겨 파드 특권을 없앤다",
       "왼쪽은 파드마다 istio-init 컨테이너가 NET_ADMIN·NET_RAW 권한으로 규칙을 세우는 배치이고, "
       "오른쪽은 노드마다 도는 Istio CNI 데몬셋 파드가 대신 세우는 배치다.",

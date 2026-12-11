@@ -1,6 +1,6 @@
 # 00-02 §3 파드 하나가 만들어지는 동안.
 # 값 근거(본문 §3 · 부록 B.1.2):
-#   - kubectl -> API 서버 -> MutatingWebhookConfiguration(istio-sidecar-injector) -> istiod -> etcd 저장.
+#   - kubectl 이 Deployment 적용 -> 컨트롤러가 파드 생성 -> API 서버 -> MutatingWebhookConfiguration(istio-sidecar-injector) -> istiod -> etcd 저장.
 #   - 네임스페이스 라벨 istio-injection=enabled 가 맞을 때만 웹훅이 끼어든다.
 #   - 반환 patch 는 istio-proxy + istio-init 을 추가한다(책 출력 기준 이미지는 proxyv2:1.13.0).
 # 타입 스펙: type-sequence — 참여자 사이 시간 순 주고받기. Seq 서브클래스로 한글/영문 폰트 분리.
@@ -45,23 +45,23 @@ class KSeq(Seq):
         s.t(x, y + 5, txt, 12, c, fam(txt), "middle", 600)
 
 W, H = 960, 540
-d = KSeq(W, H, "ISTIO IN ACTION · A0-02 §3",
+d = KSeq(W, H, "ISTIO IN ACTION · 00-02 §3",
          "부품은 데이터스토어에 저장되기 전에 끼워진다",
-         "kubectl 이 올린 파드 정의가 API 서버에 닿으면, 서버는 MutatingWebhookConfiguration 을 보고 "
+         "컨트롤러가 만든 파드 정의가 API 서버에 닿으면, 서버는 MutatingWebhookConfiguration 을 보고 "
          "그 이벤트를 istiod 로 보낸다. 고쳐진 정의가 돌아온 뒤에야 데이터스토어에 저장된다.",
          lead="네임스페이스에 istio-injection=enabled 라벨이 없으면 가운데 웹훅 왕복이 일어나지 않습니다.")
 
-d.lanes([("kubectl", "명세 적용"),
+d.lanes([("kubectl · 컨트롤러", "명세 적용 → 파드 생성"),
          ("API 서버", "저장 전 관문"),
          ("istiod", "sidecar injector"),
          ("데이터스토어", "etcd")], y0=104, lane_w=204)
 d.rails(452)
 
-d.msg("kubectl", "API 서버", "create Pod", 192, MUTED, "ar", sub="부품 없는 정의")
+d.msg("kubectl · 컨트롤러", "API 서버", "create Pod", 192, MUTED, "ar", sub="부품 없는 정의")
 d.selfmsg("API 서버", "웹훅 설정 확인", 248, MUTED, sub="istio-sidecar-injector")
 d.msg("API 서버", "istiod", "admission review", 316, ACC, "acc", sub="라벨이 맞을 때만 호출")
 d.msg("istiod", "API 서버", "patch 반환", 374, ACC, "acc", sub="istio-proxy + istio-init")
-d.msg("API 서버", "데이터스토어", "저장 완료", 432, MUTED, "ar", sub="이미 고쳐진 파드 정의", at=0.78)
+d.msg("API 서버", "데이터스토어", "저장", 432, MUTED, "ar", sub="이미 고쳐진 파드 정의", at=0.78)
 
 d.state("API 서버", "저장 전", 286, INFO)
 

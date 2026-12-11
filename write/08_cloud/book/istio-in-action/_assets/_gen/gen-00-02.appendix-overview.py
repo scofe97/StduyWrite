@@ -12,7 +12,7 @@ from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, RULE, KR, MONO
 
 W, H = 960, 704
 
-d = D(W, H, "ISTIO IN ACTION · A0-02 OVERVIEW",
+d = D(W, H, "ISTIO IN ACTION · 00-02 OVERVIEW",
       "프록시는 설정을 어떻게 받는가 — 파드와 VM 의 두 길",
       "파드 길과 VM 길은 출발 환경이 달라도 같은 사이드카 부품 넷에 설정과 신원과 트래픽 경로를 넘긴다. "
       "파드는 명세 주입과 istio-init·CNI 로, VM 은 다섯 파일과 cluster.env 와 직접 수정 고리로 이어진다.",
@@ -46,7 +46,7 @@ node(388, 192, 248, 96, "트래픽 돌리기", ["istio-init (NET_ADMIN)", "또�
 
 # 파드 주입 -> 리디렉션 -> 사이드카
 d.arrow([(248, 180), (316, 180), (316, 224), (386, 224)], INFO, "info", 1.4)
-d.t(316, 170, "명세 추가", 13, MUTED, KR, "middle")
+d.t(316, 170, "init 포함 정의", 13, MUTED, KR, "middle")
 d.arrow([(248, 292), (316, 292), (316, 256), (386, 256)], INFO, "info", 1.4)
 d.t(316, 312, "같은 파드 정의", 13, MUTED, KR, "middle")
 
@@ -67,7 +67,7 @@ d.chip(SX + 28, SY + 20, "§1", ACC, 11)
 d.t(SX + SW / 2 + 12, SY + 28, "사이드카 부품 넷", 15, ACC, KR, "middle", 700)
 d.t(SX + SW / 2, SY + 52, "Envoy 가 못 하는 일을 분담", 13, MUTED, KR, "middle")
 parts = [
-    ("트래픽 리디렉션", "파드는 istio-init"),
+    ("트래픽 리디렉션", "init · istio-start.sh"),
     ("istio-agent", "Envoy 기동 · 신원 · 설정"),
     ("Envoy 프록시", "트래픽 처리"),
     ("로컬 DNS 프록시", "이름 해석 (기본 꺼짐)"),

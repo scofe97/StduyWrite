@@ -1,73 +1,55 @@
-# 00-03 §4 제약에서 부품이 나오는 순서.
-# 값 근거(본문 00-03 §4, 원문 부록 C.2.2·C.2.3):
-#   - 제약: 워크로드는 신원 비밀 소유 불가(탈취 시 악용) → 스스로 인증 불가 · Workload API 와 안전 통신 불가.
-#   - 해법: Workload Endpoint 가 대신 워크로드 증명 + CSR 생성·제출 → Workload API 가 SAN URI 든 SVID 발급.
-# 타입 스펙: type-flowchart — 제약에서 결론이 따라 나오는 유도가 논점이다. 시작·끝은 타원,
-#           단계는 사각, 판단은 마름모, 예는 오른쪽 아니오는 아래, 모든 갈래에 라벨.
-#           축약: accent 는 규격이 고른 해법에, bad 는 금지된 갈래에, info 는 인증 공백 단계에 건다.
+# 00-03 §4 비밀 없는 호출이 확인을 거쳐 SVID 로 돌아오는 길.
+# 값 근거(본문 00-03 §4, SPIFFE 규격):
+#   - 워크로드는 인증 토큰 없이 Workload API 를 호출한다(spiffe-concepts, Workload API 절).
+#   - 엔드포인트는 클라이언트 직접 인증을 요구해서는 안 되며(MUST NOT), 커널 인트로스펙션·
+#     오케스트레이터 질의 같은 밖의 확인을 권한다(SHOULD) (SPIFFE_Workload_Endpoint.md §5).
+#   - Workload API 는 SVID 와 신뢰 번들을 내준다(SPIFFE_Workload_API.md §1, concepts).
+# 타입 스펙: type-flowchart — 값(호출·확인 질의·SVID)이 움직이는 길이 논점이다.
+#           모든 화살표는 직교 경로이며 accent 는 호출자를 밖에서 확인하는 한 칸에 건다.
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, MUTED, SOFT, INK, BAD, INFO, PAPER2, RULE, KR, MONO
+from dd import D, ACC, MUTED, SOFT, INK, INFO, PAPER, PAPER2, RULE, KR, MONO
 
-W, H = 1000, 744
-d = D(W, H, "ISTIO IN ACTION · A0-03 §4",
-      "비밀을 뺐더니 부품이 하나 더 필요해졌다",
-      "워크로드에 비밀을 주면 그것을 얻은 공격자가 시스템을 악용한다. 그래서 뺐더니 이번에는 "
-      "인증할 수단이 없어진다. 색이 붙은 해법이 규격이 그 공백을 메운 방법이다.",
-      "제약 하나가 규격의 나머지 구조를 거의 다 결정합니다")
-
-CA, CB = 268, 736
+W, H = 1000, 584
+d = D(W, H, "ISTIO IN ACTION · 00-03 §4",
+      "비밀 없는 호출을 밖에서 확인한다",
+      "워크로드는 토큰 없이 엔드포인트를 부른다. 엔드포인트는 인증을 요구하는 대신 커널이나 "
+      "오케스트레이터에 호출자를 확인하고, 확인되면 API 가 SVID 와 신뢰 번들을 내준다.",
+      "인증을 요구하지 않는 대신 확인을 호출 밖으로 옮겼습니다")
 
 
-def oval(x, y, w, h, label, sub=None, focal=False):
+def node(x, y, w, h, title, sub, c=None, focal=False, fam=KR):
     if focal:
-        d.tone(x, y, w, h, ACC, 24, "14", 1.4)
-    else:
-        d.box(x, y, w, h, PAPER2, RULE, 1.0, 24)
-    c = ACC if focal else INK
-    if sub:
-        d.t(x + w / 2, y + h / 2 - 4, label, 14, c, KR, "middle", 600)
-        d.t(x + w / 2, y + h / 2 + 18, sub, 13, MUTED, KR, "middle")
-    else:
-        d.t(x + w / 2, y + h / 2 + 5, label, 14, c, KR, "middle", 600)
-
-
-def step(x, y, w, h, label, sub, c=None):
-    if c:
+        d.tone(x, y, w, h, ACC, 6, "14", 1.4)
+    elif c:
         d.tone(x, y, w, h, c, 6, "14", 1.2)
     else:
         d.box(x, y, w, h, PAPER2, RULE, 1.0, 6)
-    d.t(x + w / 2, y + 26, label, 14, c or INK, KR, "middle", 600)
-    d.t(x + w / 2, y + 50, sub, 13, MUTED, KR, "middle")
+    col = ACC if focal else (c or INK)
+    d.t(x + w / 2, y + 36, title, 14, col, fam, "middle", 600)
+    d.t(x + w / 2, y + 64, sub, 13, MUTED, KR, "middle")
 
 
-def diamond(cx, cy, l1, l2):
-    d.o.append(f'<polygon points="{cx},{cy - 56} {cx + 172},{cy} {cx},{cy + 56} {cx - 172},{cy}" '
-               f'fill="{PAPER2}" stroke="{RULE}" stroke-width="1"/>')
-    d.t(cx, cy - 4, l1, 13, INK, KR, "middle", 600)
-    d.t(cx, cy + 16, l2, 13, INK, KR, "middle", 600)
+def lab(x, y, txt, c=MUTED, pad=16):
+    lw = sum(13 if "가" <= ch <= "힣" else 8 for ch in txt) + pad
+    d.o.append(f'<rect x="{x - lw / 2}" y="{y - 14}" width="{lw}" height="20" rx="3" fill="{PAPER}"/>')
+    d.t(x, y, txt, 13, c, KR, "middle", 600)
 
 
-oval(CA - 172, 112, 344, 64, "워크로드에 신원을 줘야 한다", "SVID 를 받아야 한다")
-diamond(CA, 272, "워크로드가 신원 비밀을", "직접 들고 있나")
-step(CB - 172, 236, 344, 72, "비밀 탈취 시 시스템 악용", "규격이 이것을 금한다", BAD)
+node(28, 160, 252, 96, "워크로드", "토큰도 비밀도 없이 호출")
+node(374, 160, 252, 96, "Workload Endpoint", "노드 로컬 권장 · 인증 요구 안 함", INFO, fam=MONO)
+node(720, 160, 252, 96, "커널 · 오케스트레이터", "누가 부르는지 확인", focal=True)
+node(374, 336, 252, 96, "Workload API", "SVID · 신뢰 번들", INFO, fam=MONO)
 
-step(CA - 172, 384, 344, 72, "자기를 인증할 수단이 없다", "Workload API 와 안전 통신 불가", INFO)
-step(CB - 172, 384, 344, 72, "신원 없이 API 호출 시도", "신원 받으러 못 가는 막다른 길", BAD)
+d.arrow([(280, 208), (372, 208)], MUTED, "ar", 1.4)
+lab(326, 194, "호출", MUTED, pad=8)
+d.arrow([(626, 208), (718, 208)], ACC, "acc", 1.5)
+lab(672, 194, "확인 질의", ACC, pad=4)
+d.arrow([(500, 256), (500, 334)], INFO, "info", 1.4)
+lab(500, 302, "확인됨", INFO, pad=12)
+d.arrow([(374, 384), (154, 384), (154, 258)], INFO, "info", 1.4)
+lab(264, 370, "SVID · 번들", INFO)
 
-oval(CA - 172, 528, 344, 72, "Workload Endpoint 가 대신한다", "워크로드 증명 → CSR → SAN URI SVID", focal=True)
-
-d.arrow([(CA, 176), (CA, 214)], MUTED, "ar", 1.4)
-d.arrow([(CA + 172, 272), (CB - 174, 272)], BAD, "bad", 1.4)
-d.arrow([(CA, 328), (CA, 382)], INFO, "info", 1.4)
-d.arrow([(CA + 172, 420), (CB - 174, 420)], BAD, "bad", 1.4)
-d.arrow([(CA, 456), (CA, 526)], ACC, "acc", 1.5)
-
-d.t((CA + CB) / 2, 258, "예", 13, BAD, KR, "middle", 600)
-d.t(CA + 16, 360, "아니오", 13, INFO, KR, "start", 600)
-d.t((CA + CB) / 2, 406, "직접 통신 시도", 13, BAD, KR, "middle", 600)
-d.t(CA + 16, 496, "공백 메움", 13, ACC, KR, "start", 600)
-
-d.t(28, 636, "발급 세 걸음: 1. 워크로드 증명 · CSR 생성 → 2. Workload API 에 제출 → 3. SAN URI 든 SVID 응답", 13, SOFT, KR, "start")
-d.legend(664, [("규격이 고른 해법", ACC), ("인증 공백 상태", INFO), ("금지 · 막다른 갈래", BAD)])
+d.t(28, 476, "엔드포인트는 호출자에게 인증을 요구하지 않고 밖의 확인에 맡기며, 확인 방법은 구현이 정한다", 13, SOFT, KR, "start")
+d.legend(504, [("호출자 확인", ACC), ("SPIFFE 규격의 두 부품", INFO)])
 d.save("00-03.secret-constraint.svg")
 print("ok secret-constraint")

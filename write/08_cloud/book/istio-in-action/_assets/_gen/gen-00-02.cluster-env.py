@@ -10,10 +10,10 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, INFO, OK, PAPER2, RULE, KR, MONO
 
 W, H = 960, 600
-d = D(W, H, "ISTIO IN ACTION · A0-02 §6",
-      "열세 줄 안에 메시·클러스터·망 식별자와 신원 재료가 있다",
+d = D(W, H, "ISTIO IN ACTION · 00-02 §6",
+      "cluster.env 안에 메시·클러스터·망 식별자와 신원 재료가 있다",
       "cluster.env 하나가 워크로드의 메타데이터를 전부 진다. 그중 셋이 메시·클러스터·망을 "
-      "가르는 식별자이고, 세 줄은 신원 URI 의 재료다.",
+      "가르는 식별자이고, 세 값은 신원 URI 의 재료다.",
       lead="점선은 변수와 그 변수가 가리키는 것을 잇고, 변수 색은 가리키는 상자의 색과 같습니다.")
 
 EX, EY, EW = 24, 116, 488

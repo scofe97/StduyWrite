@@ -49,10 +49,10 @@ updated: 2026-11-29
 | [12-01](./12-01.%EA%B2%BD%EA%B3%84%EB%A5%BC%20%EC%A7%80%EC%9A%B0%EB%8A%94%20%EC%A0%84%EC%A0%9C%20%EC%85%8B%EA%B3%BC%20%EB%82%A8%EB%8A%94%20%ED%95%9C%20%EC%9E%90%EB%A6%AC.md) | 경계를 지우는 전제 셋과 남는 한 자리 — 멀티 클러스터 발견·연결·공통 신뢰·동서 게이트웨이 | 완료 (draft) |
 | [13-01](./13-01.%EC%9E%90%EB%8F%99%EC%9C%BC%EB%A1%9C%20%EB%90%98%EB%8D%98%20%EC%9D%BC%EC%9D%B4%20%EB%AA%A9%EB%A1%9D%EC%9D%B4%20%EB%90%98%EC%96%B4%20%EB%82%98%ED%83%80%EB%82%9C%EB%8B%A4.md) | 자동으로 되던 일이 목록이 되어 나타난다 — VM 편입 6요소·WorkloadGroup·로컬 DNS 프록시 | 완료 (draft) |
 | [14-01](./14-01.Envoy%EB%A5%BC%20%EC%83%88%EB%A1%9C%20%EB%B9%8C%EB%93%9C%ED%95%98%EC%A7%80%20%EC%95%8A%EC%9C%BC%EB%A0%A4%EA%B3%A0%20%EB%82%B8%20%EB%84%A4%20%EA%B0%9C%EC%9D%98%20%EB%AC%B8.md) | Envoy를 새로 빌드하지 않으려고 낸 네 개의 문 — EnvoyFilter·외부 호출·Lua·WasmPlugin 확장 | 완료 (draft) |
-| [00-01](./00-01.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%84%A4%EC%B9%98%EB%A5%BC%20%EA%B3%A0%EB%A5%B4%EB%8A%94%20API%20%EC%99%80%20%ED%94%84%EB%A1%9C%ED%8C%8C%EC%9D%BC%20%EC%97%AC%EB%8D%9F.md) | 부록 — 설치를 고르는 API 와 프로파일 여덟 (부록 A: istioctl·Helm·Operator·배포 프로파일) | 완료 (draft) |
+| [00-01](./00-01.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%84%A4%EC%B9%98%20API%20%EC%99%80%20%ED%94%84%EB%A1%9C%ED%8C%8C%EC%9D%BC.md) | 부록 — 설치 API 와 프로파일 (부록 A: istioctl·Helm·Operator·배포 프로파일) | 완료 (draft) |
 | [00-02](./00-02.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4%20%EB%B6%80%ED%92%88%EA%B3%BC%20VM%20%ED%8C%8C%EC%9D%BC.md) | 부록 — 사이드카를 이루는 넷과 VM 이 받는 다섯 파일 (부록 B·E: 파드 주입·CNI·VM 설정 파일) | 완료 (draft) |
-| [00-03](./00-03.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%8B%A0%EC%9B%90%EC%9D%84%20%EB%AC%B8%EC%84%9C%EB%A1%9C%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%84%A4%20%EA%B7%9C%EA%B2%A9.md) | 부록 — 신원을 문서로 만드는 네 규격 (부록 C: SPIFFE ID·SVID·부트스트랩·filter metadata) | 완료 (draft) |
-| [00-04](./00-04.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%ED%8F%AC%ED%8A%B8%20%EC%97%B4%EB%84%B7%EA%B3%BC%20%EB%94%94%EB%B2%84%EA%B7%B8%20%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8%20%EC%A7%80%EB%8F%84.md) | 부록 — 포트 열넷과 디버그 엔드포인트 지도 (부록 D: 사이드카 8·Pilot 6·ControlZ) | 완료 (draft) |
+| [00-03](./00-03.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%8B%A0%EC%9B%90%20%EB%AC%B8%EC%84%9C%EB%A5%BC%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%84%A4%20%EA%B7%9C%EA%B2%A9.md) | 부록 — 신원 문서를 만드는 네 규격 (부록 C: SPIFFE ID·SVID·부트스트랩·filter metadata) | 완료 (draft) |
+| [00-04](./00-04.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%ED%8F%AC%ED%8A%B8%20%EC%97%B4%EC%85%8B%EA%B3%BC%20%EB%94%94%EB%B2%84%EA%B7%B8%20%EC%A7%80%EB%8F%84.md) | 부록 — 포트 열셋과 디버그 지도 (부록 D: 사이드카 8·Pilot 6·ControlZ) | 완료 (draft) |
 
 - 메시와 무관한 기초(관측·보안·K8s 네트워킹)는 각 편의 `## 이 문서가 다루지 않는 것`에서 인접 폴더에 위임합니다.
 - 3~5장과 부록 4편(`03-01`~`05-01`·`00-01`~`00-04`)은 2026-11-25에 Istio 1.32 소스와 대조해 보강했습니다.

@@ -11,8 +11,8 @@
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, PAPER, KR, MONO
 
-W, H = 960, 672
-d = D(W, H, "ISTIO IN ACTION · A0-01 §6",
+W, H = 960, 600
+d = D(W, H, "ISTIO IN ACTION · 00-01 §6",
       "검증이 붙는가와 컴포넌트를 더 세우는가",
       "가로축은 IstioOperator API 의 입력 검증이 붙는지이고 세로축은 클러스터에 컴포넌트를 더 "
       "세우는지다. 저자의 권고는 오른쪽 절반이고, 그 안에서 위아래는 감당할 복잡성의 문제다.",
@@ -36,14 +36,11 @@ def dot(x, y, name, sub, focal=False):
 
 dot(600, 200, "istio-operator (1.23 deprecated)", "GitOps 이념에 맞아 보임 · 유지 비용")
 dot(600, 412, "istioctl", "같은 검증을 받고 컴포넌트는 늘지 않는다", focal=True)
-dot(184, 412, "helm", "책이 쓰일 때는 검증하는 층이 없었다")
+dot(184, 412, "helm", "base·istiod 차트는 값 검증이 없음")
 
 d.t(184, 196, "여기는 비어 있다", 12, SOFT, KR, "start", 600)
 d.t(184, 218, "검증도 없이 컴포넌트만 늘릴 이유가 없다", 11, MUTED, KR, "start")
 
 BY = 500
-d.t(28, BY + 60, "저자의 권고: 오른쪽 절반(IstioOperator API 의 입력 검증)", 11, ACC, KR, "start", 600)
-d.t(28, BY + 84, "위쪽으로 기우는 이유: GitOps 이념, 실제로는 복잡성과 유지보수", 11, SOFT, KR, "start")
-d.t(28, BY + 108, "GitOps: 설정의 운영이 Git 저장소에서 나옴(소비하는 도구는 무관)", 11, MUTED, KR, "start")
-d.legend(BY + 128, [("검증을 받고 컴포넌트가 늘지 않는 자리", ACC), ("나머지 자리", MUTED)])
+d.legend(BY + 60, [("검증을 받고 컴포넌트가 늘지 않는 자리", ACC), ("나머지 자리", MUTED)])
 d.save("00-01.tool-choice.svg")

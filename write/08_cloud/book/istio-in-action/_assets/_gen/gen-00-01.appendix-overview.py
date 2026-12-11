@@ -13,10 +13,10 @@ from dd import D, ACC, MUTED, SOFT, INK, INFO, KR, MONO
 
 W, H = 920, 660
 
-d = D(W, H, "ISTIO IN ACTION · A0-01 OVERVIEW",
+d = D(W, H, "ISTIO IN ACTION · 00-01 OVERVIEW",
       "설치 한 줄이 고른 것들",
       "istioctl install --set profile=demo 한 줄에서 갈래가 둘로 갈라진다. 위 갈래는 무엇으로 올리는지를 고르고 "
-      "Helm 값에 검증이 없어서 IstioOperator API 가 생겼다. 아래 갈래는 출발점인 프로파일을 고른다. 두 갈래는 "
+      "base·istiod 차트 값에 검증이 없어서 IstioOperator API 가 생겼다. 아래 갈래는 출발점인 프로파일을 고른다. 두 갈래는 "
       "컨트롤 플레인과 게이트웨이를 별도 리소스로 나누는 자리에서 만난다. 그 뒤로 이름이 하는 일과 도구 선택이 이어진다.",
       "화살표 위 글자는 두 요소의 관계이고 칩은 그 요소를 다루는 절입니다")
 
@@ -65,7 +65,7 @@ d.t(224, RB3 + NH / 2 - 8, "출발점은 무엇인가", 12, MUTED, KR, "start")
 
 # 갈래 안: 길 → API
 d.arrow([(BX + BW / 2, RB1 + NH), (BX + BW / 2, RB2 - 2)], MUTED, "ar", 1.4)
-d.t(BX + BW / 2 + 12, RB1 + NH + 24, "값 검증이 없어서", 12, MUTED, KR, "start")
+d.t(BX + BW / 2 + 12, RB1 + NH + 24, "base·istiod 차트 값에 검증이 없어서", 12, MUTED, KR, "start")
 
 # 갈래 → 모임
 yC1 = RC1 + NH / 2

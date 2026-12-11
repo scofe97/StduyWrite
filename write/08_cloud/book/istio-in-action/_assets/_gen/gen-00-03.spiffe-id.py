@@ -1,5 +1,5 @@
 # 00-03 §3 SPIFFE ID 의 조각 둘과 그 안의 구조.
-# 값 근거(본문 00-03 §3, 원문 부록 C.2.1):
+# 값 근거(본문 00-03 §3, SPIFFE-ID 규격·Istio 보안 문서):
 #   - 형식: spiffe://trust-domain/path (RFC 3986 URI).
 #   - trust-domain: 신원 발급자(cluster.local), path: 도메인 내 워크로드 식별자(ns/istioinaction/sa/catalog).
 # 타입 스펙: type-nested — 조각 안에 조각이 든 포함 관계가 논점이다. 바깥에서 안으로 링을 좁히고
@@ -9,7 +9,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, INFO, PAPER, KR, MONO
 
 W, H = 1000, 580
-d = D(W, H, "ISTIO IN ACTION · A0-03 §3",
+d = D(W, H, "ISTIO IN ACTION · 00-03 §3",
       "규격이 정한 변수는 둘뿐이다",
       "spiffe://trust-domain/path 에서 발급자와 워크로드 이름이 갈린다. 그 안쪽 구조는 규격이 열어 "
       "두었고 구현자가 채운다. 색이 붙은 링이 Istio 가 채워 넣은 자리다.",

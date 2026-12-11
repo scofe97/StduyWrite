@@ -7,11 +7,11 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
 
 W, H = 960, 560
-d = D(W, H, "ISTIO IN ACTION · A0-04 §2",
+d = D(W, H, "ISTIO IN ACTION · 00-04 §2",
       "한 포트가 여섯 엔드포인트를 겸한다",
       "준비 판정 · 메트릭 병합 · 프로세스 종료 · 앱 프로브 대행 · DNS 목록 · 프로파일링이 "
       "모두 15020 아래 있다. 색이 붙은 경로는 Istio 개발자용 프로파일링 자리다.",
-      lead="15021 로 온 준비 확인이 결국 첫 번째 경로로 넘어옵니다")
+      lead="15021 로 온 준비 확인이 결국 /healthz/ready 로 넘어옵니다")
 
 RW, RH = 264, 56
 d.box(348, 120, RW, RH, PAPER2, RULE, 1.0, 6)

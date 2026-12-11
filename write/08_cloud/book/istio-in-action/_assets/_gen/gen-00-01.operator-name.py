@@ -10,12 +10,12 @@
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, INFO, PAPER, PAPER2, RULE, KR, MONO
 
-W, H = 1000, 540
-d = D(W, H, "ISTIO IN ACTION · A0-01 §5",
+W, H = 800, 480
+d = D(W, H, "ISTIO IN ACTION · 00-01 §5",
       "같은 YAML 이 이름 하나로 갱신이 되기도 새 설치가 되기도 한다",
       "오퍼레이터는 IstioOperator 리소스의 이벤트를 지켜보다가 설치를 그 정의에 맞춘다. 이때 "
       "metadata.name 이 갱신 대상을 정한다. 색이 붙은 상태가 이름이 맞았을 때 가는 자리다.",
-      "이름이 다르면 컨트롤 플레인이 하나 더 서고 멀티테넌시와 카나리 업그레이드가 그 경우입니다")
+      "이름이 다르면 별개 설치로 취급됩니다")
 
 SW, SH = 232, 68
 def state(x, y, label, sub, c=None, focal=False):
@@ -41,7 +41,7 @@ d.arrow([(24, MID + SH / 2), (46, MID + SH / 2)], MUTED, "ar", 1.4)
 
 state(48, MID, "설치가 하나 서 있다", "name: control-plane")
 state(440, TOP, "그 설치가 갱신된다", "accessLogEncoding: JSON", focal=True)
-state(440, BOT, "둘째 컨트롤 플레인이 선다", "name: control-plane-2", INFO)
+state(440, BOT, "별개 설치가 선다", "name: ingress-gateway", INFO)
 
 # 한 줄기가 나와 이름 판정으로 갈린다
 FORK = 340
@@ -49,8 +49,8 @@ d.path(f"M 280 {MID + SH / 2} L {FORK} {MID + SH / 2}", MUTED, 1.3)
 d.path(f"M {FORK} {TOP + SH / 2} L {FORK} {BOT + SH / 2}", MUTED, 1.3)
 d.arrow([(FORK, TOP + SH / 2), (438, TOP + SH / 2)], ACC, "acc", 1.5)
 d.arrow([(FORK, BOT + SH / 2), (438, BOT + SH / 2)], INFO, "info", 1.4)
-lab(FORK + 28, TOP + SH / 2 - 18, "이름이 같다", ACC)
-lab(FORK + 32, BOT + SH / 2 - 18, "이름이 다르다", INFO)
+lab(FORK + 50, TOP + SH / 2 - 18, "이름이 같다", ACC)
+lab(FORK + 50, BOT + SH / 2 - 18, "이름이 다르다", INFO)
 
 d.o.append(f'<circle cx="700" cy="{TOP + SH / 2}" r="8" fill="none" stroke="{INK}" stroke-width="1.2"/>')
 d.o.append(f'<circle cx="700" cy="{TOP + SH / 2}" r="5" fill="{INK}"/>')
@@ -59,9 +59,6 @@ d.arrow([(672, TOP + SH / 2), (688, TOP + SH / 2)], MUTED, "ar", 1.3)
 d.o.append(f'<circle cx="700" cy="{BOT + SH / 2}" r="8" fill="none" stroke="{INK}" stroke-width="1.2"/>')
 d.o.append(f'<circle cx="700" cy="{BOT + SH / 2}" r="5" fill="{INK}"/>')
 d.arrow([(672, BOT + SH / 2), (688, BOT + SH / 2)], MUTED, "ar", 1.3)
-d.t(724, BOT + SH / 2 - 6, "컨트롤 플레인이 둘 서는 경우", 11, INFO, KR, "start", 600)
-d.t(724, BOT + SH / 2 + 16, "멀티테넌시 · 카나리 업그레이드", 11, MUTED, KR, "start")
 
-d.t(28, 424, "이름이 설치의 식별자라서 4 절에서는 겹치면 앞의 것을 지우고 여기서는 겹쳐야 갱신된다", 11, SOFT, KR, "start")
-d.legend(472, [("이름이 맞았을 때 가는 자리", ACC), ("이름이 다를 때 서는 것", INFO)])
+d.legend(424, [("이름이 맞았을 때 가는 자리", ACC), ("이름이 다를 때 서는 것", INFO)])
 d.save("00-01.operator-name.svg")

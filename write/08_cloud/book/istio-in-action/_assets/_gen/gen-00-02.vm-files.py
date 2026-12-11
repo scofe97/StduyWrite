@@ -11,7 +11,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, INK, PAPER2, RULE, KR, MONO
 
 W, H = 960, 480
-d = D(W, H, "ISTIO IN ACTION · A0-02 §5",
+d = D(W, H, "ISTIO IN ACTION · 00-02 §5",
       "한 명령이 만든 다섯 파일이 각각 다른 질문에 답한다",
       "istioctl x workload entry configure 가 만들어 준 파일 다섯은 역할이 겹치지 않는다. "
       "코랄색으로 표시한 cluster.env 가 다음 절에서 열 파일이다.",
@@ -27,8 +27,8 @@ FILES = [
     (24,  "hosts",         "어디로 붙나",     "동서 게이트웨이 IP", "--ingressIP"),
     (208, "istio-token",   "누구인가",        "수명 짧은 토큰 1시간", "--tokenDuration"),
     (392, "root-cert.pem", "무엇을 믿나",     "루트 CA 공개 인증서", "컨트롤 플레인 검증"),
-    (576, "cluster.env",   "어떤 메타데이터", "네임스페이스·망·그룹", "메시·클러스터·망"),
-    (760, "mesh.yaml",     "어떻게 준비 판정", "discoveryAddress", "준비 프로브 설정"),
+    (576, "cluster.env",   "어떤 메타데이터", "네임스페이스·그룹", "메시·클러스터·망"),
+    (760, "mesh.yaml",     "설정 수신 · 준비 판정", "discoveryAddress", "준비 프로브 설정"),
 ]
 BUS = 224
 d.path(f"M 480 {116 + RH} L 480 {BUS}", MUTED, 1.3)

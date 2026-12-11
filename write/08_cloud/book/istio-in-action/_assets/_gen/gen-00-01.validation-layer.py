@@ -9,9 +9,9 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, BAD, OK, PAPER2, RULE, KR, MONO
 
 W, H = 960, 532
-d = D(W, H, "ISTIO IN ACTION · A0-01 §2",
+d = D(W, H, "ISTIO IN ACTION · 00-01 §2",
       "층 하나가 끼어들면 실수가 설치 전에 걸린다",
-      "왼쪽은 Helm 단독 경로이고 오른쪽은 IstioOperator API 를 거치는 경로다. 층 하나가 더 있고 없고에 "
+      "왼쪽은 Helm 차트에 값을 직접 넣는 경로이고 오른쪽은 IstioOperator API 를 거치는 경로다. 층 하나가 더 있고 없고에 "
       "따라 오타와 들여쓰기가 어디서 드러나는지가 달라진다. 색이 붙은 층이 입력을 검증하는 자리다.",
       "이 층 하나가 오타와 들여쓰기를 설치 전에 막습니다")
 
@@ -32,14 +32,14 @@ def layer(x, y, title, sub, c=None, focal=False, faint=False):
     d.t(x + 20, y + 26, title, 13, ACC if focal else INK, KR, "start", 600)
     d.t(x + 20, y + 46, sub, 11, MUTED, MONO, "start")
 
-d.t(LX + LW / 2, 116, "HELM 단독", 11, SOFT, MONO, "middle", 600)
+d.t(LX + LW / 2, 116, "HELM 차트", 11, SOFT, MONO, "middle", 600)
 d.t(RX + LW / 2, 116, "ISTIOOPERATOR 경유", 11, SOFT, MONO, "middle", 600)
 
 Y0, STEP = 136, 88
 layer(LX, Y0, "사람이 값을 적는다", "values.yaml")
 layer(RX, Y0, "사람이 값을 적는다", "IstioOperator 리소스")
 
-layer(LX, Y0 + STEP, "책이 쓰일 때는 검증하는 층이 없었다", "통과", faint=True)
+layer(LX, Y0 + STEP, "base·istiod 차트 값에는 검증이 없다", "통과", faint=True)
 layer(RX, Y0 + STEP, "스키마가 값을 검사한다", "사용자 입력 검증", focal=True)
 
 layer(LX, Y0 + 2 * STEP, "Helm 템플릿", "리소스 생성")

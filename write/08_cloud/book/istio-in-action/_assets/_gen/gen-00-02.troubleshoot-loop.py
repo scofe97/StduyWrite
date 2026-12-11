@@ -9,7 +9,7 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, INK, INFO, OK, PAPER2, RULE, KR, MONO
 
 W, H = 920, 488
-d = D(W, H, "ISTIO IN ACTION · A0-02 §7",
+d = D(W, H, "ISTIO IN ACTION · 00-02 §7",
       "처음 한 번은 도구가 짓고 장애 추적은 손이 돈다",
       "설정을 처음 맞출 때는 istioctl 자동화가 낫지만, VM 이 메시에 붙지 않는 원인을 쫓을 때는 "
       "생성된 파일을 직접 고치고 프록시를 다시 띄우는 고리가 빠르다.",
@@ -39,16 +39,15 @@ d.arrow([(LX + BW / 2, TOP), (LX + BW / 2, EXIT_Y + BH + 2)], OK, "ok", 1.5)
 d.t(LX + BW / 2 + 12, 196, "연결됨", 13, OK, KR, "start", 600)
 
 # 고리 안 — 실패하면 도는 넷
-box(LX, TOP, "프록시를 띄워 연결을 확인한다", "처음에도 여기서 시작", focal=True)
-box(RX, TOP, "어긋난 값을 찾는다", "로그 · 엔드포인트 · 상태", focal=True)
+box(LX, TOP, "프록시를 띄워 연결을 확인한다", "처음에도 고친 뒤에도", focal=True)
+box(RX, TOP, "어긋난 값을 찾는다", "UH · Healthy: False", focal=True)
 box(RX, BOT, "파일을 직접 고친다", "값 하나만 수정", focal=True)
-box(LX, BOT, "프록시를 다시 띄운다", "변경 반영", focal=True)
 
 d.arrow([(LX + BW, TOP + BH / 2), (RX - 2, TOP + BH / 2)], ACC, "acc", 1.5)
 d.t((LX + BW + RX) / 2, TOP + BH / 2 - 10, "연결 안 됨", 13, ACC, KR, "middle", 600)
 d.arrow([(RX + BW / 2, TOP + BH), (RX + BW / 2, BOT - 2)], ACC, "acc", 1.5)
-d.arrow([(RX, BOT + BH / 2), (LX + BW + 2, BOT + BH / 2)], ACC, "acc", 1.5)
-d.arrow([(LX + BW / 2, BOT), (LX + BW / 2, TOP + BH + 2)], ACC, "acc", 1.5)
+d.arrow([(RX, BOT + BH / 2), (LX + BW / 2, BOT + BH / 2), (LX + BW / 2, TOP + BH + 2)], ACC, "acc", 1.5)
+d.t((RX + LX + BW / 2) / 2, BOT + BH / 2 - 10, "다시 띄워 확인", 13, ACC, KR, "middle", 600)
 
 d.legend(432, [("연결이 안 될 때 도는 반복", ACC), ("처음 생성 (명령 전체 실행)", INFO), ("반복에서 나가는 자리", OK)])
 d.save("00-02.troubleshoot-loop.svg")

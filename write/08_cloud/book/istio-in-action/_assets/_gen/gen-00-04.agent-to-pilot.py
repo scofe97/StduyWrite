@@ -1,7 +1,7 @@
-# 00-04 §3 질의가 에이전트를 거쳐 가는 길.
-# 본문(부록 D.1.2): 15004 로 온 요청은 "forwarded securely to istiod as xDS events, which is a
-#       good way to verify connectivity to the control plane from the agent". 응답의
-#       genericXdsConfigs 안 configStatus 가 SYNCED 면 최신이다.
+# 00-04 §3 istioctl 이 15012 로 곧장 묻는 길.
+# 본문: istioctl proxy-status·x internal-debug 는 에이전트를 거치지 않고 istiod 의 xDS 포트(15012)로
+#       istio.io/debug/<이름> 요청을 보낸다. syncz·config_dump 는 StatusGen 이 답해 HTTP 디버그(ENABLE_DEBUG_ON_HTTP)를
+#       꺼도 계속 되고, edsz·adsz·authorizationz 는 DebugGen 이 답해 끄면 xDS 로도 404 본문만 돌려준다(Istio 1.32.0 소스).
 # 타입 스펙: type-sequence — 참여자 사이 시간 순 주고받기. 한글은 KR 스택, 응답은 점선 화살표.
 import sys; sys.path.insert(0, ".")
 from dd import Seq, ACC, MUTED, SOFT, INK, INFO, OK, KR, MONO
@@ -38,25 +38,22 @@ class KrSeq(Seq):
         s.o.append(f'<rect x="{x - w / 2}" y="{y - 12}" width="{w}" height="24" rx="4" fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
         s.t(x, y + 5, txt, 13, c, fam_of(txt), "middle", 600)
 
-W, H = 960, 504
-d = KrSeq(W, H, "ISTIO IN ACTION · A0-04 §3",
-          "15004 응답이 컨트롤 플레인 연결 확인이 된다",
-          "15004 로 던진 질의는 xDS 이벤트로 istiod 에 안전하게 전달된다. 이 왕복은 동기화 상태를 "
-          "묻는 동시에 에이전트와 컨트롤 플레인 사이 연결이 살아 있는지 확인한다.",
-          lead="노출되는 정보는 Pilot 디버그 엔드포인트의 부분집합입니다")
+W, H = 960, 472
+d = KrSeq(W, H, "ISTIO IN ACTION · 00-04 §3",
+          "istioctl 은 15012 로 곧장 묻는다",
+          "istioctl 이 istiod 의 15012 로 syncz 를 묻고 프록시별 configStatus 를 받는 순서와, "
+          "edsz 질의가 HTTP 디버그를 끈 뒤 404 본문만 돌려받는 경우를 함께 보인다.",
+          lead="파드 안 에이전트를 거치지 않고 istiod 의 xDS 포트로 곧장 갑니다")
 
-d.lanes([("운영자 · 도구", "kubectl exec"),
-         ("에이전트", "istio-agent · localhost:15004"),
-         ("istiod", "debug endpoints")], y0=104, lane_w=228)
-d.rails(388)
+d.lanes([("istioctl", "proxy-status · x internal-debug"),
+         ("istiod", "xDS · 15012")], y0=104, lane_w=228)
+d.rails(392)
 
-d.msg("운영자 · 도구", "에이전트", "curl /debug/syncz", 192, MUTED, "ar", sub="프록시 안에서 호출")
-d.msg("에이전트", "istiod", "xDS 이벤트 전달", 256, ACC, "acc", sub="평문 HTTP 대신 xDS")
-d.msg("istiod", "에이전트", "genericXdsConfigs", 320, MUTED, "ar", dash="5 3", sub="xDS API 별 configStatus")
-d.msg("에이전트", "운영자 · 도구", "SYNCED", 372, OK, "ok", dash="5 3", sub="리스너 · 라우트 · 엔드포인트 · 클러스터")
+d.msg("istioctl", "istiod", "xDS 요청 istio.io/debug/syncz", 200, ACC, "acc", sub="TLS 로 인증된 xDS 연결")
+d.msg("istiod", "istioctl", "genericXdsConfigs", 264, MUTED, "ar", dash="5 3", sub="프록시별 configStatus · 보낸 nonce 와 확인받은 nonce")
+d.state("istioctl", "모두 SYNCED 면 최신", 304, OK)
+d.msg("istioctl", "istiod", "xDS 요청 istio.io/debug/edsz", 352, MUTED, "ar", sub="ENABLE_DEBUG_ON_HTTP=false 이면 404 본문뿐")
 
-d.state("에이전트", "연결 확인됨", 416, INFO)
-
-d.legend(452, [("xDS 안전 전달 구간", ACC), ("왕복이 입증하는 연결", INFO), ("최신 동기화 응답", OK)])
+d.legend(424, [("끈 뒤에도 답하는 질의", ACC), ("최신 동기화 판정", OK), ("끄면 404 본문만 받는 질의", MUTED)])
 d.save("00-04.agent-to-pilot.svg")
 print("ok 00-04.agent-to-pilot")

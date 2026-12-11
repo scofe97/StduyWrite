@@ -9,11 +9,11 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, INFO, PAPER2, RULE, KR, MONO
 
 W, H = 960, 560
-d = D(W, H, "ISTIO IN ACTION · A0-02 §1",
+d = D(W, H, "ISTIO IN ACTION · 00-02 §1",
       "Envoy 는 부품 넷 중 하나이고 스스로 뜨지 않는다",
       "파드 안에 애플리케이션, istio-init, 사이드카 컨테이너가 서고, 사이드카 컨테이너 안에 istio-agent 와 "
       "Envoy 와 로컬 DNS 프록시가 돈다. istio-init 이 iptables 로 요청 경로에 Envoy 를 앉힌다.",
-      lead="점선 테두리는 파드·컨테이너·컨트롤 플레인 경계입니다. 컨테이너 안은 부품 셋, 코랄색 istio-init 은 밖에서 앉히는 넷째입니다.")
+      lead="점선 테두리는 파드와 컨트롤 플레인 경계입니다. 사이드카 컨테이너 안은 부품 셋, 코랄색 istio-init 은 밖에서 앉히는 넷째입니다.")
 
 
 def zone(x, y, w, h, label):
@@ -48,8 +48,8 @@ d.t(60, 354, "SIDECAR CONTAINER", 12, SOFT, MONO, "start", 600)
 d.t(224, 354, "안의 부품 셋", 12, SOFT, KR, "start", 600)
 
 # local dns proxy (optional / disabled by default in sidecar)
-d.o.append(f'<rect x="60" y="366" width="80" height="80" rx="4" fill="{INK}04" '
-           f'stroke="{MUTED}" stroke-width="1" stroke-dasharray="4 3"/>')
+d.o.append(f'<rect x="60" y="366" width="80" height="80" rx="4" fill="{INK}14" '
+           f'stroke="{MUTED}" stroke-width="1"/>')
 d.t(100, 392, "DNS 프록시", 13, SOFT, KR, "middle", 600)
 d.t(100, 416, "기본 꺼짐", 13, MUTED, KR, "middle")
 d.t(100, 434, "이름 해석", 13, MUTED, KR, "middle")
@@ -66,9 +66,10 @@ d.t(382, 390, "istio-agent", 13, INK, MONO, "middle", 600)
 d.t(382, 412, "Envoy 기동 · 신원", 13, MUTED, KR, "middle")
 d.t(382, 432, "부트스트랩 · 인증서 순환", 13, MUTED, KR, "middle")
 
-d.arrow([(294, 406), (250, 406)], MUTED, "ar", 1.3)
-d.t(272, 398, "기동", 12, MUTED, KR, "middle")
-d.t(272, 428, "설정", 12, MUTED, KR, "middle")
+d.arrow([(294, 392), (250, 392)], MUTED, "ar", 1.3)
+d.t(272, 384, "기동", 12, MUTED, KR, "middle")
+d.arrow([(294, 424), (250, 424)], MUTED, "ar", 1.3)
+d.t(272, 416, "설정", 12, MUTED, KR, "middle")
 
 node(580, 156, 336, 68, "CP", "istiod", "설정과 인증서를 내려보낸다", c=INFO)
 

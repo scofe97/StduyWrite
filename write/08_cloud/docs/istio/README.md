@@ -127,7 +127,7 @@ updated: 2026-12-04
 
 ### 07 운영·진단 (아직 문서 없음)
 
-`istioctl` 진단 명령, ControlZ, 성능 기준, 네트워크 장애 증상별 대응을 다룹니다. 사이드카 진단 기초는 [book 10-01](../../book/istio-in-action/10-01.%ED%94%84%EB%A1%9D%EC%8B%9C%EB%8A%94%20%EB%8B%A4%20%EC%95%8C%EA%B3%A0%20%EC%9E%88%EA%B3%A0%20%EC%82%AC%EB%9E%8C%EC%9D%80%20%EB%AA%BB%20%EC%9D%BD%EB%8A%94%EB%8B%A4.md)과 [book 00-04](../../book/istio-in-action/00-04.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%ED%8F%AC%ED%8A%B8%20%EC%97%B4%EB%84%B7%EA%B3%BC%20%EB%94%94%EB%B2%84%EA%B7%B8%20%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8%20%EC%A7%80%EB%8F%84.md)에 있고, 공식문서 편은 최신 명령과 성능 가이드로 갈립니다.
+`istioctl` 진단 명령, ControlZ, 성능 기준, 네트워크 장애 증상별 대응을 다룹니다. 사이드카 진단 기초는 [book 10-01](../../book/istio-in-action/10-01.%ED%94%84%EB%A1%9D%EC%8B%9C%EB%8A%94%20%EB%8B%A4%20%EC%95%8C%EA%B3%A0%20%EC%9E%88%EA%B3%A0%20%EC%82%AC%EB%9E%8C%EC%9D%80%20%EB%AA%BB%20%EC%9D%BD%EB%8A%94%EB%8B%A4.md)과 [book 00-04](../../book/istio-in-action/00-04.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%ED%8F%AC%ED%8A%B8%20%EC%97%B4%EC%85%8B%EA%B3%BC%20%EB%94%94%EB%B2%84%EA%B7%B8%20%EC%A7%80%EB%8F%84.md)에 있고, 공식문서 편은 최신 명령과 성능 가이드로 갈립니다.
 
 | 주제 | 공식문서 URL | 왜 이 묶음인가 |
 |------|-------------|---------------|
