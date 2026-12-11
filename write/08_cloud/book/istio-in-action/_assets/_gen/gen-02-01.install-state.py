@@ -18,9 +18,10 @@ d = D(W, H, "ISTIO IN ACTION · 02-01 §1",
 def zone(x, y, w, h, label):
     d.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{INK}05" '
                f'stroke="{INK}33" stroke-width="1" stroke-dasharray="4 4"/>')
-    tw = len(label) * 6 + 12
-    d.o.append(f'<rect x="{x + 12}" y="{y - 7}" width="{tw}" height="14" fill="{PAPER}"/>')
-    d.t(x + 18, y + 3, label, 8, SOFT, MONO, "start", 600)
+    # 영역 이름은 본문 폭에서 읽혀야 한다 — 8px soft 는 eyebrow 전용이라 12px muted 로 둔다.
+    tw = len(label) * 7.6 + 16
+    d.o.append(f'<rect x="{x + 12}" y="{y - 9}" width="{tw}" height="18" fill="{PAPER}"/>')
+    d.t(x + 20, y + 4, label, 12, MUTED, MONO, "start", 600)
 
 def node(x, y, w, h, tag, name, sub, focal=False, faint=False):
     if focal:
@@ -42,7 +43,7 @@ zone(552, 296, 404, 96, "APPLICATION NAMESPACE")
 node(68, 176, 408, 60, "POD", "istiod", "1/1 · 컨트롤 플레인")
 node(68, 244, 408, 60, "POD", "istio-ingressgateway", "1/1 · 들어오는 트래픽")
 node(68, 312, 408, 60, "POD", "istio-egressgateway", "1/1 · 나가는 트래픽")
-node(568, 176, 364, 60, "ADD", "Grafana · Jaeger · Kiali", "demo only · 7장이 걷어낸다", faint=True)
+node(568, 176, 364, 60, "ADD", "Grafana · Jaeger · Kiali · Prometheus", "demo only · 7장이 걷어낸다", faint=True)
 node(568, 320, 364, 52, "GAP", "데이터 플레인", "아직 없다", focal=True)
 
 d.path("M 476 206 L 532 206 L 532 206 L 568 206", INFO, 1.2, m="info")
