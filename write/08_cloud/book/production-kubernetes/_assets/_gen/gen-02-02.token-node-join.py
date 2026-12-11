@@ -1,4 +1,4 @@
-# 02-02 §5 「부트스트랩 유틸리티와 토큰 기반 노드 조인」 — 부트스트랩 토큰이 kubelet 인증서가 되기까지.
+# 02-02 §1 「부트스트랩 유틸리티와 토큰 기반 노드 조인」 — 부트스트랩 토큰이 kubelet 인증서가 되기까지.
 # 책(2장 What to Install)은 "kubeadm 이 부트스트랩 토큰을 만들고, 이 토큰이 승인된 머신만 클러스터에 붙게 한다" 까지만 적는다.
 # 아래 단계와 값은 kubeadm join 공식 문서(v1.34 reference/setup-tools/kubeadm/kubeadm-join)와
 # kubelet TLS bootstrapping 문서(reference/access-authn-authz/kubelet-tls-bootstrapping) 기준이다.

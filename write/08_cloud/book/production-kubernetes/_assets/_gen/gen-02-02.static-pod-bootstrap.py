@@ -1,4 +1,4 @@
-# 02-02 §5 「정적 파드를 통한 컨트롤 플레인 부트스트랩」 — kubeadm 이 쓴 파일을 kubelet 이 읽어 컨트롤 플레인을 띄우는 순서.
+# 02-02 §1 「정적 파드를 통한 컨트롤 플레인 부트스트랩」 — kubeadm 이 쓴 파일을 kubelet 이 읽어 컨트롤 플레인을 띄우는 순서.
 # 책(2장 What to Install, Containerized Components): kubeadm init 이 etcd · kube-apiserver · kube-controller-manager ·
 #   kube-scheduler 의 정적 파드 매니페스트를 kubelet 이 감시하는 디렉터리에 놓고, kubelet 은 API 서버 없이 그 파일로
 #   컨테이너를 띄운다. 이후의 파드는 API 로 받는다.
