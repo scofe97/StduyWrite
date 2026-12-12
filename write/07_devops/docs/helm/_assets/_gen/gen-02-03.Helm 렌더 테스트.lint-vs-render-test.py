@@ -15,7 +15,7 @@ d = D(W, H, "HELM · LINT VS RENDER TEST",
 IN_X, IN_Y, IN_W, IN_H = 132, 92, 640, 44
 d.box(IN_X, IN_Y, IN_W, IN_H, PAPER2, RULE, 1.1, 6)
 d.t(452, IN_Y + 18, "입력 차트 사본: ./t3/demo", 13, INK, KR, "middle", 600)
-d.t(452, IN_Y + 35, 'Role verbs: ["*"]  ·  (YAML 형식은 정상)', 12, MUTED, MONO, "middle")
+d.t(452, IN_Y + 35, 'Role verbs: ["*", "get", "list"]  ·  (YAML 형식은 정상)', 12, MUTED, MONO, "middle")
 
 # 레인 좌표 (모두 4의 배수)
 LX, RX = 220, 684
