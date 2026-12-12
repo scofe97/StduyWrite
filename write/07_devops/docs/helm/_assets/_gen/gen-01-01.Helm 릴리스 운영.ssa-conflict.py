@@ -1,101 +1,144 @@
-# 타입 스펙: type-flowchart
-# 7절 직접 고친 값과 upgrade 충돌 — 버전별 적용 방식과 충돌 흐름
+# 타입 스펙: type-swimlane
+# 7절 직접 고친 값과 upgrade 충돌 — 도구 조합별 병렬 레인 비교 흐름
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, BAD, WARN, INFO, PAPER, PAPER2, KR, MONO
+from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, BAD, WARN, PAPER, PAPER2, KR, MONO
 
-W, H = 960, 480
+W, H = 920, 500
 
-d = D(W, H, "HELM · SSA CONFLICT FLOWCHART",
-      "설치 및 upgrade 도구 버전에 따른 replicas 값 갱신 및 충돌 흐름",
-      "kubectl scale 로 바꾼 replicas=3 에 대해 Helm 3(CSA) 와 Helm 4(SSA) 가 처리하는 덮어쓰기 및 소유권 충돌 분기",
-      lead="릴리스 설치 도구(Helm 3 vs 4)와 upgrade 방식(CSA vs SSA)에 따른 replicas 값 보존 및 충돌 오류 분기")
+d = D(W, H, "HELM · SSA CONFLICT COMPARISON",
+      "Helm 3·4 도구 조합별 replicas 충돌 비교",
+      "kubectl scale --replicas=3 뒤 Helm 3 CSA 와 Helm 4 SSA 조합별 적용 방식과 replicas 변화",
+      lead="수동 scale(replicas=3) 뒤 설치·upgrade 도구 조합별 처리 방식과 최종 replicas 값 변화")
 
-# ── 시작: kubectl scale ────────────────────────────────
-d.o.append(f'<rect x="348" y="90" width="264" height="34" rx="17" fill="{PAPER2}" stroke="{RULE}" stroke-width="1.1"/>')
-d.t(480, 112, "kubectl scale --replicas=3", 12, INK, MONO, "middle", 600)
+# ── 열 머리글 (4의 배수 좌표) ───────────────────────────
+C0_X, C0_W = 16, 168     # 레인 라벨
+C1_X, C1_W = 200, 164    # 수동 변경
+C2_X, C2_W = 408, 204    # upgrade 적용 방식
+C3_X, C3_W = 656, 244    # 최종 결과
 
-# 시작 -> 분기 1
-d.arrow([(480, 124), (480, 154)], MUTED, "ar", 1.2)
+d.t(C0_X + 8, 108, "설치 → upgrade 도구", 12, MUTED, KR, "start", 600)
+d.t(C1_X + C1_W // 2, 108, "수동 변경 (라이브)", 12, MUTED, KR, "middle", 600)
+d.t(C2_X + C2_W // 2, 108, "upgrade 적용 방식", 12, MUTED, KR, "middle", 600)
+d.t(C3_X + C3_W // 2, 108, "최종 replicas · 결과", 12, MUTED, KR, "middle", 600)
+d.line(16, 116, 900, 116, RULE, 1.0)
 
-# ── 분기 1: 릴리스 설치 도구 ───────────────────────────
-d.o.append(f'<path d="M 480 154 L 576 176 L 480 198 L 384 176 Z" fill="{PAPER2}" stroke="{RULE}" stroke-width="1.1"/>')
-d.t(480, 180, "릴리스 설치 도구?", 12, INK, KR, "middle")
+# ── 4개 수평 병렬 레인 ──────────────────────────────────
+LANES = [
+    {
+        "lane_title": "Helm 3 → Helm 3",
+        "lane_sub": "hl-rel-h3 · CSA",
+        "scale_sub": "replicas: 2 → 3",
+        "mech_title": "CSA 3-way 병합",
+        "mech_sub": "이전·라이브·새 비교",
+        "mech_sub_fam": KR,
+        "res_title": "차트 값 덮어씀",
+        "res_title_fam": KR,
+        "res_sub": "replicas: 3 → 2",
+        "a1_col": OK, "a1_mk": "ok",
+        "a2_col": OK, "a2_mk": "ok",
+        "focal": False,
+        "res_col": OK,
+    },
+    {
+        "lane_title": "Helm 3 → Helm 4",
+        "lane_sub": "auto · hl-rel-h3",
+        "scale_sub": "replicas: 2 → 3",
+        "mech_title": "직전 CSA 계승",
+        "mech_sub": "--server-side=auto",
+        "mech_sub_fam": MONO,
+        "res_title": "차트 값 덮어씀",
+        "res_title_fam": KR,
+        "res_sub": "replicas: 3 → 2",
+        "a1_col": OK, "a1_mk": "ok",
+        "a2_col": OK, "a2_mk": "ok",
+        "focal": False,
+        "res_col": OK,
+    },
+    {
+        "lane_title": "Helm 4 → Helm 4",
+        "lane_sub": "기본값 · hl-rel-app",
+        "scale_sub": "replicas: 1 → 3",
+        "mech_title": "SSA 소유권 검사",
+        "mech_sub": "manager: kubectl",
+        "mech_sub_fam": MONO,
+        "res_title": "UPGRADE FAILED",
+        "res_title_fam": MONO,
+        "res_sub": "conflict: .spec.replicas",
+        "a1_col": ACC, "a1_mk": "acc",
+        "a2_col": BAD, "a2_mk": "bad",
+        "focal": True,
+        "res_col": BAD,
+    },
+    {
+        "lane_title": "Helm 4 → Helm 4",
+        "lane_sub": "--force-conflicts",
+        "scale_sub": "replicas: 1 → 3",
+        "mech_title": "SSA 강제 탈환",
+        "mech_sub": "--force-conflicts",
+        "mech_sub_fam": MONO,
+        "res_title": "차트 값 덮어씀",
+        "res_title_fam": KR,
+        "res_sub": "replicas: 3 → 1",
+        "a1_col": WARN, "a1_mk": "warn",
+        "a2_col": WARN, "a2_mk": "warn",
+        "focal": False,
+        "res_col": WARN,
+    },
+]
 
-# ── 왼쪽 가지: Helm 3 (CSA) ────────────────────────────
-d.arrow([(384, 176), (240, 176), (240, 222)], INFO, "info", 1.3)
-d.t(312, 168, "Helm 3 설치", 11, INFO, KR, "middle")
+Y0 = 124
+STRIDE = 80
+BOX_H = 56
 
-# 분기 2A: Helm 3 설치 후 upgrade 도구
-d.o.append(f'<path d="M 240 222 L 336 244 L 240 266 L 144 244 Z" fill="{PAPER2}" stroke="{RULE}" stroke-width="1.1"/>')
-d.t(240, 248, "upgrade 실행 도구?", 12, INK, KR, "middle")
+for idx, lane in enumerate(LANES):
+    ly = Y0 + idx * STRIDE
+    by = ly + 8
+    cy = by + BOX_H // 2
 
-# 2A-1: Helm 3 upgrade
-d.arrow([(144, 244), (122, 244), (122, 294)], OK, "ok", 1.3)
-d.t(112, 268, "Helm 3", 11, OK, MONO, "end")
+    if idx > 0:
+        d.line(16, ly - 4, 900, ly - 4, RULE, 0.8)
 
-# 카드 1: Helm 3 -> Helm 3
-d.tone(24, 296, 196, 108, OK, 6, "14", 1.2)
-d.t(122, 318, "Helm 3 upgrade", 13, OK, MONO, "middle", 600)
-d.t(122, 336, "CSA 전략적 병합", 11, MUTED, KR, "middle")
-d.line(36, 346, 208, 346, RULE, 0.8)
-d.t(122, 366, "차트 값으로 덮어씀", 12, INK, KR, "middle")
-d.t(122, 388, "replicas: 3 → 2", 12, OK, MONO, "middle", 600)
+    # 레인 헤더
+    d.t(C0_X + 8, cy - 4, lane["lane_title"], 12, ACC if lane["focal"] else INK, MONO, "start", 600)
+    d.t(C0_X + 8, cy + 16, lane["lane_sub"], 12, MUTED, KR if any('가' <= ch <= '힣' for ch in lane["lane_sub"]) else MONO, "start")
 
-# 2A-2: Helm 4 (auto) upgrade
-d.arrow([(336, 244), (362, 244), (362, 294)], OK, "ok", 1.3)
-d.t(372, 268, "Helm 4 (auto)", 11, OK, MONO, "start")
+    # 단계 1: kubectl scale
+    d.box(C1_X, by, C1_W, BOX_H, PAPER2, RULE, 1.0, 6)
+    d.t(C1_X + C1_W // 2, by + 22, "kubectl scale", 12, INK, MONO, "middle", 600)
+    d.t(C1_X + C1_W // 2, by + 42, lane["scale_sub"], 11, MUTED, MONO, "middle")
 
-# 카드 2: Helm 3 -> Helm 4
-d.tone(260, 296, 204, 108, OK, 6, "14", 1.2)
-d.t(362, 318, "Helm 4 upgrade", 13, OK, MONO, "middle", 600)
-d.t(362, 336, "직전 CSA 방식 계승", 11, MUTED, KR, "middle")
-d.line(272, 346, 452, 346, RULE, 0.8)
-d.t(362, 366, "차트 값으로 덮어씀", 12, INK, KR, "middle")
-d.t(362, 388, "replicas: 3 → 2", 12, OK, MONO, "middle", 600)
+    # 화살표 1 -> 2
+    d.arrow([(C1_X + C1_W, cy), (C2_X - 2, cy)], lane["a1_col"], lane["a1_mk"], 1.4)
 
-# ── 오른쪽 가지: Helm 4 (SSA) ───────────────────────────
-d.arrow([(576, 176), (720, 176), (720, 222)], ACC, "acc", 1.3)
-d.t(648, 168, "Helm 4 설치 (SSA)", 11, ACC, KR, "middle")
+    # 단계 2: 적용 방식
+    if lane["focal"]:
+        d.tone(C2_X, by, C2_W, BOX_H, ACC, 6, "14", 1.4)
+        d.t(C2_X + C2_W // 2, by + 22, lane["mech_title"], 13, ACC, KR, "middle", 600)
+        d.t(C2_X + C2_W // 2, by + 42, lane["mech_sub"], 11, INK, lane["mech_sub_fam"], "middle")
+    else:
+        d.box(C2_X, by, C2_W, BOX_H, PAPER2, RULE, 1.0, 6)
+        d.t(C2_X + C2_W // 2, by + 22, lane["mech_title"], 13, INK, KR, "middle", 600)
+        d.t(C2_X + C2_W // 2, by + 42, lane["mech_sub"], 12 if lane["mech_sub_fam"] == KR else 11, MUTED, lane["mech_sub_fam"], "middle")
 
-# 분기 2B: Helm 4 설치 후 충돌 옵션
-d.o.append(f'<path d="M 720 222 L 820 244 L 720 266 L 620 244 Z" fill="{PAPER2}" stroke="{RULE}" stroke-width="1.1"/>')
-d.t(720, 248, "--force-conflicts?", 12, INK, MONO, "middle")
+    # 화살표 2 -> 3
+    d.arrow([(C2_X + C2_W, cy), (C3_X - 2, cy)], lane["a2_col"], lane["a2_mk"], 1.4)
 
-# 2B-1: 미지정 (기본값) -> 충돌 실패 [Focal]
-d.arrow([(620, 244), (598, 244), (598, 294)], BAD, "bad", 1.3)
-d.t(588, 268, "기본값 (미지정)", 11, BAD, KR, "end")
-
-# 카드 3: 충돌 오류
-d.tone(496, 296, 204, 108, BAD, 6, "16", 1.4)
-d.t(598, 318, "소유권 충돌 오류", 13, BAD, KR, "middle", 600)
-d.t(598, 336, "UPGRADE FAILED", 11, BAD, MONO, "middle")
-d.line(508, 346, 688, 346, RULE, 0.8)
-d.t(598, 366, "소유권 충돌 발생", 11, INK, KR, "middle")
-d.t(598, 388, "conflict: .spec.replicas", 11, BAD, MONO, "middle", 600)
-
-# 2B-2: --force-conflicts 지정 -> 덮어씀
-d.arrow([(820, 244), (834, 244), (834, 294)], WARN, "warn", 1.3)
-d.t(824, 284, "--force-conflicts", 11, WARN, MONO, "end")
-
-# 카드 4: 강제 덮어쓰기
-d.tone(732, 296, 204, 108, WARN, 6, "14", 1.2)
-d.t(834, 318, "소유권 강제 탈환", 13, WARN, KR, "middle", 600)
-d.t(834, 336, "SSA 강제 덮어쓰기", 11, MUTED, KR, "middle")
-d.line(744, 346, 924, 346, RULE, 0.8)
-d.t(834, 366, "차트 값으로 덮어씀", 12, INK, KR, "middle")
-d.t(834, 388, "replicas: 3 → 1", 12, WARN, MONO, "middle", 600)
+    # 단계 3: 결과
+    rc = lane["res_col"]
+    d.tone(C3_X, by, C3_W, BOX_H, rc, 6, "14", 1.2)
+    d.t(C3_X + C3_W // 2, by + 22, lane["res_title"], 13 if lane["res_title_fam"] == KR else 12, rc, lane["res_title_fam"], "middle", 600)
+    d.t(C3_X + C3_W // 2, by + 42, lane["res_sub"], 11, rc if rc == BAD else INK, MONO, "middle", 600)
 
 # ── 범례 ────────────────────────────────────────────────
-LEG_Y = 436
+LEG_Y = 452
 d.legend(LEG_Y, [
     ("덮어씀 (CSA)", OK),
-    ("충돌 오류 (SSA)", BAD),
+    ("SSA 소유권 검사", ACC),
+    ("충돌 오류", BAD),
     ("강제 덮어쓰기", WARN),
-    ("설치 분기", ACC),
-    ("도구 분기", INFO),
 ])
 
 out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-01.Helm 릴리스 운영.ssa-conflict.svg")
 d.save(out_path)
-print("ok gen-Helm 릴리스 운영.ssa-conflict")
+print("ok gen-01-01.Helm 릴리스 운영.ssa-conflict")

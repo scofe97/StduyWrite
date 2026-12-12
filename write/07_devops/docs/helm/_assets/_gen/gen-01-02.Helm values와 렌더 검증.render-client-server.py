@@ -1,99 +1,113 @@
-# 타입 스펙: type-architecture
-# 4절 렌더링 결과 사전 검증 — 클라이언트 vs 서버 렌더
+# 타입 스펙: type-dp-security-matrix
+# 4절 렌더링 결과 사전 검증 — 클라이언트 렌더 vs 서버 렌더 검증 범위 비교
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, PAPER, PAPER2, KR, MONO
+from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, PAPER, PAPER2, KR, MONO
 
-W, H = 960, 452
+# Parametric matrix geometry (§2 adapted to 2 mode columns × 5 verification checks)
+LEFT_PAD = 24
+COMP_W = 240
+COMP_GAP = 16
+ROLE_W = 280
+ROLE_GAP = 16
+RIGHT_PAD = 24
+
+W = LEFT_PAD + COMP_W + COMP_GAP + 2 * ROLE_W + ROLE_GAP + RIGHT_PAD  # 880
+HEADER_Y = 92
+HEADER_H = 52
+ROW_Y0 = 156
+ROW_H = 48
+ROW_STRIDE = 52
+
+ROWS = [
+    (
+        "API 서버 접속", "KUBECONFIG",
+        ("미접속", "/nonexistent 통과", INFO, False),
+        ("접속", "kube-apiserver 질의", INFO, False),
+    ),
+    (
+        "lookup 조회", "hl-valr-existing-cm",
+        ("빈 결과", 'clusterConnected: "false"', WARN, False),
+        ("실제 조회", 'clusterConnected: "true"', OK, False),
+    ),
+    (
+        ".Capabilities", "KubeVersion",
+        ("v1.35.0", "내장 기본값", INFO, False),
+        ("v1.35.0", "출처 구분 불가", INFO, False),
+    ),
+    (
+        "미지원 API 버전", "policy/v1beta1 PDB",
+        ("통과 (미검출)", "pending-install", WARN, False),
+        ("차단 (검출)", "no matches for kind", OK, False),
+    ),
+    (
+        "필드·범위 오류", "port: 99999 · protcol",
+        ("통과 (미검출)", "template 렌더 통과", WARN, False),
+        ("통과 (서버도 놓침)", "pending-install · lint 도 통과", ACC, True),
+    ),
+]
+
+ROWS_BOTTOM = ROW_Y0 + (len(ROWS) - 1) * ROW_STRIDE + ROW_H  # 412
+LEG_Y = ROWS_BOTTOM + 16                                      # 428
+H = LEG_Y + 48                                                # 476
 
 d = D(W, H, "HELM · CLIENT VS SERVER RENDER",
-      "사전 렌더링 검증의 클라이언트·서버 모드와 검증 범위",
-      "클라이언트 렌더와 서버 렌더의 API 서버 통신 여부 및 검증 가능 범위",
-      lead="클라이언트 렌더는 로컬 완결 · 서버 모드만 API 서버와 통신해 lookup 및 리소스 종류 검증")
+      "클라이언트·서버 렌더 검증 범위 비교",
+      "클라이언트 렌더와 서버 렌더의 API 서버 접속 여부, lookup, API 버전 및 필드 오류 검출 비교",
+      lead="서버 모드만 API 서버에 접속 · 미지원 kind·API 버전은 막고 내부 필드 오류는 통과")
 
-def zone(x, y, w, h, label, c=RULE):
-    d.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" '
-               f'fill="{PAPER2}" stroke="{c}" stroke-width="0.9" stroke-dasharray="5 4"/>')
-    lw = len(label) * 8 + 18
-    d.o.append(f'<rect x="{x + 16}" y="{y + 4}" width="{lw}" height="14" rx="2" fill="{PAPER}"/>')
-    d.t(x + 16 + lw // 2, y + 15, label, 11, SOFT, KR, "middle")
+COMP_X = LEFT_PAD
+COL_X = [
+    LEFT_PAD + COMP_W + COMP_GAP,
+    LEFT_PAD + COMP_W + COMP_GAP + ROLE_W + ROLE_GAP,
+]
 
-# ── 존 1: 로컬 환경 (Helm CLI) ──────────────────────────────────
-ZONE1_X, ZONE_Y, ZONE1_W, ZONE_H = 24, 96, 424, 216
-zone(ZONE1_X, ZONE_Y, ZONE1_W, ZONE_H, "로컬 환경 (Helm CLI)", RULE)
+# 헤더 행
+d.box(COMP_X, HEADER_Y, COMP_W, HEADER_H, PAPER2, RULE, 0.9, 6)
+d.t(COMP_X + COMP_W // 2, HEADER_Y + 22, "검증 항목", 13, INK, KR, "middle", 600)
+d.t(COMP_X + COMP_W // 2, HEADER_Y + 40, "실습 대상", 13, MUTED, KR, "middle")
 
-# 노드 1: 클라이언트 모드
-N1_X, N1_Y, N1_W, N1_H = 40, 126, 392, 74
-d.box(N1_X, N1_Y, N1_W, N1_H, PAPER, RULE, 1.0, 6)
-d.t(N1_X + 16, N1_Y + 24, "클라이언트 렌더 (helm template / --dry-run=client)", 13, INK, KR, "start", 600)
-d.t(N1_X + 16, N1_Y + 44, "내장 Go 템플릿 엔진 실행 · API 서버 미접속", 11, MUTED, KR, "start")
-d.t(N1_X + 16, N1_Y + 62, "lookup: \"false\" (빈 값) · .Capabilities: 내장 v1.35.0", 11, WARN, MONO, "start")
+ROLES = [
+    ("클라이언트 렌더", "helm template · --dry-run=client", RULE, INK),
+    ("서버 렌더", "--dry-run=server", INFO, INFO),
+]
+for j, (rname, rcode, rborder, rcol) in enumerate(ROLES):
+    x = COL_X[j]
+    d.box(x, HEADER_Y, ROLE_W, HEADER_H, PAPER2, rborder, 1.0, 6)
+    d.t(x + ROLE_W // 2, HEADER_Y + 22, rname, 14, rcol, KR, "middle", 600)
+    d.t(x + ROLE_W // 2, HEADER_Y + 40, rcode, 11, MUTED, MONO, "middle")
 
-# 노드 2: 서버 모드
-N2_X, N2_Y, N2_W, N2_H = 40, 222, 392, 74
-d.box(N2_X, N2_Y, N2_W, N2_H, PAPER, ACC, 1.2, 6)
-d.t(N2_X + 16, N2_Y + 24, "서버 렌더 (helm template / install --dry-run=server)", 13, ACC, KR, "start", 600)
-d.t(N2_X + 16, N2_Y + 44, "클러스터 접속 허용 · lookup 및 리소스 종류 질의", 11, MUTED, KR, "start")
-d.t(N2_X + 16, N2_Y + 62, "lookup: \"true\" (실제 ConfigMap 조회 반영)", 11, OK, MONO, "start")
+# 데이터 행 (커넥터 없음 — type-dp-security-matrix §3)
+for i, (cname, chint, c_client, c_server) in enumerate(ROWS):
+    y = ROW_Y0 + i * ROW_STRIDE
+    d.box(COMP_X, y, COMP_W, ROW_H, PAPER2, RULE, 0.8, 4)
+    is_ascii = all(ord(ch) < 128 for ch in cname)
+    d.t(COMP_X + 12, y + 20, cname, 13, INK, MONO if is_ascii else KR, "start", 600)
+    d.t(COMP_X + 12, y + 38, chint, 11, MUTED, MONO, "start")
 
+    for j, (val, sub, col, focal) in enumerate((c_client, c_server)):
+        x = COL_X[j]
+        cx = x + ROLE_W // 2
+        if focal:
+            d.tone(x, y, ROLE_W, ROW_H, ACC, 4, "14", 1.4)
+        elif col in (OK, WARN):
+            d.tone(x, y, ROLE_W, ROW_H, col, 4, "10", 0.9)
+        else:
+            d.box(x, y, ROLE_W, ROW_H, PAPER, RULE, 0.8, 4)
 
-# ── 존 2: Kubernetes 클러스터 ────────────────────────────────────
-ZONE2_X, ZONE2_W = 512, 424
-zone(ZONE2_X, ZONE_Y, ZONE2_W, ZONE_H, "Kubernetes 클러스터 (kube-apiserver)", INFO)
+        val_ascii = all(ord(ch) < 128 for ch in val)
+        sub_kr = any("가" <= ch <= "힣" for ch in sub)
+        d.t(cx, y + 20, val, 13, col if focal or col != INFO else INK, MONO if val_ascii else KR, "middle", 600)
+        d.t(cx, y + 38, sub, 13 if sub_kr else 11, ACC if focal else MUTED, KR if sub_kr else MONO, "middle")
 
-# 노드 3: kube-apiserver 및 etcd
-N3_X, N3_Y, N3_W, N3_H = 528, 126, 392, 170
-d.tone(N3_X, N3_Y, N3_W, N3_H, INFO, 6, "14", 1.2)
-d.t(N3_X + 16, N3_Y + 24, "kube-apiserver", 13, INFO, KR, "start", 600)
-d.t(N3_X + 16, N3_Y + 46, "클러스터 등록 리소스 종류(kind) 및 API 버전 확인", 11, MUTED, KR, "start")
-
-CHIP_CX = N3_X + N3_W // 2  # 724
-CHIP_W = 340
-
-def inner_chip(cy, txt, col):
-    d.o.append(f'<rect x="{CHIP_CX - CHIP_W // 2}" y="{cy - 10}" width="{CHIP_W}" height="20" rx="4" fill="{PAPER}" stroke="{col}" stroke-width="0.8"/>')
-    d.t(CHIP_CX, cy + 4, txt, 11, col, KR, "middle")
-
-inner_chip(N3_Y + 74, "ConfigMap hl-valr-existing-cm 실재", OK)
-inner_chip(N3_Y + 104, "policy/v1beta1 PodDisruptionBudget 미지원", BAD)
-inner_chip(N3_Y + 134, "리소스 내부 상세 필드 유효성 미검증", WARN)
-
-
-# ── 화살표 (서버 모드 <-> kube-apiserver) ────────────────────────
-# 화살표 Y좌표를 텍스트와 겹치지 않게 노드 하단 쪽으로 분리
-AY1 = N2_Y + 38
-d.arrow([(N2_X + N2_W + 2, AY1), (N3_X - 2, AY1)], ACC, "acc", 1.4)
-d.t((N2_X + N2_W + N3_X) // 2, AY1 - 7, "1. 질의", 11, ACC, KR, "middle", 600)
-
-AY2 = N2_Y + 64
-d.arrow([(N3_X - 2, AY2), (N2_X + N2_W + 2, AY2)], OK, "ok", 1.4)
-d.t((N2_X + N2_W + N3_X) // 2, AY2 - 7, "2. 응답", 11, OK, KR, "middle", 600)
-
-
-# ── 하단 검증 범위 요약 카드 ────────────────────────────────────
-SUMM_Y = 328
-SUMM_H = 48
-SUMM_W = 448
-
-d.tone(ZONE1_X, SUMM_Y, SUMM_W, SUMM_H, OK, 6, "14", 1.2)
-d.t(ZONE1_X + 16, SUMM_Y + 19, "서버 모드가 잡는 것", 12, OK, KR, "start", 600)
-d.t(ZONE1_X + 16, SUMM_Y + 36, "클러스터 미지원 kind 및 폐기 API 버전 (policy/v1beta1 PDB 차단)", 11, INK, KR, "start")
-
-d.tone(ZONE1_X + SUMM_W + 16, SUMM_Y, SUMM_W, SUMM_H, WARN, 6, "14", 1.2)
-d.t(ZONE1_X + SUMM_W + 32, SUMM_Y + 19, "서버 모드가 놓치는 것", 12, WARN, KR, "start", 600)
-d.t(ZONE1_X + SUMM_W + 32, SUMM_Y + 36, "필드 오타 및 값 범위 오류 (port: 99999, protcol, spec.bogus 통과)", 11, INK, KR, "start")
-
-
-# ── 범례 ────────────────────────────────────────────────────────
-LEG_Y = 404
+# 범례
 d.legend(LEG_Y, [
-    ("검증 성공 (차단)", OK),
-    ("검증 누락 (통과)", WARN),
-    ("서버 통신 질의", ACC),
-    ("클러스터 미지원", BAD),
-    ("클러스터 리소스", INFO),
+    ("검출·조회 성공", OK),
+    ("미검출·빈 값 통과", WARN),
+    ("접속·버전 정보", INFO),
+    ("서버 미검증 한계", ACC),
 ])
 
 out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-02.Helm values와 렌더 검증.render-client-server.svg")
 d.save(out_path)
-print("ok gen-Helm values와 렌더 검증.render-client-server")
+print("ok gen-01-02.render-client-server")
