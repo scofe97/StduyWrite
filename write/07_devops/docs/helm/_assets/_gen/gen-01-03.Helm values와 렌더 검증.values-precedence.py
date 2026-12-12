@@ -117,6 +117,6 @@ d.legend(LEG_Y, [
     ("최종 적용 층", ACC),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-02.Helm values와 렌더 검증.values-precedence.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-03.Helm values와 렌더 검증.values-precedence.svg")
 d.save(out_path)
-print("ok gen-01-02.values-precedence")
+print("ok gen-01-03.values-precedence")

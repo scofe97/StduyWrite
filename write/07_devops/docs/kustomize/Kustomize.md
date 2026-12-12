@@ -30,7 +30,7 @@ updated: 2026-07-11
 > 이 장은 다음을 안다고 가정합니다.
 
 1. Deployment·Service 매니페스트를 직접 작성·`apply` 해 본 경험이 있습니다.
-2. [Helm values와 렌더 검증](../helm/01-02.Helm%20values%EC%99%80%20%EB%A0%8C%EB%8D%94%20%EA%B2%80%EC%A6%9D.md)의 템플릿·values 개념을 이해합니다.
+2. [Helm values와 렌더 검증](../helm/01-03.Helm%20values%EC%99%80%20%EB%A0%8C%EB%8D%94%20%EA%B2%80%EC%A6%9D.md)의 템플릿·values 개념을 이해합니다.
 3. dev/prod 처럼 환경별로 설정이 달라지는 상황을 겪어 봤습니다.
 
 
@@ -62,18 +62,7 @@ my-app/
         └── kustomization.yaml
 ```
 
-```mermaid
-graph TD
-    BASE["base/<br/>공통 원본 매니페스트"] --> DEV["overlays/dev<br/>replica=1, dev 도메인"]
-    BASE --> PROD["overlays/prod<br/>replica=3, 리소스 강화, prod 도메인"]
-    DEV --> AD["kubectl apply -k overlays/dev"]
-    PROD --> AP["kubectl apply -k overlays/prod"]
-    style BASE fill:#e8f4fd,stroke:#1a73e8,color:#000
-    style DEV fill:#fef9e7,stroke:#f39c12,color:#000
-    style PROD fill:#fef9e7,stroke:#f39c12,color:#000
-    style AD fill:#eafaf1,stroke:#27ae60,color:#000
-    style AP fill:#eafaf1,stroke:#27ae60,color:#000
-```
+![base 매니페스트에 환경별 overlay 를 씌워 배포하는 흐름](_assets/Kustomize.base-overlay.svg)
 
 `base` 는 공통 원본이고 `overlay` 는 환경별 차이입니다. 예를 들어 `prod` overlay 는 replica 수를 늘리고, 리소스 제한을 강화하고, Ingress 호스트를 교체할 수 있습니다.
 
@@ -125,20 +114,113 @@ generator 는 편리하지만 이름에 해시가 붙을 수 있습니다. 이 �
 
 Helm 은 외부 애플리케이션을 패키지 단위로 설치하고 버전 이력을 관리하는 데 강하고, Kustomize 는 이미 존재하는 YAML 을 환경별로 조정하는 데 강합니다. 실무에서는 두 패턴이 같이 쓰입니다.
 
-```mermaid
-graph LR
-    HELM["Helm<br/>외부 OSS 패키지 설치·버전"] --> ARGO["ArgoCD<br/>Git 상태를 클러스터에 동기화"]
-    KUST["Kustomize<br/>우리 앱 환경별 오버레이"] --> ARGO
-    style HELM fill:#e8f4fd,stroke:#1a73e8,color:#000
-    style KUST fill:#fef9e7,stroke:#f39c12,color:#000
-    style ARGO fill:#eafaf1,stroke:#27ae60,color:#000
-```
+![Helm 과 Kustomize 의 역할 분리 및 Argo CD 연동](_assets/Kustomize.helm-kustomize-argo.svg)
 
 - 외부 오픈소스 설치: Helm
 - 우리 팀 앱의 환경별 배포 차이: Kustomize
 - Git 상태를 계속 클러스터에 맞추기: ArgoCD
 
 ArgoCD 는 Helm 소스와 Kustomize 소스를 모두 지원합니다. 그래서 "공용 플랫폼은 Helm, 애플리케이션 오버레이는 Kustomize" 같은 구조가 자연스럽습니다.
+
+### Helm post-renderer 결합
+
+서드파티 Helm 차트가 `values.yaml` 로 노출하지 않은 필드를 고쳐야 할 때가 있습니다. 조직 공통 어노테이션이나 사이드카 볼륨, 보안 컨텍스트 패치가 대표적입니다. 차트를 포크(fork)해 직접 수정하면 업스트림 버전이 올라갈 때마다 병합 부담이 쌓입니다.
+
+**post-renderer** 는 차트를 포크하지 않고 렌더링 직후 단계에 Kustomize 패치를 덧씌우는 방식입니다. Helm 이 차트 템플릿을 YAML 로 렌더링해 표준 입력(`stdin`)으로 넘깁니다. post-renderer 는 Kustomize 패치를 씌운 결과를 표준 출력(`stdout`)으로 돌려줍니다. Helm 은 이 최종 매니페스트를 출력하거나 클러스터에 적용합니다.
+
+| 구분 | Helm 3 | Helm 4 (v4.1.4 실측) |
+|---|---|---|
+| `--post-renderer` 인자 | 임의 실행 스크립트 경로 (`./kustomize.sh`) | `postrenderer/v1` 타입 플러그인 이름 |
+| 스크립트 경로 직접 전달 | 동작함 | `plugin: {Name:... Type:postrenderer/v1} not found` 오류로 실패 |
+| 플러그인 없이 로컬 결합 | `helm template > all.yaml && kubectl kustomize` | 동일하게 2단계 파이프라인으로 우회 가능 |
+
+Helm v4.1.4 와 `kubectl` v1.33.9(내장 Kustomize v5.6.0)로 직접 실측했습니다. 어노테이션과 보안 컨텍스트 항목이 없는 최소 차트(`demo-chart`)를 사용했습니다. 먼저 `overlay/kustomization.yaml` 에 공통 어노테이션과 JSON 패치를 선언합니다.
+
+```yaml
+# overlay/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - all.yaml
+commonAnnotations:
+  company.example/owner: platform-team
+patches:
+  - target:
+      kind: Deployment
+      name: demo-web
+    patch: |-
+      - op: add
+        path: /spec/template/spec/securityContext
+        value:
+          runAsNonRoot: true
+```
+
+Helm 4 에서 `--post-renderer` 로 이 패치를 붙이려면 `postrenderer/v1` 플러그인을 등록해야 합니다. 실행 스크립트는 `stdin` 을 `all.yaml` 에 저장한 뒤 `kubectl kustomize` 를 호출합니다.
+
+```bash
+#!/usr/bin/env bash
+# overlay/kustomize.sh (chmod +x 필요)
+set -euo pipefail
+cat <&0 > ./overlay/all.yaml
+kubectl kustomize ./overlay
+```
+
+```yaml
+# plugins/kustpost/plugin.yaml
+apiVersion: v1
+type: postrenderer/v1
+name: kustpost
+version: 0.1.0
+runtime: subprocess
+runtimeConfig:
+  protocolVersion: v1
+  platformCommand:
+    - command: ./overlay/kustomize.sh
+```
+
+```bash
+# 1) Helm 4 에서 스크립트 경로를 직접 넘기면 postrenderer/v1 플러그인을 찾지 못해 실패합니다
+helm template demo ./demo-chart --post-renderer ./overlay/kustomize.sh
+# Error: invalid argument "./overlay/kustomize.sh" for "--post-renderer" flag:
+#   plugin: {Name:./overlay/kustomize.sh Type:postrenderer/v1} not found
+
+# 2) postrenderer/v1 플러그인으로 등록해 호출합니다
+HELM_PLUGINS=./plugins helm template demo ./demo-chart --post-renderer kustpost
+
+# 3) 플러그인 등록 없이 로컬 렌더·CI 파이프라인에서만 패치할 때는 2단계로 잇습니다
+helm template demo ./demo-chart > ./overlay/all.yaml
+kubectl kustomize ./overlay
+```
+
+2번과 3번 명령 모두 같은 Deployment YAML 을 출력합니다. 차트 원본에 없던 어노테이션과 `runAsNonRoot: true` 가 덧씌워졌습니다.
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    company.example/owner: platform-team
+  name: demo-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-web
+  template:
+    metadata:
+      annotations:
+        company.example/owner: platform-team
+      labels:
+        app: demo-web
+    spec:
+      containers:
+      - image: nginx:1.27
+        name: web
+      securityContext:
+        runAsNonRoot: true
+```
+
+여러 릴리스에 이 후처리를 선언적으로 묶어 관리하는 방법은 [Helmfile](../helm/03-04.Helmfile.md#postrenderer-로-차트-후처리)에서 다룹니다.
 
 
 

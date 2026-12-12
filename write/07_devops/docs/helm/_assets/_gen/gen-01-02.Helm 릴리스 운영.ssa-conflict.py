@@ -139,6 +139,6 @@ d.legend(LEG_Y, [
     ("강제 덮어쓰기", WARN),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-01.Helm 릴리스 운영.ssa-conflict.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-02.Helm 릴리스 운영.ssa-conflict.svg")
 d.save(out_path)
-print("ok gen-01-01.Helm 릴리스 운영.ssa-conflict")
+print("ok gen-01-02.Helm 릴리스 운영.ssa-conflict")

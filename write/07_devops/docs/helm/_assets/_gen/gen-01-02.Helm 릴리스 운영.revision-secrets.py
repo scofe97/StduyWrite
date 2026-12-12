@@ -98,6 +98,6 @@ d.legend(LEG_Y, [
     ("이전 보존 (superseded)", INFO),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-01.Helm 릴리스 운영.revision-secrets.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-02.Helm 릴리스 운영.revision-secrets.svg")
 d.save(out_path)
-print("ok gen-01-01.Helm 릴리스 운영.revision-secrets")
+print("ok gen-01-02.Helm 릴리스 운영.revision-secrets")

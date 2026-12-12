@@ -81,6 +81,6 @@ d.legend(LEG_Y, [
     ("자동 롤백", ACC),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-01.Helm 릴리스 운영.wait-rollback.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-02.Helm 릴리스 운영.wait-rollback.svg")
 d.save(out_path)
-print("ok gen-01-01.Helm 릴리스 운영.wait-rollback")
+print("ok gen-01-02.Helm 릴리스 운영.wait-rollback")

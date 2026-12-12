@@ -108,6 +108,6 @@ d.legend(LEG_Y, [
     ("서버 미검증 한계", ACC),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-02.Helm values와 렌더 검증.render-client-server.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-03.Helm values와 렌더 검증.render-client-server.svg")
 d.save(out_path)
-print("ok gen-01-02.render-client-server")
+print("ok gen-01-03.render-client-server")
