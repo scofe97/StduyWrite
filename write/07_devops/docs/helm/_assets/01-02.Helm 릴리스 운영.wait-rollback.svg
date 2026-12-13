@@ -8,11 +8,11 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">--wait 준비 대기와 타임아웃 자동 롤백 시퀀스</title><desc id="dd">Helm CLI 가 API Server 에 upgrade 를 요청한 뒤 READY 2/2 정상 완료와 5s 타임아웃 자동 롤백 분기</desc>
+<title id="dt">--wait 준비 대기와 타임아웃 자동 롤백 시퀀스</title><desc id="dd">별도 두 실행: 실행 A(--timeout 2m) 정상 완료와 실행 B(--timeout 5s, --rollback-on-failure) 타임아웃 자동 롤백 분기</desc>
 <rect width="920" height="624" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">HELM · WAIT AND ROLLBACK SEQUENCE</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">--wait 준비 대기와 타임아웃 자동 롤백 시퀀스</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">준비 완료 시 Rev 3 deployed · timeout 5s 초과 시 Rev 4 failed 기록 뒤 Rev 5(Rollback to 3) 생성</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">실행 A(--timeout 2m) 정상 완료 시 Rev 3 deployed · 실행 B(--timeout 5s, --rollback-on-failure) 초과 시 Rev 4 failed → Rev 5 복구</text>
 <rect x="44" y="96" width="192" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
 <text x="140" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Helm CLI</text>
 <text x="140" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">hl-rel-app</text>
@@ -27,21 +27,21 @@
 <line x1="780" y1="146" x2="780" y2="552" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
 <path d="M 148 176 L 450 176" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
 <text x="300" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">helm upgrade --wait</text>
-<text x="300" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">매니페스트 적용</text>
+<text x="300" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">실행별 --timeout 지정</text>
 <path d="M 148 224 L 450 224" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
 <text x="300" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">watch Deployment</text>
 <text x="300" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">파드 준비 상태 감시</text>
 <rect x="64" y="256" width="792" height="292" rx="4" fill="#F5F5F30A" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>
 <rect x="64" y="256" width="44" height="18" rx="2" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>
 <text x="86" y="268" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">ALT</text>
-<text x="152" y="272" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">[timeout 2m 이내 · 정상 준비]</text>
+<text x="152" y="272" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">[실행 A · --timeout 2m 이내 정상 준비]</text>
 <path d="M 452 304 L 150 304" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
 <text x="300" y="296" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">READY 2/2 · AVAILABLE 2</text>
 <path d="M 148 340 L 770 340" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
 <text x="620" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">v3 · status: deployed</text>
 <text x="620" y="356" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Upgrade complete</text>
 <line x1="72" y1="372" x2="848" y2="372" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 3"/>
-<text x="152" y="392" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">[timeout 5s 초과 · --rollback-on-failure]</text>
+<text x="152" y="392" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">[실행 B · --timeout 5s 초과 · --rollback-on-failure]</text>
 <path d="M 452 420 L 150 420" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
 <text x="300" y="412" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">InProgress · Pending termination: 1</text>
 <path d="M 148 456 L 770 456" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>

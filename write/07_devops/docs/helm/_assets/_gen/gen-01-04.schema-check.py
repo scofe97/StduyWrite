@@ -1,5 +1,5 @@
 # 타입 스펙: type-data-flow
-# 7절 스키마 기반 입력값 유효성 검증 — 병합 → values.schema.json 검사 → 렌더 파이프라인
+# 1절 스키마 기반 입력값 유효성 검증 — 병합 → values.schema.json 검사 → 렌더 파이프라인
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from dd import D, INK, MUTED, SOFT, RULE, ACC, WARN, BAD, INFO, PAPER, PAPER2, KR, MONO
@@ -106,6 +106,6 @@ d.legend(LEG_Y, [
     ("미선언 오타 통과", WARN),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-03.Helm values와 렌더 검증.schema-check.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-04.schema-check.svg")
 d.save(out_path)
-print("ok gen-01-03.schema-check")
+print("ok gen-01-04.schema-check")

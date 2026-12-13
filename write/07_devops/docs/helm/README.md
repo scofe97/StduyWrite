@@ -34,13 +34,14 @@ Terraform 처럼 클라우드 자원(VPC·로드밸런서·DB)을 만드는 도�
 
 ## 문서 목록
 
-> 번호 순서(01-01 → 04-03) 13편이 권장 읽기 순서입니다. 01장 입문·릴리스 → 02장 차트·검증 → 03장 고급·멀티 릴리스 → 04장 프로덕션 CRD·보안·마이그레이션 흐름으로 읽은 뒤 Kustomize 를 보면 두 길의 차이가 잘 보입니다.
+> 번호 순서(01-01 → 04-03) 14편이 권장 읽기 순서입니다. 01장 입문·릴리스 → 02장 차트·검증 → 03장 고급·멀티 릴리스 → 04장 프로덕션 CRD·보안·마이그레이션 흐름으로 읽은 뒤 Kustomize 를 보면 두 길의 차이가 잘 보입니다.
 
 | 문서 | 1차 자료 | 한 줄 소개 |
 |------|----------|-----------|
 | [Helm 아키텍처·도구 선택](01-01.Helm%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7%EB%8F%84%EA%B5%AC%20%EC%84%A0%ED%83%9D.md) | <https://helm.sh/docs/topics/architecture/> | Helm 의 6대 구성요소와 실행 흐름, 배포 도구 네 가지 비교, v2→v4 아키텍처 변화와 시리즈 학습 경로를 다룹니다. |
 | [Helm 릴리스 운영](01-02.Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md) | <https://helm.sh/docs/> | Helm 릴리스와 리비전이 클러스터에 남는 모양을 이해하고, 배포가 막히거나 충돌할 때 원인을 찾아 풀 수 있습니다. |
-| [Helm values와 렌더 검증](01-03.Helm%20values%EC%99%80%20%EB%A0%8C%EB%8D%94%20%EA%B2%80%EC%A6%9D.md) | <https://helm.sh/docs/chart_template_guide/values_files/> | 차트에 값을 넣는 규칙을 알아야 최종 값을 예측할 수 있고, 예측한 값을 배포 전에 렌더로 확인할 수 있습니다. |
+| [Helm values와 렌더 검증](01-03.Helm%20values%EC%99%80%20%EB%A0%8C%EB%8D%94%20%EA%B2%80%EC%A6%9D.md) | <https://helm.sh/docs/chart_template_guide/values_files/> | values 병합 우선순위, client·server 렌더 검증, 배포된 값 조회와 업그레이드 플래그별 값 유지·초기화를 다룹니다. |
+| [Helm values 스키마·Diff 검증](01-04.Helm%20values%20%EC%8A%A4%ED%82%A4%EB%A7%88%C2%B7Diff%20%EA%B2%80%EC%A6%9D.md) | <https://helm.sh/docs/topics/charts/#schema-files> | `values.schema.json` 으로 입력값 규칙 위반을 렌더 전에 차단하고, `helm template` 전후 출력을 `diff -u` 로 비교하는 절차를 다룹니다. |
 | [Helm 차트 작성](02-01.Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md) | <https://helm.sh/docs/chart_template_guide/> | 차트 폴더 구성부터 템플릿 언어, 헬퍼 재사용, ConfigMap 변경에 따른 파드 롤링, 변경 검증 순서까지 다룹니다. |
 | [Helm 템플릿 값 검증](02-02.Helm%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EA%B0%92%20%EA%B2%80%EC%A6%9D.md) | <https://helm.sh/docs/howto/charts_tips_and_tricks/> | 잘못된 값을 렌더 단계에서 막는 `required`·`fail`, 헬퍼에 값을 여럿 넘기는 `dict`, 차트 파일을 읽는 `.Files` 의 동작과 함정을 다룹니다. |
 | [Helm 렌더 테스트](02-03.Helm%20%EB%A0%8C%EB%8D%94%20%ED%85%8C%EC%8A%A4%ED%8A%B8.md) | <https://helm.sh/docs/helm/helm_template/> | 클러스터 없이 `helm template` 출력을 단언해 의도치 않은 매니페스트 변경을 막고, `helm lint`·`helm-unittest` 의 역할을 비교합니다. |

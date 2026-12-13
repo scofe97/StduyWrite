@@ -35,8 +35,8 @@ class KrSeq(Seq):
 
 d = KrSeq(W, H, "HELM · WAIT AND ROLLBACK SEQUENCE",
           "--wait 준비 대기와 타임아웃 자동 롤백 시퀀스",
-          "Helm CLI 가 API Server 에 upgrade 를 요청한 뒤 READY 2/2 정상 완료와 5s 타임아웃 자동 롤백 분기",
-          lead="준비 완료 시 Rev 3 deployed · timeout 5s 초과 시 Rev 4 failed 기록 뒤 Rev 5(Rollback to 3) 생성")
+          "별도 두 실행: 실행 A(--timeout 2m) 정상 완료와 실행 B(--timeout 5s, --rollback-on-failure) 타임아웃 자동 롤백 분기",
+          lead="실행 A(--timeout 2m) 정상 완료 시 Rev 3 deployed · 실행 B(--timeout 5s, --rollback-on-failure) 초과 시 Rev 4 failed → Rev 5 복구")
 
 # ── 참여자 레인 3개 ─────────────────────────────────────
 d.lanes_fixed([
@@ -47,17 +47,17 @@ d.lanes_fixed([
 d.rails(552)
 
 # ── 공통 구간: upgrade 적용 + 준비 감시 ─────────────────
-d.msg_kr("Helm CLI", "API Server", "helm upgrade --wait", 176, INFO, "info", sub="매니페스트 적용")
+d.msg_kr("Helm CLI", "API Server", "helm upgrade --wait", 176, INFO, "info", sub="실행별 --timeout 지정")
 d.msg_kr("Helm CLI", "API Server", "watch Deployment", 224, MUTED, "ar", sub="파드 준비 상태 감시")
 
-# ── ALT 결합 프래그먼트 (정상 준비 vs 5s 타임아웃 롤백) ─
+# ── ALT 결합 프래그먼트 (별도 두 실행: 정상 준비 vs 5s 타임아웃 롤백) ─
 FX, FY, FW, FH = 64, 256, 792, 292
 d.o.append(f'<rect x="{FX}" y="{FY}" width="{FW}" height="{FH}" rx="4" fill="#F5F5F30A" stroke="{RULE}" stroke-width="1"/>')
 d.o.append(f'<rect x="{FX}" y="{FY}" width="44" height="18" rx="2" fill="{PAPER}" stroke="{RULE}" stroke-width="1"/>')
 d.t(FX + 22, FY + 12, "ALT", 8, MUTED, MONO, "middle", 600)
 
-# Region 1: 정상 완료 (timeout 2m 이내) — 가드를 Helm CLI 레인(x=140) 오른쪽 여백에 배치
-d.t(152, FY + 16, "[timeout 2m 이내 · 정상 준비]", 12, OK, KR, "start", 600)
+# Region 1: 실행 A 정상 완료 (--timeout 2m) — 가드를 Helm CLI 레인(x=140) 오른쪽 여백에 배치
+d.t(152, FY + 16, "[실행 A · --timeout 2m 이내 정상 준비]", 12, OK, KR, "start", 600)
 d.msg_kr("API Server", "Helm CLI", "READY 2/2 · AVAILABLE 2", 304, OK, "ok", dash="4 3")
 d.msg_kr("Helm CLI", "Release Secret", "v3 · status: deployed", 340, OK, "ok", sub="Upgrade complete", mx=620)
 
@@ -65,8 +65,8 @@ d.msg_kr("Helm CLI", "Release Secret", "v3 · status: deployed", 340, OK, "ok", 
 DIV_Y = 372
 d.line(FX + 8, DIV_Y, FX + FW - 8, DIV_Y, RULE, 1.0, "4 3")
 
-# Region 2: 타임아웃 + --rollback-on-failure — 가드를 Helm CLI 레인(x=140) 오른쪽 여백에 배치
-d.t(152, DIV_Y + 20, "[timeout 5s 초과 · --rollback-on-failure]", 12, BAD, KR, "start", 600)
+# Region 2: 실행 B 타임아웃 + --rollback-on-failure — 가드를 Helm CLI 레인(x=140) 오른쪽 여백에 배치
+d.t(152, DIV_Y + 20, "[실행 B · --timeout 5s 초과 · --rollback-on-failure]", 12, BAD, KR, "start", 600)
 d.msg_kr("API Server", "Helm CLI", "InProgress · Pending termination: 1", 420, BAD, "bad", dash="4 3")
 d.msg_kr("Helm CLI", "Release Secret", "v4 · status: failed", 456, BAD, "bad", sub="context deadline exceeded", mx=620)
 d.msg_kr("Helm CLI", "API Server", "자동 롤백 · Rev 3 재적용", 496, ACC, "acc")
