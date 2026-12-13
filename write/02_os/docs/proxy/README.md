@@ -11,7 +11,7 @@ related:
   - ../../os-keywords.md
 review:
   status: pending
-updated: 2026-12-05
+updated: 2026-12-13
 ---
 
 # 프록시와 로드밸런서
@@ -23,7 +23,7 @@ updated: 2026-12-05
 > 00 번대는 참고 편 자리, 01 번대는 프록시 공통 메커니즘, 02 번대는 쿠버네티스 환경에서 프록시가 놓이는 계층을 다룹니다.
 
 - **00 참고**: 아직 쓴 편이 없습니다.
-- **01 공통 메커니즘**: Nginx 와 HAProxy 를 나란히 놓고 보는 연재이며, 번호가 읽기 순서입니다. 다루는 주제는 [클라이언트 정보 전달과 신뢰 경계](./01-01.proxy_set_header·option%20forwardfor.md), [502·504 와 시간·크기 제한](./01-02.proxy_read_timeout·client_max_body_size·timeout%20server.md), [백엔드 건강 판정](./01-03.Health%20Checks·max_fails.md), [TLS 인증서 체인](./01-04.SSL%20certificate%20chains·crt.md)입니다.
+- **01 공통 메커니즘**: Nginx 와 HAProxy 를 나란히 놓고 보는 연재이며, 번호가 읽기 순서입니다. 다루는 주제는 [클라이언트 정보 전달과 신뢰 경계](./01-01.proxy_set_header·option%20forwardfor.md), [502·504 와 시간·크기 제한](./01-02.proxy_read_timeout·client_max_body_size·timeout%20server.md), [백엔드 건강 판정](./01-03.Health%20Checks·max_fails.md), [TLS 인증서 체인](./01-04.SSL%20certificate%20chains·crt.md), [Server-First 프록시 교착](./01-06.ssl_preread·inspect-delay·tls_inspector.md)입니다.
 - **02 놓이는 계층**: 라이브 환경을 실측해 [세 계층의 비교](./02-00.three-layers-overview.md)를 먼저 보고, [API 로드밸런서](./02-01.api-loadbalancer.md), [진입 리버스 프록시](./02-02.ingress-reverse-proxy.md), [아웃바운드 격리](./02-03.outbound-isolation.md)를 차례로 다룹니다.
 
 
@@ -52,12 +52,12 @@ updated: 2026-12-05
   - HAProxy [`mode tcp`·`send-proxy`](https://docs.haproxy.org/2.8/configuration.html)
   - Envoy [`tcp_proxy`](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/listeners/network_filters/tcp_proxy_filter)·[`proxy_protocol`](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/listeners/listener_filters/proxy_protocol)
   - [PROXY protocol 규격](https://www.haproxy.org/download/2.8/doc/proxy-protocol.txt)
-- 01-06 업스트림 keepalive 와 idle timeout 불일치:
+- 01-07 업스트림 keepalive 와 idle timeout 불일치:
   Nginx [`upstream keepalive`](https://nginx.org/en/docs/http/ngx_http_upstream_module.html), HAProxy [`http-reuse`](https://docs.haproxy.org/2.8/configuration.html), Envoy [timeout 설정](https://www.envoyproxy.io/docs/envoy/v1.40.0/faq/configuration/timeouts)
-- 01-07 부하 분산 알고리즘과 draining: 연결 단위와 요청 단위 분산, HTTP/2·gRPC 장기 연결 편중
+- 01-08 부하 분산 알고리즘과 draining: 연결 단위와 요청 단위 분산, HTTP/2·gRPC 장기 연결 편중
   - 구현: Nginx [`upstream`](https://nginx.org/en/docs/http/ngx_http_upstream_module.html), HAProxy [`balance`](https://docs.haproxy.org/2.8/configuration.html), Envoy [load balancers](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/upstream/load_balancing/load_balancers)
-- 01-08 rate limit 과 429: Nginx [`limit_req`](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html), HAProxy [`stick-table`](https://docs.haproxy.org/2.8/configuration.html), Envoy [local rate limit](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/http/http_filters/local_rate_limit_filter)
-- 01-09 앞단 인증 위임과 OAuth2 Proxy: Nginx [`auth_request`](https://nginx.org/en/docs/http/ngx_http_auth_request_module.html), [OAuth2 Proxy 연동](https://oauth2-proxy.github.io/oauth2-proxy/configuration/integrations/nginx/), Envoy [`ext_authz`](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/http/http_filters/ext_authz_filter)
+- 01-09 rate limit 과 429: Nginx [`limit_req`](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html), HAProxy [`stick-table`](https://docs.haproxy.org/2.8/configuration.html), Envoy [local rate limit](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/http/http_filters/local_rate_limit_filter)
+- 01-10 앞단 인증 위임과 OAuth2 Proxy: Nginx [`auth_request`](https://nginx.org/en/docs/http/ngx_http_auth_request_module.html), [OAuth2 Proxy 연동](https://oauth2-proxy.github.io/oauth2-proxy/configuration/integrations/nginx/), Envoy [`ext_authz`](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/http/http_filters/ext_authz_filter)
 
 보류한 주제는 다음과 같습니다.
 
@@ -89,17 +89,31 @@ HAProxy 는 2.8, Envoy 는 1.40.0 판으로 고정합니다. nginx.org 는 판�
 - [Module ngx_http_realip_module](https://nginx.org/en/docs/http/ngx_http_realip_module.html): `set_real_ip_from`, `real_ip_header`, `real_ip_recursive`
 - [Module ngx_http_core_module](https://nginx.org/en/docs/http/ngx_http_core_module.html): `client_max_body_size`, 시간 제한
 - [Configuring HTTPS servers](https://nginx.org/en/docs/http/configuring_https_servers.html): SSL 인증서 체인 구성
+- [Module ngx_stream_ssl_preread_module](https://nginx.org/en/docs/stream/ngx_stream_ssl_preread_module.html): `ssl_preread`, `$ssl_preread_server_name`, `$ssl_preread_protocol`
+- [Module ngx_stream_core_module](https://nginx.org/en/docs/stream/ngx_stream_core_module.html): `preread_timeout`, `preread_buffer_size`
 
 ### HAProxy 공식 문서
-- [HAProxy 2.8 Configuration Manual](https://docs.haproxy.org/2.8/configuration.html): `option forwardfor`, `http-request set-header`, `ssl_fc`, 건강 검사, 타임아웃 키워드
+- [HAProxy 2.8 Configuration Manual](https://docs.haproxy.org/2.8/configuration.html): `option forwardfor`, `http-request set-header`, `ssl_fc`, 건강 검사, 타임아웃 키워드, `tcp-request inspect-delay`
 
 ### Envoy 공식 문서
 - [Life of a Request](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/life_of_a_request): 요청이 listener·filter chain·cluster 를 지나는 순서
+- [TLS Inspector](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/listeners/listener_filters/tls_inspector) · [HTTP Inspector](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/listeners/listener_filters/http_inspector) · [listener.proto](https://www.envoyproxy.io/docs/envoy/v1.40.0/api-v3/config/listener/v3/listener.proto): 초기 바이트 감지 리스너 필터와 `listener_filters_timeout`
+
+### 프로토콜·서비스 메시 공식 문서
+- [Istio 1.32 Application Requirements](https://istio.io/v1.32/docs/ops/deployment/application-requirements/) · [Protocol Selection](https://istio.io/v1.32/docs/ops/configuration/traffic-management/protocol-selection/): Server-First 프로토콜, `PERMISSIVE` mTLS, `appProtocol`·포트명 선언
+- [MySQL 8.4 Connection Phase](https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_connection_phase.html) · [Lost Connection (ERROR 2013)](https://dev.mysql.com/doc/refman/8.4/en/error-lost-connection.html): 초기 핸드셰이크 패킷과 `ERROR 2013` 진단
+- [MariaDB Connecting](https://mariadb.com/docs/server/reference/clientserver-protocol/1-connecting/connection): 서버 우선 Initial Handshake Packet
+- [PostgreSQL Frontend/Backend Protocol](https://www.postgresql.org/docs/current/protocol-flow.html): `StartupMessage`·`SSLRequest` 시작 흐름
 
 ### 인터넷 표준 규약 (RFC)
+- [RFC 959: File Transfer Protocol (FTP)](https://www.rfc-editor.org/rfc/rfc959): §5.4 서버 `220` 인사말 규약
+- [RFC 4253: SSH Transport Layer Protocol](https://www.rfc-editor.org/rfc/rfc4253): §4.2 양쪽 식별 문자열 동시 송신 규약
+- [RFC 5321: Simple Mail Transfer Protocol (SMTP)](https://www.rfc-editor.org/rfc/rfc5321): §3.1 서버 `220` 인사말과 세션 개시
 - [RFC 7239: Forwarded HTTP Extension](https://www.rfc-editor.org/rfc/rfc7239): 프록시 경로 상의 전달 정보 표준 규격 및 신뢰 모델
-- [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://www.rfc-editor.org/rfc/rfc8446): §4.4.2 Certificate 메시지 내 체인 순서 규약
+- [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://www.rfc-editor.org/rfc/rfc8446): §2 `ClientHello` 개시 및 §4.4.2 Certificate 체인 순서 규약
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110): 게이트웨이 및 프록시 상태 코드(502 Bad Gateway, 504 Gateway Timeout 등)
+- [RFC 9112: HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112) · [RFC 9113: HTTP/2](https://www.rfc-editor.org/rfc/rfc9113): 클라이언트 요청 줄 및 §3.4 연결 프리페이스
+- [RFC 9293: Transmission Control Protocol (TCP)](https://www.rfc-editor.org/rfc/rfc9293): §3.5 3-way handshake 연결 수립
 
 
 
