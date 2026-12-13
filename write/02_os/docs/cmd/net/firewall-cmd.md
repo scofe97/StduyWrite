@@ -11,7 +11,7 @@ related:
   - ./ss.md
   - ../../../../08_cloud/book/networking-and-kubernetes/02-02.%EC%BB%A4%EB%84%90%EC%9D%B4%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%ED%8C%90%EC%A0%95%ED%95%98%EB%8A%94%20%EC%B8%B5%20%E2%80%94%20Netfilter%C2%B7Conntrack%C2%B7%EB%9D%BC%EC%9A%B0%ED%8C%85.md
   - ../../../../08_cloud/book/networking-and-kubernetes/02-03.iptables%C2%B7IPVS%C2%B7eBPF%20%E2%80%94%20kube-proxy%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20%EC%84%B8%20%EA%B8%B0%EC%88%A0.md
-updated: 2026-11-18
+updated: 2026-12-13
 ---
 
 # firewall-cmd 참조 시트
@@ -24,11 +24,11 @@ updated: 2026-11-18
 
 > `firewall-cmd` 는 실행 중인 firewalld 데몬에 D-Bus 로 명령을 보내 방화벽 규칙을 바꾸는 클라이언트입니다.
 
-firewalld 패키지의 외부 바이너리입니다(`rpm -qf /usr/bin/firewall-cmd` 결과 `firewalld-1.3.4-20.el9_8`). 이 시트는 Rocky Linux 9 컨테이너에서 데몬을 직접 띄워 실측했습니다. 컨테이너에는 `--privileged` 가 필요하고, 호스트에서 켜 둔 firewalld 와는 다른 네트워크 네임스페이스라 호스트 규칙에는 영향이 없습니다.[^env]
+firewalld 패키지의 외부 바이너리입니다(`rpm -qf /usr/bin/firewall-cmd` 결과 `firewalld-1.3.4-20.el9_8`). 이 시트는 Rocky Linux 9 컨테이너에서 데몬을 직접 띄워 실측했습니다. 컨테이너에는 `--privileged` 가 필요합니다. 호스트에서 켜 둔 firewalld 와는 다른 네트워크 네임스페이스라 호스트 규칙에는 영향이 없습니다.[^env]
 
 `firewall-cmd` 자체는 규칙을 만들지 않습니다. 명령은 firewalld 데몬이 받아 nftables 규칙으로 바꿉니다.
 
-그 규칙을 커널의 netfilter 훅에 올리는 것은 nftables 입니다. 그래서 데몬이 없으면 어떤 옵션도 통하지 않습니다(「데몬이 없을 때」). netfilter 와 nftables 의 구조는 책 노트 [커널이 패킷을 판정하는 층](../../../../08_cloud/book/networking-and-kubernetes/02-02.%EC%BB%A4%EB%84%90%EC%9D%B4%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%ED%8C%90%EC%A0%95%ED%95%98%EB%8A%94%20%EC%B8%B5%20%E2%80%94%20Netfilter%C2%B7Conntrack%C2%B7%EB%9D%BC%EC%9A%B0%ED%8C%85.md)과 [iptables·IPVS·eBPF](../../../../08_cloud/book/networking-and-kubernetes/02-03.iptables%C2%B7IPVS%C2%B7eBPF%20%E2%80%94%20kube-proxy%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20%EC%84%B8%20%EA%B8%B0%EC%88%A0.md)에 있고, 이 시트는 그 위의 관리 계층만 다룹니다.
+그 규칙을 커널의 netfilter 훅에 올리는 것은 nftables 입니다. 그래서 데몬이 없으면 어떤 옵션도 통하지 않습니다(「데몬이 없을 때」). netfilter 와 nftables 의 구조는 책 노트 [커널이 패킷을 판정하는 층](../../../../08_cloud/book/networking-and-kubernetes/02-02.%EC%BB%A4%EB%84%90%EC%9D%B4%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%ED%8C%90%EC%A0%95%ED%95%98%EB%8A%94%20%EC%B8%B5%20%E2%80%94%20Netfilter%C2%B7Conntrack%C2%B7%EB%9D%BC%EC%9A%B0%ED%8C%85.md)과 [iptables·IPVS·eBPF](../../../../08_cloud/book/networking-and-kubernetes/02-03.iptables%C2%B7IPVS%C2%B7eBPF%20%E2%80%94%20kube-proxy%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20%EC%84%B8%20%EA%B8%B0%EC%88%A0.md)에 있습니다. 이 시트는 그 위의 관리 계층만 다룹니다.
 
 
 
@@ -245,12 +245,17 @@ trusted
 
 ```bash
 # 출발지 대역에만 22 번 포트를 허용한다
-firewall-cmd --permanent --add-rich-rule='rule family=ipv4 source address=192.0.2.0/24 port port=22 protocol=tcp accept'
+#   --add-rich-rule   출발지·거부 같은 조건부 규칙을 넣는다
+firewall-cmd \
+  --permanent \
+  --add-rich-rule='rule family=ipv4 source address=192.0.2.0/24 port port=22 protocol=tcp accept'
 firewall-cmd --permanent --list-rich-rules
 # rule family="ipv4" source address="192.0.2.0/24" port port="22" protocol="tcp" accept
 
 # 특정 출발지의 ssh 만 버린다
-firewall-cmd --add-rich-rule='rule family=ipv4 source address=198.51.100.7 service name=ssh drop' --zone=public
+firewall-cmd \
+  --add-rich-rule='rule family=ipv4 source address=198.51.100.7 service name=ssh drop' \
+  --zone=public
 
 # 출발지 주소를 바꿔 내보내는 masquerade 를 켠다
 firewall-cmd --add-masquerade     # success
@@ -350,11 +355,11 @@ firewall-cmd --reload
 firewall-cmd --get-zones     # block dmz drop external home internal public trusted web work
 ```
 
-`--reload` 는 permanent 설정을 새 runtime 으로 삼기 때문에, permanent 에 없던 runtime 규칙이 사라집니다.[^reload] 둘 다에 넣으려면 같은 명령을 `--permanent` 유무로 두 번 치거나, runtime 에서 시험한 뒤 `--runtime-to-permanent` 로 저장합니다.
+`--reload` 는 permanent 설정을 새 runtime 으로 삼아 permanent 에 없던 runtime 규칙이 사라집니다.[^reload] 둘 다에 넣으려면 같은 명령을 `--permanent` 유무로 두 번 칩니다. runtime 에서 시험한 뒤 `--runtime-to-permanent` 로 저장해도 됩니다.
 
 인터페이스 묶음도 runtime 에만 있었으면 reload 뒤 사라집니다. 이번 실습에서도 reload 뒤 `filter_INPUT_ZONES` 가 `public` 하나로 돌아갔습니다.
 
-### 기본 zone 이 아닌 zone 을 만지는 실수
+### 기본 zone 에만 적용되는 실수
 
 > `--zone` 을 빼면 기본 zone 에만 적용되므로, 접속이 실제로 속한 zone 과 다르면 규칙이 엉뚱한 곳에 들어갑니다.
 
@@ -445,7 +450,7 @@ firewall-cmd --get-log-denied          # all
 firewall-cmd --set-log-denied=off      # success
 ```
 
-값은 `all`·`unicast`·`broadcast`·`multicast`·`off` 입니다[^log]. 이번 컨테이너에서는 `--set-log-denied=all` 이 한 번 `Error: dictionary changed size during iteration`(종료 코드 254)로 끝났는데도, 이어서 `--get-log-denied` 는 `all` 을 냈습니다.
+값은 `all`·`unicast`·`broadcast`·`multicast`·`off` 입니다[^log]. 이번 컨테이너에서는 `--set-log-denied=all` 이 종료 코드 254 로 한 번 실패했습니다. 오류 메시지는 `Error: dictionary changed size during iteration` 이었습니다. 그런데도 이어서 `--get-log-denied` 는 `all` 을 냈습니다.
 
 원인은 확인하지 못했으니 값을 바꾼 뒤에는 `--get-log-denied` 로 확인합니다. 로그가 어디에 남는지는 이번에 보지 않았습니다.
 

@@ -8,12 +8,13 @@ source:
   - net-tools netstat(8)
 related:
   - ../README.md
+  - ./netstat.md
   - ../resource/lsof.md
   - ../resource/lsof 포트·스크립트용 출력.md
   - ../resource/watch.md
   - ../ssh/ssh.md
   - ../../../book/learning-modern-linux/08-02.%EC%9E%90%EC%9B%90%EB%A7%88%EB%8B%A4%20%EC%B0%BD%EC%9D%B4%20%EB%94%B0%EB%A1%9C%20%EB%82%98%20%EC%9E%88%EC%96%B4%20%EC%96%B4%EB%8A%90%20%EC%B0%BD%EC%9D%84%20%EC%97%AC%EB%8A%90%EB%83%90%EA%B0%80%20%EA%B3%A7%20%EC%A7%84%EB%8B%A8%EC%9D%B4%EB%8B%A4.md
-updated: 2026-11-16
+updated: 2026-12-13
 ---
 
 # ss 참조 시트
@@ -67,7 +68,7 @@ ss -s
 # TCP 연결의 내부 값과 메모리를 본다 (TCP 내부 정보 보기)
 ss -tni
 
-# 유닛 소켓을 본다 (유닛 소켓 보기)
+# 유닉스 소켓을 본다 (유닉스 소켓 보기)
 ss -xa
 
 # 머리 줄을 빼고 다른 명령으로 센다 (다른 명령과 조합하기)
@@ -88,7 +89,7 @@ ss -Htn 'dport = :18435' | wc -l
 # sport = :80         로컬(source) 포트가 80 이다. :http 처럼 이름도 된다
 # dport = :80         상대(destination) 포트가 80 이다
 # dst 127.0.0.1       상대 주소가 127.0.0.1 이다 (로컬은 src)
-# src PATH            로컬 경로가 PATH 인 유닛 소켓이다 (-x 와 함께)
+# src PATH            로컬 경로가 PATH 인 유닉스 소켓이다 (-x 와 함께)
 # <  <=  =  !=  >=  > 포트를 비교하는 연산자다. 생략하면 = 다
 # and  or  ( )        조건을 잇고 묶는다. 연산자 없이 이으면 and 다
 ```
@@ -158,8 +159,8 @@ echo $! >> pids
 python3 -m http.server 80 --directory www --bind ::1 >/dev/null 2>&1 &
 echo $! >> pids
 
-# nc 가 UDP 18433 포트와 유닛 소켓 app.sock 을 각각 듣는다
-# 「필터 표현으로 좁히기」 와 「유닛 소켓 보기」 가 쓴다
+# nc 가 UDP 18433 포트와 유닉스 소켓 app.sock 을 각각 듣는다
+# 「필터 표현으로 좁히기」 와 「유닉스 소켓 보기」 가 쓴다
 nc -u -l 127.0.0.1 18433 >/dev/null 2>&1 &
 echo $! >> pids
 nc -lU ~/cmd-lab/ss/app.sock >/dev/null 2>&1 &
@@ -212,9 +213,9 @@ sleep 1
 
 ### 기본 출력의 범위
 
-> 옵션 없이 치면 연결이 맺어진 소켓이 TCP·UDP·유닛 소켓 구분 없이 나옵니다.
+> 옵션 없이 치면 연결이 맺어진 소켓이 TCP·UDP·유닉스 소켓 구분 없이 나옵니다.
 
-유닛 소켓이 많아 앞 세 줄만 봅니다. `2>/dev/null` 은 이 VM 이 찍는 오류 줄을 숨기는 것으로, 이유는 「RTNETLINK 오류 줄」 에 있습니다.
+유닉스 소켓이 많아 앞 세 줄만 봅니다. `2>/dev/null` 은 이 VM 이 찍는 오류 줄을 숨기는 것으로, 이유는 「RTNETLINK 오류 줄」 에 있습니다.
 
 ```bash
 ss 2>/dev/null | head -3
@@ -549,14 +550,16 @@ ESTAB 0      0          127.0.0.1:36114    127.0.0.1:80
 # appuser 소유 서버의 식별 값을 본다
 #   -e   소켓 상세 정보를 보인다 (--extended)
 ss -tlne 'sport = :18438'
-
-# root 소유 서버에는 uid 가 찍히지 않았다. IPv6 소켓은 v6only 가 더 붙는다
-ss -tlne 'sport = :80'
 ```
 
 ```bash
 State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
 LISTEN 0      5          127.0.0.1:18438      0.0.0.0:*    uid:1000 ino:1567589 sk:a cgroup:/.lxc <->
+```
+
+```bash
+# root 소유 서버에는 uid 가 찍히지 않았다. IPv6 소켓은 v6only 가 더 붙는다
+ss -tlne 'sport = :80'
 ```
 
 ```bash
@@ -567,18 +570,18 @@ LISTEN 0      5              [::1]:80           [::]:*    ino:1571864 sk:3031 cg
 
 `-e` 의 형식은 `uid:<uid_number> ino:<inode_number> sk:<cookie>` 입니다.[^info]
 
-### 유닛 소켓 보기
+### 유닉스 소켓 보기
 
-> `-x` 는 유닛 소켓만 고르고, 로컬 주소 칸에 포트 대신 경로가 찍힙니다.
+> `-x` 는 유닉스 소켓만 고르고, 로컬 주소 칸에 포트 대신 경로가 찍힙니다.
 
 ```bash
-# 유닛 소켓 서버에 클라이언트를 붙인다
+# 유닉스 소켓 서버에 클라이언트를 붙인다
 nc -U app.sock < /dev/null &
 echo $! >> pids
 sleep 1
 
-# 이 경로를 로컬로 쥔 유닛 소켓을 모두 본다
-#   -x   유닛 소켓만 보인다 (--unix)
+# 이 경로를 로컬로 쥔 유닉스 소켓을 모두 본다
+#   -x   유닉스 소켓만 보인다 (--unix)
 ss -xa "src $PWD/app.sock"
 ```
 
@@ -687,6 +690,7 @@ bash: -c: line 1: `ss -tn ( sport = :80 or dport = :80 )'
 
 > 이 시트의 예와 이어지는 시트입니다.
 
+- [netstat 참조 시트](./netstat.md) — 옛 도구 `netstat` 의 옵션과 `ss`·`ip` 대응을 비교할 때
 - [lsof 참조 시트](../resource/lsof.md) — 소켓에서 출발하는 `ss -p` 와 달리 열린 파일 목록에서 소켓을 거르는 법
 - [lsof 포트·스크립트용 출력](../resource/lsof%20포트·스크립트용%20출력.md) — 포트에서 출발해 그 포트를 쥔 프로세스를 찾는 법
 - [watch 참조 시트](../resource/watch.md) — `ss` 같은 명령을 일정 간격으로 다시 실행해 큐가 쌓이는 모양을 볼 때

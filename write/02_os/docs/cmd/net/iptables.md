@@ -10,7 +10,7 @@ related:
   - ./firewall-cmd.md
   - ../../../../08_cloud/book/networking-and-kubernetes/02-02.%EC%BB%A4%EB%84%90%EC%9D%B4%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%ED%8C%90%EC%A0%95%ED%95%98%EB%8A%94%20%EC%B8%B5%20%E2%80%94%20Netfilter%C2%B7Conntrack%C2%B7%EB%9D%BC%EC%9A%B0%ED%8C%85.md
   - ../../../../08_cloud/book/networking-and-kubernetes/02-03.iptables%C2%B7IPVS%C2%B7eBPF%20%E2%80%94%20kube-proxy%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20%EC%84%B8%20%EA%B8%B0%EC%88%A0.md
-updated: 2026-11-22
+updated: 2026-12-13
 ---
 
 # iptables 참조 시트
@@ -574,7 +574,7 @@ iptables -F INPUT
 
 위 출력에서 `LOG` 규칙 카운터는 1 패킷 올라갔지만 `dmesg` 에는 `MATCH:` 줄이 하나도 없었습니다. 같은 컨테이너에서 `dmesg` 는 `x_tables` 경고 같은 다른 커널 메시지를 보여 줬으니 `dmesg` 자체가 막힌 것은 아닙니다. 줄이 없는 이유는 확인하지 못했습니다.[^log-container]
 
-`conntrack` 규칙이나 `DNAT` 같은 nat 타깃 규칙이 하나도 없을 때는 nat `PREROUTING` 의 `LOG` 규칙 카운터가 0 packets 에 머물렀습니다. 같은 `ping` 을 보내도 그랬습니다. 그래서 위 예는 `-m conntrack` 규칙을 먼저 둡니다. 이 컨테이너에서 관찰한 것이고 원인은 확인하지 못했습니다. filter `INPUT` 의 `LOG` 규칙은 `conntrack` 규칙 없이도 카운터가 올랐습니다.
+`conntrack` 이나 `DNAT` 같은 nat 타깃 규칙이 없으면 nat `PREROUTING` 의 `LOG` 카운터가 0 packets 에 머물렀습니다. 같은 `ping` 을 보내도 그랬습니다. 그래서 위 예는 `-m conntrack` 규칙을 먼저 둡니다. 이 컨테이너에서 관찰한 것이고 원인은 확인하지 못했습니다. filter `INPUT` 의 `LOG` 규칙은 `conntrack` 규칙 없이도 카운터가 올랐습니다.
 
 ```bash
 # raw 테이블 PREROUTING 에 TRACE 를 걸고 xtables-monitor 로 패킷 경로를 따라간다
