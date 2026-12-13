@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 892" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="p_sel" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#445E86"/></marker>
+<marker id="p_iss" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8E5840"/></marker>
+<marker id="p_clm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2D725C"/></marker>
+</defs>
+<title id="dt">JWT 검증과 인가 정책이 필드로 이어지는 길</title><desc id="dd">RequestAuthentication 이 selector 로 인그레스 게이트웨이를 고르고 issuer 로 토큰을 검증한 뒤, AuthorizationPolicy 가 requestPrincipals 와 request.auth.claims 로 권한을 가르는 필드 연결도.</desc>
+<rect width="920" height="892" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ISTIO IN ACTION · 09-01 §7</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">JWT 검증과 인가 정책이 필드로 이어지는 길</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">같은 색 테두리가 한 쌍입니다. 화살표는 찾는 쪽에서 찾아지는 쪽으로 향합니다</text>
+<rect x="28" y="104" width="387" height="329" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="48" y="125" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">RequestAuthentication · jwt-token-request-authn</text>
+<text x="48.0" y="151" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">apiVersion: security.istio.io/v1</text>
+<text x="48.0" y="173" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kind: RequestAuthentication</text>
+<text x="48.0" y="195" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">metadata:</text>
+<text x="61.2" y="217" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">name: jwt-token-request-authn</text>
+<text x="61.2" y="239" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">namespace: istio-system</text>
+<text x="48.0" y="261" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">spec:</text>
+<text x="61.2" y="283" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">selector:</text>
+<text x="74.4" y="305" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">matchLabels:</text>
+<rect x="36" y="314.0" width="371" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="87.6" y="327" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">app: istio-ingressgateway</text>
+<text x="61.2" y="349" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">jwtRules:</text>
+<rect x="36" y="358.0" width="371" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="61.2" y="371" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">- issuer: "auth@istioinaction.io"</text>
+<text x="74.4" y="393" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">jwks: |</text>
+<text x="87.6" y="415" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">{ "keys": [ ... ] }</text>
+<rect x="28" y="465" width="387" height="351" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="48" y="486" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">AuthorizationPolicy · allow-mesh-all-ops-admin</text>
+<text x="48.0" y="512" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">apiVersion: security.istio.io/v1</text>
+<text x="48.0" y="534" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kind: AuthorizationPolicy</text>
+<text x="48.0" y="556" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">metadata:</text>
+<text x="61.2" y="578" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">name: allow-mesh-all-ops-admin</text>
+<text x="61.2" y="600" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">namespace: istio-system</text>
+<text x="48.0" y="622" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">spec:</text>
+<text x="61.2" y="644" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">rules:</text>
+<text x="61.2" y="666" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">- from:</text>
+<text x="74.4" y="688" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">- source:</text>
+<text x="100.8" y="710" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">requestPrincipals:</text>
+<rect x="36" y="719.0" width="371" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="100.8" y="732" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">- "auth@istioinaction.io/*"</text>
+<text x="74.4" y="754" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">when:</text>
+<rect x="36" y="763.0" width="371" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="74.4" y="776" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">- key: request.auth.claims[group]</text>
+<rect x="36" y="785.0" width="371" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="87.6" y="798" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">values: ["admin"]</text>
+<rect x="491" y="148" width="257" height="197" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="511" y="169" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Pod · istio-ingressgateway</text>
+<text x="511.0" y="195" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">apiVersion: v1</text>
+<text x="511.0" y="217" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kind: Pod</text>
+<text x="511.0" y="239" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">metadata:</text>
+<text x="524.2" y="261" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">name: istio-ingressgateway-...</text>
+<text x="524.2" y="283" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">namespace: istio-system</text>
+<text x="524.2" y="305" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">labels:</text>
+<rect x="499" y="314.0" width="241" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="537.4" y="327" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">app: istio-ingressgateway</text>
+<rect x="491" y="513" width="257" height="153" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="511" y="534" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">JWT Payload (Bearer 토큰 디코드)</text>
+<text x="511.0" y="560" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">{</text>
+<rect x="499" y="569.0" width="241" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="524.2" y="582" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">"iss": "auth@istioinaction.io",</text>
+<rect x="499" y="591.0" width="241" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="524.2" y="604" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">"sub": "9b792b56-...",</text>
+<rect x="499" y="613.0" width="241" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="524.2" y="626" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">"group": "admin"</text>
+<text x="511.0" y="648" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">}</text>
+<path d="M 407 323 L 497 323" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#p_sel)"/>
+<path d="M 407 367 L 471 367 L 471 578 L 497 578" fill="none" stroke="#8E5840" stroke-width="1.4" marker-end="url(#p_iss)"/>
+<path d="M 407 728 L 453 728 L 453 600 L 497 600" fill="none" stroke="#8E5840" stroke-width="1.4" marker-end="url(#p_iss)"/>
+<path d="M 407 772 L 435 772 L 435 622 L 497 622" fill="none" stroke="#2D725C" stroke-width="1.4" marker-end="url(#p_clm)"/>
+<path d="M 407 794 L 435 794 L 435 622 L 497 622" fill="none" stroke="#2D725C" stroke-width="1.4" marker-end="url(#p_clm)"/>
+<line x1="12" y1="848" x2="872" y2="848" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="870" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="860" width="14" height="12" rx="2" fill="#445E8622" stroke="#445E86" stroke-width="1.1"/>
+<text x="122" y="870" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">selector -&gt; Pod</text>
+<rect x="339" y="860" width="14" height="12" rx="2" fill="#8E584022" stroke="#8E5840" stroke-width="1.1"/>
+<text x="361" y="870" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">issuer · requestPrincipals</text>
+<rect x="721" y="860" width="14" height="12" rx="2" fill="#2D725C22" stroke="#2D725C" stroke-width="1.1"/>
+<text x="743" y="870" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">when 클레임</text>
+</svg>

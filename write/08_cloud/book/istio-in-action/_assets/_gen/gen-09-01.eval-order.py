@@ -9,7 +9,7 @@
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
 
-W, H = 1000, 964
+W, H = 1000, 940
 d = D(W, H, "ISTIO IN ACTION · 09-01 §5",
       "우선순위 필드 대신 액션의 종류가 순서를 정한다",
       "CUSTOM · DENY · ALLOW 순으로 보고, 아무것도 맞지 않으면 ALLOW 정책이 하나라도 있는지가 결정한다. "
@@ -30,8 +30,8 @@ def step(x, y, w, h, label, focal=False):
 def diamond(cx, cy, l1, l2):
     d.o.append(f'<path d="M {cx-150} {cy} L {cx} {cy-52} L {cx+150} {cy} L {cx} {cy+52} Z" '
                f'fill="{PAPER2}" stroke="{RULE}" stroke-width="1"/>')
-    d.t(cx, cy - 4, l1, 12, INK, KR, "middle", 600)
-    d.t(cx, cy + 16, l2, 12, INK, KR, "middle", 600)
+    d.t(cx, cy - 4, l1, 13, INK, KR, "middle", 600)
+    d.t(cx, cy + 16, l2, 13, INK, KR, "middle", 600)
 
 CA, CB = 340, 830
 
@@ -63,6 +63,5 @@ d.t(CA + 22, 482, "아니오", 12, MUTED, KR, "start", 600)
 d.t(CA + 22, 642, "아니오", 12, MUTED, KR, "start", 600)
 d.t(CA + 22, 802, "아니오", 12, ACC, KR, "start", 600)
 
-d.t(32, 900, "마지막 갈래가 §4 의 gotcha 다 — ALLOW 는 있는데 맞는 것이 없어 거부된다", 11, SOFT, KR, "start")
-d.legend(920, [("허용도 거부도 적지 않은 요청이 막히는 갈래", ACC)])
+d.legend(892, [("허용·거부 미지정 요청이 막히는 갈래 (§4 gotcha)", ACC)])
 d.save("09-01.eval-order.svg")

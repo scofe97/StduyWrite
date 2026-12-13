@@ -8,7 +8,7 @@
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
 
-W, H = 1000, 468
+W, H = 1000, 428
 d = D(W, H, "ISTIO IN ACTION · 09-01 §7",
       "같은 요청에 신원이 둘 실린다",
       "전송 계층은 인증서에서, 요청 계층은 토큰에서 신원을 얻는다. 정책이 쓰는 필드 이름이 다른 이유가 "
@@ -21,22 +21,22 @@ lanes = [("TRANSPORT", "사이드카끼리"),
 for k, (name, sub) in enumerate(lanes):
     top = LANE_Y0 + k * LANE_H
     d.line(0, top, W, top, RULE, 0.8)
-    d.t(16, top + 52, name, 9, SOFT, MONO, "start", 600)
-    d.t(16, top + 70, sub, 11, MUTED, KR, "start")
+    d.t(16, top + 52, name, 11, MUTED, MONO, "start", 600)
+    d.t(16, top + 72, sub, 12, MUTED, KR, "start")
 d.line(0, LANE_Y0 + 2 * LANE_H, W, LANE_Y0 + 2 * LANE_H, RULE, 0.8)
-d.line(148, LANE_Y0, 148, LANE_Y0 + 2 * LANE_H, RULE, 1.0)
+d.line(140, LANE_Y0, 140, LANE_Y0 + 2 * LANE_H, RULE, 1.0)
 
-SW, SH = 168, 64
-def sx(j): return 188 + j * 200
-def sy(k): return LANE_Y0 + k * LANE_H + 28
-def step(k, j, label, sub, focal=False):
+SW, SH = 184, 68
+def sx(j): return 164 + j * 208
+def sy(k): return LANE_Y0 + k * LANE_H + 26
+def step(k, j, label, sub, focal=False, sfam=MONO):
     x, y = sx(j), sy(k)
     if focal:
         d.o.append(f'<rect x="{x}" y="{y}" width="{SW}" height="{SH}" rx="6" fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
     else:
         d.box(x, y, SW, SH, PAPER2, RULE, 1.0, 6)
-    d.t(x + SW / 2, y + 26, label, 12, ACC if focal else INK, KR, "middle", 600)
-    d.t(x + SW / 2, y + 46, sub, 11, MUTED, MONO)
+    d.t(x + SW / 2, y + 28, label, 13, ACC if focal else INK, KR, "middle", 600)
+    d.t(x + SW / 2, y + 48, sub, 11, MUTED, sfam)
 
 for k in (0, 1):
     for j in range(3):
@@ -44,15 +44,14 @@ for k in (0, 1):
         m = "acc" if (k == 1 and j == 2) else "ar"
         d.arrow([(sx(j) + SW, sy(k) + SH / 2), (sx(j + 1) - 2, sy(k) + SH / 2)], c, m, 1.5 if m == "acc" else 1.4)
 
-step(0, 0, "X.509 SVID", "상대가 제시")
+step(0, 0, "X.509 SVID", "상대가 제시", sfam=KR)
 step(0, 1, "PeerAuthentication", "peer authn filter")
-step(0, 2, "SPIFFE ID", "…/ns/istioinaction/sa/webapp")
+step(0, 2, "SPIFFE ID", "cluster.local/…/sa/webapp")
 step(0, 3, "principals", "AuthorizationPolicy")
 step(1, 0, "JWT", "Authorization: Bearer")
-step(1, 1, "RequestAuthentication", "jwks 로 서명 검증")
+step(1, 1, "RequestAuthentication", "jwks 로 서명 검증", sfam=KR)
 step(1, 2, "iss / sub", "auth@istioinaction.io/…")
-step(1, 3, "requestPrincipals", "없으면 비어 있다", focal=True)
+step(1, 3, "requestPrincipals", "없으면 비어 있다", focal=True, sfam=KR)
 
-d.t(24, 376, "정책이 쓰는 필드 이름이 갈리는 이유가 이 두 경로다 — 앞은 mTLS 가 있어야, 뒤는 토큰이 있어야 찬다", 11, SOFT, KR, "start")
-d.legend(404, [("토큰이 없으면 비는 칸", ACC), ("인증서에서 오는 경로", MUTED)])
+d.legend(372, [("토큰이 없으면 비는 칸", ACC), ("인증서에서 오는 경로", MUTED)])
 d.save("09-01.two-identities.svg")

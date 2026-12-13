@@ -7,7 +7,7 @@
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, INFO, PAPER, PAPER2, RULE, KR, MONO
 
-W, H = 1000, 620
+W, H = 1000, 560
 d = D(W, H, "ISTIO IN ACTION · 09-01 §1",
       "신원이 네트워크 위치에서 문서로 옮겨간다",
       "컨트롤 플레인이 워크로드마다 SVID 를 발급하고, 사이드카끼리 그 문서로 서로를 확인한다. "
@@ -17,9 +17,7 @@ d = D(W, H, "ISTIO IN ACTION · 09-01 §1",
 def zone(x, y, w, h, label):
     d.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{INK}05" '
                f'stroke="{INK}33" stroke-width="1" stroke-dasharray="4 4"/>')
-    tw = len(label) * 6 + 12
-    d.o.append(f'<rect x="{x + 12}" y="{y - 7}" width="{tw}" height="14" fill="{PAPER}"/>')
-    d.t(x + 18, y + 3, label, 8, SOFT, MONO, "start", 600)
+    d.t(x + 16, y + 22, label, 12, MUTED, MONO, "start", 600)
 
 def node(x, y, w, h, name, sub, focal=False):
     if focal:
@@ -27,39 +25,35 @@ def node(x, y, w, h, name, sub, focal=False):
     else:
         d.box(x, y, w, h, PAPER2, RULE, 1.0, 6)
     d.t(x + w / 2, y + 30, name, 13, ACC if focal else INK, KR, "middle", 600)
-    d.t(x + w / 2, y + 50, sub, 9, MUTED, MONO)
+    d.t(x + w / 2, y + 50, sub, 11, MUTED, MONO)
 
-zone(60, 128, 280, 116, "ISTIO-SYSTEM")
-zone(412, 128, 528, 180, "ISTIOINACTION")
+zone(60, 116, 280, 136, "ISTIO-SYSTEM")
+zone(412, 116, 528, 200, "ISTIOINACTION")
 
 node(88, 156, 228, 68, "istiod", "certificate authority")
 node(440, 156, 220, 68, "webapp", "sa/webapp")
 node(692, 156, 220, 68, "catalog", "sa/catalog")
 
 # 발급 경로 — 컨트롤 플레인에서 두 워크로드로 내려가는 버스
-d.path("M 200 224 L 200 280 L 552 280 L 552 226", INFO, 1.2, m="ar")
-d.path("M 552 280 L 804 280 L 804 226", INFO, 1.2, m="ar")
-d.t(232, 260, "SVID 발급 · 순환", 11, INFO, KR, "start", 600)
+d.path("M 200 224 L 200 288 L 552 288 L 552 226", INFO, 1.2, m="ar")
+d.path("M 552 288 L 804 288 L 804 226", INFO, 1.2, m="ar")
+d.t(232, 268, "SVID 발급 · 순환", 12, INFO, KR, "start", 600)
 
 # 상호 인증 — 두 사이드카 사이
 d.path("M 660 190 L 688 190", ACC, 1.6, m="acc")
-d.t(676, 172, "mTLS", 10, ACC, MONO, "middle", 600)
+d.t(676, 172, "mTLS", 11, ACC, MONO, "middle", 600)
 
 # SVID 의 내용물 — 존 밖으로 내려 둔다
-d.box(412, 348, 500, 112, PAPER2, RULE, 1.0, 6)
-d.t(432, 374, "catalog 의 X.509 안에 든 것", 11, ACC, KR, "start", 600)
-d.t(432, 398, "X509v3 Subject Alternative Name: critical", 10, MUTED, MONO, "start")
-d.t(432, 420, "URI:spiffe://cluster.local/ns/istioinaction/sa/catalog", 10, INK, MONO, "start")
-# URI 는 trust-domain 과 path 둘로 갈린다. ns/sa 는 path 의 내부 구조이지 세 번째 조각이 아니다.
-# 라벨은 URI 조각의 중앙에 놓는다 — mono 10px 문자폭 6px.
-#   "URI:spiffe://" 13자 -> 432+78=510, "cluster.local" 13자 -> 510~588 (중앙 549),
-#   나머지 "/ns/istioinaction/sa/catalog" 28자 -> 588~756 (중앙 672).
-# path 를 무엇으로 채우는지는 도식 리드 문장이 이미 말하므로 여기서는 조각 이름만 단다.
-d.t(549, 442, "trust-domain", 11, SOFT, MONO)
-d.t(672, 442, "path", 11, ACC, MONO, "middle", 600)
-d.line(868, 224, 868, 348, MUTED, 1.0, "3 5")
+d.box(412, 356, 528, 116, PAPER2, RULE, 1.0, 6)
+d.t(432, 382, "catalog 의 X.509 안에 든 것", 12, ACC, KR, "start", 600)
+d.t(432, 406, "X509v3 Subject Alternative Name: critical", 11, MUTED, MONO, "start")
+d.t(432, 428, "URI:spiffe://cluster.local/ns/istioinaction/sa/catalog", 11, INK, MONO, "start")
+# URI 는 trust-domain 과 path 둘로 갈린다. mono 11px 문자폭 6.6px.
+#   "URI:spiffe://" 13자 -> 432+85.8=518, "cluster.local" 13자 -> 518~604 (중앙 561),
+#   나머지 "/ns/istioinaction/sa/catalog" 28자 -> 604~789 (중앙 696).
+d.t(561, 452, "trust-domain", 11, MUTED, MONO)
+d.t(696, 452, "path", 11, ACC, MONO, "middle", 600)
+d.line(868, 224, 868, 356, MUTED, 1.0, "3 5")
 
-d.t(28, 496, "인증서 발급과 순환을 사람이 하던 시절의 실수가 값비싼 장애로 이어졌다 — 자동화는 편의가 아니다", 11, SOFT, KR, "start")
-d.t(28, 520, "검증은 /var/run/secrets/istio/root-cert.pem 으로 하고, 서명이 맞으면 한 줄짜리 확인이 나온다", 11, MUTED, KR, "start")
-d.legend(556, [("워크로드끼리 서로를 확인하는 자리", ACC), ("컨트롤 플레인이 내려보내는 것", INFO)])
+d.legend(504, [("워크로드끼리 서로를 확인하는 자리", ACC), ("컨트롤 플레인이 내려보내는 것", INFO)])
 d.save("09-01.identity-issuing.svg")
