@@ -40,8 +40,8 @@
 | `MaterializedMySQL` | ClickHouse 가 MySQL binlog 를 직접 읽어 데이터베이스를 복제하는 실험 기능 | |
 | 컨슈머 랙 | 컨슈머가 읽은 위치가 최신 오프셋보다 뒤처진 정도로, 유입 급증 때 커지는 지표 | [신뢰성 검증과 모니터링](../../04_messaging/04_BrokerArchitecture/07-01.신뢰성 검증과 모니터링.md) |
 | 샤딩 키와 핫스팟 | 인기 종목처럼 키가 몰리면 한 샤드에 부하가 쏠리는 문제와 키 설계 | [샤딩 개요와 키 범위 샤딩](../../05_data/book/designing-data-intensive-applications/07-01.샤딩 개요와 키 범위 샤딩.md) |
-| 캐시 층·cache stampede | OLAP 앞에 캐시를 두어 동시 요청을 받고, 만료 순간 요청이 몰리는 문제를 막는 설계 | [캐싱 전략](../../05_data/01_foundation/01-07.캐싱 전략.md) |
-| Redis Sorted Set 랭킹 | 점수 순 정렬 집합으로 단순 순위를 ms 단위로 답하는 방식 | [NoSQL 비교](../../05_data/01_foundation/01-06.NoSQL 비교.md) (일부: Sorted Set 리더보드 용도 한 줄, 다차원 필터·시간 창 재계산과의 비교 없음) |
+| 캐시 층·cache stampede | OLAP 앞에 캐시를 두어 동시 요청을 받고, 만료 순간 요청이 몰리는 문제를 막는 설계 | [캐싱 전략](../../05_data/docs/caching/01-01.캐싱 전략.md) |
+| Redis Sorted Set 랭킹 | 점수 순 정렬 집합으로 단순 순위를 ms 단위로 답하는 방식 | [NoSQL 비교](../../05_data/docs/datastores/01-01.NoSQL 비교.md) (일부: Sorted Set 리더보드 용도 한 줄, 다차원 필터·시간 창 재계산과의 비교 없음) |
 
 
 

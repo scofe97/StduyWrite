@@ -28,4 +28,4 @@ updated: 2026-07-15
 
 ## 관련 문서
 
-- [06_operations](../06_operations/README.md) — 개발·테스트 환경에서 DB 의존성을 다루는 방법
+- [docs/operations](../docs/operations/README.md) — 개발·테스트 환경에서 DB 의존성을 다루는 방법

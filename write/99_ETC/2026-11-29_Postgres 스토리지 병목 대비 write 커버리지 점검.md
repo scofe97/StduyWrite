@@ -114,12 +114,12 @@ updated: 2026-11-29
 
 | 항목 | 판정 | 근거 | 빠진 것·비고 |
 |---|:---:|---|---|
-| shared_buffers 와 메모리에서 페이지 수정 | 일부 | [DDIA 04-03](../05_data/book/designing-data-intensive-applications/04-03.B-tree%EC%99%80%20LSM%20%EB%B9%84%EA%B5%90.md):64, [01-05 인덱스 이론](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):234, [01-05 인덱스 이론](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):234-236 | 01-05 가 `Buffers: shared hit/read` 를 `shared_buffers` 기준으로 바로잡았습니다. `shared_buffers` 가 하는 일, 더티 페이지, WAL 버퍼 구조는 없습니다 |
-| WAL 선기록과 크래시 복구 | 다룸 | [DDIA 04-03](../05_data/book/designing-data-intensive-applications/04-03.B-tree%EC%99%80%20LSM%20%EB%B9%84%EA%B5%90.md):62·66, [03-04 WAL 패턴](../05_data/01_foundation/03-04.WAL%20%ED%8C%A8%ED%84%B4.md) | — |
+| shared_buffers 와 메모리에서 페이지 수정 | 일부 | [DDIA 04-03](../05_data/book/designing-data-intensive-applications/04-03.B-tree%EC%99%80%20LSM%20%EB%B9%84%EA%B5%90.md):64, [01-05 인덱스 이론](../05_data/docs/rdbms/02-01.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):234, [01-05 인덱스 이론](../05_data/docs/rdbms/02-01.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):234-236 | 01-05 가 `Buffers: shared hit/read` 를 `shared_buffers` 기준으로 바로잡았습니다. `shared_buffers` 가 하는 일, 더티 페이지, WAL 버퍼 구조는 없습니다 |
+| WAL 선기록과 크래시 복구 | 다룸 | [DDIA 04-03](../05_data/book/designing-data-intensive-applications/04-03.B-tree%EC%99%80%20LSM%20%EB%B9%84%EA%B5%90.md):62·66, [03-04 WAL 패턴](../05_data/docs/rdbms/03-01.WAL%20%ED%8C%A8%ED%84%B4.md) | — |
 | WAL 로 랜덤 쓰기를 순차 쓰기로 바꾸는 논거 | 일부 | [DDIA 04-03](../05_data/book/designing-data-intensive-applications/04-03.B-tree%EC%99%80%20LSM%20%EB%B9%84%EA%B5%90.md):62, [DDIA 04-02](../05_data/book/designing-data-intensive-applications/04-02.LSM%20%EC%A0%80%EC%9E%A5%20%EC%97%94%EC%A7%84.md):67 | WAL 이 append-only 라는 설명은 있습니다. 「데이터 파일 랜덤 쓰기 대신 로그 순차 쓰기」라는 비용 논거는 적혀 있지 않습니다 |
-| WAL 동기 기록과 커밋 지연 | 일부 | [bytebytego 01-01](../03_architecture/book/bytebytego-system-design/01-01.%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80%EA%B3%BC%20%EB%82%99%EA%B4%80%EC%A0%81%20%EC%9E%A0%EA%B8%88%EC%9D%B4%20%EB%8F%99%EC%8B%9C%20%EC%93%B0%EA%B8%B0%EC%9D%98%20%EC%9D%B4%EC%83%81%20%ED%98%84%EC%83%81%EC%9D%84%20%EB%A7%89%EA%B3%A0%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%AA%A8%EC%96%91%EC%9D%B4%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4%20%EC%A2%85%EB%A5%98%EB%A5%BC%20%EA%B3%A0%EB%A5%B8%EB%8B%A4.md):182, [DDIA 04-03](../05_data/book/designing-data-intensive-applications/04-03.B-tree%EC%99%80%20LSM%20%EB%B9%84%EA%B5%90.md):64, [06_operations 01-02](../05_data/06_operations/01-02.DB%20%EB%8D%A4%ED%94%84%EC%99%80%20%EB%A1%9C%EC%BB%AC%20%EC%9D%B4%EA%B4%80%20%28%EC%8B%AC%ED%99%94%29.md):154 | `synchronous_commit` 단계, WAL 플러시 횟수가 줄면 빨라진다는 사실은 있습니다. `WALWrite`·`WALSync` 대기, `wal_sync_method`, 그룹 커밋은 없습니다 |
+| WAL 동기 기록과 커밋 지연 | 일부 | [bytebytego 01-01](../03_architecture/book/bytebytego-system-design/01-01.%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80%EA%B3%BC%20%EB%82%99%EA%B4%80%EC%A0%81%20%EC%9E%A0%EA%B8%88%EC%9D%B4%20%EB%8F%99%EC%8B%9C%20%EC%93%B0%EA%B8%B0%EC%9D%98%20%EC%9D%B4%EC%83%81%20%ED%98%84%EC%83%81%EC%9D%84%20%EB%A7%89%EA%B3%A0%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%AA%A8%EC%96%91%EC%9D%B4%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4%20%EC%A2%85%EB%A5%98%EB%A5%BC%20%EA%B3%A0%EB%A5%B8%EB%8B%A4.md):182, [DDIA 04-03](../05_data/book/designing-data-intensive-applications/04-03.B-tree%EC%99%80%20LSM%20%EB%B9%84%EA%B5%90.md):64, [06_operations 01-02](../05_data/docs/operations/01-02.DB%20%EB%8D%A4%ED%94%84%EC%99%80%20%EB%A1%9C%EC%BB%AC%20%EC%9D%B4%EA%B4%80%20%28%EC%8B%AC%ED%99%94%29.md):154 | `synchronous_commit` 단계, WAL 플러시 횟수가 줄면 빨라진다는 사실은 있습니다. `WALWrite`·`WALSync` 대기, `wal_sync_method`, 그룹 커밋은 없습니다 |
 | 체크포인트가 더티 페이지를 몰아 쓰는 I/O 스파이크 | 없음 | PostgreSQL 체크포인트 설명이 없습니다. 이름만 같은 문서가 있습니다: [flats 01-01 SQLite WAL](../10_AI/project/flats/01-01.Immutable%20artifact%C2%B7content%20hash%C2%B7SQLite%20WAL.md), [mastering_prometheus 03-02](../06_observability/book/mastering_prometheus/03-02.TSDB%20%EC%93%B0%EA%B8%B0%20%EA%B2%BD%EB%A1%9C.md), [data-keywords](../05_data/data-keywords.md):102-103 는 키워드 행과 작성 후보 표기뿐입니다 | PostgreSQL 의 체크포인트 주기·`max_wal_size` 트리거·스파이크 원리. 다른 시스템의 체크포인트는 개념이 다릅니다 |
-| fsync 로 디스크 기록을 보장 | 다룸 | [DDIA 08-01](../05_data/book/designing-data-intensive-applications/08-01.ACID%EC%99%80%20%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%20%EA%B0%9C%EC%9A%94.md):68, [01-04 트랜잭션과 격리 수준](../05_data/01_foundation/01-04.%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md):58, [systems-performance 08-01](../02_os/book/systems-performance/08-01.%ED%8C%8C%EC%9D%BC%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%E2%80%94%20%EB%B0%B0%EA%B2%BD%C2%B7%ED%95%B5%EC%8B%AC%20%EA%B0%9C%EB%85%90.md):122, [dd 참조 시트](../02_os/docs/cmd/storage/dd.md):517 | — |
+| fsync 로 디스크 기록을 보장 | 다룸 | [DDIA 08-01](../05_data/book/designing-data-intensive-applications/08-01.ACID%EC%99%80%20%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%20%EA%B0%9C%EC%9A%94.md):68, [01-04 트랜잭션과 격리 수준](../05_data/docs/rdbms/01-01.%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md):58, [systems-performance 08-01](../02_os/book/systems-performance/08-01.%ED%8C%8C%EC%9D%BC%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%E2%80%94%20%EB%B0%B0%EA%B2%BD%C2%B7%ED%95%B5%EC%8B%AC%20%EA%B0%9C%EB%85%90.md):122, [dd 참조 시트](../02_os/docs/cmd/storage/dd.md):517 | — |
 | `fsync = off` 가 데이터 유실 위험인 금지 설정 | 없음 | [DDIA 08-01](../05_data/book/designing-data-intensive-applications/08-01.ACID%EC%99%80%20%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%20%EA%B0%9C%EC%9A%94.md):68 는 fsync 오동작에 관한 일반론입니다, [data-keywords](../05_data/data-keywords.md):103 는 `fsync` 를 이름만 올린 키워드 행입니다 | `fsync` 파라미터와 끄면 크래시 뒤 손상될 수 있다는 경고가 없습니다 |
 
 ### 3.2 스토리지 성능 개념
@@ -163,11 +163,11 @@ updated: 2026-11-29
 | CloudWatch 1분 평균 뒤 마이크로버스트를 iostat 으로 교차 검증 | 다룸 | [systems-performance 09-04](../02_os/book/systems-performance/09-04.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EA%B4%80%EC%B8%A1%20%EB%8F%84%EA%B5%AC.md):28, [systems-performance 09-04](../02_os/book/systems-performance/09-04.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EA%B4%80%EC%B8%A1%20%EB%8F%84%EA%B5%AC.md):88 | — |
 | CPU 가 낮은데 느리면 I/O 대기부터 확인 | 다룸 | [systems-performance 09-01](../02_os/book/systems-performance/09-01.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EB%B0%B0%EA%B2%BD%C2%B7%EB%AA%A8%EB%8D%B8%C2%B7%ED%95%B5%EC%8B%AC%20%EA%B0%9C%EB%85%90.md):182, [vmstat 참조 시트](../02_os/docs/cmd/resource/vmstat.md):94, [시그널 모델 USE](../06_observability/01_Foundations/01-03.%EC%8B%9C%EA%B7%B8%EB%84%90%20%EB%AA%A8%EB%8D%B8%20%E2%80%94%20Golden%20Signals%2C%20RED%2C%20USE.md):23 | — |
 | `pg_stat_io`(PG 16+) | 없음 | [data-keywords](../05_data/data-keywords.md):104 는 이름·버전·공식 문서 링크만 담은 키워드 행입니다 | 뷰 개요, 백엔드·체크포인터별 reads·writes·extends·fsyncs 읽는 법 |
-| `pg_stat_activity` 의 IO 대기 이벤트(`DataFileRead`·`WALWrite`·`WALSync`) | 없음 | [01-04 트랜잭션과 격리 수준](../05_data/01_foundation/01-04.%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md):72 는 `xmin horizon` 이야기입니다, [data-keywords](../05_data/data-keywords.md):104 는 이름만 올린 키워드 행입니다 | `wait_event` 로 I/O 대기를 세는 법 |
+| `pg_stat_activity` 의 IO 대기 이벤트(`DataFileRead`·`WALWrite`·`WALSync`) | 없음 | [01-04 트랜잭션과 격리 수준](../05_data/docs/rdbms/01-01.%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md):72 는 `xmin horizon` 이야기입니다, [data-keywords](../05_data/data-keywords.md):104 는 이름만 올린 키워드 행입니다 | `wait_event` 로 I/O 대기를 세는 법 |
 | `pg_stat_bgwriter` 의 `checkpoints_req` 와 PG 17 `pg_stat_checkpointer` | 없음 | [data-keywords](../05_data/data-keywords.md):104 는 `pg_stat_checkpointer`(17+) 이름만 올린 키워드 행입니다 | 강제 체크포인트 비율 감시와 버전별 컬럼명 차이 |
 | fio 기준선(8KB 랜덤·`--fsync`·clat p99) | 일부 | [systems-performance 09-03](../02_os/book/systems-performance/09-03.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EB%B0%A9%EB%B2%95%EB%A1%A0%C2%B7%EC%8B%9C%EA%B0%81%ED%99%94%C2%B7%EC%8B%A4%ED%97%98%C2%B7%ED%8A%9C%EB%8B%9D.md):136-145, [dd 참조 시트](../02_os/docs/cmd/storage/dd.md):517-558, [cmd README](../02_os/docs/cmd/README.md):210-216 와 [os-keywords](../02_os/os-keywords.md):101 의 작성 후보 표기 | fio 가 도구 표 한 줄에 있습니다. 명령·옵션·clat 읽는 법은 없습니다. `dd` 시트가 쓰기 처리량을 `fdatasync` 로 재는 방법을 다룹니다 |
-| `EXPLAIN (ANALYZE, BUFFERS)` 의 shared hit 대 read | 다룸 | [01-05 인덱스 이론](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):234, [data-keywords](../05_data/data-keywords.md):97 | — |
-| `track_io_timing` 과 `I/O Timings` 줄 | 일부 | [01-05 인덱스 이론](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):236 | 01-05 가 켜면 읽기 시간이 함께 찍힌다고만 적습니다. 켜는 법과 `I/O Timings` 줄이 계획 노드에 찍히는 모양은 없습니다 |
+| `EXPLAIN (ANALYZE, BUFFERS)` 의 shared hit 대 read | 다룸 | [01-05 인덱스 이론](../05_data/docs/rdbms/02-01.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):234, [data-keywords](../05_data/data-keywords.md):97 | — |
+| `track_io_timing` 과 `I/O Timings` 줄 | 일부 | [01-05 인덱스 이론](../05_data/docs/rdbms/02-01.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):236 | 01-05 가 켜면 읽기 시간이 함께 찍힌다고만 적습니다. 켜는 법과 `I/O Timings` 줄이 계획 노드에 찍히는 모양은 없습니다 |
 | node_exporter 디스크 지표와 Grafana | 일부 | [Node Exporter 08-01](../06_observability/book/mastering_prometheus/08-01.Node%20Exporter%20%E2%80%94%20exporter%20%EC%9D%98%20%ED%95%B4%EB%B6%80%EC%99%80%20collector.md):236-238, [Node Exporter 08-01](../06_observability/book/mastering_prometheus/08-01.Node%20Exporter%20%E2%80%94%20exporter%20%EC%9D%98%20%ED%95%B4%EB%B6%80%EC%99%80%20collector.md):247-265 | `await`·큐 길이 PromQL 예는 08-01 에 들어갔습니다. Grafana 대시보드는 없습니다 |
 | postgres_exporter | 일부 | [Node Exporter 08-01](../06_observability/book/mastering_prometheus/08-01.Node%20Exporter%20%E2%80%94%20exporter%20%EC%9D%98%20%ED%95%B4%EB%B6%80%EC%99%80%20collector.md):267-273 | 08-01 이 수집기 이름 규칙과 기본 켜짐·꺼짐을 적습니다. 체크포인트·WAL 지표를 읽는 법과 설치·접속 설정은 없습니다 |
 
@@ -177,7 +177,7 @@ updated: 2026-11-29
 
 | 항목 | 판정 | 근거 | 빠진 것·비고 |
 |---|:---:|---|---|
-| `random_page_cost` 4.0 을 SSD 에 맞춰 낮추기 | 일부 | [01-05 인덱스 이론](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):238, [data-keywords](../05_data/data-keywords.md):105 (키워드 행) | 이름이 한 번 나오고 DBA 점검 대상이라고만 적혀 있습니다. 기본값·낮추는 근거·효과는 없습니다 |
+| `random_page_cost` 4.0 을 SSD 에 맞춰 낮추기 | 일부 | [01-05 인덱스 이론](../05_data/docs/rdbms/02-01.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):238, [data-keywords](../05_data/data-keywords.md):105 (키워드 행) | 이름이 한 번 나오고 DBA 점검 대상이라고만 적혀 있습니다. 기본값·낮추는 근거·효과는 없습니다 |
 | `effective_io_concurrency` 상향 | 없음 | [data-keywords](../05_data/data-keywords.md):105 는 이름과 공식 문서 링크만 담은 키워드 행입니다 | 비동기 prefetch 와 SSD 병렬성 |
 | `max_wal_size`·`checkpoint_timeout`·`checkpoint_completion_target` 로 체크포인트 쓰기 펼치기 | 없음 | [data-keywords](../05_data/data-keywords.md):103 는 이름과 공식 문서 링크만 담은 키워드 행입니다 | 세 파라미터의 역할과 조합 |
 | IOPS 만 올리지 말고 볼륨 스펙과 인스턴스 대역폭을 세트로 | 다룸 | [systems-performance 11-01](../02_os/book/systems-performance/11-01.%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%E2%80%94%20%EB%B0%B0%EA%B2%BD.md):167, [systems-performance 11-01](../02_os/book/systems-performance/11-01.%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%E2%80%94%20%EB%B0%B0%EA%B2%BD.md):171 | — |
@@ -191,9 +191,9 @@ updated: 2026-11-29
 | 항목 | 판정 | 근거 | 빠진 것·비고 |
 |---|:---:|---|---|
 | 실습 1: fio 8KB 랜덤 I/O + fsync 기준선과 `iostat -xz` | 일부 | [dd 참조 시트](../02_os/docs/cmd/storage/dd.md):517-558, [iostat 참조 시트](../02_os/docs/cmd/resource/iostat.md):338, [cmd README](../02_os/docs/cmd/README.md):210-216 의 작성 후보 표기 | `dd` 쓰기와 `iostat` 관찰은 있습니다. fio 실행과 clat 99th 기록은 없습니다 |
-| 실습 2: pgbench 부하 중 wait_event 집계와 `pg_stat_io` | 없음 | [06_operations README](../05_data/06_operations/README.md):32-38 의 작성 후보 표기만 있습니다 | PostgreSQL 16+ 컨테이너, 부하, 두 뷰 집계 쿼리 |
-| 실습 3: `max_wal_size` 로 체크포인트 스파이크 재현과 비교 | 없음 | [06_operations README](../05_data/06_operations/README.md):32-38 의 작성 후보 표기만 있습니다 | 작은 값 대 큰 값 비교와 `iostat` 상관 |
-| 실습 4: `track_io_timing` + EXPLAIN + `random_page_cost` 비교 | 일부 | [01-05 인덱스 이론](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):234·238 | EXPLAIN 읽는 법은 설명이고 실습은 아닙니다. 파라미터를 바꿔 계획이 바뀌는지 보는 실습은 없습니다 |
+| 실습 2: pgbench 부하 중 wait_event 집계와 `pg_stat_io` | 없음 | [06_operations README](../05_data/docs/operations/README.md):32-38 의 작성 후보 표기만 있습니다 | PostgreSQL 16+ 컨테이너, 부하, 두 뷰 집계 쿼리 |
+| 실습 3: `max_wal_size` 로 체크포인트 스파이크 재현과 비교 | 없음 | [06_operations README](../05_data/docs/operations/README.md):32-38 의 작성 후보 표기만 있습니다 | 작은 값 대 큰 값 비교와 `iostat` 상관 |
+| 실습 4: `track_io_timing` + EXPLAIN + `random_page_cost` 비교 | 일부 | [01-05 인덱스 이론](../05_data/docs/rdbms/02-01.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):234·238 | EXPLAIN 읽는 법은 설명이고 실습은 아닙니다. 파라미터를 바꿔 계획이 바뀌는지 보는 실습은 없습니다 |
 
 ### 3.7 학습 자료와 토이 프로젝트
 
@@ -203,7 +203,7 @@ updated: 2026-11-29
 |---|:---:|---|---|
 | 『Systems Performance』 | 다룸 | [systems-performance 09-01](../02_os/book/systems-performance/09-01.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EB%B0%B0%EA%B2%BD%C2%B7%EB%AA%A8%EB%8D%B8%C2%B7%ED%95%B5%EC%8B%AC%20%EA%B0%9C%EB%85%90.md), [systems-performance 09-04](../02_os/book/systems-performance/09-04.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EA%B4%80%EC%B8%A1%20%EB%8F%84%EA%B5%AC.md), [systems-performance 11-01](../02_os/book/systems-performance/11-01.%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%E2%80%94%20%EB%B0%B0%EA%B2%BD.md) | 09·11장 노트가 있습니다 |
 | 『PostgreSQL 14 Internals』 | 없음 | 책 노트가 없습니다. `data-keywords` 의 「Database Internals」 는 다른 책(Petrov)입니다 | 키워드 102·103행에 이름을 올렸습니다. 서지는 Egor Rogov, Postgres Professional, 2022–2023, PDF 무료로 1차 자료(판권면)에서 확인했습니다 |
-| PostgreSQL Monitoring Database Activity 문서 | 없음 | [data-keywords](../05_data/data-keywords.md):104 는 문서 링크만 건 키워드 행이고, [01-05 인덱스 이론](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):236 의 각주가 `blks_hit` 와 `BUFFERS` 만 인용합니다 | — |
+| PostgreSQL Monitoring Database Activity 문서 | 없음 | [data-keywords](../05_data/data-keywords.md):104 는 문서 링크만 건 키워드 행이고, [01-05 인덱스 이론](../05_data/docs/rdbms/02-01.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):236 의 각주가 `blks_hit` 와 `BUFFERS` 만 인용합니다 | — |
 | AWS EBS-optimized instances·EBS volume types 문서 | 일부 | [systems-performance 11-01](../02_os/book/systems-performance/11-01.%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%BB%B4%ED%93%A8%ED%8C%85%20%E2%80%94%20%EB%B0%B0%EA%B2%BD.md):169-171, [k8s-keywords](../08_cloud/k8s-keywords.md):94 | 두 문서의 수치와 합산 규칙은 11-01 갱신 블록에 들어갔습니다. 문서 단위 정독 노트는 아닙니다 |
 | 토이 프로젝트: fio + pgbench + exporter + Grafana 로 EBS 대 NVMe 비교 | 없음 | 통합 프로젝트가 없습니다. 구성 요소는 node_exporter 표뿐입니다 | — |
 
@@ -215,7 +215,7 @@ updated: 2026-11-29
 | 개념 | 키워드·README 상태 | 근거 |
 |---|---|---|
 | WAL | 키워드 행에 DDIA 04-03·WAL 패턴 링크가 걸림. 05_data README 는 WAL 을 `01_foundation/` 담당으로 적음 | [data-keywords](../05_data/data-keywords.md):89 |
-| 체크포인트·버퍼 풀 | 키워드 행은 있으나 링크 칸이 비어 있음(받을 노트가 아직 없음). 작성 후보 표기만 있음 | [data-keywords](../05_data/data-keywords.md):102, [01_foundation README](../05_data/01_foundation/README.md):33-41
+| 체크포인트·버퍼 풀 | 키워드 행은 있으나 링크 칸이 비어 있음(받을 노트가 아직 없음). 작성 후보 표기만 있음 | [data-keywords](../05_data/data-keywords.md):102, [01_foundation README](../05_data/docs/README.md):33-41
 | block I/O·IOPS·큐 깊이·fsync | 행 있음, 09-01 링크 | [os-keywords](../02_os/os-keywords.md):99 |
 | tail latency·P99 | 행 있음 | [os-keywords](../02_os/os-keywords.md):110 |
 | USE·RED | 행 있음 | [os-keywords](../02_os/os-keywords.md):95, [observability-keywords](../06_observability/observability-keywords.md):35 |
@@ -224,9 +224,9 @@ updated: 2026-11-29
 | PV·PVC·StorageClass | 행 있음 | [k8s-keywords](../08_cloud/k8s-keywords.md):93 |
 | EBS·gp3·io2·Instance Store·로컬 NVMe | k8s-keywords 에 행 있음(11-01·AWS 문서 링크). 다른 키워드 문서에는 행 없음 | [k8s-keywords](../08_cloud/k8s-keywords.md):94
 | `pg_stat_io`·wait event·`pg_stat_checkpointer`·`track_io_timing` | 행 있음(이름·버전·공식 문서 링크만) | [data-keywords](../05_data/data-keywords.md):104
-| fio·pgbench·postgres_exporter | fio 행 있음(작성 후보 표기). pgbench 는 06_operations README 의 작성 후보에만 있음. postgres_exporter 행은 어느 키워드 문서에도 없음 | [os-keywords](../02_os/os-keywords.md):101, [06_operations README](../05_data/06_operations/README.md):32-38
+| fio·pgbench·postgres_exporter | fio 행 있음(작성 후보 표기). pgbench 는 06_operations README 의 작성 후보에만 있음. postgres_exporter 행은 어느 키워드 문서에도 없음 | [os-keywords](../02_os/os-keywords.md):101, [06_operations README](../05_data/docs/operations/README.md):32-38
 | `random_page_cost`·`effective_io_concurrency`·체크포인트 파라미터 | 행 있음(이름과 공식 문서 링크만) | [data-keywords](../05_data/data-keywords.md):103·105
-| 새 문서 세 편(체크포인트·fio 시트·pgbench 실습) | 세 폴더 README 의 「작성 후보」 절에 예정 이름·범위·근거 노트·점검 링크로 적음. 파일은 없음 | [01_foundation README](../05_data/01_foundation/README.md):33-41, [06_operations README](../05_data/06_operations/README.md):32-38, [cmd README](../02_os/docs/cmd/README.md):210-216 |
+| 새 문서 세 편(체크포인트·fio 시트·pgbench 실습) | 세 폴더 README 의 「작성 후보」 절에 예정 이름·범위·근거 노트·점검 링크로 적음. 파일은 없음 | [01_foundation README](../05_data/docs/README.md):33-41, [06_operations README](../05_data/docs/operations/README.md):32-38, [cmd README](../02_os/docs/cmd/README.md):210-216 |
 
 
 
@@ -242,7 +242,7 @@ systems-performance 노트는 `svctm` 이 부정확해 제거됐다고 적습니
 
 ### `Buffers: read` 의 뜻
 
-[01-05 인덱스 이론](../05_data/01_foundation/01-05.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):234 는 `read` 를 「디스크에서 가져온 페이지 수」라고 적고 `shared_buffers` 조정을 답으로 듭니다. `read` 가 OS 페이지 캐시에서 온 경우를 가르는지는 이 창에서 PostgreSQL 문서로 확인하지 못했습니다. 보강 때 PostgreSQL 16 문서와 대조했습니다. 문서는 `blks_hit` 에 운영체제 파일시스템 캐시가 들어가지 않는다고 적습니다. 그래서 01-05 는 `read` 에 운영체제 캐시 적중이 섞일 수 있다고 고쳤습니다.
+[01-05 인덱스 이론](../05_data/docs/rdbms/02-01.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md):234 는 `read` 를 「디스크에서 가져온 페이지 수」라고 적고 `shared_buffers` 조정을 답으로 듭니다. `read` 가 OS 페이지 캐시에서 온 경우를 가르는지는 이 창에서 PostgreSQL 문서로 확인하지 못했습니다. 보강 때 PostgreSQL 16 문서와 대조했습니다. 문서는 `blks_hit` 에 운영체제 파일시스템 캐시가 들어가지 않는다고 적습니다. 그래서 01-05 는 `read` 에 운영체제 캐시 적중이 섞일 수 있다고 고쳤습니다.
 
 
 
