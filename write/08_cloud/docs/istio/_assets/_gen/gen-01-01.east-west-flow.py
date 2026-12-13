@@ -65,16 +65,16 @@ d = KrSeq(
     "EAST-WEST · IPTABLES & SIDECAR 2-HOP",
     "Pod A 에서 Pod B 로 가는 트래픽 가로채기와 사이드카 2-hop 흐름",
     "Pod A 앱의 아웃바운드가 OUTPUT·ISTIO_OUTPUT 을 거쳐 Envoy A(15001)로 들어가고, "
-    "UID 1337 RETURN 으로 빠져나와 Pod B 의 PREROUTING·ISTIO_INBOUND 를 거쳐 "
-    "Envoy B(15006)와 127.0.0.6 RETURN 을 지나 Pod B 앱에 닿는 순서",
+    "ISTIO_OUTPUT 5번 규칙(UID 1337 RETURN)으로 빠져나와 Pod B 의 PREROUTING·ISTIO_INBOUND 를 거쳐 "
+    "Envoy B(15006)와 ISTIO_OUTPUT 2번 규칙(127.0.0.6 RETURN)을 지나 Pod B 앱에 닿는 순서",
     lead="앱은 서비스 DNS 와 포트만 호출하고, 커널 iptables 규칙이 양쪽 Envoy(15001·15006)로 경로를 돌립니다",
 )
 
 lanes = [
-    ("Pod A 앱", "UID != 1337"),
+    ("Pod A 앱", "UID ≠ 1337"),
     ("A iptables", "nat OUTPUT"),
     ("Envoy A", "UID 1337 · :15001"),
-    ("B iptables", "nat PREROUTING"),
+    ("B iptables", "PREROUTING·OUTPUT"),
     ("Envoy B", "UID 1337 · :15006"),
     ("Pod B 앱", ":8080"),
 ]
@@ -92,17 +92,17 @@ d.msg("Pod A 앱", "A iptables", "TCP :8080", 192, INFO, "info", sub="ISTIO_OUTP
 d.msg("A iptables", "Envoy A", "REDIRECT :15001", 244, INFO, "info", sub="ISTIO_REDIRECT")
 
 # 3. Envoy A -> B iptables (mTLS; UID 1337 RETURN 으로 15001 재진입 방지)
-d.msg("Envoy A", "B iptables", "mTLS → Pod B:8080", 296, ACC, "acc", sub="UID 1337 RETURN")
+d.msg("Envoy A", "B iptables", "mTLS → Pod B:8080", 296, ACC, "acc", sub="5번 규칙")
 
 # 4. B iptables -> Envoy B:15006
 d.msg("B iptables", "Envoy B", "REDIRECT :15006", 348, INFO, "info", sub="ISTIO_IN_REDIRECT")
 
 # 5. Envoy B -> Pod B app (127.0.0.6 바인드 RETURN)
-d.msg("Envoy B", "Pod B 앱", "127.0.0.6 → :8080", 400, OK, "ok", sub="127.0.0.6 RETURN")
+d.msg("Envoy B", "Pod B 앱", "127.0.0.6 → :8080", 400, OK, "ok", sub="2번 규칙")
 
 # 예외 규칙 칩
-d.state("A iptables", "1337 제외", 296, OK)
-d.state("B iptables", "15090·15021 제외", 400, MUTED)
+d.state("A iptables", "UID 1337 RETURN", 296, OK)
+d.state("B iptables", "127.0.0.6 RETURN", 400, OK)
 
 d.legend(468, [
     ("iptables 가로채기", INFO),
