@@ -4,7 +4,7 @@ tags: [moc, ai, llm]
 status: final
 related:
   - roadmap.md
-updated: 2026-11-29
+updated: 2026-12-13
 ---
 
 # 10_AI
@@ -65,13 +65,13 @@ updated: 2026-11-29
 | 자리 | 넣을 문서 | 키워드 | 재료가 되는 옛 글 |
 |---|---|---|---|
 | `docs/model/` | 모델 종류와 선택, 추론 노력, 구조화 출력, 토큰과 비용, 모델 교체와 폴백, 벤더별 모델 비교 | 1단계 | 01-01 · 02-01 |
-| `docs/prompt-context/` | 지시 3계층, 출력 형식, 컨텍스트 윈도우와 압축, 프롬프트 캐싱, RAG | 2단계 | 02-03 · 02-06 · 02-07 · 02-08 |
+| `docs/prompt-context/` | 지시 3계층, 출력 형식, 컨텍스트 윈도우와 압축, 프롬프트 캐싱, RAG 심화(문서 추출 · 권한 기반 검색 · 근거 추적 · 긴 문서 MapReduce) | 2단계 | 02-03 · 02-06 · 02-07 · 02-08 |
 | `docs/tool-mcp/` | 도구 호출과 스키마, 결과 압축과 재시도, MCP 삼자, 읽기와 쓰기의 분리 | 3단계 | 02-04 |
-| `docs/agent/` | 에이전트 루프, 워크플로우로 고정할 자리, 상태와 메모리, 오케스트레이션, 완료 검증 | 4단계 | 02-02 · 02-05 |
+| `docs/agent/` | 에이전트 루프, 워크플로우로 고정할 자리, 상태와 메모리, 오케스트레이션, 완료 검증, Agentic RAG(재탐색·자기 교정) | 4단계 | 02-02 · 02-05 |
 | `docs/claude-code/`·`docs/herdr/` (있음) | 에이전틱 개발 도구 노트를 이어서 씁니다 | 5단계 | — |
 | `docs/eval-guardrail/` | 골든 데이터셋, 심판 모델, 주입 3종, 샌드박스, 자동화 수준 나누기와 실행 안전장치 | 7단계 | 02-09 · 02-10 |
 | `docs/aiops/` | ChatOps 봇, Runbook 자동화, 이상 탐지와 사건 상관 분석 | 8단계 새 행 | — |
-| `docs/llm-serving/` | vLLM 공식 문서 정독. 추론 두 단계와 TTFT·TPOT → KV Cache·PagedAttention → Continuous Batching → 병렬화 → Kubernetes 배포와 확장 | 9단계 | — |
+| `docs/llm-serving/` | vLLM 공식 문서 정독. 추론 두 단계와 TTFT·TPOT → KV Cache·PagedAttention → Continuous Batching → 병렬화 → Kubernetes 배포와 확장, 온프레미스 LLM 서버 사양 산정(GPU·VRAM 사이징) | 9단계 | — |
 | `book/{슬러그}/` | 키워드 표 책 열이 가리키는 《AI Engineering》·《AI Agents》를 정독하면 책마다 한 폴더 | 1~9단계 | — |
 | `project/incident-bot/` | Slack 에서 물으면 Prometheus·Loki·Tempo 를 조회해 원인 후보를 내고, 실행은 승인을 받는 봇의 실습 기록. 코드는 `~/study/runners-lab/ai/` 아래에 두고 이름은 `study-lab` 스킬로 정합니다 | 7·8단계 | — |
 | `project/vllm-lab/` | vLLM 을 Kubernetes 에 올려 지표로 확장해 보는 실습 기록. GPU 노드가 있는 환경이 필요합니다 | 9단계 | — |
