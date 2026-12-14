@@ -40,14 +40,13 @@ updated: 2026-12-14
 
 - 01 — 노드 압박 축출: [노드 압박 축출과 디스크 관리](scheduling/01-01.%EB%85%B8%EB%93%9C%20%EC%95%95%EB%B0%95%20%EC%B6%95%EC%B6%9C%C2%B7%EB%94%94%EC%8A%A4%ED%81%AC%20%EA%B4%80%EB%A6%AC.md)
   - 후보 · 우선순위 미정 · `API-initiated Eviction`
+- 02 — GPU 노드: [GPU 노드와 파드 할당](scheduling/02-01.GPU%20%EB%85%B8%EB%93%9C%C2%B7Device%20Plugin%C2%B7Container%20Toolkit.md) — Device Plugin·Container Toolkit·GPU Operator·DRA·GPU 공유와 커널 경계
 - 후보 — 스케줄러와 배치 제약
   - 후보 · 우선순위 하 · [Scheduling Framework](https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/)
   - 후보 · 우선순위 미정 · `Kubernetes Scheduler` · `Pod Priority and Preemption`
   - 후보 · 우선순위 미정 · `Assigning Pods to Nodes` · `Taints and Tolerations`
   - 후보 · 우선순위 미정 · `Pod Topology Spread Constraints`
 - 후보 — 장치 자원과 노드 확장
-  - 후보 · 우선순위 중 · `GPU 노드` ([08_cloud MOC](../../README.md) 예정 주제)
-    - device plugin·DRA·NVIDIA GPU Operator·GPU 공유
   - 후보 · 우선순위 중 · `Kueue·Gang Scheduling` — admission·`waitForPodsReady` ([08_cloud MOC](../../README.md) 예정 주제)
   - 후보 · 우선순위 하 · [Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/)
   - 후보 · 우선순위 미정 · `Node Autoscaling` (Cluster Autoscaler · Karpenter 는 별도 제품 폴더 예정)
