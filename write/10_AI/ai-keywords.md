@@ -9,7 +9,7 @@ related:
   - ../README.md
   - ../08_cloud/k8s-keywords.md
   - ../06_observability/observability-keywords.md
-updated: 2026-11-29
+updated: 2026-12-14
 ---
 
 # AI 개발 키워드 — DevOps 축
@@ -174,17 +174,17 @@ updated: 2026-11-29
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
-| LLM 서빙과 웹 서비스의 차이 — GPU · VRAM · 가중치 로딩 · 토큰 단위 지표 | 추천 | | AI Engineering 9장 |
-| 추론 두 단계 — prefill 과 decode · TTFT · TPOT | 추천 | | AI Engineering 9장 |
-| KV Cache 와 PagedAttention | 추천 | | [vLLM 공식 문서](https://docs.vllm.ai/) |
+| LLM 서빙과 웹 서비스의 차이 — GPU · VRAM · 가중치 로딩 · 토큰 단위 지표 | 추천 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | AI Engineering 9장 |
+| 추론 두 단계 — prefill 과 decode · TTFT · TPOT | 추천 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | AI Engineering 9장 |
+| KV Cache 와 PagedAttention | 추천 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | [vLLM 공식 문서](https://docs.vllm.ai/) |
 | Continuous Batching — 처리량과 지연의 교환 | 추천 | | [vLLM 공식 문서](https://docs.vllm.ai/) |
-| Tensor Parallelism · Pipeline Parallelism — 모델을 여러 GPU 에 나누기 | 선택 | | [vLLM 공식 문서](https://docs.vllm.ai/) |
+| Tensor Parallelism · Pipeline Parallelism — 모델을 여러 GPU 에 나누기 | 선택 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | [vLLM 공식 문서](https://docs.vllm.ai/) |
 | CUDA · NVIDIA Driver · CUDA Runtime 의 층 | 선택 | | |
 | GPU 워크로드 확장 — 대기열과 GPU 지표로 KEDA · HPA, 노드는 Karpenter | 추천 | | [KEDA](https://keda.sh/docs/) |
 | Kubernetes 위 모델 서빙 — vLLM 배포 · 가중치 캐시 · 긴 준비 시간 | 선택 | | [vLLM 공식 문서](https://docs.vllm.ai/) |
 | Training 과 Inference 의 갈림 — 장시간 배치와 지속 요청 처리 · training throughput 대 TTFT · token throughput(초당 처리 토큰) | 선택 |  |  |
 | Dynamic Batching — 서버가 추론 요청을 모아 batch 를 만드는 방식. Continuous Batching 과 같은 말이 아님 | 선택 |  | [Triton Batchers](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html) |
-| Quantization — 모델 정밀도를 낮춰 메모리 사용을 줄이는 교환 | 선택 |  | [vLLM Quantization](https://docs.vllm.ai/en/latest/features/quantization/) |
+| Quantization — 모델 정밀도를 낮춰 메모리 사용을 줄이는 교환 | 선택 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | [vLLM Quantization](https://docs.vllm.ai/en/latest/features/quantization/) |
 | CUDA 프로그래밍 용어 — kernel(GPU 에서 실행하는 함수) · host memory 와 device memory · stream(비동기 작업의 순서 단위). 모델을 만드는 쪽에 가까워 용어까지만 | 선택 |  | [Programming Model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html) · [CUDA Streams](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html) |
 | KServe — Kubernetes 위 모델 서빙(CNCF incubating, 확인 2026-11-30) | 선택 |  | [KServe](https://kserve.github.io/website/docs/intro) · [CNCF](https://www.cncf.io/projects/kserve/) |
 | TensorRT-LLM · Triton Inference Server — NVIDIA 추론 도구. NVIDIA 는 Dynamo 를 Triton 의 후속으로 소개(확인 2026-11-30). 이 표의 서빙 정독 기준은 vLLM 이라 이름과 자리까지만 | 선택 |  | [TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/) · [Dynamo](https://developer.nvidia.com/dynamo) |

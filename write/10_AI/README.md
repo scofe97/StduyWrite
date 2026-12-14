@@ -4,7 +4,7 @@ tags: [moc, ai, llm]
 status: final
 related:
   - roadmap.md
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 10_AI
@@ -35,7 +35,7 @@ updated: 2026-12-13
 | 6단계 · GitAIOps — 인프라를 AI 와 짓기 | 0편 | — |
 | 7단계 · 평가와 가드레일 | 0편 | 골든 데이터셋과 회귀 시험 · 무엇을 잴 것인가 · CI 게이트로 굳히기 · 주입 3종 · 외부 데이터를 지시로 읽지 않기 · 샌드박스와 최소 권한 · 시크릿 가리기와 개인정보 마스킹 |
 | 8단계 · 운영 | 0편 | 에이전트 지표와 감사 로그 · 과업당 비용과 병목 |
-| 9단계 · 모델 서빙 인프라 | 0편 | — |
+| 9단계 · 모델 서빙 인프라 | 1편 | — |
 
 개념편을 `docs/` 에 다시 쓰는 중이라 1~8단계 노트 칸이 대부분 비어 있습니다. 새 문서를 쓰면 그 행의 노트 칸에 겁니다.
 
@@ -50,6 +50,7 @@ updated: 2026-12-13
 | [`docs/claude-code/`](docs/claude-code/) | 12편 | Claude Code 기능 노트 — CLI 옵션 실측과 슬래시 명령·메모리·스킬·서브에이전트·MCP·훅·플러그인·체크포인트·권한·세션·설정 |
 | [`docs/herdr/`](docs/herdr/) | 5편 | herdr CLI·단축키·reviewr 플러그인 사용법과 내 설정·세션 운영 규칙 |
 | [`docs/agent-skills/`](docs/agent-skills/) | 1편 | gosuda/dalcom-skills 로 본 스킬 저장소 설계 — 저작물·생성물 분리, 검사 규칙 자체 시험, 공개 저장소 여섯 곳 비교 |
+| [`docs/llm-serving/`](docs/llm-serving/) | 1편 | 온프레미스 LLM 서빙 기초 — VRAM 3요소 산정, 추론 두 단계와 지표, GPU 세대 교체 드리프트, 폐쇄망 모델·엔진·파서 교체 |
 | [`project/flats/`](project/flats/) | 23편 + 인덱스 | gosuda/flats(v0.11.0) 학습 시리즈. 불변 artifact·content hash·SQLite WAL, WebAssembly/QuickJS 샌드박스, 오버레이 네트워크 노출, MCP 승인 모델, serve 조립·백업, 코드 리뷰까지 설치본 기준으로 따라갑니다. [portal-tunnel 시리즈](../02_os/project/portal-tunnel/README.md)와 상호 링크 |
 
 카테고리 바로 아래 있던 개념편 열한 편(`01-01`, `02-01`~`02-10`)은 옛 구조의 초안이라 [`_archive/10_AI/`](../_archive/10_AI/README.md) 로 옮겼습니다. 정본이 아니므로 키워드 표의 노트 칸에서도 뺐습니다.
@@ -71,7 +72,7 @@ updated: 2026-12-13
 | `docs/claude-code/`·`docs/herdr/` (있음) | 에이전틱 개발 도구 노트를 이어서 씁니다 | 5단계 | — |
 | `docs/eval-guardrail/` | 골든 데이터셋, 심판 모델, 주입 3종, 샌드박스, 자동화 수준 나누기와 실행 안전장치 | 7단계 | 02-09 · 02-10 |
 | `docs/aiops/` | ChatOps 봇, Runbook 자동화, 이상 탐지와 사건 상관 분석 | 8단계 새 행 | — |
-| `docs/llm-serving/` | vLLM 공식 문서 정독. 추론 두 단계와 TTFT·TPOT → KV Cache·PagedAttention → Continuous Batching → 병렬화 → Kubernetes 배포와 확장, 온프레미스 LLM 서버 사양 산정(GPU·VRAM 사이징) | 9단계 | — |
+| `docs/llm-serving/` (있음) | vLLM 공식 문서 정독을 이어 갑니다. 추론 두 단계와 TTFT·TPOT → KV Cache·PagedAttention → Continuous Batching → 병렬화 → Kubernetes 배포와 확장, 온프레미스 LLM 서버 사양 산정(GPU·VRAM 사이징) | 9단계 | — |
 | `book/{슬러그}/` | 키워드 표 책 열이 가리키는 《AI Engineering》·《AI Agents》를 정독하면 책마다 한 폴더 | 1~9단계 | — |
 | `project/incident-bot/` | Slack 에서 물으면 Prometheus·Loki·Tempo 를 조회해 원인 후보를 내고, 실행은 승인을 받는 봇의 실습 기록. 코드는 `~/study/runners-lab/ai/` 아래에 두고 이름은 `study-lab` 스킬로 정합니다 | 7·8단계 | — |
 | `project/vllm-lab/` | vLLM 을 Kubernetes 에 올려 지표로 확장해 보는 실습 기록. GPU 노드가 있는 환경이 필요합니다 | 9단계 | — |
