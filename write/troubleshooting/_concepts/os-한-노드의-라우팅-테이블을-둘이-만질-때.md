@@ -137,7 +137,7 @@ systemd-analyze cat-config systemd/networkd.conf
 journalctl -u systemd-networkd
 ```
 
-첫 줄로 끊긴 노드와 멀쩡한 노드를 비교하면 빠진 줄의 `proto` 가 보입니다. 그 값이 networkd 의 예외 목록에 없으면 지운 쪽을 networkd 로 좁힐 수 있습니다. 설정에 `ManageForeignRoutes=` 가 없으면 기본값 `yes` 가 살아 있는 것이고, 저널의 재시작 시각이 증상 시작과 맞물리면 갈림이 끝납니다. 알고 싶은 단위가 도구를 정한다는 원칙은 [무엇을 보려면 무엇을 치는가](./common-%EB%AC%B4%EC%97%87%EC%9D%84-%EB%B3%B4%EB%A0%A4%EB%A9%B4-%EB%AC%B4%EC%97%87%EC%9D%84-%EC%B9%98%EB%8A%94%EA%B0%80.md) 에 모아 두었습니다.
+첫 줄로 끊긴 노드와 멀쩡한 노드를 비교하면 빠진 줄의 `proto` 가 보입니다. 그 값이 networkd 의 예외 목록에 없으면 지운 쪽을 networkd 로 좁힐 수 있습니다. 설정에 `ManageForeignRoutes=` 가 없으면 기본값 `yes` 가 살아 있는 것이고, 저널의 재시작 시각이 증상 시작과 맞물리면 갈림이 끝납니다. 알고 싶은 단위가 도구를 정한다는 원칙은 [무엇을 보려면 무엇을 치는가](../../02_os/docs/network/03-01.%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%B3%B4%EB%A0%A4%EB%A9%B4%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%B9%98%EB%8A%94%EA%B0%80.md) 에 모아 두었습니다.
 
 
 

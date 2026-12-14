@@ -65,5 +65,5 @@ d.o.append(f'<text x="{bx - 12}" y="{(y(1)+y(5))/2 + NH/2}" text-anchor="middle"
 
 d.legend(H - 58, [("conntrack 이 개입하는 두 시점", ACC),
                   ("넘치면 조용히 폐기", BAD)])
-d.save(os.path.join(os.path.dirname(__file__), "..", "2026-09-08.packet-journey.svg"))
+d.save(os.path.join(os.path.dirname(__file__), "..", "03-02.packet-journey.svg"))
 print("ok packet-journey")

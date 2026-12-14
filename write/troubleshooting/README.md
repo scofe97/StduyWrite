@@ -10,7 +10,7 @@ related:
   - ./_drill/sources.md
   - ./_drill/candidates.md
   - ./_concepts/README.md
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 
 # troubleshooting
@@ -96,7 +96,7 @@ A 부터 D 까지가 "패킷이 어디서 사라지나"를 묻는 네트워크 �
 
 직접 풀어 보려면 [`_drill/`](./_drill/README.md) 입니다. 하루 세 문항을 증상만 보고 진단하는 루틴과 채점 규약이 거기 있습니다. 문항은 [`_drill/sources.md`](./_drill/sources.md) 의 소스에서 그날 새로 뽑고, 기존 사례집 두 곳이 그 예비 풀입니다.
 
-- [개념 노트](./_concepts/README.md) — 문항에서 갈라져 나온 이론 9편. 01~10 으로 옮기기 전까지의 임시 자리입니다
+- [개념 노트](./_concepts/README.md) — 문항에서 갈라져 나온 이론 7편 (네트워크 2편은 [02_os/docs/network/](../02_os/docs/network/README.md) 03 장으로 옮겨 감). 01~10 으로 옮기기 전까지의 임시 자리입니다
 - [출제 후보 풀](./_drill/candidates.md) — 아직 안 푼 증상 79건. A 계층 41 · B 계층 38
 - [Infratice](https://github.com/kiku99/Infratice) — 그 79건의 원문. 해설이 필요하면 여기서 봅니다
 

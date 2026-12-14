@@ -5,7 +5,7 @@ status: draft
 related:
   - ../../README.md
   - ../../book/learning-modern-linux/README.md
-updated: 2026-12-01
+updated: 2026-12-14
 ---
 
 # 리눅스 명령어 시트
@@ -156,7 +156,7 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 
 ## net — 네트워크
 
-> 주소와 연결을 보고, 이름을 풀고, 요청을 보내는 도구입니다. 후보는 `ip`·`ss`·`ping`·`tracepath`·`traceroute`·`mtr`·`dig`·`resolvectl`·`curl`·`nc`·`nmcli`·`tcpdump` 입니다.
+> 주소와 연결을 보고, 이름을 풀고, 요청을 보내는 도구입니다. 후보는 `ip`·`ss`·`ping`·`tracepath`·`traceroute`·`dig`·`resolvectl`·`nc`·`nmcli`·`tcpdump` 입니다.
 
 방화벽과 연결 추적을 다루는 `firewall-cmd`·`nft`·`iptables`·`conntrack`, NFS 를 다루는 `exportfs`·`showmount`·`nfsstat` 도 여기에 둡니다.
 
@@ -167,6 +167,10 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 | [firewall-cmd](./net/firewall-cmd.md) | `firewall-cmd` | firewalld 의 zone·서비스·포트 규칙을 보고 넣고, runtime 과 permanent 를 나눠 다룰 때 |
 | [iptables](./net/iptables.md) | `iptables` · `iptables-save` · `iptables-restore` | Netfilter 체인에 필터·NAT 규칙을 넣고, 카운터·LOG·TRACE 로 매칭을 확인하고, 규칙을 저장·복원할 때 |
 | [nc](./net/nc.md) | `nc` · `ncat` | TCP·UDP 포트 열림을 확인하고, 포트를 열어 파일·요청을 주고받으며, 구현별 옵션 차이를 가릴 때 |
+| [traceroute](./net/traceroute.md) | `traceroute` | 홉별 응답과 TCP SYN 탐색(`-T -p` / macOS `-P tcp -p`)으로 방화벽·ACL 차단 구간을 좁힐 때 |
+| [tcpdump](./net/tcpdump.md) | `tcpdump` | CLI 서버에서 BPF 필터로 SYN·SYN-ACK·RST·ICMP 를 직접 잡아 송수신·드롭 여부를 증명할 때 |
+| [curl](./net/curl.md) | `curl` | HTTP·HTTPS 요청으로 DNS·TCP·TLS·HTTP 구간별 실패와 종료 코드(`6`·`7`·`28`·`35`·`52`·`56`·`60`)를 판독할 때 |
+| [mtr](./net/mtr.md) | `mtr` | 홉별 손실률과 지연을 연속 집계하고, 중간 홉 ICMP rate-limit 허위 손실을 최종 홉 기준으로 가릴 때 |
 
 
 

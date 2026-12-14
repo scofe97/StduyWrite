@@ -154,4 +154,4 @@ journalctl -u kubelet
 - [Cilium BGP](../../08_cloud/book/cilium-up-and-running/10-02.BGP%20%EB%8A%94%20%ED%94%BC%EC%96%B4%20%EB%9D%BC%EC%9A%B0%ED%84%B0%EC%97%90%20Pod%20%EC%99%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%8C%80%EC%97%AD%20%EA%B2%BD%EB%A1%9C%EB%A5%BC%20%EA%B4%91%EA%B3%A0%ED%95%9C%EB%8B%A4.md) — CNI가 Pod 대역을 광고하는 구성
 - [AS 안과 AS 사이](../../02_os/book/cntd_computer-networking-top-down/05-02.AS%20%EC%95%88%EA%B3%BC%20AS%20%EC%82%AC%EC%9D%B4.md) — 풀메시의 비용, 되비추기 규칙, `ORIGINATOR_ID` 와 `CLUSTER_LIST` 의 정본
 - [IP·라우팅·Ethernet](../../08_cloud/book/networking-and-kubernetes/01-03.IP%C2%B7%EB%9D%BC%EC%9A%B0%ED%8C%85%C2%B7Ethernet%20%E2%80%94%20%ED%8C%A8%ED%82%B7%EC%9D%B4%20%EA%B8%B8%EC%9D%84%20%EC%B0%BE%EB%8A%94%20%EB%B2%95.md) — Calico 가 노드를 작은 라우터로 만드는 구성
-- [무엇을 보려면 무엇을 치는가](./common-%EB%AC%B4%EC%97%87%EC%9D%84-%EB%B3%B4%EB%A0%A4%EB%A9%B4-%EB%AC%B4%EC%97%87%EC%9D%84-%EC%B9%98%EB%8A%94%EA%B0%80.md) — 알고 싶은 단위가 도구를 정한다
+- [무엇을 보려면 무엇을 치는가](../../02_os/docs/network/03-01.%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%B3%B4%EB%A0%A4%EB%A9%B4%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%B9%98%EB%8A%94%EA%B0%80.md) — 알고 싶은 단위가 도구를 정한다
