@@ -12,7 +12,7 @@ related:
   - ../06_observability/observability-keywords.md
   - ../07_devops/devops-keywords.md
   - ../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # Kubernetes 개발 키워드
@@ -85,6 +85,7 @@ updated: 2026-12-11
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | requests · limits · QoS | 필수 | [Predictable Demands](../08_cloud/book/kubernetes-patterns/02-01.Predictable%20Demands%20%E2%80%94%20%EC%9E%90%EC%9B%90%20%EC%9A%94%EA%B5%AC%EB%A5%BC%20%EC%84%A0%EC%96%B8%ED%95%B4%20%EC%8A%A4%EC%BC%80%EC%A4%84%EB%9F%AC%EC%97%90%20%EC%95%8C%EB%A6%AC%EA%B8%B0.md) | Kubernetes Patterns 2장 |
+| 클러스터 사양 산정 — 앱 requests 합 + 플랫폼 실측 + 여유분을 노드 allocatable 로 나누고 N+1 로 노드 수를 정한다 | 추천 | [클러스터 사양 산정](docs/kubernetes/operations/01-04.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%82%AC%EC%96%91%20%EC%82%B0%EC%A0%95.md) | |
 | LimitRange · ResourceQuota — 네임스페이스 단위 상한 | 추천 | | [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/) · [Limit Ranges](https://kubernetes.io/docs/concepts/policy/limit-range/) |
 | taint · toleration · affinity · 스케줄러 동작 | 필수 | [Automated Placement](../08_cloud/book/kubernetes-patterns/06-01.Automated%20Placement%20%E2%80%94%20%EC%8A%A4%EC%BC%80%EC%A4%84%EB%9F%AC%EA%B0%80%20Pod%EB%A5%BC%20%EB%85%B8%EB%93%9C%EC%97%90%20%EB%B0%B0%EC%B9%98%ED%95%98%EB%8A%94%20%EB%B2%95.md) | Kubernetes Patterns 6장 |
 | 토폴로지 분산 · PodDisruptionBudget | 추천 | [Automated Placement](../08_cloud/book/kubernetes-patterns/06-01.Automated%20Placement%20%E2%80%94%20%EC%8A%A4%EC%BC%80%EC%A4%84%EB%9F%AC%EA%B0%80%20Pod%EB%A5%BC%20%EB%85%B8%EB%93%9C%EC%97%90%20%EB%B0%B0%EC%B9%98%ED%95%98%EB%8A%94%20%EB%B2%95.md) · [Singleton Service](../08_cloud/book/kubernetes-patterns/10-01.Singleton%20Service%20%E2%80%94%20%ED%95%9C%20%EB%B2%88%EC%97%90%20%ED%95%98%EB%82%98%EB%A7%8C%20%ED%99%9C%EC%84%B1%EC%9D%B4%EB%90%98%20%EA%B3%A0%EA%B0%80%EC%9A%A9.md#drain-%EC%A0%88%EC%B0%A8%EC%99%80-pdb-%EC%9A%B4%EC%98%81%EC%9D%98-%ED%95%A8%EC%A0%95) | |

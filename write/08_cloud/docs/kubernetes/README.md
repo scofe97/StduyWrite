@@ -7,7 +7,7 @@ related:
   - ../../README.md
   - ../cmd/README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 
 # 쿠버네티스 공식문서 정독
@@ -54,7 +54,7 @@ updated: 2026-12-07
 
 ### 클러스터 운영 (`operations/`)
 
-- 01 — 설치와 노드 수명: [설치 전 점검](operations/01-01.%EC%84%A4%EC%B9%98%20%EC%A0%84%20%EC%84%9C%EB%B2%84%20%EC%A0%90%EA%B2%80.md), [노드 추가·제거](operations/01-02.%EB%85%B8%EB%93%9C%20%EC%B6%94%EA%B0%80%C2%B7%EC%A0%9C%EA%B1%B0.md), [NotReady 장애 복구](operations/01-03.%EB%85%B8%EB%93%9C%20NotReady%C2%B7%EC%9E%A5%EC%95%A0%20%EB%B3%B5%EA%B5%AC.md)
+- 01 — 설치와 노드 수명: [설치 전 점검](operations/01-01.%EC%84%A4%EC%B9%98%20%EC%A0%84%20%EC%84%9C%EB%B2%84%20%EC%A0%90%EA%B2%80.md), [노드 추가·제거](operations/01-02.%EB%85%B8%EB%93%9C%20%EC%B6%94%EA%B0%80%C2%B7%EC%A0%9C%EA%B1%B0.md), [NotReady 장애 복구](operations/01-03.%EB%85%B8%EB%93%9C%20NotReady%C2%B7%EC%9E%A5%EC%95%A0%20%EB%B3%B5%EA%B5%AC.md), [클러스터 사양 산정](operations/01-04.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%82%AC%EC%96%91%20%EC%82%B0%EC%A0%95.md)
   - 후보 · 우선순위 상 · [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
   - 후보 · 우선순위 하 · [Node Shutdowns](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)
   - 후보 · 우선순위 상 · `Installing Kubernetes with Kubespray` (kubernetes-sigs/kubespray) (작성 예정)
@@ -106,6 +106,7 @@ updated: 2026-12-07
 ### 네트워킹 (`networking/`)
 
 - 01 — Service·Ingress 운영과 진단: [Ingress TLS 와 Secret 갱신](networking/01-01.Ingress%20TLS%C2%B7Secret%20%EA%B0%B1%EC%8B%A0.md), [Service·Ingress 접속 불가 진단](networking/01-02.Service%C2%B7Ingress%20%EC%A0%91%EC%86%8D%20%EB%B6%88%EA%B0%80%20%EC%A7%84%EB%8B%A8.md)
+- 02 — CNI 와 가상화 네트워크: [포트 보안·CNI 오버레이 선택](networking/02-01.%ED%8F%AC%ED%8A%B8%20%EB%B3%B4%EC%95%88%C2%B7CNI%20%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%20%EC%84%A0%ED%83%9D.md) — 포트 보안 차단 원리, 해결 세 갈래, Calico 오버레이·BGP 와 MTU 계산
   - 후보 · 우선순위 중 · [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/)
 - 후보 — Ingress 이전과 외부 연결
   - 후보 · 우선순위 상 · Ingress NGINX 은퇴 대응 — Gateway API 나 다른 컨트롤러로 옮기는 길 ([k8s-keywords.md](../../k8s-keywords.md) 3단계)

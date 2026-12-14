@@ -8,7 +8,7 @@ related:
   - ../../README.md
   - ../../network-keywords.md
   - ../proxy/README.md
-updated: 2026-12-08
+updated: 2026-12-14
 review:
   status: pending
 ---
@@ -21,6 +21,7 @@ review:
 ## 번호별 주제
 
 - `01` TLS: 1.2 와 1.3 비교, 1.3 을 끌 때의 영향, 최소 버전 1.2, 적용 사례. [01-01 부터 읽습니다](./01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md).
+- `02` 사내 DNS 와 Split DNS: bind9 권한 서버 구성, macOS·Linux Split DNS, CoreDNS 스텁 도메인 연동과 확인 명령. [02-01 부터 읽습니다](./02-01.bind9%C2%B7Split%20DNS.md).
 
 
 
