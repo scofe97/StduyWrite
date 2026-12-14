@@ -72,5 +72,5 @@ alabel(576, 236, "NodePort 31443", ACC)
 alabel(576, 300, "NodePort 32000", ACC)
 
 d.legend(376, [("바스티온 HAProxy — API·서비스·DB 진입", ACC), ("클러스터 경계", INFO)])
-d.save(str(Path(__file__).resolve().parent.parent / "02-01.bastion-haproxy.svg"))
-print("saved 02-01.bastion-haproxy.svg")
+d.save(str(Path(__file__).resolve().parent.parent / "01-05.bastion-haproxy.svg"))
+print("saved 01-05.bastion-haproxy.svg")

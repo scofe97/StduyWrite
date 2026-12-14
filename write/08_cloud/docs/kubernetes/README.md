@@ -53,7 +53,7 @@ updated: 2026-12-14
 
 ### 클러스터 운영 (`operations/`)
 
-- 01 — 설치와 노드 수명: [설치 전 점검](operations/01-01.%EC%84%A4%EC%B9%98%20%EC%A0%84%20%EC%84%9C%EB%B2%84%20%EC%A0%90%EA%B2%80.md), [노드 추가·제거](operations/01-02.%EB%85%B8%EB%93%9C%20%EC%B6%94%EA%B0%80%C2%B7%EC%A0%9C%EA%B1%B0.md), [NotReady 장애 복구](operations/01-03.%EB%85%B8%EB%93%9C%20NotReady%C2%B7%EC%9E%A5%EC%95%A0%20%EB%B3%B5%EA%B5%AC.md), [클러스터 사양 산정](operations/01-04.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%82%AC%EC%96%91%20%EC%82%B0%EC%A0%95.md)
+- 01 — 설치와 노드 수명: [설치 전 점검](operations/01-01.%EC%84%A4%EC%B9%98%20%EC%A0%84%20%EC%84%9C%EB%B2%84%20%EC%A0%90%EA%B2%80.md), [노드 추가·제거](operations/01-02.%EB%85%B8%EB%93%9C%20%EC%B6%94%EA%B0%80%C2%B7%EC%A0%9C%EA%B1%B0.md), [NotReady 장애 복구](operations/01-03.%EB%85%B8%EB%93%9C%20NotReady%C2%B7%EC%9E%A5%EC%95%A0%20%EB%B3%B5%EA%B5%AC.md), [클러스터 사양 산정](operations/01-04.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%82%AC%EC%96%91%20%EC%82%B0%EC%A0%95.md), [API 서버 HA·로드밸런서](operations/01-05.API%20%EC%84%9C%EB%B2%84%20HA%C2%B7%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C.md)
   - 후보 · 우선순위 상 · [Creating a cluster with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
   - 후보 · 우선순위 하 · [Node Shutdowns](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)
   - 후보 · 우선순위 상 · `Installing Kubernetes with Kubespray` (kubernetes-sigs/kubespray) (작성 예정)

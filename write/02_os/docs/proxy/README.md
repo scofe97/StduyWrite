@@ -24,7 +24,7 @@ updated: 2026-12-14
 
 - **00 참고**: 아직 쓴 편이 없습니다.
 - **01 공통 메커니즘**: Nginx 와 HAProxy 를 나란히 놓고 보는 연재이며, 번호가 읽기 순서입니다. 다루는 주제는 [클라이언트 정보 전달과 신뢰 경계](./01-01.proxy_set_header·option%20forwardfor.md), [502·504 와 시간·크기 제한](./01-02.proxy_read_timeout·client_max_body_size·timeout%20server.md), [백엔드 건강 판정](./01-03.Health%20Checks·max_fails.md), [TLS 인증서 체인](./01-04.SSL%20certificate%20chains·crt.md), [Server-First 프록시 교착](./01-06.ssl_preread·inspect-delay·tls_inspector.md)입니다.
-- **02 놓이는 계층**: 라이브 환경을 실측해 [세 계층의 비교](./02-00.three-layers-overview.md)를 먼저 보고, [API 로드밸런서](./02-01.api-loadbalancer.md), [진입 리버스 프록시](./02-02.ingress-reverse-proxy.md), [아웃바운드 격리](./02-03.outbound-isolation.md), [Envoy 426·헬스체크 설계](./02-04.Envoy%20426·헬스체크%20설계.md)를 차례로 다룹니다.
+- **02 놓이는 계층**: 라이브 환경을 실측해 [세 계층의 비교](./02-00.three-layers-overview.md)를 먼저 보고, [API 서버 HA·로드밸런서](../../../08_cloud/docs/kubernetes/operations/01-05.API%20서버%20HA·로드밸런서.md)(정본은 `08_cloud`), [진입 리버스 프록시](./02-02.ingress-reverse-proxy.md), [아웃바운드 격리](./02-03.outbound-isolation.md), [Envoy 426·헬스체크 설계](./02-04.Envoy%20426·헬스체크%20설계.md)를 차례로 다룹니다.
 
 
 

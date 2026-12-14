@@ -80,6 +80,6 @@ for i in range(3):
 
 d.legend(476, [("A — 외부 LB", ACC), ("B — VIP", INFO), ("C — localhost", WARN)])
 
-out_path = Path(__file__).resolve().parent.parent / "02-01.api-address-three-solutions.svg"
+out_path = Path(__file__).resolve().parent.parent / "01-05.api-address-three-solutions.svg"
 d.save(str(out_path))
 print(f"saved {out_path.name}")

@@ -67,5 +67,5 @@ alabel(658, 184, "6443", ACC)
 vlabel(832, 316, "VIP 우회")
 
 d.legend(388, [("static pod — 설치가 자동 생성·MCO 관리", ACC), ("localhost 직결 — VIP 우회", INFO)])
-d.save(str(Path(__file__).resolve().parent.parent / "02-01.static-pod-lb.svg"))
-print("saved 02-01.static-pod-lb.svg")
+d.save(str(Path(__file__).resolve().parent.parent / "01-05.static-pod-lb.svg"))
+print("saved 01-05.static-pod-lb.svg")

@@ -113,6 +113,6 @@ d.legend(360, [
     ("장애 노드 — 조작 끊김·분산 제외", BAD),
 ])
 
-out_path = Path(__file__).resolve().parent.parent / "02-01.why-api-lb.svg"
+out_path = Path(__file__).resolve().parent.parent / "01-05.why-api-lb.svg"
 d.save(str(out_path))
 print(f"saved {out_path.name}")
