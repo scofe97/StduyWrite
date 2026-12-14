@@ -37,8 +37,8 @@ Debian·Ubuntu 는 `mtr-tiny` 나 `mtr` 패키지로, RHEL 계열은 `mtr` 패�
 > 출력 형식과 프로브 프로토콜 옵션을 먼저 두고, 추적할 목적지 호스트나 IP 를 마지막 인자로 넘깁니다.
 
 ```bash
-# 호출 형태 (traviscross/mtr man/mtr.8.in SYNOPSIS 요약 — 미실행, 매뉴얼 기준)
-mtr [-4|-6] [-r] [-w] [-n] [-b] [-z] [-c COUNT] [-i INTERVAL] [-T|-u] [-P PORT] HOSTNAME[:PORT]
+# 호출 형태 (Debian Bookworm mtr(8) 기준 — :PORT 표기는 업스트림 master 기능, 미실행)
+mtr [-4|-6] [-r] [-w] [-n] [-b] [-z] [-c COUNT] [-i INTERVAL] [-T|-u] [-P PORT] HOSTNAME
 
 # 리포트 모드로 20회 연속 측정 (리포트 모드 기본 측정)
 mtr -n -r -w -c 20 203.0.113.10
@@ -234,5 +234,5 @@ sudo mtr -n -r -T -P 443 203.0.113.10
 [^aslookup]: `traviscross/mtr` `man/mtr.8.in` `-z`·`--ipinfo_provider4` 항목 — 기본 IPv4 AS 조회 공급자는 `origin.asn.cymru.com` 입니다.
 [^tcp-mode]: `traviscross/mtr` `man/mtr.8.in` `-T`·`-P` 항목 — `-T` 는 TCP SYN 패킷을 사용하며 `-P` 미지정 시 기본 포트 80을 씁니다.
 [^interval]: `traviscross/mtr` `man/mtr.8.in` `-i`·`-u`·`-P`·`-L` 항목 — 기본 간격 1초(1초 미만은 `root` 필요), UDP `-P` 지정 시 출발지 포트에 시퀀스를 인코딩합니다.
-[^rate-limit]: `traviscross/mtr` `README.md`·`man/mtr.8.in` `BUGS` — "Intermediate routers may be configured to never send these ICMP responses, or may rate-limit them, so apparent loss at an intermediate hop does not always mean that forwarded traffic is being lost at that point."
-[^ecmp]: `traviscross/mtr` `man/mtr.8.in` `-c`·`-E` 항목 및 `ui/mtr.c` — 기본 사이클 `MaxPing = 10`, 기본 ECMP 표시 경로 상한 `-E 8`.
+[^rate-limit]: `traviscross/mtr` `README.md` — "Intermediate routers may be configured to never send these ICMP responses, or may rate-limit them, so apparent loss at an intermediate hop does not always mean that forwarded traffic is being lost at that point."
+[^ecmp]: `traviscross/mtr` `man/mtr.8.in` `-c` 항목 및 `ui/mtr.c` — 기본 사이클 `MaxPing = 10`. ECMP 표시 경로 상한 옵션(`-E 8`)은 업스트림 `master` 기능이며 Debian Bookworm `mtr(8)` 에는 없습니다.

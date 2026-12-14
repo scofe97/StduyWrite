@@ -223,11 +223,11 @@ curl \
 # code=200 dns=0.000062s tcp=0.000246s tls=0.000000s ttfb=0.000832s total=0.000886s
 ```
 
-`tcp` 가 크면 네트워크 왕복이나 SYN 재전송, `tls - tcp` 가 크면 TLS 협상 지연, `ttfb - tls` 가 크면 서버 처리 지연입니다.
+`tcp - dns` 가 크면 네트워크 왕복이나 SYN 재전송, HTTPS 에서 `tls - tcp` 가 크면 TLS 협상 지연, `ttfb - tls`(평문 HTTP 는 `tls=0` 이므로 `ttfb - tcp`)가 크면 서버 처리 지연입니다.
 
 ### 연결·전체 시간 제한
 
-> `--connect-timeout` 은 TCP·TLS 연결 단계만 제한하고, `-m` 은 응답 수신을 포함한 전체 요청 시간을 제한합니다.
+> `--connect-timeout` 은 DNS 해석·TCP·TLS 연결 단계만 제한하고, `-m` 은 응답 수신을 포함한 전체 요청 시간을 제한합니다.
 
 ```bash
 # 1) 연결 단계에서 막히면 --connect-timeout 으로 2초 만에 끊는다 (종료 코드 28)
@@ -241,7 +241,7 @@ curl -sS --connect-timeout 2 -m 1 http://127.0.0.1:18550/slow; echo $?
 # curl: (28) Operation timed out after 1005 milliseconds with 0 bytes received / 28
 ```
 
-둘 다 종료 코드 `28` 이지만 오류 문구가 다릅니다. `Failed to connect ...` 와 `Connection timed out after ...` 는 연결 단계에서 끊긴 것입니다. `Operation timed out ... with 0 bytes received` 는 대개 연결 뒤 응답 지연입니다. 확실히 가르려면 `-w '%{time_connect}'` 가 0 인지 봅니다.
+둘 다 종료 코드 `28` 이지만 오류 문구가 다릅니다. `Failed to connect ...`, `Connection timed out after ...`, `Connection timeout after ...` 는 연결 단계에서 끊긴 것입니다. `Operation timed out ... with 0 bytes received` 는 대개 연결 뒤 응답 지연입니다. TCP 연결이 됐는지는 `-w '%{time_connect}'` 가 0 보다 큰지로 봅니다(TLS 협상 단계 지연은 `%{time_appconnect}` 가 0 으로 남습니다).
 
 ### HTTP 4xx·5xx 실패 처리
 
@@ -354,7 +354,7 @@ curl -sS -f -o /dev/null http://127.0.0.1:18550/err; echo $?
 
 ### 응답이 왔으면 네트워크는 열림
 
-> HTTP `401`·`403`·`404`·`502`·`503` 응답이 돌아왔거나 종료 코드 `22`·`35`·`52`·`56`·`60` 이 떴다면 방화벽 ACL 은 이미 열린 상태입니다.
+> HTTP `401`·`403`·`404`·`502`·`503` 응답이 돌아왔거나 종료 코드 `22`·`35`·`52`·`56`·`60` 이 떴다면, 프록시·L7 방화벽 차단이나 중간 장비 `RST` 예외를 빼면 방화벽 ACL 은 이미 열린 상태입니다.
 
 ```bash
 # 404 가 돌아왔다는 사실 자체가 DNS → 라우팅 → TCP 3-way handshake 통과를 뜻한다
@@ -362,7 +362,7 @@ curl -sS -o /dev/null -w 'code=%{http_code} tcp=%{time_connect}s\n' http://127.0
 # code=404 tcp=0.000246s
 ```
 
-HTTP 상태 코드나 TLS 오류는 TCP 연결이 수립되고 패킷이 양방향으로 오간 뒤에야 만들어집니다. 따라서 이 단계의 실패에서 방화벽 ACL 개방을 다시 요청하지 말고, TLS 인증서·프록시·애플리케이션 로그를 조사합니다. TCP 차단(`DROP`·`REJECT`)과 닫힌 포트(`7`) 판정은 [신규 서버 네트워크 ACL 진단](../../network/03-04.%EC%8B%A0%EA%B7%9C%20%EC%84%9C%EB%B2%84%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20ACL%20%EC%A7%84%EB%8B%A8.md)과 [TCP·ICMP 차단 신호와 TTL](../../network/03-03.TCP%C2%B7ICMP%20%EC%B0%A8%EB%8B%A8%20%EC%8B%A0%ED%98%B8%EC%99%80%20TTL.md)에서 이어서 봅니다.
+HTTP 상태 코드나 TLS 오류는 TCP 연결이 수립되고 패킷이 양방향으로 오간 뒤에야 만들어집니다. 다만 중간 프록시나 L7 방화벽이 `403`·`502` 를 대신 돌려주거나, 중간 보안 장비가 `RST` 를 끼워 넣어 `35`·`56` 이 나는 예외가 있습니다. 이 예외가 아니라면 방화벽 ACL 개방을 다시 요청하지 말고, TLS 인증서·프록시·애플리케이션 로그를 조사합니다. TCP 차단(`DROP`·`REJECT`)과 닫힌 포트(`7`) 판정은 [신규 서버 네트워크 ACL 진단](../../network/03-04.%EC%8B%A0%EA%B7%9C%20%EC%84%9C%EB%B2%84%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20ACL%20%EC%A7%84%EB%8B%A8.md)과 [TCP·ICMP 차단 신호와 TTL](../../network/03-03.TCP%C2%B7ICMP%20%EC%B0%A8%EB%8B%A8%20%EC%8B%A0%ED%98%B8%EC%99%80%20TTL.md)에서 이어서 봅니다.
 
 ### -k 는 진단에 한정해 사용
 
