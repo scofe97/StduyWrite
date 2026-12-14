@@ -7,14 +7,14 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, INFO, OK, MUTED, SOFT, PAPER2, KR, MONO
 import ddx
 
-d = D(920, 530, "KUBERNETES IN ACTION · 10-01",
+d = D(920, 464, "KUBERNETES IN ACTION · 10-01",
       "요구하는 쪽과 만들어지는 쪽",
       "파드는 얼마나·어떻게 쓸지를 PVC 로 요구하고, 그 요구를 어떤 스토리지로 어떻게 만들지는 "
       "StorageClass 가 정한다. PV 는 그 결과로 생긴 실체다.",
       "동적 프로비저닝 — 요청이 오면 그때 만든다")
 
 ddx.node(d, 130, 195, "파드", "volumes.persistentVolumeClaim", 220, 68, INFO)
-ddx.node(d, 130, 335, "PVC", "1Gi · RWOP · 클래스 이름", 220, 84, INFO)
+ddx.node(d, 130, 335, "PVC", "크기 · access mode · 클래스", 220, 84, INFO)
 d.path("M 130 229 L 130 288", INFO, 1.5, m="info")
 d.t(145, 260, "이름으로 요구", 12, SOFT, KR, "start")
 
@@ -28,12 +28,10 @@ d.t(288, 318, "어떻게 만들지", 12, ACC, KR)
 
 ddx.node(d, 800, 335, "PV", "만들어진 실체", 200, 84, OK)
 d.path("M 570 335 L 695 335", OK, 1.5, m="ok")
-d.t(632, 318, "프로비저너가 만든다", 12, OK, KR)
+d.t(632, 318, "프로비저너 생성", 12, OK, KR)
 d.path("M 800 293 L 800 195 L 245 195", OK, 1.4, m="ok", dash="6 5")
 d.t(520, 180, "바인딩 후 파드에 마운트", 12, SOFT, KR)
 
-d.t(24, 420, "파드를 모두 지워도 PVC 는 남고 PV 는 바인딩된 채 · 같은 PVC 를 다른 파드가 다시 씀", 12, MUTED, KR, "start")
-d.t(24, 444, "파드는 휘발성 · 노드를 몇 번 옮겨도 PV 의 데이터는 최신 인스턴스에 남음", 12, MUTED, KR, "start")
-d.legend(470, [("요구하는 쪽", INFO), ("방법을 정하는 쪽", ACC), ("만들어진 실체", OK)])
+d.legend(420, [("요구하는 쪽", INFO), ("방법을 정하는 쪽", ACC), ("만들어진 실체", OK)])
 d.save("10-01-pv-pvc-storageclass.svg")
 print("ok")

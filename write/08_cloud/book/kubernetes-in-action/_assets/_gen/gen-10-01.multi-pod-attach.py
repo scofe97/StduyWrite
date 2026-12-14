@@ -7,17 +7,17 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, OK, BAD, MUTED, SOFT, PAPER, RULE, KR
 import ddx
 
-d = D(920, 580, "KUBERNETES IN ACTION · 10-01",
+d = D(920, 548, "KUBERNETES IN ACTION · 10-01",
       "붙는 단위가 노드라서 생기는 일",
-      "RWO 볼륨은 노드 하나가 붙인다. 같은 노드의 파드끼리는 함께 쓰지만, 다른 노드의 파드가 "
-      "같은 볼륨을 붙이려 하면 Multi-Attach 로 걸린다.",
-      "generateName 으로 파드를 흩뿌렸을 때")
+      "attachRequired: true 드라이버에서 RWO 볼륨은 노드 하나가 붙인다. 같은 노드의 파드끼리는 함께 쓰지만, "
+      "다른 노드의 파드가 같은 볼륨을 붙이려 하면 Multi-Attach 에러로 걸린다.",
+      "RWO · attachRequired: true 드라이버")
 
 ddx.node(d, 460, 175, "PVC — RWO", "PV 하나에 바인딩", 280, 72, ACC)
 
 for i, (nm, pods, c, note) in enumerate((
-        ("노드 A — 볼륨이 붙은 곳", ("파드 1 · Running", "파드 2 · Running"), OK, "같은 노드의 파드는 함께 마운트"),
-        ("노드 B", ("파드 3 · ContainerCreating",), BAD, "Multi-Attach error 로 걸림"))):
+        ("노드 A — 볼륨이 붙은 곳", ("파드 1 · Running", "파드 2 · Running"), OK, "같은 노드 파드 동시 마운트"),
+        ("노드 B", ("파드 3 · ContainerCreating",), BAD, "Multi-Attach error (attachRequired: true)"))):
     x0 = 40 + i * 440
     d.box(x0, 260, 400, 220, PAPER, RULE, 0.9, 8)
     d.t(x0 + 200, 288, nm, 13, SOFT, KR)
@@ -28,7 +28,6 @@ for i, (nm, pods, c, note) in enumerate((
     d.path(f"M {sx} 211 L {sx} 238 L {x0+200} 238 L {x0+200} 254", c, 1.5,
            m="ok" if c is OK else "bad", dash=None if c is OK else "5 5")
 
-d.t(24, 510, "RWOP: 제한 단위가 파드 · 같은 노드라도 둘째 파드는 Pending", 12, MUTED, KR, "start")
-d.legend(534, [("PVC", ACC), ("함께 씀", OK), ("걸림", BAD)])
+d.legend(504, [("PVC", ACC), ("함께 씀", OK), ("걸림", BAD)])
 d.save("10-01-multi-pod-attach.svg")
 print("ok")

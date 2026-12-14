@@ -7,17 +7,17 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, INFO, OK, MUTED, SOFT, RULE, KR
 import ddx
 
-d = D(920, 580, "KUBERNETES IN ACTION · 10-01",
+d = D(920, 548, "KUBERNETES IN ACTION · 10-01",
       "셋의 수명이 서로 다른 지점에서 끝난다",
       "volumeBindingMode 가 Immediate 면 PVC 를 만들 때 PV 가 만들어진다. 파드를 지워도 PVC 와 PV 는 남아, 같은 요구를 다른 파드가 "
       "이어받을 수 있다.",
       "동적 프로비저닝 · reclaimPolicy: Delete")
 
 X = lambda t: 110 + t * 84
-LANES = [("PVC", 0, 8, INFO, "만들면 남는다 — 지울 때까지"),
-         ("PV", 1, 8.6, OK, "Immediate 모드면 PVC 직후 프로비저너가 만든다"),
-         ("파드 1", 2, 4, ACC, "볼륨을 마운트해 사용"),
-         ("파드 2", 5, 7, ACC, "같은 PVC 를 이어받아 사용")]
+LANES = [("PVC", 0, 8, INFO, "생성 후 삭제 전까지 유지"),
+         ("PV", 1, 8.6, OK, "Immediate: PVC 직후 프로비저너 생성"),
+         ("파드 1", 2, 4, ACC, "볼륨 마운트 사용"),
+         ("파드 2", 5, 7, ACC, "같은 PVC 이어받아 사용")]
 for i, (nm, t0, t1, c, note) in enumerate(LANES):
     y = 176 + i * 66
     d.t(36, y + 5, nm, 13, SOFT, KR, "start")
@@ -31,7 +31,6 @@ for t, lab in ((0, "PVC 생성"), (2, "파드 1 생성"), (4, "파드 1 삭제")
     d.line(X(t), 430, X(t), 454, RULE, 0.9, "4 4")
     d.t(X(t), 474, lab, 12, SOFT, KR)
 
-d.t(24, 510, "노드에서 detach 되는 때 · 그 노드에서 그 볼륨을 쓰는 마지막 파드를 지울 때", 12, MUTED, KR, "start")
-d.legend(534, [("요구", INFO), ("실체", OK), ("사용 파드", ACC)])
+d.legend(504, [("요구", INFO), ("실체", OK), ("사용 파드", ACC)])
 d.save("10-01-dynamic-provisioning-lifecycle.svg")
 print("ok")
