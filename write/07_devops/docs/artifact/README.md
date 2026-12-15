@@ -5,7 +5,8 @@ status: draft
 related:
   - ../../README.md
   - ../jenkins/01-01.Controller·Agent·Executor 와 JENKINS_HOME.md
-updated: 2026-11-29
+  - ../../../02_os/docs/virtualization/README.md
+updated: 2026-12-15
 ---
 
 # 07_devops/docs/artifact — 빌드 산출물
@@ -153,6 +154,7 @@ OCI(Open Container Initiative)는 컨테이너 이미지 형식과 실행 규격
 - Java 빌드와 패키징: [패키징·배포·CI](../../../01_language/java/06_Build/05-01.%ED%8C%A8%ED%82%A4%EC%A7%95%C2%B7%EB%B0%B0%ED%8F%AC%C2%B7CI.md) — 산출물 종류, Wrapper 로 맞추는 재현성, Jenkinsfile·GitHub Actions 예시
 - Go 빌드: [Go 바이너리의 빌드 정보와 GOOS·GOARCH](../../../01_language/book/lgo_learning-go/11-04.Go%20%EB%B0%94%EC%9D%B4%EB%84%88%EB%A6%AC%EB%8A%94%20%EB%B9%8C%EB%93%9C%20%EC%A0%95%EB%B3%B4%EB%A5%BC%20%ED%92%88%EA%B3%A0%20GOOS%C2%B7GOARCH%20%EC%99%80%20%EB%B9%8C%EB%93%9C%20%ED%83%9C%EA%B7%B8%EB%A1%9C%20%EB%8C%80%EC%83%81%EC%9D%84%20%EA%B0%80%EB%A6%BD%EB%8B%88%EB%8B%A4.md)
 - VM 이미지: [Server Templating Tools](../../book/fdsd_fundamentals-devops/02-01.How%20to%20Manage%20Your%20Infrastructure%20as%20Code.md#28-server-templating-tools)(Packer 로 굽는 이미지)와 [VM 오케스트레이션](../../book/fdsd_fundamentals-devops/03-01.How%20to%20Manage%20Your%20Apps.md#34-vm-오케스트레이션-vm-orchestration)
+- 하드웨어 가상화·하이퍼바이저·KVM/QEMU·경계 기술: 정본은 [02_os/docs/virtualization/](../../../02_os/docs/virtualization/README.md) 가 맡습니다
 - 이미지 보안(베이스 이미지 고르기, 공급망): `08_cloud/book/` 의 cks-study-guide 06-01, container-security 06-01·06-02
 - 산출물이 저장되는 곳: 레지스트리 복제·프록시 캐시 등 운영 개념은 [registry](registry/01-01.%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%EB%B3%B5%EC%A0%9C%C2%B7%ED%94%84%EB%A1%9D%EC%8B%9C%20%EC%BA%90%EC%8B%9C.md) 에서 다루며, Nexus 설치·기존 문서는 [03_Nexus](../../03_Nexus/) 에 있습니다
 

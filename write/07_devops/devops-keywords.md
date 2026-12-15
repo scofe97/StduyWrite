@@ -10,7 +10,7 @@ related:
   - ../06_observability/observability-keywords.md
   - ../10_AI/ai-keywords.md
   - ../09_spring/spring-keywords.md
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # DevOps 개발 키워드
@@ -84,7 +84,7 @@ updated: 2026-12-13
 | tag 와 digest — 태그 가변성 한계와 sha256 불변 참조 | 필수 | [이미지 구조·digest](../07_devops/docs/artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md) | Container Security 6장 |
 | Build Once, Deploy Many — 같은 digest 를 staging 에서 prod 로 승격 · 환경마다 다른 값은 이미지에 굽지 않고 배포 단계에서 환경변수로 주입 | 필수 |  | [The Twelve-Factor App — Config](https://12factor.net/config) |
 | 아티팩트 관리 기초 — 바이너리 격리 · hosted · proxy · group | 필수 | [아티팩트 관리 기초](../07_devops/03_Nexus/01-01.%EC%95%84%ED%8B%B0%ED%8C%A9%ED%8A%B8%20%EA%B4%80%EB%A6%AC%EC%9D%98%20%EA%B8%B0%EC%B4%88.md) · [리포지토리 포맷](../07_devops/03_Nexus/02-01.%EB%A6%AC%ED%8F%AC%EC%A7%80%ED%86%A0%EB%A6%AC%20%ED%8F%AC%EB%A7%B7%EA%B3%BC%20%EA%B5%AC%EC%84%B1.md) | DevOps Tools for Java Developers 6장 |
-| 사설 Docker 레지스트리 운영 — Nexus Docker Registry | 추천 | [Docker Registry Nexus](../07_devops/03_Nexus/04-02.Docker%20Registry%EB%A1%9C%EC%84%9C%EC%9D%98%20Nexus.md) |  |
+| 사설 Docker 레지스트리 운영 — Nexus Docker Registry · `insecure-registries` · 사설 CA 등록 | 추천 | [레지스트리 통신·오프라인 반입](docs/artifact/container/03-03.%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%86%B5%EC%8B%A0%C2%B7%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8%20%EB%B0%98%EC%9E%85.md) · [Docker Registry Nexus](../07_devops/03_Nexus/04-02.Docker%20Registry%EB%A1%9C%EC%84%9C%EC%9D%98%20Nexus.md) |  |
 | 클라우드 네이티브 레지스트리 — Harbor 프로젝트 격리와 복제 · 클라우드 관리형인 AWS ECR | 추천 | [Harbor](../_archive/08_cloud/kubernetes/11_devtools/11-04.Harbor.md) |  |
 | 엔터프라이즈 산출물 관리 — Artifactory 와 build-info 추적 | 선택 |  | DevOps Tools for Java Developers 6장 |
 | 객체 스토리지 산출물 보관 — MinIO 아티팩트 레지스트리 | 선택 |  |  |
@@ -97,10 +97,10 @@ updated: 2026-12-13
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
-| Helm 차트 구조 · Chart.yaml · values.yaml · 템플릿 렌더링 | 필수 | [Helm 차트 작성](docs/helm/02-01.Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md) | [Helm 공식 문서](https://helm.sh/docs/) |
+| Helm 차트 구조 · Chart.yaml · values.yaml · 환경별 `values` 계층 병합(`-f`) · 템플릿 렌더링 | 필수 | [Helm 차트 작성](docs/helm/02-01.Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md) | [Helm 공식 문서](https://helm.sh/docs/) |
 | Helm 릴리스 생애주기 · 롤백 · 의존성 관리 · 라이프사이클 훅 | 추천 | [Helm 릴리스 운영](docs/helm/01-02.Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md) · [Helm Hook](docs/helm/03-01.Helm%20Hook.md) | [Helm 공식 문서](https://helm.sh/docs/) |
 | Helm 값 검증 — `required` · `fail` 로 렌더링 단계에서 실패시키기 | 추천 | [Helm 템플릿 값 검증](docs/helm/02-02.Helm%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EA%B0%92%20%EA%B2%80%EC%A6%9D.md#1-requiredfail-값-검증) | [Helm 차트 팁](https://helm.sh/docs/howto/charts_tips_and_tricks/) |
-| Helm 설정 변경 시 파드 롤링 — Deployment 의 `checksum/config` annotation | 추천 | [Helm 차트 작성](docs/helm/02-01.Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md#6-configmap-변경과-파드-롤링) | Kubernetes Best Practices 4장 · [Helm 차트 팁](https://helm.sh/docs/howto/charts_tips_and_tricks/) |
+| Helm 설정 변경 시 파드 롤링 — Deployment 의 `checksum/config`·`checksum/secret` annotation · 저장소→소비자 의존 순서 재기동 | 추천 | [Helm 차트 작성](docs/helm/02-01.Helm%20%EC%B0%A8%ED%8A%B8%20%EC%9E%91%EC%84%B1.md#6-configmap-변경과-파드-롤링) | Kubernetes Best Practices 4장 · [Helm 차트 팁](https://helm.sh/docs/howto/charts_tips_and_tricks/) |
 | Helm `helm.sh/resource-policy: keep` — 삭제·롤백에서 리소스 남기기 | 선택 | [Helm 릴리스 운영](docs/helm/01-02.Helm%20%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EC%9A%B4%EC%98%81.md#8-%EC%A7%80%EC%9A%B0%EA%B8%B0%EC%99%80-%EB%82%A8%EB%8A%94-%EA%B2%83) | [Helm 차트 팁](https://helm.sh/docs/howto/charts_tips_and_tricks/) |
 | Helm `.Files.Get` — 차트 안 파일 읽기 | 선택 | [Helm 템플릿 값 검증](docs/helm/02-02.Helm%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EA%B0%92%20%EA%B2%80%EC%A6%9D.md#3-files-%EB%A1%9C-%EC%B0%A8%ED%8A%B8-%EC%95%88-%ED%8C%8C%EC%9D%BC-%EC%9D%BD%EA%B8%B0) | [Accessing Files](https://helm.sh/docs/chart_template_guide/accessing_files/) |
 | `helm upgrade --reset-then-reuse-values` · `--reuse-values` 와의 갈림 | 추천 | [Helm values와 렌더 검증](docs/helm/01-03.Helm%20values%EC%99%80%20%EB%A0%8C%EB%8D%94%20%EA%B2%80%EC%A6%9D.md#6-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C-values-%EC%9C%A0%EC%A7%80%EC%99%80-%EC%B4%88%EA%B8%B0%ED%99%94) | [helm upgrade](https://helm.sh/docs/helm/helm_upgrade/) |
@@ -251,7 +251,7 @@ updated: 2026-12-13
 | 변경 관리 — 변경 요청 · 영향 분석 · 승인 · 롤백 계획 · 사후 확인 (PR diff 영향 분석과 위험 등급 게이트 → 8단계) | 추천 | [배포 롤백 정책](docs/gitops/01-04.%EB%B0%B0%ED%8F%AC%20%EB%A1%A4%EB%B0%B1%20%EC%A0%95%EC%B1%85%C2%B7%EB%A9%94%EC%BB%A4%EB%8B%88%EC%A6%98.md) · [파이프라인 input 승인](docs/jenkins/03-02.%EB%B3%91%EB%A0%AC%C2%B7%EC%8A%B9%EC%9D%B8%C2%B7%EC%9E%AC%EC%8B%9C%EB%8F%84%C2%B7%EC%8B%A4%ED%96%89%EA%B8%B0%20%EC%A0%90%EC%9C%A0.md) | |
 | Jenkins 업그레이드 롤백 — 이미지만으로 불가 · `legacyIds` · JENKINS_HOME 백업·복원 범위 | 추천 | [업그레이드 롤백의 범위](docs/jenkins/07-04.%EC%BD%94%EC%96%B4%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8%20%EC%84%B8%ED%8A%B8%C2%B7%EB%A1%A4%EB%B0%B1.md#3-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C-%EB%A1%A4%EB%B0%B1%EC%9D%98-%EB%B2%94%EC%9C%84) | |
 | 접근 권한 정기 검토 — 최소 권한 · 권한 재인증 · 쓰지 않는 계정과 권한 회수 (파이프라인 최소 권한 → 8단계 · 계정 수명주기 SCIM → [network-keywords](../02_os/network-keywords.md) 7단계 · 특권 접근 → [os-keywords](../02_os/os-keywords.md) 5단계) | 추천 | [최소 권한과 권한 회수](../02_os/book/ostep_operating-systems-three-easy-pieces/43-01.%EC%A0%91%EA%B7%BC%20%EC%9A%94%EC%B2%AD%20%ED%95%98%EB%82%98%EB%A5%BC%20%EC%98%88%C2%B7%EC%95%84%EB%8B%88%EC%98%A4%EB%A1%9C%20%EB%B0%94%EA%BE%B8%EB%8A%94%20%EB%B2%95%20%E2%80%94%20%EC%A3%BC%EC%B2%B4%C2%B7%EA%B0%9D%EC%B2%B4%C2%B7%EC%A0%91%EA%B7%BC%EA%B3%BC%20ACL%C2%B7capability.md) · [역할 기반 접근 통제](../02_os/book/ostep_operating-systems-three-easy-pieces/43-02.%EA%B6%8C%ED%95%9C%EC%9D%80%20%EB%88%84%EA%B0%80%20%EC%A0%95%ED%95%98%EB%8A%94%EA%B0%80%20%E2%80%94%20%EC%9E%84%EC%9D%98%C2%B7%EA%B0%95%EC%A0%9C%20%EC%A0%91%EA%B7%BC%20%ED%86%B5%EC%A0%9C%EC%99%80%20%EC%97%AD%ED%95%A0%20%EA%B8%B0%EB%B0%98%20%ED%86%B5%EC%A0%9C%2C%20setuid%20%EA%B6%8C%ED%95%9C%20%EC%83%81%EC%8A%B9.md) · [정기 접근 검토](../06_observability/book/dgos_opensearch/12-01.%EB%B3%B4%EC%95%88%20%E2%80%94%20%EC%9D%B8%EC%A6%9D%C2%B7%EC%9D%B8%EA%B0%80%C2%B7FGAC%C2%B7%EB%A9%80%ED%8B%B0%ED%85%8C%EB%84%8C%EC%8B%9C.md) | |
-| 패치와 취약점 위험도 관리 — 패치 주기 · 예외 승인과 만료 · 폐쇄망·망분리 환경의 승인 기반 패치 반입 · CVSS · EPSS · KEV 로 우선순위 정하기 (이미지 스캔 결과 조치 → 8단계) | 추천 | [취약점 공표와 KEV](../08_cloud/book/container-security/07-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%86%8D%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%E2%80%94%20CVE%EB%B6%80%ED%84%B0%20%EC%8A%A4%EC%BA%94%20%EC%9A%B4%EC%98%81%EA%B9%8C%EC%A7%80.md) · [노드 정기 패치 작업](../02_os/docs/pacemaker/01-02.Cluster%20Status%C2%B7Resource%20Constraints%C2%B7Failure%20Handling.md) | |
+| 패치와 취약점 위험도 관리 — 패치 주기 · 발현 여부(Reachability) 판정 · 임시 완화 대 근본 패치 · OpenVEX · 예외 승인과 만료 · 폐쇄망·망분리 환경의 승인 기반 패치 반입 · CVSS · EPSS · KEV 로 우선순위 정하기 (이미지 스캔 결과 조치 → 8단계) | 추천 | [패치·취약점 위험도](docs/governance/%ED%8C%A8%EC%B9%98%C2%B7%EC%B7%A8%EC%95%BD%EC%A0%90%20%EC%9C%84%ED%97%98%EB%8F%84.md) · [취약점 공표와 KEV](../08_cloud/book/container-security/07-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%86%8D%20%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%20%EC%B7%A8%EC%95%BD%EC%A0%90%20%E2%80%94%20CVE%EB%B6%80%ED%84%B0%20%EC%8A%A4%EC%BA%94%20%EC%9A%B4%EC%98%81%EA%B9%8C%EC%A7%80.md) · [노드 정기 패치 작업](../02_os/docs/pacemaker/01-02.Cluster%20Status%C2%B7Resource%20Constraints%C2%B7Failure%20Handling.md) | |
 | 망분리·망연계 — 업무망과 인터넷망 분리 · 망연계 솔루션을 거친 자료 반입 · 외부 접속이 아예 없는 폐쇄망(air-gapped, 5단계)과 달리 통제된 반입·반출 경로를 운영 | 추천 | | |
 | 데이터 주권과 데이터 레지던시 — 데이터 주권(Data Sovereignty)은 데이터에 어느 나라 법의 관할이 미치는가, 데이터 레지던시(Data Residency)는 데이터를 어디에 보관·처리해야 하는가의 요건 · 온프레미스·국내 리전 배치는 둘을 함께 채우는 수단 | 추천 | | |
 | 공급사-고객 운영 책임 분담 — 설치형(온프레미스) 제품에서 고객은 인프라·보안을 운영하고 공급사는 배포 패키지·업데이트·기술 지원을 맡는 경계 | 선택 | | |

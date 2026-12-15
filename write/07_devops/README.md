@@ -57,7 +57,7 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
     - [01-04. 배포 롤백 정책·메커니즘](docs/gitops/01-04.%EB%B0%B0%ED%8F%AC%20%EB%A1%A4%EB%B0%B1%20%EC%A0%95%EC%B1%85%C2%B7%EB%A9%94%EC%BB%A4%EB%8B%88%EC%A6%98.md)
     - [02-01. 환경 승격과 Kargo — 저장소 구조와 승격의 역할 나눔](docs/gitops/02-01.%ED%99%98%EA%B2%BD%20%EC%8A%B9%EA%B2%A9%EA%B3%BC%20Kargo%20%E2%80%94%20%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%EC%8A%B9%EA%B2%A9%EC%9D%98%20%EC%97%AD%ED%95%A0%20%EB%82%98%EB%88%94.md)
     - [02-02. Kargo Warehouse·Freight·Stage — 소스 감시에서 승격 검증까지](docs/gitops/02-02.Kargo%20Warehouse%C2%B7Freight%C2%B7Stage%20%E2%80%94%20%EC%86%8C%EC%8A%A4%20%EA%B0%90%EC%8B%9C%EC%97%90%EC%84%9C%20%EC%8A%B9%EA%B2%A9%20%EA%B2%80%EC%A6%9D%EA%B9%8C%EC%A7%80.md)
-  - [`governance/`](docs/governance/README.md) — 보안 인증 통제·감사 증적·변경·패치·권한 검토. 폴더 README 만 있고 본문은 아직 없음
+  - [`governance/`](docs/governance/README.md) — 보안 인증 통제·감사 증적·변경·패치·권한 검토 ([패치·취약점 위험도](docs/governance/%ED%8C%A8%EC%B9%98%C2%B7%EC%B7%A8%EC%95%BD%EC%A0%90%20%EC%9C%84%ED%97%98%EB%8F%84.md) 1편 작성)
   - [`cmd/`](docs/cmd/README.md) — DevOps 명령어 시트. 도구별 분류와 후보 명령 (시트는 아직 없음). 컨테이너·쿠버네티스 명령은 [08_cloud 의 시트](../08_cloud/docs/cmd/README.md)
 
 
@@ -95,8 +95,8 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
 
 | 자리 | 범위 | 첫 편 후보 |
 |---|---|---|
-| [`docs/governance/`](docs/governance/README.md) (README 만 있음) | 보안 인증 통제와 감사 증적 | `ISMS·ISMS-P·ISO 27001 통제와 인프라 증적.md`, `감사 증적.md` |
-| [`docs/governance/`](docs/governance/README.md) (README 만 있음) | 변경·패치와 권한의 주기 점검 | `변경 관리.md`, `패치·취약점 위험도.md`, `접근 권한 정기 검토.md` |
+| [`docs/governance/`](docs/governance/README.md) (1편 작성) | 보안 인증 통제와 감사 증적 | `ISMS·ISMS-P·ISO 27001 통제와 인프라 증적.md`, `감사 증적.md` |
+| [`docs/governance/`](docs/governance/README.md) (1편 작성) | 변경·패치와 권한의 주기 점검 | [패치·취약점 위험도.md](docs/governance/%ED%8C%A8%EC%B9%98%C2%B7%EC%B7%A8%EC%95%BD%EC%A0%90%20%EC%9C%84%ED%97%98%EB%8F%84.md) (작성됨), `변경 관리.md`, `접근 권한 정기 검토.md` |
 | `docs/load-test/` | 부하 결과를 통과·실패 판정으로 바꾸기 | `k6 시나리오·threshold·CI 게이트.md` |
 | `project/rollback-lab/` | 부하와 장애 주입에서 자동 롤백까지 한 흐름으로 실측. 코드는 `~/study/runners-lab/` 에 둡니다 | `01-01.실습 - 부하와 장애 주입으로 자동 롤백.md` |
 | `docs/platform/` | 위 「플랫폼 엔지니어링」 표의 개념 노트를 `01-xx` 세 편 연재로 나누고, Backstage 두 편을 `02-xx` 로 둠. `02-xx` 는 `project/idp-lab/` 에서 직접 띄워 본 뒤에 씁니다 | `01-01.DevOps·SRE·플랫폼 엔지니어링.md` → `01-02.IDP·셀프서비스·Golden Path.md` → `01-03.플랫폼 성과 지표·MVP.md` → `02-01.Backstage Software Catalog·Software Templates.md` → `02-02.Backstage TechDocs·플러그인·Permission Framework.md` |
