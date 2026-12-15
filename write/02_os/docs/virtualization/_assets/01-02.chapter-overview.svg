@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">메모리 가상화·EPT·NPT 학습 지도</title><desc id="dd">2단계 주소 분리(§1)에서 Shadow PT의 Write-Protect·VM Exit 병목(§2), EPT·NPT 하드웨어 2D Page Walk 24회(§3), VPID·Hugepage 15회·8회 완화와 JVM 운영(§4)으로 이어지는 4단계 지도</desc>
+<rect width="960" height="384" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VIRTUALIZATION · 01-02 · PROCESS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">메모리 가상화·EPT·NPT 학습 지도</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">주소 공간 분리에서 Shadow PT 병목, 하드웨어 2D Walk 24회, VPID·Hugepage 완화까지 네 단계로 잇습니다.</text>
+<path d="M 240 224 L 262 224" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M 468 224 L 490 224" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
+<path d="M 696 224 L 718 224" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
+<rect x="94" y="100" width="88" height="28" rx="14" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="138" y="119" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">01 · §1</text>
+<line x1="138" y1="128" x2="138" y2="148" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="36" y="148" width="204" height="152" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="48" y1="148" x2="228" y2="148" stroke="#6A95D8" stroke-width="2.0"/>
+<text x="138" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">2단계 주소 분리</text>
+<line x1="52" y1="192" x2="224" y2="192" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="138" y="218" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#F5F5F3">GVA → GPA → HPA</text>
+<text x="138" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">게스트 CR3 = GPA</text>
+<line x1="52" y1="260" x2="224" y2="260" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="138" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">0x1000_0000 격리</text>
+<rect x="322" y="100" width="88" height="28" rx="14" fill="#161B22" stroke="#F0616D" stroke-width="1.0"/>
+<text x="366" y="119" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">02 · §2</text>
+<line x1="366" y1="128" x2="366" y2="148" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="264" y="148" width="204" height="152" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="276" y1="148" x2="456" y2="148" stroke="#F0616D" stroke-width="2.0"/>
+<text x="366" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">Shadow PT</text>
+<line x1="280" y1="192" x2="452" y2="192" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="366" y="218" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#F5F5F3">Write-Protect #PF</text>
+<text x="366" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">SPT 동기화 · Exit</text>
+<line x1="280" y1="260" x2="452" y2="260" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="366" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">1D 4회 · Exit 폭증</text>
+<rect x="550" y="100" width="88" height="28" rx="14" fill="#F08A5922" stroke="#F08A59" stroke-width="1.4"/>
+<text x="594" y="119" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">03 · §3</text>
+<line x1="594" y1="128" x2="594" y2="148" stroke="#F08A59" stroke-width="1.0"/>
+<rect x="492" y="148" width="204" height="152" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="594" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F08A59">EPT · NPT</text>
+<line x1="508" y1="192" x2="680" y2="192" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="594" y="218" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">CR3 + EPTP 하드웨어</text>
+<text x="594" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">2D Page Walk 24회</text>
+<line x1="508" y1="260" x2="680" y2="260" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="594" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">Exit 제거 · 6배 비용</text>
+<rect x="778" y="100" width="88" height="28" rx="14" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="822" y="119" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">04 · §4</text>
+<line x1="822" y1="128" x2="822" y2="148" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="720" y="148" width="204" height="152" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="732" y1="148" x2="912" y2="148" stroke="#3FB98C" stroke-width="2.0"/>
+<text x="822" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">VPID · Hugepage</text>
+<line x1="736" y1="192" x2="908" y2="192" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="822" y="218" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">VPID 태그 · PWC</text>
+<text x="822" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">2MB 15회 · 1GB 8회</text>
+<line x1="736" y1="260" x2="908" y2="260" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="822" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">JVM · THP 진단</text>
+<line x1="12" y1="332" x2="912" y2="332" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="354" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="344" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">주소 분리 (§1)</text>
+<rect x="274" y="344" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="296" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">SPT 병목 (§2)</text>
+<rect x="461" y="344" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="483" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">2D Walk (§3)</text>
+<rect x="661" y="344" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="683" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">완화 · 운영 (§4)</text>
+</svg>

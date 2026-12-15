@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">CPU 가상화 전체 흐름</title><desc id="dd">x86 보호 링의 민감 명령 한계에서 소프트웨어 우회, VT-x·AMD-V 직교 모드, VM Exit 비용 구조까지 4단계 흐름</desc>
+<rect width="960" height="384" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CHAPTER OVERVIEW · 01-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">CPU 가상화 전체 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">권한 링 한계에서 소프트웨어 우회, VT-x·AMD-V 직교 모드, VM Exit 비용 구조까지 4단계로 이어집니다.</text>
+<path d="M 230 220 L 258 220" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M 466 220 L 494 220" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 702 220 L 730 220" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<rect x="82" y="100" width="88" height="24" rx="12" fill="#F0616D16" stroke="#F0616D" stroke-width="0.9"/>
+<text x="126" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">§1 문제</text>
+<rect x="24" y="140" width="204" height="160" rx="8" fill="#F0616D0A" stroke="#F0616D" stroke-width="1.0"/>
+<text x="126" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">권한 링과 한계</text>
+<line x1="40" y1="184" x2="212" y2="184" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="126" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="500" fill="#F5F5F3">Ring 0~3</text>
+<text x="126" y="244" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="500" fill="#F0616D">POPF · SGDT</text>
+<text x="126" y="276" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">비특권 17개 무음</text>
+<rect x="318" y="100" width="88" height="24" rx="12" fill="#E3B34116" stroke="#E3B341" stroke-width="0.9"/>
+<text x="362" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">§2 우회</text>
+<rect x="260" y="140" width="204" height="160" rx="8" fill="#E3B3410A" stroke="#E3B341" stroke-width="1.0"/>
+<text x="362" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">SW 우회 방식</text>
+<line x1="276" y1="184" x2="448" y2="184" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="362" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">링 강등 (0/1/3)</text>
+<text x="362" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#E3B341">BT 번역 캐시</text>
+<text x="362" y="276" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">PV hypercall</text>
+<rect x="554" y="100" width="88" height="24" rx="12" fill="#F08A5922" stroke="#F08A59" stroke-width="1.2"/>
+<text x="598" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">§3 해결</text>
+<rect x="496" y="140" width="204" height="160" rx="8" fill="#F08A5912" stroke="#F08A59" stroke-width="1.4"/>
+<text x="598" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">VT-x · AMD-V</text>
+<line x1="512" y1="184" x2="684" y2="184" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="598" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="500" fill="#F5F5F3">Root / Non-Root</text>
+<text x="598" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F08A59">VMCS (6개 영역)</text>
+<text x="598" y="276" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">VMCB · ARM EL2</text>
+<rect x="790" y="100" width="88" height="24" rx="12" fill="#3FB98C16" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="834" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">§4 비용</text>
+<rect x="732" y="140" width="204" height="160" rx="8" fill="#3FB98C0A" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="834" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">VM Exit · 운영</text>
+<line x1="748" y1="184" x2="920" y2="184" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="834" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="500" fill="#F5F5F3">CPUID(10) · HLT(12)</text>
+<text x="834" y="244" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="500" fill="#3FB98C">VM Exit / Entry</text>
+<text x="834" y="276" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">vDSO · %st</text>
+<line x1="12" y1="328" x2="912" y2="328" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="350" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="340" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="122" y="350" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">한계·실패</text>
+<rect x="209" y="340" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="231" y="350" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">SW 우회·제약</text>
+<rect x="357" y="340" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="379" y="350" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">HW 확장 (핵심)</text>
+<rect x="531" y="340" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="553" y="350" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">비용·운영</text>
+</svg>

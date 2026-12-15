@@ -1,0 +1,61 @@
+---
+title: 02_os/docs/virtualization — 가상화와 경계 기술
+tags: [moc, os, virtualization, hypervisor, kvm, qemu, microvm, sandbox, libvirt]
+status: draft
+related:
+  - ../../os-keywords.md
+  - ../../README.md
+  - ../kernel/README.md
+  - ../../../07_devops/docs/artifact/README.md
+updated: 2026-12-15
+---
+
+# docs/virtualization
+---
+
+> 하드웨어 가상화·하이퍼바이저·KVM/QEMU·경량 VM·컨테이너 샌드박싱·비교 관측과 가상화 관리·클라우드 가상화 원리를 번호 묶음으로 정리합니다. 공식 문서·1차 명세·아키텍처 도식을 중심으로 정리하며, 로컬 리눅스 VM에서 재현 가능한 항목은 실측을 함께 둡니다.
+
+## 번호별 주제
+
+> 장 번호별로 다루는 주제와 1차 공식 문서 축입니다.
+
+- `00` 가상화 개요와 분류 — 1편 작성 완료
+  - 가상화·하이퍼바이저(VMM) 정의, 서버 통합 배경
+  - Bare-metal(Type 1) vs Hosted(Type 2) vs KVM 계층 배치와 드라이버·호환성·성능 트레이드오프
+  - 가상화 유형 분류(하드웨어·OS 수준·NFV·VDI 경계)와 시리즈 읽기 순서
+  - 1차 축: Red Hat Virtualization·Hypervisor·KVM, KVM Project, Xen Project, Microsoft Learn Hyper-V, Broadcom Compatibility Guide(HCL)
+- `01` 하드웨어 가상화 원리 (CPU·메모리) — 2편 작성 완료
+  - CPU 보호 링·Trap-and-Emulate·VT-x/AMD-V(VMX Root·Non-Root, VMCS, VM Entry/Exit)
+  - 메모리 가상화(GVA·GPA·HPA 2단계 변환, Shadow Page Table 과 EPT/NPT, VPID)
+  - 1차 축: Intel SDM Vol.3C, AMD APM Vol.2, Linux Kernel MM Docs
+- `02` KVM·QEMU 와 I/O 가상화
+  - `/dev/kvm` ioctl 과 유저공간 VMM 역할 분리, vCPU 스레드·디바이스 모델
+  - I/O 가상화(에뮬레이션·반가상화 `virtio`·하드웨어 패스스루 VFIO·SR-IOV)
+  - 1차 축: Linux Kernel Docs(`virt/kvm/api.rst`, `driver-api/vfio.rst`), QEMU Docs, OASIS VIRTIO v1.2 Spec
+- `03` 경계 기술 — 경량 VM·샌드박스·크로스 OS
+  - Firecracker·Cloud Hypervisor microVM 과 미니멀 VMM 구조
+  - Kata Containers·gVisor 컨테이너 샌드박싱과 격리 경계
+  - macOS `Virtualization.framework`·Windows WSL2 경량 리눅스 VM 구동 구조
+  - 1차 축: Firecracker·Cloud Hypervisor Docs, Kata·gVisor Architecture Docs, Apple Developer `Virtualization`, Microsoft Learn WSL2
+- `04` 가상화·컨테이너 비교와 관측
+  - 컨테이너 = OS 수준 가상화(호스트 커널 공유·격리된 user-space) 정의와 격리 경계·공격 표면·CPU/메모리/I/O 오버헤드 비교
+  - 컨테이너 시대 VM 필요성 3축(강한 격리·보안, 이종 OS·특정 커널, 레거시 앱 지원)과 위협 모델별 선택 기준
+  - `steal time`·`perf kvm stat`·호스트와 게스트 시야 차이
+  - 1차 축: `perf-kvm(1)`, Linux Kernel Docs(`virt/kvm/`)
+- `05` 가상화 관리 계층과 클라우드 가상화 원리
+  - 베어메탈 하이퍼바이저와 관리 계층 — ESXi(VMkernel·VMX·멀티 VM/파드 실행 계층, 자체 드라이버 모델·HCL 호환성 제약 vs KVM 커널 드라이버 생태계)·Xen·`libvirt` 아키텍처
+  - 가상 네트워크 — TAP/veth·Linux Bridge·OVS·vSwitch 패킷 경로(IaaS 가상 스위치와 NFV(미들박스 가상화) 층위 구분)
+  - 가상 스토리지와 라이브 마이그레이션 — 가상 디스크(`qcow2`·VMDK·raw)·스냅샷, Pre-copy/Post-copy 메모리 라이브 마이그레이션
+  - 클라우드 VM 오케스트레이션 원리 — OpenStack(Nova·Neutron·Cinder)과 KubeVirt가 제어 평면에서 `libvirt`/KVM·가상 NIC·볼륨을 제어해 VM(및 파드 안 VM)을 띄우는 종단 흐름을 다룹니다. 제품 설정·운영은 `08_cloud/docs/` 몫이며 하부 가상 자원 제어 원리에 집중합니다.
+  - 1차 축: libvirt Architecture/Driver, OpenStack Nova/Neutron, KubeVirt Architecture, VMware ESXi/vSphere, Xen Project Docs
+
+
+
+## 상위·이웃·활용처
+
+> 이 폴더와 이어지는 로드맵, 상위 색인, 이웃 정본입니다.
+
+- 통합 경로: [OS 학습 로드맵](../../os-keywords.md) — OS·커널·가상화의 읽기 순서
+- 상위: [02_os/ MOC](../../README.md)
+- 이웃(컨테이너 커널 원리): [02_os/docs/kernel/](../kernel/README.md) — `cgroup`·마운트·OverlayFS·`SELinux`·`namespace` 커널 메커니즘 정본
+- 이웃(OCI 명세·직접 조립 실습): [07_devops/docs/artifact/](../../../07_devops/docs/artifact/README.md) — OCI `runtime-spec`·`rootfs`·`namespace`·`cgroup` 직접 조립 실습

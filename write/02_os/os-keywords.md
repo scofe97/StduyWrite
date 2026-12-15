@@ -11,7 +11,7 @@ related:
   - network-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/README.md
-updated: 2026-12-10
+updated: 2026-12-15
 ---
 
 # OS 개발 키워드
@@ -193,7 +193,8 @@ updated: 2026-12-10
 | 스케줄링 클래스 · CFS 구현 · 선점 | 추천 | [스케줄링 기초](../02_os/book/linux-kernel-programming/10-01.CPU%20%EC%8A%A4%EC%BC%80%EC%A4%84%EB%9F%AC%20%281%29%20%E2%80%94%20%EC%8A%A4%EC%BC%80%EC%A4%84%EB%A7%81%20%EA%B8%B0%EC%B4%88%EC%99%80%20%ED%9D%90%EB%A6%84%20%EC%8B%9C%EA%B0%81%ED%99%94.md) ~ [cgroups CPU 제약](../02_os/book/linux-kernel-programming/11-03.CPU%20%EC%8A%A4%EC%BC%80%EC%A4%84%EB%9F%AC%20%286%29%20%E2%80%94%20cgroups%20CPU%20%EC%A0%9C%EC%95%BD%EA%B3%BC%20RTOS.md) | Operating System Concepts 6장 |
 | 임계 구역 · mutex · spinlock | 추천 | [임계 구역](../02_os/book/linux-kernel-programming/12-01.%EC%BB%A4%EB%84%90%20%EB%8F%99%EA%B8%B0%ED%99%94%20%281%29%20%E2%80%94%20%EC%9E%84%EA%B3%84%20%EA%B5%AC%EC%97%AD%EA%B3%BC%20data%20race.md) ~ [spinlock](../02_os/book/linux-kernel-programming/12-03.%EC%BB%A4%EB%84%90%20%EB%8F%99%EA%B8%B0%ED%99%94%20%283%29%20%E2%80%94%20spinlock%EA%B3%BC%20%EC%9D%B8%ED%84%B0%EB%9F%BD%ED%8A%B8.md) | Operating System Concepts 5장 |
 | atomic · lock-free · lockdep · memory barrier | 선택 | [atomic·refcount](../02_os/book/linux-kernel-programming/13-01.%EC%BB%A4%EB%84%90%20%EB%8F%99%EA%B8%B0%ED%99%94%20%284%29%20%E2%80%94%20atomic%C2%B7refcount%EC%99%80%20RMW%20%EC%97%B0%EC%82%B0%EC%9E%90.md) ~ [lock-free·barrier](../02_os/book/linux-kernel-programming/13-03.%EC%BB%A4%EB%84%90%20%EB%8F%99%EA%B8%B0%ED%99%94%20%286%29%20%E2%80%94%20lock-free%EC%99%80%20lockdep%C2%B7memory%20barrier.md) | |
-| 하이퍼바이저 · VM · CPU·메모리 배분 | 선택 | | Virtualization Essentials 1~3 · 7·8장 · Operating System Concepts 16장 |
+| 하이퍼바이저 · VM · CPU·메모리 배분 | 선택 | [가상화 개요·하이퍼바이저 유형·분류 지도](../02_os/docs/virtualization/00-01.%EA%B0%80%EC%83%81%ED%99%94%20%EA%B0%9C%EC%9A%94%C2%B7%ED%95%98%EC%9D%B4%ED%8D%BC%EB%B0%94%EC%9D%B4%EC%A0%80%20%EC%9C%A0%ED%98%95%C2%B7%EB%B6%84%EB%A5%98%20%EC%A7%80%EB%8F%84.md) · [권한 링·VT-x·AMD-V](../02_os/docs/virtualization/01-01.%EA%B6%8C%ED%95%9C%20%EB%A7%81%C2%B7VT-x%C2%B7AMD-V.md) · [메모리 가상화·EPT·NPT](../02_os/docs/virtualization/01-02.%EB%A9%94%EB%AA%A8%EB%A6%AC%20%EA%B0%80%EC%83%81%ED%99%94%C2%B7EPT%C2%B7NPT.md) | Virtualization Essentials 1~3 · 7·8장 · Operating System Concepts 16장 |
+| 가상화 내부 — VT-x · AMD-V · VM 엑시트·엔트리 · 메모리 가상화 · EPT · NPT · 중첩 페이지 테이블 | 선택 | [권한 링·VT-x·AMD-V](../02_os/docs/virtualization/01-01.%EA%B6%8C%ED%95%9C%20%EB%A7%81%C2%B7VT-x%C2%B7AMD-V.md) · [메모리 가상화·EPT·NPT](../02_os/docs/virtualization/01-02.%EB%A9%94%EB%AA%A8%EB%A6%AC%20%EA%B0%80%EC%83%81%ED%99%94%C2%B7EPT%C2%B7NPT.md) | Intel SDM Vol.3A/3C · AMD APM Vol.2 |
 | KVM 구조 · 성능 튜닝 | 대체 | | Mastering KVM Virtualization 1·2 · 15장 |
 | kdump · crash 분석 | 선택 |  | [kdump](https://docs.kernel.org/admin-guide/kdump/kdump.html) |
 | io_uring · VFS 구현 · LSM 훅 | 선택 |  | [io_uring(7)](https://man7.org/linux/man-pages/man7/io_uring.7.html) |
@@ -228,4 +229,3 @@ updated: 2026-12-10
 | 메모리 모델·배리어 — 메모리·로드·스토어·풀 배리어 · 릴랙스드 메모리 오더 · 시퀀셜 컨시스턴시 · 획득-해제 · 원자적 로드·스토어 | 백엔드 키워드 목록이 백엔드 밖 심화로 따로 뺀 키워드 |
 | 원자 명령·락 프리 — 페치 앤 애드 · 테스트 앤 셋 · 스핀락 · 어댑티브 스핀락 · 락 프리 · 웨이트 프리 · 옵스트럭션 프리 · ABA 문제 · 해저드 포인터 · 에포크 기반 리클레임 · RCU · 리드 카피 업데이트 · 그레이스 피리어드 · 콰이센트 스테이트 · 지연 해제 · 메모리 리오더링 · 컴파일러·하드웨어 배리어 · 스토어·로드 버퍼 | 백엔드 키워드 목록이 백엔드 밖 심화로 따로 뺀 키워드 |
 | CPU 마이크로아키텍처 — 아웃 오브 오더·스펙큘레이티브 실행 · 브랜치 프리딕션 · 파이프라인 해저드 · 슈퍼스칼라 · 리오더 버퍼 · 레지스터 리네이밍 · 프리페처 · L1~L3 미스 · TLB · 페이지 테이블 · PCID | 백엔드 키워드 목록이 백엔드 밖 심화로 따로 뺀 키워드 |
-| 가상화 내부 — 메모리 가상화 · 게스트·호스트 물리 주소 · EPT · NPT · 중첩 페이지 테이블 · VM 엑시트·엔트리 · 파라·풀·하드웨어 어시스티드 버추얼라이제이션 · VT-x · AMD-V | 백엔드 키워드 목록이 백엔드 밖 심화로 따로 뺀 키워드 |
