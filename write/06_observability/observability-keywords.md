@@ -69,7 +69,7 @@ updated: 2026-11-29
 | 서비스 디스커버리와 relabeling | 필수 | [SD와 relabeling](../06_observability/book/mastering_prometheus/04-01.%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%99%80%20relabeling.md) | Mastering Prometheus 4장 |
 | 컨테이너와 Kubernetes 지표 | 필수 | [k8s 로드맵](../08_cloud/k8s-keywords.md) | Prometheus Up & Running 9장 |
 | Node Exporter 해부와 collector — node_exporter 가 노드 지표를 내보내고 Prometheus 가 긁어 Alertmanager 로 알림을 보내는 연결 | 추천 | [Node Exporter](../06_observability/book/mastering_prometheus/08-01.Node%20Exporter%20%E2%80%94%20exporter%20%EC%9D%98%20%ED%95%B4%EB%B6%80%EC%99%80%20collector.md) | Mastering Prometheus 8장 · [Node exporter 가이드](https://prometheus.io/docs/guides/node-exporter/) · [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) |
-| Prometheus 배포와 Operator | 추천 | [Prometheus 배포](../06_observability/book/mastering_prometheus/02-01.Prometheus%20%EB%B0%B0%ED%8F%AC%20%E2%80%94%20%EC%8A%A4%ED%83%9D%20%EA%B5%AC%EC%84%B1%EC%9A%94%EC%86%8C%EC%99%80%20Operator.md) | Mastering Prometheus 2장 |
+| Prometheus 배포와 Operator · `kube-prometheus-stack`(`kube-state-metrics` · admission webhook · `node-exporter` DaemonSet 권한) | 추천 | [Prometheus 배포](../06_observability/book/mastering_prometheus/02-01.Prometheus%20%EB%B0%B0%ED%8F%AC%20%E2%80%94%20%EC%8A%A4%ED%83%9D%20%EA%B5%AC%EC%84%B1%EC%9A%94%EC%86%8C%EC%99%80%20Operator.md) | Mastering Prometheus 2장 |
 
 
 
@@ -77,7 +77,7 @@ updated: 2026-11-29
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
-| Loki 와 LogQL · 파이프라인 · 메트릭 쿼리 | 필수 | [Loki 와 LogQL](../06_observability/book/observability_with_grafana/04-01.Loki%20%EC%99%80%20LogQL%20%E2%80%94%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%C2%B7%EB%A9%94%ED%8A%B8%EB%A6%AD%20%EC%BF%BC%EB%A6%AC%C2%B7%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.md) | Observability with Grafana 4장 |
+| Loki 와 LogQL · 파이프라인 · 메트릭 쿼리 · 오브젝트 스토리지 백엔드(S3/MinIO 버킷·자격증명) | 필수 | [Loki 와 LogQL](../06_observability/book/observability_with_grafana/04-01.Loki%20%EC%99%80%20LogQL%20%E2%80%94%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%C2%B7%EB%A9%94%ED%8A%B8%EB%A6%AD%20%EC%BF%BC%EB%A6%AC%C2%B7%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.md) | Observability with Grafana 4장 |
 | 로그 수집기 — Fluent Bit DaemonSet · Promtail(2026-03-02 지원 종료, Grafana Alloy 로 이전) | 추천 | [Fluent Bit](../07_devops/book/aic_ai-infra-claude/04-02.%EB%A1%9C%EA%B7%B8%EC%99%80%20%EC%95%8C%EB%A6%BC%20%E2%80%94%20Loki%C2%B7Fluent%20Bit%C2%B7PrometheusRule.md) | [Promtail](https://grafana.com/docs/loki/latest/send-data/promtail/) |
 | 라벨과 검색 빈도의 균형 | 필수 | [Loki 와 LogQL](../06_observability/book/observability_with_grafana/04-01.Loki%20%EC%99%80%20LogQL%20%E2%80%94%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%C2%B7%EB%A9%94%ED%8A%B8%EB%A6%AD%20%EC%BF%BC%EB%A6%AC%C2%B7%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.md) | Observability with Grafana 4장 |
 | 로그 저장소 보존 기간(retention)과 디스크 상한 — retention 이 걸리기 전에 디스크가 차면 쓰기가 거부되는 경우 · Compactor 가 보존 기간을 적용하는 방식 | 추천 | | [Loki Log retention](https://grafana.com/docs/loki/latest/operations/storage/retention/) |

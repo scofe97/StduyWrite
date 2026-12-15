@@ -25,7 +25,7 @@
 | 키워드 | 한 줄 | 이미 있음 |
 | :--- | :--- | :--- |
 | containerd 스냅샷터 | 압축된 레이어를 노드 디스크에 풀어 컨테이너 루트 파일시스템으로 마운트하는 구성 요소. 기본은 overlayfs | 언급만: [layer 변경분·whiteout §5 ChainID 의 한 문장](../../07_devops/docs/artifact/container/03-02.layer 변경분·whiteout.md) · [docker 시트 §개요 의 DriverStatus 이름](../../08_cloud/docs/cmd/container/01-01.docker.md) |
-| overlayfs·layer·copy-up | 레이어를 읽기 전용 lowerdir 로 겹치고 쓰기는 upperdir 로 받는 구조. 아래층 파일을 고치면 위층으로 통째 복사 | 있음: [layer 변경분·whiteout §6 실행 중 컨테이너의 쓰기 계층](../../07_devops/docs/artifact/container/03-02.layer 변경분·whiteout.md) · [OverlayFS·idmapped §3 마운트 호출이 쌓이는 과정](../../02_os/docs/kernel/OverlayFS·idmapped mount — Netflix 사례.md) |
+| overlayfs·layer·copy-up | 레이어를 읽기 전용 lowerdir 로 겹치고 쓰기는 upperdir 로 받는 구조. 아래층 파일을 고치면 위층으로 통째 복사 | 있음: [layer 변경분·whiteout §6 실행 중 컨테이너의 쓰기 계층](../../07_devops/docs/artifact/container/03-02.layer 변경분·whiteout.md) · [OverlayFS·idmapped §3 마운트 호출이 쌓이는 과정](../../02_os/docs/kernel/02-02.OverlayFS·idmapped mount — Netflix 사례.md) |
 | erofs 스냅샷터 | 레이어를 읽기 전용 파일시스템 이미지로 변환해 저장. 작은 파일 읽기가 4분의 1로 줄지만 컨테이너마다 캐시가 중복됨 | |
 | devmapper thin-pool | 스냅샷마다 thin 블록 장치를 만들고 풀의 데이터 블록 크기 단위로 읽기 요청이 나감 | |
 | blockfile 스냅샷터 | 레이어를 scratch 파일 기반 블록 장치로 저장 | |

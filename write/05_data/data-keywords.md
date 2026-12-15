@@ -219,7 +219,7 @@ updated: 2026-11-30
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | Unix 도구와 배치 개요 | 필수 | [배치와 Unix 도구](../05_data/book/designing-data-intensive-applications/11-01.%EB%B0%B0%EC%B9%98%20%EC%B2%98%EB%A6%AC%20%EA%B0%9C%EC%9A%94%EC%99%80%20Unix%20%EB%8F%84%EA%B5%AC.md) | DDIA 11장 |
-| 분산 FS 와 오브젝트 스토어 | 필수 | [분산 FS·오브젝트 스토어](../05_data/book/designing-data-intensive-applications/11-02.%EB%B6%84%EC%82%B0%20%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8%20%EC%8A%A4%ED%86%A0%EC%96%B4.md) | DDIA 11장 |
+| 분산 FS 와 오브젝트 스토어 · S3 호환 오브젝트 스토어(MinIO · Bucket · Access/Secret Key) | 필수 | [분산 FS·오브젝트 스토어](../05_data/book/designing-data-intensive-applications/11-02.%EB%B6%84%EC%82%B0%20%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8%20%EC%8A%A4%ED%86%A0%EC%96%B4.md) | DDIA 11장 |
 | MapReduce 와 잡 오케스트레이션 — DAG 워크플로 스케줄러 Airflow(GCP 관리형은 Cloud Composer) | 추천 | [MapReduce](../05_data/book/designing-data-intensive-applications/11-03.%EB%B6%84%EC%82%B0%20%EC%9E%A1%20%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98%EA%B3%BC%20MapReduce.md) | DDIA 11장 |
 | 데이터플로우 엔진 | 추천 | [데이터플로우 엔진](../05_data/book/designing-data-intensive-applications/11-04.%EB%8D%B0%EC%9D%B4%ED%84%B0%ED%94%8C%EB%A1%9C%EC%9A%B0%20%EC%97%94%EC%A7%84%EA%B3%BC%20%EB%B0%B0%EC%B9%98%20%ED%99%9C%EC%9A%A9.md) | DDIA 11장 |
 | 메시지 브로커와 로그 기반 | 필수 | [메시지 브로커](../05_data/book/designing-data-intensive-applications/12-01.%EC%8A%A4%ED%8A%B8%EB%A6%BC%20%EC%A0%84%EC%86%A1%20%E2%80%94%20%EB%A9%94%EC%8B%9C%EC%A7%80%20%EB%B8%8C%EB%A1%9C%EC%BB%A4%EC%99%80%20%EB%A1%9C%EA%B7%B8%20%EA%B8%B0%EB%B0%98%20%EB%B8%8C%EB%A1%9C%EC%BB%A4.md) | DDIA 12장 |
