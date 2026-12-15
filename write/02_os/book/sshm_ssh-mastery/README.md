@@ -10,7 +10,6 @@ related:
   - ../../README.md
   - ../tii_tcp-ip-illustrated/README.md
   - ../npg_network-programming-with-go/README.md
-  - ../../project/ssh-bbs/README.md
   - ../../project/npg-lab/README.md
   - ../../project/portal-tunnel/README.md
 learning:
@@ -35,7 +34,7 @@ updated: 2026-11-07
 
 이 책을 들인 직접적인 이유는 리버스 터널입니다. npg 확장 트랙 X9 는 NAT 뒤 장비가 relay 로 먼저 연결을 걸어 두고, 바깥 요청을 그 연결로 받아 내는 구조를 만듭니다. OpenSSH 의 remote 포워딩(`ssh -R`)이 같은 모양을 명령 한 줄로 보여 줍니다. 공개 서버의 포트로 들어온 연결이 이미 맺어 둔 SSH 연결을 타고 안쪽 장비로 넘어가기 때문입니다. 리버스 터널 풀을 다루는 책은 찾지 못했으므로, 이 책으로 사용자 쪽 동작을 먼저 보고 구현은 portal-tunnel 소스와 RFC 로 넘어갑니다.
 
-두 번째 이유는 [ssh-bbs](../../project/ssh-bbs/README.md) 입니다. 이 프로젝트는 SSH 서버를 직접 짜므로 호스트 키 검증, 공개키 인증, SFTP, 포트 포워딩을 서버 쪽에서 다시 만들어야 합니다. 이 책은 같은 기능을 `sshd` 설정과 클라이언트 사용법으로 설명하므로, 무엇을 만들지 정하는 기준으로 씁니다.
+두 번째 이유는 `ssh-bbs`(장기 보류, 로드맵은 `runners-lab/net/ssh-bbs`)입니다. 이 프로젝트는 SSH 서버를 직접 짜므로 호스트 키 검증, 공개키 인증, SFTP, 포트 포워딩을 서버 쪽에서 다시 만들어야 합니다. 이 책은 같은 기능을 `sshd` 설정과 클라이언트 사용법으로 설명하므로, 무엇을 만들지 정하는 기준으로 씁니다.
 
 이 책의 한계도 분명합니다. 관리자가 쓰는 설정과 명령을 다루는 책이라 프로토콜 내부(키 교환 메시지, 채널 열기 요청의 바이트 모양)는 나오지 않습니다. 그 부분은 RFC 4251~4254 가 정본이고, 노트에서 필요한 절에 링크로 붙입니다.
 

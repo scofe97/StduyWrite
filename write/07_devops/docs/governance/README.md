@@ -8,7 +8,8 @@ related:
   - ../gitops/README.md
   - ../../../06_observability/docs/incident-management/README.md
   - ../../../08_cloud/docs/public-cloud/README.md
-updated: 2026-12-01
+  - ../../../02_os/docs/identity-access/README.md
+updated: 2026-12-15
 ---
 
 # 07_devops/docs/governance — 운영 거버넌스
@@ -29,7 +30,7 @@ updated: 2026-12-01
 | 롤백 수단과 자동 판정 설정 | [`docs/gitops/`](../gitops/README.md) 가 정본이라 다시 쓰지 않습니다 |
 | 장애 주입 도구(Istio·Chaos Mesh) | [`08_cloud/docs/`](../../../08_cloud/docs/README.md) 가 맡습니다 |
 | 클라우드 공급자의 권한·감사 로그 설정 | [08_cloud 의 `docs/public-cloud/`](../../../08_cloud/docs/public-cloud/README.md) 에 둡니다 |
-| 계정 생성·회수(SSO·SCIM) | [`02_os/`](../../../02_os/README.md) 의 `docs/identity-access/` 예정 폴더가 맡습니다 |
+| 계정 생성·회수(SSO·SCIM) | [02_os/docs/identity-access/](../../../02_os/docs/identity-access/README.md) 가 맡습니다 |
 
 
 

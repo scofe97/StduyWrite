@@ -7,7 +7,8 @@ related:
   - ../../README.md
   - ../../../07_devops/README.md
   - ../../../02_os/README.md
-updated: 2026-12-01
+  - ../../../02_os/docs/identity-access/README.md
+updated: 2026-12-15
 ---
 
 # 08_cloud/docs/public-cloud — 클라우드 공급자 운영
@@ -26,7 +27,7 @@ updated: 2026-12-01
 |---|---|
 | VPC Peering·Transit Gateway·Direct Connect | [network-keywords.md](../../../02_os/network-keywords.md) 쪽 주제 |
 | 인증 심사에 낼 증적을 정하는 일, 무엇을 검토할지 정하는 일 | [07_devops 의 `docs/governance/`](../../../07_devops/docs/governance/README.md) |
-| 계정 생성·회수(SSO·SCIM) | [02_os](../../../02_os/README.md) 의 `docs/identity-access/` 예정 폴더 |
+| 계정 생성·회수(SSO·SCIM) | [02_os/docs/identity-access/](../../../02_os/docs/identity-access/README.md) |
 
 공급자의 권한·감사 로그·IAM **설정**은 이 폴더가 맡습니다.
 

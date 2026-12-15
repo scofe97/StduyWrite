@@ -832,7 +832,7 @@ cd ~ && rm -rf ~/cmd-lab/systemctl
 
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
 - [systemctl 함정·동작 원리](./systemctl%20함정·동작%20원리.md) — `mask` 실패, ssh 이름과 소켓, `Alias=` 별칭
-- [책 노트 6장 4절, 단위로 말하기](../../../book/learning-modern-linux/06-01.먼저%20켜지는%20것%20하나가%20나머지%20전부를%20켠다.md#4-무엇을-언제-어떻게-돌릴지는-단위로-말한다) — 유닛 종류와 유닛 파일이 놓이는 세 자리
+- [책 노트 6장 4절, 단위로 말하기](../../../book/learning-modern-linux/06-01.먼저%20켜지는%20것%20하나가%20나머지%20전부를%20켠다.md#4-systemd-단위) — 유닛 종류와 유닛 파일이 놓이는 세 자리
 - [책 노트 6장 5절, 손으로 만지는 도구들](../../../book/learning-modern-linux/06-01.먼저%20켜지는%20것%20하나가%20나머지%20전부를%20켠다.md#5-손으로-만지는-도구들) — `enable`·`daemon-reload` 의 기본 흐름
 - [유닛 설정·타이머 시트](./systemctl%20유닛%20설정·타이머.md) — `edit`·`daemon-reload` 로 drop-in 쓰기, 타이머로 서비스 주기 실행
 - [uname·os-release·lsb_release 참조 시트](../sysinfo/uname%C2%B7os-release%C2%B7lsb_release.md) — 실습 VM 의 배포판과 커널 버전 확인

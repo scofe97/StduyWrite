@@ -3,7 +3,7 @@ title: 07_devops MOC
 tags: [moc, devops, jenkins, nexus]
 status: final
 related: []
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
 # 07_devops
@@ -107,4 +107,4 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
 - 롤백 수단과 자동 판정 설정: 기존 [`docs/gitops/`](docs/gitops/README.md) 가 정본이라 다시 쓰지 않습니다.
 - 장애 주입 도구(Istio·Chaos Mesh): [`08_cloud/docs/`](../08_cloud/docs/README.md) 가 맡습니다.
 - 클라우드 공급자의 권한·감사 로그 설정: [`08_cloud/docs/public-cloud/`](../08_cloud/docs/public-cloud/README.md) 에 둡니다. `docs/governance/` 는 무엇을 검토하고 어떤 증적을 남길지까지 다룹니다.
-- 계정 생성·회수(SSO·SCIM): [`02_os/`](../02_os/README.md) 의 `docs/identity-access/` 예정 폴더가 맡습니다.
+- 계정 생성·회수(SSO·SCIM): [02_os/docs/identity-access/](../02_os/docs/identity-access/README.md) 가 맡습니다.
