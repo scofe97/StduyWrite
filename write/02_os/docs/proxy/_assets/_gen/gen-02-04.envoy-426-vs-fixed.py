@@ -14,12 +14,18 @@ d = D(W, H,
       "버전 생략 시 HTTP/1.0 으로 보내는 HAProxy 와 기본값으로 HTTP/1.0 을 거절하는 Envoy 가 만나면 백엔드가 전부 DOWN 된다.")
 
 
-def node(x, y, w, h, name, sub, stroke=RULE, sw=1.0, fill=PAPER2):
+def node(x, y, w, h, name, sub, stroke=RULE, sw=1.0, fill=PAPER2, sub2=None):
     d.box(x, y, w, h, fill, stroke, sw)
     is_ko_n = any('가' <= c <= '힣' for c in name)
     is_ko_s = any('가' <= c <= '힣' for c in sub)
-    d.t(x + w / 2, y + 24, name, 13, INK, KR if is_ko_n else MONO, "middle", 600)
-    d.t(x + w / 2, y + 45, sub, 13 if is_ko_s else 12, MUTED, KR if is_ko_s else MONO)
+    if sub2 is None:
+        d.t(x + w / 2, y + 24, name, 13, INK, KR if is_ko_n else MONO, "middle", 600)
+        d.t(x + w / 2, y + 45, sub, 13 if is_ko_s else 12, MUTED, KR if is_ko_s else MONO)
+    else:
+        is_ko_s2 = any('가' <= c <= '힣' for c in sub2)
+        d.t(x + w / 2, y + 22, name, 13, INK, KR if is_ko_n else MONO, "middle", 600)
+        d.t(x + w / 2, y + 42, sub, 13 if is_ko_s else 12, MUTED, KR if is_ko_s else MONO)
+        d.t(x + w / 2, y + 62, sub2, 13 if is_ko_s2 else 12, MUTED, KR if is_ko_s2 else MONO)
 
 
 def alabel(x, y, txt, c=MUTED):
@@ -64,7 +70,7 @@ d.arrow([(x_b4 + w_b4 / 2, Y1 + BH + 4), (x_b4 + w_b4 / 2, ry1), (x_b1 + w_b1 / 
 # Boxes (top lane)
 node(x_b1, Y1, w_b1, BH, "HAProxy", "option httpchk")
 node(x_b2, Y1, w_b2, BH, "앱 NodePort", ":30080")
-node(x_b3, Y1, w_b3, BH, "Pod iptables", "→ :15006 가로채기")
+node(x_b3, Y1, w_b3, BH, "파드 iptables", "→ :15006 가로채기")
 
 # Focal box: Envoy sidecar
 d.tone(x_b4, Y1 - 4, w_b4, BH + 8, ACC, op="14", sw=1.4)
@@ -91,12 +97,12 @@ d.arrow([(x_a2 + w_a2, Y2 + 28), (x_a3, Y2 + 28)], OK, "ok", 1.5)
 
 # Return arrow (orthogonal, below bottom boxes)
 ry2 = Y2 + BH + 32  # 356
-d.arrow([(x_a3 + w_a3 / 2, Y2 + BH), (x_a3 + w_a3 / 2, ry2), (x_a1 + w_a1 / 2 + 48, ry2), (x_a1 + w_a1 / 2 + 48, Y2 + BH + 4)], OK, "ok", 1.5, dash="5 3")
+d.arrow([(x_a3 + w_a3 / 2, Y2 + BH + 8), (x_a3 + w_a3 / 2, ry2), (x_a1 + w_a1 / 2 + 48, ry2), (x_a1 + w_a1 / 2 + 48, Y2 + BH + 4)], OK, "ok", 1.5, dash="5 3")
 
 # Boxes (bottom lane)
 node(x_a1, Y2, w_a1, BH, "HAProxy", "http-check send", OK, 1.1)
 node(x_a2, Y2, w_a2, BH, "Gateway NodePort", "check port 31021", OK, 1.1)
-node(x_a3, Y2, w_a3, BH, "pilot-agent", ":15021 /healthz/ready", OK, 1.1)
+node(x_a3, Y2 - 8, w_a3, BH + 16, "게이트웨이 Envoy", ":15021 /healthz/ready", OK, 1.1, sub2="→ pilot-agent :15020 판정")
 
 # Labels (bottom lane)
 alabel((x_a1 + w_a1 + x_a2) / 2, Y2 + 12, "HTTP/1.1 + Host", OK)
