@@ -5,45 +5,54 @@
 #           그것을 감시해 아래 셋을 만든다. 위 대괄호가 사용자 손이 닿는 범위를 가른다.
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
-import ddx
 
-d = D(1200, 640, "KUBERNETES IN ACTION · 16-03",
+d = D(960, 548, "KUBERNETES IN ACTION · 16-03",
       "사용자가 만지는 것은 하나뿐이다",
-      "Operator 는 CRD 로 API 에 오브젝트 타입을 더하고, 그 타입의 인스턴스가 만들어지면 "
-      "StatefulSet·Service·Secret 을 알아서 만들고 관리한다.",
-      "MongoDB Operator · 앱을 만든 조직이 관리법을 안다")
+      "Operator 는 CRD 로 API 에 오브젝트 타입을 더하고, 인스턴스가 만들어지면 StatefulSet·Service·Secret 을 자동 생성·관리한다.",
+      "MongoDB Operator · 커스텀 오브젝트 단일 제어")
 
-ddx.node(d, 170, 232, "CustomResourceDefinition", "API 에 타입을 더한다", 260, 84, INFO)
-d.o.append(f'<rect x="{500-140}" y="190" width="280" height="84" rx="6" '
-           f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-d.t(500, 220, "MongoDB 오브젝트", 13, ACC, KR, "middle", 600)
-d.t(500, 244, "사용자가 만드는 것", 11, MUTED, KR)
-d.path("M 302 232 L 354 232", MUTED, 1.5, m="ar")
-d.t(328, 214, "타입이 생겨야", 10, SOFT, KR)
+def box_node(cx, cy, title, sub, w, h, c, focal=False, mono_title=False):
+    x, y = cx - w // 2, cy - h // 2
+    if focal:
+        d.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" '
+                   f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
+        tc, sc = ACC, MUTED
+    else:
+        d.box(x, y, w, h, PAPER2, c, 1.1, 6)
+        tc, sc = c, MUTED
+    d.t(cx, cy - 6, title, 13, tc, MONO if mono_title else KR, "middle", 600)
+    d.t(cx, cy + 16, sub, 12, sc, KR)
 
-ddx.node(d, 830, 232, "Operator", "커스텀 컨트롤러", 220, 84, OK)
-d.path("M 642 232 L 716 232", ACC, 1.5, m="acc")
-d.t(679, 214, "감시한다", 10, ACC, KR)
+# 상단 조작 범위 대괄호 (CRD ~ MongoDB 오브젝트)
+d.path("M 48 164 L 48 152 L 604 152 L 604 164", ACC, 1.2)
+d.t(326, 140, "사용자 조작 범위", 13, ACC, KR, "middle", 600)
 
-d.box(60, 340, 1080, 152, PAPER, RULE, 0.9, 8)
-d.t(600, 366, "Operator 가 만들고 관리하는 것 — 사용자는 건드리지 않는다", 11, SOFT, KR)
-# 세 산출물로 비스듬히 뻗는 대신 줄기 하나를 내려 가로 버스에서 갈라낸다. 버스(y=380)는
-# 위 캡션(baseline 366)과 아래 상자(top 400) 사이를 지나고, 줄기는 캡션 글자 폭(x 443~757)을 비켜
-# x=830 으로 내려온다.
-d.path("M 830 274 L 830 380", OK, 1.3)
-d.path("M 320 380 L 880 380", OK, 1.3)
-for i, (nm, s) in enumerate((("StatefulSet", "파드와 PVC"), ("Service", "headless · 신원"),
-                             ("Secret", "자격 증명"))):
-    ddx.node(d, 320 + i * 280, 434, nm, s, 240, 68, INFO)
-    d.path(f"M {320 + i*280} 380 L {320 + i*280} 396", OK, 1.3, m="ok")
+# 상단 3개 노드 (y: 176..260, cy=218)
+box_node(168, 218, "CRD", "API 타입 추가", 240, 84, INFO, mono_title=True)
+box_node(484, 218, "MongoDB 오브젝트", "사용자 선언 대상", 240, 84, ACC, focal=True)
+box_node(792, 218, "Operator", "커스텀 컨트롤러", 216, 84, OK, mono_title=True)
 
-d.path("M 40 178 L 40 168 L 640 168 L 640 178", ACC, 1.2)
-d.t(340, 156, "사용자 손이 닿는 곳", 11, ACC, KR)
+# 수평 화살표 및 라벨 (양쪽 박스 간격 76px / 80px)
+d.path("M 292 218 L 358 218", MUTED, 1.5, m="ar")
+d.t(326, 200, "타입 등록", 12, SOFT, KR)
 
-d.t(24, 546, "StatefulSet 은 신원과 볼륨을 되돌려 주지만, 리플리카 셋 초기화나 노드 장애 시 강제 삭제 판단은 "
-             "여전히 사람 몫이었다. Operator 는 그 도메인 지식을 코드로 옮긴다.", 11, MUTED, KR, "start")
-d.t(24, 568, "쿠버네티스에 기본 포함되지 않아 별도 설치해야 하고, 보통 앱을 만든 조직이 개발한다.",
-     11, MUTED, KR, "start")
-d.legend(592, [("선언과 산출물", INFO), ("사용자가 만드는 것", ACC), ("자동화하는 주체", OK)])
+d.path("M 608 218 L 678 218", ACC, 1.5, m="acc")
+d.t(644, 200, "감시 · 조정", 12, ACC, KR)
+
+# 하단 자동 생성·관리 영역 (y: 312..476)
+d.box(48, 312, 864, 164, PAPER, RULE, 0.9, 8)
+d.t(380, 338, "Operator 자동 생성·관리 영역 — 직접 수정 금지", 13, SOFT, KR)
+
+# 수직 줄기(96px) → 가로 버스 → 3개 드롭(30px >= 96/4)
+d.path("M 792 260 L 792 356", OK, 1.3)
+d.path("M 200 356 L 792 356", OK, 1.3)
+
+for cx, nm, sub in ((200, "StatefulSet", "파드 · PVC"),
+                    (496, "Service", "headless · 신원"),
+                    (792, "Secret", "자격 증명")):
+    box_node(cx, 424, nm, sub, 224, 68, INFO, mono_title=True)
+    d.path(f"M {cx} 356 L {cx} 386", OK, 1.3, m="ok")
+
+d.legend(496, [("선언 · 산출물", INFO), ("사용자 선언 대상", ACC), ("자동화 주체", OK)])
 d.save("16-03-operator-crd.svg")
 print("ok")

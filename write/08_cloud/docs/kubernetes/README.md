@@ -105,8 +105,8 @@ updated: 2026-12-14
 ### 네트워킹 (`networking/`)
 
 - 01 — Service·Ingress 운영과 진단: [Ingress TLS 와 Secret 갱신](networking/01-01.Ingress%20TLS%C2%B7Secret%20%EA%B0%B1%EC%8B%A0.md), [Service·Ingress 접속 불가 진단](networking/01-02.Service%C2%B7Ingress%20%EC%A0%91%EC%86%8D%20%EB%B6%88%EA%B0%80%20%EC%A7%84%EB%8B%A8.md)
-- 02 — CNI 와 가상화 네트워크: [포트 보안·CNI 오버레이 선택](networking/02-01.%ED%8F%AC%ED%8A%B8%20%EB%B3%B4%EC%95%88%C2%B7CNI%20%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%20%EC%84%A0%ED%83%9D.md) — 포트 보안 차단 원리, 해결 세 갈래, Calico 오버레이·BGP 와 MTU 계산
   - 후보 · 우선순위 중 · [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/)
+- 02 — CNI 와 가상화 네트워크: [포트 보안·CNI 오버레이 선택](networking/02-01.%ED%8F%AC%ED%8A%B8%20%EB%B3%B4%EC%95%88%C2%B7CNI%20%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%20%EC%84%A0%ED%83%9D.md) — 포트 보안 차단 원리, 해결 세 갈래, Calico 오버레이·BGP 와 MTU 계산
 - 후보 — Ingress 이전과 외부 연결
   - 후보 · 우선순위 상 · Ingress NGINX 은퇴 대응 — Gateway API 나 다른 컨트롤러로 옮기는 길 ([k8s-keywords.md](../../k8s-keywords.md) 3단계)
   - 후보 · 우선순위 중 · selector 없는 Service 와 EndpointSlice 로 클러스터 밖 VM 을 Ingress 뒤에 두기

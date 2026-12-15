@@ -11,7 +11,8 @@ related:
   - ./book/cilium-up-and-running/README.md
   - ./book/cks-study-guide/README.md
   - ./book/production-kubernetes/README.md
-updated: 2026-12-07
+  - ../02_os/docs/virtualization/README.md
+updated: 2026-12-15
 ---
 
 # 08_cloud
@@ -29,6 +30,8 @@ CI/CD 파이프라인 작성 자체는 [`07_devops/`](../07_devops/)로 갑니�
 Helm·Kustomize·Argo Rollouts·Argo CD 는 쿠버네티스 위에서 쓰지만 전달 절차에 속해서 [`07_devops/`](../07_devops/README.md)로 옮겼습니다. Argo CD 정독 노트는 [`07_devops/book/argocd-up-and-running/`](../07_devops/book/argocd-up-and-running/README.md)에 있습니다. 메시징 미들웨어(Kafka, Redpanda) 자체는 [`04_messaging/`](../04_messaging/)에 있고, 그것을 K8s 위에 올리는 Operator 패턴 관점은 [`book/kubernetes-patterns/28-01.Operator`](./book/kubernetes-patterns/28-01.Operator%20%E2%80%94%20CRD%EB%A1%9C%20%EB%8F%84%EB%A9%94%EC%9D%B8%20%EC%A7%80%EC%8B%9D%EC%9D%84%20%EC%9E%90%EB%8F%99%ED%99%94%ED%95%98%EA%B8%B0.md)에서 다룹니다.
 
 층으로 보면 `openstack/` <!-- 링크 끊김(2026-08): ./openstack/README.md -->(IaaS)이 인프라를 만드는 아래층이고, `kubernetes/`·`service-mesh/`는 그 위에서 컨테이너를 굴리는 층입니다. 오픈스택은 컨테이너가 딛고 선 바닥이라, 서비스 내부 딥다이브가 아니라 개발자가 바닥을 조망하는 개요 범위로 둡니다.
+
+하드웨어 가상화·하이퍼바이저·KVM/QEMU·관리 계층 원리 정본은 [02_os/docs/virtualization/](../02_os/docs/virtualization/README.md) 가 맡고, `08_cloud/` 는 제품 설정과 클러스터 운영에 집중합니다.
 
 퍼블릭 클라우드 운영(AWS·GCP·Azure 의 권한·감사 로그·관리형 DB·비용 등)은 `docs/public-cloud/` 에 둡니다. 쓸 문서 목록은 [public-cloud README](./docs/public-cloud/README.md) 에, 폴더 규칙은 [docs 「예정 주제」](./docs/README.md) 에 있습니다. 본문 문서는 아직 없습니다.
 
@@ -57,7 +60,7 @@ Helm·Kustomize·Argo Rollouts·Argo CD 는 쿠버네티스 위에서 쓰지만 
 | 서브카테고리 | 범위 | 문서 |
 |--------------|------|------|
 | [kubernetes/](../_archive/08_cloud/kubernetes/README.md) | 데브툴스 운영(Jenkins·SonarQube·Harbor) | 11_devtools (3편) |
-| [docs/](./docs/README.md) | 공식 문서·제품 사이트 정독 — 공통 개념 정본(`kubernetes`·`istio`·`openshift`·`cncf-certification`)과 명령어 시트(`cmd`) | 38편 |
+| [docs/](./docs/README.md) | 공식 문서·제품 사이트 정독 — 공통 개념 정본(`kubernetes`·`istio`·`openshift`·`cncf-certification`)과 명령어 시트(`cmd`) | 44편 |
 | [book/networking-and-kubernetes/](./book/networking-and-kubernetes/README.md) | 《Networking and Kubernetes》 정독 — OSI/TCP-IP, Linux 네트워킹, 컨테이너·K8s 네트워킹, Service 추상화, AWS/GCP/Azure | 정독 노트 27편 + 용어집·결정 치트시트 |
 | [book/container-security/](./book/container-security/README.md) | 《Container Security》(Liz Rice, 1판) 정독 — 위협 모델, syscall·capability·cgroup·namespace가 세우는 격리 경계, 이미지·공급망 보안, 취약점 스캐닝, 샌드박싱과 격리 파괴 | 정독 노트 17편 (본문 14/14 + 부록 완독) |
 | [book/learning-coredns/](./book/learning-coredns/README.md) | 《Learning CoreDNS》(Belamaric·Liu) 정독 — 컨테이너 환경의 서비스 디스커버리를 떠받치는 DNS 서버 편. Corefile·플러그인 체인, 존 데이터, 쿠버네티스 연동, 완전 재귀를 포기한 교환 | 정독 노트 18편 / 9장 |

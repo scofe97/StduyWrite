@@ -78,7 +78,7 @@ metadata:
 JWT_PAYLOAD = """
 {
   "iss": "auth@istioinaction.io",
-  "sub": "9b792b56-...",
+  "sub": "<user-id>",
   "group": "admin"
 }
 """
@@ -107,7 +107,7 @@ def rc(by, n):
 K_RA = "RequestAuthentication · jwt-token-request-authn"
 K_AP = "AuthorizationPolicy · allow-mesh-all-ops-admin"
 K_POD = "Pod · istio-ingressgateway"
-K_JWT = "JWT Payload (Bearer 토큰 디코드)"
+K_JWT = "JWT Payload (관리자 토큰 예시)"
 
 LW = max(width(REQ_AUTHN, K_RA), width(AUTHZ_ADMIN, K_AP))
 RW = max(width(POD_GW, K_POD), width(JWT_PAYLOAD, K_JWT))
