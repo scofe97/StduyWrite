@@ -115,8 +115,8 @@ updated: 2026-11-24
 | bmf | ch04 | 4 | 학습중 | - | - | 7장 이후 진행 중 |
 | bmf | ch05 | 5 | 학습중 | - | - | 7장 이후 진행 중 |
 | bmf | ch06 | 6 | 학습중 | - | - | 7장 이후 진행 중 |
-| istio | ch01 | 1 | 학습중 | - | - | Phase 4 자답 미실시 |
-| istio | ch02 | 1 | 학습중 | - | - | Phase 4 자답 미실시 |
+| istio | ch01 | 1 | 게이트 | - | - | Phase 4 자답 2026-12-10(5문항 중 2막힘) — 막힌 축: 원리(두 플레인 역할·설정 push 경로), 대안 차이(ESB=중재 섞음, 게이트웨이=한 점) · 기록: istio-in-action README `learning:`·막힌 지점 |
+| istio | ch02 | 1 | 게이트 | - | - | Phase 4 자답 2026-12-12(8문항 중 6막힘, 2 도움받음) — 막힌 축: 대안 차이(K8s 단독 대비 분리 리소스 DR·VS, 다크 런치의 고르는 기준=요청 헤더), 원리(verify-install, 운영자 CRD 대 Envoy 설정), 함정(아홉 책임 4/9, Envoy 가 추적 구간을 못 잇는 이유) · 기록: istio-in-action README `learning:`·막힌 지점 |
 | istio | ch03 | 1 | 학습중 | - | - | Phase 4 자답 미실시 |
 | istio | ch04 | 1 | 학습중 | - | - | Phase 4 자답 미실시 |
 | istio | ch05 | 1 | 학습중 | - | - | Phase 4 자답 미실시 |
