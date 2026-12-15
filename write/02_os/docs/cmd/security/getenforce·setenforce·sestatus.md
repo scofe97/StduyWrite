@@ -6,7 +6,7 @@ source:
   - https://github.com/SELinuxProject/selinux/tree/main/policycoreutils
   - https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/changing-selinux-states-and-modes_using-selinux
 related:
-  - ../../kernel/01-03.SELinux.md
+  - ../../kernel/03-01.SELinux.md
   - ./semanage·restorecon·setsebool.md
   - ./ausearch·audit2why·audit2allow.md
 updated: 2026-11-18
@@ -134,7 +134,7 @@ setenforce(8) 은 SELinux 를 켜거나 끄려면 selinux(8) 을 보라고 안�
 
 > 이어서 볼 시트와 개념 문서입니다.
 
-- [SELinux](../../kernel/01-03.SELinux.md) — 모드와 라벨, DAC 다음에 MAC 이 검사되는 순서
+- [SELinux](../../kernel/03-01.SELinux.md) — 모드와 라벨, DAC 다음에 MAC 이 검사되는 순서
 - [semanage·restorecon·setsebool](./semanage%C2%B7restorecon%C2%B7setsebool.md) — 라벨과 boolean 을 고치는 명령
 - [ausearch·audit2why·audit2allow](./ausearch%C2%B7audit2why%C2%B7audit2allow.md) — 거절을 읽는 명령
 

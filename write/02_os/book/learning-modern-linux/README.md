@@ -9,7 +9,6 @@ related:
   - ../systems-performance/README.md
   - ../linux-kernel-programming/README.md
   - ../../network-keywords.md
-  - ../../project/learning-modern-linux-lab/README.md
 learning:
   topic: learning-modern-linux
   scope: durable

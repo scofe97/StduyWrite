@@ -27,14 +27,14 @@ learning:
   last_verified:            # Phase 4 자답·_review 회차 미실시 — 작성일로 대신 채우지 않습니다
   blocked_count: 0
   next_lesson: "01-01 온램프 Phase 1 — 읽기 전 예측"
-updated: 2026-09-13
+updated: 2026-12-15
 ---
 
 # network-fundamentals-lab — 실습 인덱스
 
 ---
 
-> 이 폴더는 [`gnu-gnu/network-fundamentals-lab`](https://github.com/gnu-gnu/network-fundamentals-lab) 저장소를 블록 단위로 정독하며 정리하는 **랩 저장소 기반 학습노트**입니다. 다른 `book/` 폴더가 책을 장별로 따라가는 것과 달리, 이쪽 원자료는 **고장이 장전된 채로 뜨는 containerlab 토폴로지** 18편입니다.
+> 이 폴더는 [`gnu-gnu/network-fundamentals-lab`](https://github.com/gnu-gnu/network-fundamentals-lab) 저장소를 블록 단위로 정독하며 정리하는 **랩 저장소 기반 학습노트**입니다. `book/` 폴더가 책을 장별로 따라가는 것과 달리, 이쪽 원자료는 **고장이 장전된 채로 뜨는 containerlab 토폴로지** 18편입니다.
 
 ## 이 폴더를 여기 두는 이유
 
@@ -44,7 +44,7 @@ updated: 2026-09-13
 
 같은 카테고리의 두 책과도 축이 갈립니다. [`cntd_computer-networking-top-down/`](../../book/cntd_computer-networking-top-down/README.md) 은 프로토콜을 규격으로 배우는 자리입니다. [`paw_packet-analysis-wireshark/`](../../book/paw_packet-analysis-wireshark/README.md) 는 그것을 캡처로 읽는 법을 맡습니다. 셋 다 TCP·IP·DNS·NAT 를 다룹니다. 다른 것은 출발점입니다 — **이 폴더만 "이미 망가진 상태"에서 시작합니다.** 규격을 알아도 증상에서 계층을 좁히는 일은 따로 훈련해야 하기 때문입니다.
 
-`book/` 에 두면서도 이름을 바꾸지 않은 이유가 있습니다. 원자료가 책은 아니지만 **장별로 이어가는 외부 정본 자료**라는 점에서 운영 방식이 같습니다. 편 번호·MOC·학습 상태 채널·진도 관리가 그대로 맞아떨어져, 별도 폴더 체계를 새로 열 이유가 없었습니다. `02_os/README` 의 하위 폴더 표에서는 이 폴더만 `(랩 저장소 기반)` 으로 적어 다른 아홉 줄의 `(책 기반)` 과 갈라 둡니다.
+출간된 책이 아니라 GitHub 에 저장소가 있고 실제로 돌려 보는 containerlab 랩 저장소 기반이므로 `book/` 이 아니라 `project/` 에 둡니다. 프로토콜·진단 개념의 정본은 [`docs/network/`](../../docs/network/README.md) 와 [N&K 정독본](../../../08_cloud/book/networking-and-kubernetes/README.md) 에 맡기고, 이 폴더는 고장 재현 시나리오·실측 관측을 맡습니다. `02_os/README` 의 하위 폴더 표에서는 `(랩 저장소 기반)` 으로 표기해 `book/` 과 갈라 둡니다.
 
 
 

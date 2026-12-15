@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 548" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">vhost 제어 평면과 데이터 평면 분리</title><desc id="dd">QEMU는 제어 평면에서 ioctl과 AF_UNIX SCM_RIGHTS로 링·메모리 테이블만 넘기고, 데이터 평면은 공유 Virtqueue에서 vhost-net 커널 스레드(TAP) 또는 vhost-user(DPDK·SPDK PMD)로 직접 흐르며, KVM ioeventfd·irqfd가 게스트와 백엔드 알림을 잇는 구조를 보인다.</desc>
+<rect width="960" height="548" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VIRTUALIZATION · 02-02 · ARCHITECTURE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">vhost 제어 평면과 데이터 평면 분리</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">QEMU는 초기화와 마이그레이션만 맡고, vhost-net은 커널 TAP으로, vhost-user는 유저공간 데몬(DPDK·SPDK)으로 데이터 평면을 분리합니다.</text>
+<rect x="296" y="104" width="640" height="116" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="308" y="95.0" width="268.0" height="18.0" fill="#0D1117"/>
+<text x="316" y="108.2" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">vhost-net (커널 · 네트워크)</text>
+<rect x="296" y="368" width="640" height="116" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="308" y="359.0" width="220.0" height="18.0" fill="#0D1117"/>
+<text x="316" y="372.2" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">vhost-user (유저공간)</text>
+<path d="M 136 196 L 136 258" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
+<path d="M 48,164 H 28 Q 20,164 20,172 V 420 Q 20,428 28,428 H 46" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 48,428 H 28 Q 20,428 20,420 V 172 Q 20,164 28,164 H 46" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 224,288 H 244 Q 252,288 252,280 V 164 Q 252,156 260,156 H 318" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 224,304 H 244 Q 252,304 252,312 V 412 Q 252,420 260,420 H 318" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 224 444 L 318 444" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 320 444 L 226 444" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 224,444 H 268 Q 276,444 276,436 V 188 Q 276,180 284,180 H 318" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 320,180 H 284 Q 276,180 276,188 V 436 Q 276,444 268,444 H 226" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 492 168 L 530 168" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 704 168 L 742 168" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 492 432 L 530 432" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 704 432 L 742 432" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 472 268 L 472 202" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="488" y="248" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">/dev/vhost-net ioctl</text>
+<path d="M 472 324 L 472 398" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="488" y="352" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">AF_UNIX · SCM_RIGHTS</text>
+<rect x="48" y="132" width="176" height="64" rx="6" fill="#6A95D80E" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="136" y="158" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Guest Driver</text>
+<text x="136" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">virtio 프론트엔드</text>
+<rect x="48" y="260" width="176" height="72" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="136" y="290" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">공유 Virtqueue</text>
+<text x="136" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">Available · Used 링</text>
+<rect x="48" y="396" width="176" height="64" rx="6" fill="#8B98A910" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="136" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">KVM 알림 채널</text>
+<text x="136" y="444" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">ioeventfd · irqfd</text>
+<rect x="320" y="268" width="256" height="56" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.1"/>
+<text x="448" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">QEMU 제어 평면</text>
+<text x="448" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">초기화 · 마이그레이션</text>
+<rect x="320" y="136" width="172" height="64" rx="6" fill="#6A95D80E" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="406" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">vhost-&lt;pid&gt;</text>
+<text x="406" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">장치별 워커 스레드</text>
+<rect x="532" y="136" width="172" height="64" rx="6" fill="#6A95D80E" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="618" y="162" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">TAP · 커널 스택</text>
+<text x="618" y="184" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Linux Bridge</text>
+<rect x="744" y="136" width="172" height="64" rx="6" fill="#6A95D80E" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="830" y="162" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">물리 NIC</text>
+<text x="830" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">커널 드라이버</text>
+<rect x="320" y="400" width="172" height="64" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="406" y="426" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">DPDK · SPDK</text>
+<text x="406" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">전용 코어 PMD</text>
+<rect x="532" y="400" width="172" height="64" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="618" y="426" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">커널 우회 큐</text>
+<text x="618" y="448" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">memfd · hugetlbfs</text>
+<rect x="744" y="400" width="172" height="64" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="830" y="426" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">물리 NIC · NVMe</text>
+<text x="830" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">PMD 직결</text>
+<line x1="12" y1="500" x2="912" y2="500" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="522" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="512" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">vhost-net</text>
+<rect x="261" y="512" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="283" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Virtqueue</text>
+<rect x="422" y="512" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="444" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">QEMU 제어(점선)</text>
+<rect x="609" y="512" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="631" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">vhost-user</text>
+<rect x="783" y="512" width="14" height="12" rx="2" fill="#8B98A922" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="805" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">KVM 알림</text>
+</svg>

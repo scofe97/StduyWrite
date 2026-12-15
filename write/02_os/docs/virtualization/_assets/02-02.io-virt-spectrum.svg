@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">I/O 가상화 4단계 스펙트럼과 병목 해소</title><desc id="dd">풀 에뮬레이션에서 반가상화 virtio, vhost 데이터 평면 오프로드, VFIO·SR-IOV 하드웨어 패스스루로 갈수록 제거되는 병목과 남는 경계·트레이드오프를 4단계로 대비한다.</desc>
+<rect width="960" height="444" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VIRTUALIZATION · 02-02 · PROCESS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">I/O 가상화 4단계 스펙트럼과 병목 해소</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">오른쪽으로 갈수록 소프트웨어 경유 단계와 지연이 줄고, 대신 호환성·오버커밋·라이브 마이그레이션 유연성이 줄어듭니다.</text>
+<line x1="116" y1="136" x2="116" y2="368" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="58" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">데이터 경로</text>
+<text x="58" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">제거 병목</text>
+<line x1="16" y1="232" x2="108" y2="232" stroke="rgba(191,192,192,0.22)" stroke-width="0.6"/>
+<text x="58" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">남는 경계</text>
+<line x1="16" y1="276" x2="108" y2="276" stroke="rgba(191,192,192,0.22)" stroke-width="0.6"/>
+<text x="58" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">유연성</text>
+<line x1="16" y1="320" x2="108" y2="320" stroke="rgba(191,192,192,0.22)" stroke-width="0.6"/>
+<path d="M 318 252 L 338 252" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M 526 252 L 546 252" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 734 252 L 754 252" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<rect x="164" y="96" width="120" height="24" rx="12" fill="#F0616D16" stroke="#F0616D" stroke-width="0.9"/>
+<text x="224" y="113" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">1단계 · 풀 에뮬</text>
+<rect x="132" y="136" width="184" height="232" rx="8" fill="#F0616D0A" stroke="#F0616D" stroke-width="1.0"/>
+<text x="224" y="164" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">e1000 · AHCI</text>
+<line x1="144" y1="180" x2="304" y2="180" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="224" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">KVM ↔ QEMU</text>
+<text x="224" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">없음 (기본 호환)</text>
+<text x="224" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">MMIO Exit·복사</text>
+<text x="224" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">이주 쉬움</text>
+<rect x="372" y="96" width="120" height="24" rx="12" fill="#E3B34116" stroke="#E3B341" stroke-width="0.9"/>
+<text x="432" y="113" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">2단계 · virtio</text>
+<rect x="340" y="136" width="184" height="232" rx="8" fill="#E3B3410A" stroke="#E3B341" stroke-width="1.0"/>
+<text x="432" y="164" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">virtio (QEMU)</text>
+<line x1="352" y1="180" x2="512" y2="180" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="432" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">Virtqueue → QEMU</text>
+<text x="432" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">MMIO Exit 축소</text>
+<text x="432" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">QEMU 전환·BQL</text>
+<text x="432" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">이주 쉬움</text>
+<rect x="580" y="96" width="120" height="24" rx="12" fill="#F08A5922" stroke="#F08A59" stroke-width="1.2"/>
+<text x="640" y="113" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">3단계 · vhost</text>
+<rect x="548" y="136" width="184" height="232" rx="8" fill="#F08A5912" stroke="#F08A59" stroke-width="1.4"/>
+<text x="640" y="164" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">vhost-net · user</text>
+<line x1="560" y1="180" x2="720" y2="180" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="640" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">TAP · user PMD</text>
+<text x="640" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">QEMU·user 커널 우회</text>
+<text x="640" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">호스트 CPU 중계</text>
+<text x="640" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">이주 유지</text>
+<rect x="788" y="96" width="120" height="24" rx="12" fill="#3FB98C16" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="848" y="113" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">4단계 · 패스스루</text>
+<rect x="756" y="136" width="184" height="232" rx="8" fill="#3FB98C0A" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="848" y="164" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">VFIO · SR-IOV</text>
+<line x1="768" y1="180" x2="928" y2="180" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="848" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">직접 DMA (IOMMU)</text>
+<text x="848" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">SW 스위치 제거</text>
+<text x="848" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">장치 종속·VF 한도</text>
+<text x="848" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">pinning·이주 제약</text>
+<line x1="12" y1="396" x2="912" y2="396" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="418" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="408" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="122" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">풀 에뮬 (최고 지연)</text>
+<rect x="300" y="408" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="322" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">반가상화 (QEMU)</text>
+<rect x="487" y="408" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="509" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">데이터 평면 오프로드</text>
+<rect x="674" y="408" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="696" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">HW 패스스루</text>
+</svg>

@@ -11,6 +11,13 @@ related:
   - ../README.md
   - ../../../../07_devops/docs/cmd/image/trivy.md
   - ../../../../07_devops/docs/cmd/image/cosign.md
+learning:
+  topic: sha256sum-cmp
+  scope: durable
+  level: 기본
+  last_verified:            # Phase 4 자답 미실시 — Phase 1 예측→채점만 함
+  blocked_count:
+  next_lesson: "Phase 1 출구 통과(2026-12-10, 예측→채점 4문항: Q1 위치 정보·Q2 절대 경로 거짓 OK·Q3 목록 밖 파일·Q4 --ignore-missing). 첫 예측 판정 — Q1 원인·해결 일치, 위치 정보 없음은 몰랐던 사실, 곁질문 '-c 는 첫 FAILED 에서 멈춘다'는 잘못 알던 인과(예외 시 멈추는 Java 습관), 도움받음 / Q2 '실행 폴더 옆 손상본이 열린다'는 잘못 알던 인과, 원인은 OK 줄 경로로 자력 도출, 해결은 두 번 막혀 설명(Java new File 상대·절대 경로 비유, 효과 도움됨) 뒤 한 줄, 도움받음 / Q3 원인·해결·비교 일치, 도움 없음 / Q4 원인·해결 일치, 비교에서 독립 파일 다섯을 한 파일 조각으로 읽은 잘못 알던 인과, 전제(독립 완성 파일, Maven jar 비유) 하나 뒤 자력, 도움받음. 다음은 Phase 2 노트 대조 — '-c 는 해시 파일에 적힌 줄만 적힌 경로대로 읽는다'(Q2·Q4 어긋남)를 §절대 경로가 만드는 거짓 OK·§빠진 조각과 --ignore-missing 와 맞대 식별·설명·분류한다."
 updated: 2026-12-01
 ---
 

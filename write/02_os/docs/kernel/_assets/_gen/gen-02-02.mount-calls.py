@@ -56,5 +56,5 @@ d.arrow([(316, 412), (360, 412)], MUTED, "ar", 1.3)
 d.arrow([(580, 412), (624, 412)], MUTED, "ar", 1.3)
 
 d.legend(H - 56, [("기존: 레이어 수에 비례", BAD), ("변경 후: 상수", OK), ("논점: 동시 기동의 총합", ACC)])
-d.save(os.path.join(os.path.dirname(__file__), "..", "OverlayFS 와 idmapped mount — Netflix 사례.mount-calls.svg"))
+d.save(os.path.join(os.path.dirname(__file__), "..", "02-02.mount-calls.svg"))
 print("ok mount-calls")

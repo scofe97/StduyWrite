@@ -6,7 +6,7 @@ source:
   - https://github.com/SELinuxProject/selinux/tree/main/policycoreutils
   - https://github.com/linux-audit/audit-userspace
 related:
-  - ../../kernel/01-03.SELinux.md
+  - ../../kernel/03-01.SELinux.md
   - ./semanage·restorecon·setsebool.md
   - ./getenforce·setenforce·sestatus.md
 updated: 2026-11-18
@@ -219,7 +219,7 @@ SELinux 가 켜진 시스템에서는 활성 정책을 자동으로 찾는 경�
 
 > 이어서 볼 시트와 개념 문서입니다.
 
-- [SELinux](../../kernel/01-03.SELinux.md) — AVC 를 읽고 고치는 순서
+- [SELinux](../../kernel/03-01.SELinux.md) — AVC 를 읽고 고치는 순서
 - [semanage·restorecon·setsebool](./semanage%C2%B7restorecon%C2%B7setsebool.md) — boolean·라벨·포트를 고치는 명령
 - [getenforce·setenforce·sestatus](./getenforce%C2%B7setenforce%C2%B7sestatus.md) — 모드 확인과 전환
 

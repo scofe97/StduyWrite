@@ -7,6 +7,7 @@ related:
   - ../../README.md
   - ../kernel/README.md
   - ../../../07_devops/docs/artifact/README.md
+  - ../../../08_cloud/README.md
 updated: 2026-12-15
 ---
 
@@ -59,3 +60,4 @@ updated: 2026-12-15
 - 상위: [02_os/ MOC](../../README.md)
 - 이웃(컨테이너 커널 원리): [02_os/docs/kernel/](../kernel/README.md) — `cgroup`·마운트·OverlayFS·`SELinux`·`namespace` 커널 메커니즘 정본
 - 이웃(OCI 명세·직접 조립 실습): [07_devops/docs/artifact/](../../../07_devops/docs/artifact/README.md) — OCI `runtime-spec`·`rootfs`·`namespace`·`cgroup` 직접 조립 실습
+- 이웃(클러스터·IaaS 오케스트레이션): [08_cloud/ MOC](../../../08_cloud/README.md) — Kubernetes·Service Mesh·OpenStack 제품 설정과 클러스터 운영 경계

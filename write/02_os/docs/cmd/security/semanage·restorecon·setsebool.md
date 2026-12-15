@@ -6,7 +6,7 @@ source:
   - https://github.com/SELinuxProject/selinux/tree/main/policycoreutils
   - https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index
 related:
-  - ../../kernel/01-03.SELinux.md
+  - ../../kernel/03-01.SELinux.md
   - ./getenforce·setenforce·sestatus.md
   - ./ausearch·audit2why·audit2allow.md
 updated: 2026-11-18
@@ -253,7 +253,7 @@ restorecon(8) 은 라벨이 이미 있는 파일의 타입 칸만 고치고, 사
 
 > 이어서 볼 시트와 개념 문서입니다.
 
-- [SELinux](../../kernel/01-03.SELinux.md) — 라벨이 저장되는 곳과 거절을 고치는 순서
+- [SELinux](../../kernel/03-01.SELinux.md) — 라벨이 저장되는 곳과 거절을 고치는 순서
 - [getenforce·setenforce·sestatus](./getenforce%C2%B7setenforce%C2%B7sestatus.md) — 모드 확인과 전환
 - [ausearch·audit2why·audit2allow](./ausearch%C2%B7audit2why%C2%B7audit2allow.md) — 거절을 읽는 명령
 

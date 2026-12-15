@@ -5,38 +5,51 @@ status: final
 related:
   - ../../os-keywords.md
   - ../../README.md
+  - ../virtualization/README.md
   - ../../../08_cloud/book/networking-and-kubernetes/README.md
   - ../../../08_cloud/docs/kubernetes/README.md
-updated: 2026-09-12
+updated: 2026-12-14
 ---
 
 # 02_os/docs/kernel
 ---
-> Linux 커널이 컨테이너 동작에서 맡는 책임을 정리한다. cgroup v2 깊이, 마운트 네임스페이스 propagation, cgroup 사례, OverlayFS와 user namespace까지 — 네트워크 영역은 `08_cloud/book/networking-and-kubernetes/` 정독본에서 다루고 본 폴더는 그 외 커널 일반 메커니즘에 집중한다.
 
-> 프로세스·시스템 콜·스케줄링·메모리·cgroup·namespace·파일시스템·보안·관측의 읽기 순서는 [OS 로드맵](../../os-keywords.md)에 정리했습니다.
+> 리눅스 커널이 컨테이너와 운영 환경에서 맡는 메커니즘을 번호 묶음으로 정리합니다. 네트워크 데이터패스는 `08_cloud/book/networking-and-kubernetes/` 정독본이 맡고, 이 폴더는 그 외 커널 일반 메커니즘을 다룹니다.
 
+## 번호별 주제
 
+> 이미 파일이 있는 묶음만 장 번호를 붙이고, 아직 쓰지 않은 주제는 번호 없는 후보 묶음으로 둡니다.
 
-## 문서
-
-공통 개념은 번호 파일(`NN-NN.`), 거기서 갈라진 세부 주제나 사례는 번호 없는 이름 파일로 배치합니다.
-
-| Ch | 제목 | 핵심 질문 |
-|----|------|----------|
-| 01-01 | [cgroup v2](./01-01.cgroup%20v2.md) | 단일 트리·컨트롤러·PSI·kubepods.slice·throttling/OOM 분석은 cgroup 파일에서 어떻게 읽는가? |
-| 01-02 | [mount propagation](./01-02.mount%20propagation.md) | private/shared/slave/unbindable 4종과 K8s `mountPropagation` 옵션은 CSI·HostPath 사고를 어떻게 결정하는가? |
-| 01-03 | [SELinux](./01-03.SELinux.md) | 파일 권한을 통과한 요청을 타입 규칙으로 한 번 더 막는 SELinux 는 라벨·모드·정책으로 어떻게 거절을 만들고 어디부터 고치는가? |
-| 01-04 | [cgroup v2 위임·rootless 자원 제한](./01-04.cgroup%20v2%20%EC%9C%84%EC%9E%84%C2%B7rootless%20%EC%9E%90%EC%9B%90%20%EC%A0%9C%ED%95%9C.md) | 루트 소유인 cgroup 한도 파일을 일반 사용자의 rootless 컨테이너가 쓸 수 있는 것은 systemd `Delegate=` 위임 덕분인데, 어떤 컨트롤러가 넘어가고 어떤 한도는 왜 실패하는가? |
-| — | [OverlayFS·idmapped mount — Netflix 사례](./OverlayFS%C2%B7idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) | 컨테이너마다 ID 를 매핑하면 마운트 연산이 어떻게 20,200회로 불어나고, 전역 마운트 락과 CPU 구조가 그것을 어떻게 키우며, 부모 디렉터리 한 번 idmap 으로 어떻게 푸는가? |
-
-> 기존 01-06 Endowus OOMKilled 사례는 [ITJVM ch02 01-05](../../../01_language/book/Inside the Java Virtual Machine JVM Advanced Features and Best Practices/ch02_automatic-memory-management/01-05.실전 — Docker 컨테이너 네이티브 메모리와 OOMKilled.md#64-컨테이너-힙-비율과-오프힙-예산)에 고유 사실을 흡수했습니다.
+- `01` 자원 제어 (`cgroup`)
+  - [01-01.cgroup v2](./01-01.cgroup%20v2.md) — 단일 트리·컨트롤러·PSI·QoS 매핑과 throttling·OOM 분석
+  - [01-02.cgroup v2 위임·rootless 자원 제한](./01-02.cgroup%20v2%20%EC%9C%84%EC%9E%84%C2%B7rootless%20%EC%9E%90%EC%9B%90%20%EC%A0%9C%ED%95%9C.md) — systemd `Delegate=` 위임과 rootless 한도
+  - 확장 후보: `cgroup 경로와 컨테이너·Pod 신원 연결`, `cgroup namespace`, `blk-cgroup · io.max`
+- `02` 마운트·VFS·컨테이너 스토리지
+  - [02-01.mount propagation](./02-01.mount%20propagation.md) — 마운트 네임스페이스 전파 4종과 CSI·HostPath 사고
+  - [02-02.OverlayFS·idmapped mount — Netflix 사례](./02-02.OverlayFS%C2%B7idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) — idmapped mount 폭증과 전역 마운트 락 병목
+  - 확장 후보: `OverlayFS 기본 구조`, `containerd 스냅샷터(erofs·devmapper·blockfile·페이지 캐시 중복)`
+- `03` 커널 보안·접근 통제 (`LSM·MAC`)
+  - [03-01.SELinux](./03-01.SELinux.md) — 타입 강제·MCS 컨테이너 격리·모드·AVC 거절 해결 순서
+  - 확장 후보: `capabilities·seccomp-bpf`, `AppArmor`, `Landlock`, `mlock·swap·core dump 비밀 유출`
+  - 확장 후보: `경로 순회·심볼릭 링크 탈출(openat2)·파일 접근 제한과 프로세스 격리의 갈림`
+- `04` 프로세스 격리 (`namespace`) *(예정)*
+  - 예정 주제: `namespace` 8종·`clone3`/`unshare`/`setns`/`nsproxy`, `user namespace`·UID 매핑·rootless 격리
+- 후보 — 커널 관측 인터페이스 (`/proc`·PSI·eBPF 운영·크래시)
+  - `/proc`: `/proc/stat·meminfo`, `/proc/PID/stat·status·statm`, `/proc/diskstats·net/snmp·net/tcp·socket inode`
+  - PSI·크래시: `/proc/pressure`(PSI, 활용률 대 압력), `kdump`·`core_pattern`
+  - eBPF 운영: BPF map 용량·오버헤드(`kernel.bpf_stats_enabled`)·스택 심볼 해석(`/proc/PID/maps`·ELF)
+- 후보 — 실행 모델·메모리·I/O 심화
+  - 메모리: `mmap`·공유 메모리·CoW·zero-fill, `hugetlbfs`·THP, TLB shootdown·page table
+  - 실행·I/O: I/O 스케줄러(`mq-deadline`·BFQ·kyber), `io_uring`·VFS 구현·LSM 훅, `prctl`·`vfork`/`clone3`·IRQ affinity·`futex`
 
 
 
 ## 상위·이웃·활용처
 
-- 통합 경로: [OS 학습 로드맵](../../os-keywords.md) — 자원·격리 단계의 진입점
+> 이 폴더와 이어지는 로드맵, 상위 색인, 이웃 정본입니다.
+
+- 통합 경로: [OS 학습 로드맵](../../os-keywords.md) — 프로세스·자원·격리·보안·관측의 읽기 순서
 - 상위: [02_os/ MOC](../../README.md)
+- 이웃: [02_os/docs/virtualization/](../virtualization/README.md) — VM·하드웨어 가상화·KVM/QEMU·microVM·샌드박스·가상화 관리 계층(ESXi·libvirt·OpenStack/KubeVirt)
 - 이웃: [N&K 질문별 정본](../../../08_cloud/book/networking-and-kubernetes/README.md#%EC%A7%88%EB%AC%B8%EB%B3%84-%EC%A0%95%EB%B3%B8) — netns·veth·bridge·netfilter·conntrack·TC·eBPF 깊이
 - 활용처: [08_cloud/docs/kubernetes/](../../../08_cloud/docs/kubernetes/README.md) — Pod·자원 관리·보안 운영

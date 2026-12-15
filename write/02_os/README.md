@@ -26,8 +26,8 @@ related:
   - ./book/tii_tcp-ip-illustrated/README.md
   - ./book/npg_network-programming-with-go/README.md
   - ./book/sshm_ssh-mastery/README.md
-  - ./project/learning-modern-linux-lab/README.md
   - ./project/network-fundamentals-lab/README.md
+  - ./project/npg-lab/README.md
   - ./project/portal-tunnel/README.md
   - ./project/lampson-lab/README.md
   - ../08_cloud/book/container-security/README.md
@@ -82,7 +82,7 @@ updated: 2026-12-15
 | 3단계 · 컨테이너 기반 | 5편 | — |
 | 4단계 · 성능 분석 | 19편 | 활용률 대 압력 — PSI 가 답하는 질문 · coordinated omission — 측정이 놓치는 지연 |
 | 5단계 · 관측과 보안 | 18편 | `/proc/stat` · `/proc/meminfo` 읽기 · `/proc/PID/stat` · `status` · `statm` · `/proc/pressure` — some 과 full · avg10 · 비밀의 수명 — 생성·사용·파기 · zeroing · `explicit_bzero` · `OPENSSL_cleanse` |
-| 6단계 · 커널 내부 | 13편 | — |
+| 6단계 · 커널 내부 | 15편 | — |
 
 ### network-keywords.md
 
@@ -110,7 +110,7 @@ updated: 2026-12-15
 |------|------|
 | [OS 로드맵](os-keywords.md) | 백엔드·Kubernetes 운영자가 OS 문제를 해석하는 학습 순서 |
 | [docs/cmd/](./docs/cmd/README.md) | 리눅스 명령 사용법을 명령별로 모은 조회용 시트 — 13개 하위 폴더 66편(파일·네트워크·프로세스·리소스·보안·서비스·텍스트 등). 책 노트가 원리를, 이 폴더가 옵션과 실행 예를 맡아 다른 리눅스 노트가 링크로 가져다 쓴다 (공식 매뉴얼 기반) |
-| [docs/kernel/](./docs/kernel/README.md) | cgroup v2, 마운트 propagation, OverlayFS 사례 (공통 개념 2편 + 사례 1편) |
+| [docs/kernel/](./docs/kernel/README.md) | 커널·컨테이너 메커니즘 5편 — `01` 자원 제어(cgroup v2·위임), `02` 마운트·VFS·스토리지(mount propagation·OverlayFS 사례), `03` 커널 보안(SELinux) |
 | [docs/virtualization/](./docs/virtualization/README.md) | 가상화와 경계 기술 3편(`00~05` 구성) — `00` 가상화 개요·하이퍼바이저 유형·분류 지도(1편), `01` 하드웨어 가상화(CPU·메모리, 2편), `02` KVM·QEMU·I/O, `03` 경계 기술(microVM·Kata/gVisor·macOS/WSL2), `04` 비교·관측, `05` 관리 계층·클라우드 가상화(ESXi·libvirt·OpenStack·KubeVirt) |
 | [docs/filesystem/](./docs/filesystem/README.md) | 디렉터리 배치(FHS 두 축·`/opt` 번들·OSTree 불변 OS)와 파일시스템 구현(예정) — OverlayFS·mount propagation 은 `docs/kernel/` 이 정본 |
 | [ostep_operating-systems-three-easy-pieces/](./book/ostep_operating-systems-three-easy-pieces/README.md) | OS 동작 원리(가상화·병행성·지속성·분산·보안)를 문제와 선택지 중심으로 푸는 정독본 12편 (『Operating Systems: Three Easy Pieces』 기반) |
@@ -119,7 +119,6 @@ updated: 2026-12-15
 | [linux-kernel-programming/](./book/linux-kernel-programming/README.md) | 커널 개발자 관점의 리눅스 내부 — LKM 모듈 개발, 커널 빌드, 메모리 관리, CPU 스케줄러, 동기화 (책 기반) |
 | [systems-performance/](./book/systems-performance/README.md) | 성능 분석가 관점의 시스템 성능 — 방법론·CPU·메모리·디스크·네트워크·클라우드·고급 추적(perf·Ftrace·BPF) (책 기반) |
 | [learning-ebpf/](./book/learning-ebpf/README.md) | eBPF 프로그램 자체의 구조 — 맵·헬퍼·`bpf()` 시스템 콜·verifier·BTF·CO-RE·부착 유형과 네트워킹·보안 활용. `systems-performance/` 가 도구로 쓰는 BCC·bpftrace 의 아래층 (책 기반) |
-| [learning-modern-linux-lab/](./project/learning-modern-linux-lab/README.md) | 『Learning Modern Linux』 정독 노트의 동작을 OrbStack Debian 12·Rocky 9 머신에서 예측하고 확인하는 실습 기록 — 8장 로그 한 줄의 흐름(journald·rsyslog·logrotate)부터 (runners-lab `os/learning-modern-linux`) |
 | [container-security/](../08_cloud/book/container-security/README.md) | 보안 관점의 컨테이너 — 커널 기초(namespace·cgroup·root 변경) 위의 이미지·공급망·런타임·통신 보안 (책 기반, `08_cloud` 소재) |
 
 ### 네트워크·프록시·메일
@@ -138,6 +137,7 @@ updated: 2026-12-15
 | [npg_network-programming-with-go/](./book/npg_network-programming-with-go/README.md) | 같은 네트워크 장치를 Go 표준 라이브러리로 짜는 애플리케이션 축 — TCP·UDP·Unix 소켓, HTTP 클라이언트·서비스, TLS, 직렬화·로깅. `cntd_`·`tii_` 가 규격과 패킷으로 보이는 것을 여기서 `net` 패키지 코드로 옮긴다 (책 기반) |
 | [sshm_ssh-mastery/](./book/sshm_ssh-mastery/README.md) | OpenSSH 운영·설정·포트 포워딩(local·remote·dynamic)과 리버스 터널 최소 모형 정독본 1편 (『SSH Mastery』 기반) |
 | [network-fundamentals-lab/](./project/network-fundamentals-lab/README.md) | 고장이 장전된 채로 뜨는 containerlab 토폴로지 18편 — 증상에서 계층을 좁히는 훈련. N&K 정독본이 맡는 메커니즘을 깨뜨려 확인하는 축이다 (랩 저장소 기반) |
+| [npg-lab/](./project/npg-lab/README.md) | 『Network Programming with Go』 8~10장 바탕 리버스 프록시(`npgproxy`) 구현·장애 리허설(업스트림·다운스트림·앞단·운영)과 ADR 기록 (runners-lab `net/npg`) |
 | [portal-tunnel/](./project/portal-tunnel/README.md) | 오픈소스 Go reverse tunnel 을 빌드해 띄우고 코드를 읽으며 기여까지 가는 시리즈 — 기초 개념·transport·TLS 신뢰 경계·identity 정책·SDK·코드 리뷰 (외부 저장소 기반) |
 
 ### 인프라 서비스 (HA·계정)

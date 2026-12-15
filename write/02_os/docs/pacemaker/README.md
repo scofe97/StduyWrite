@@ -13,7 +13,7 @@ review:
 updated: 2026-11-17
 ---
 
-# 02_os/docs/pacemaker — Pacemaker 와 Corosync 고가용성 클러스터
+# Pacemaker 와 Corosync 고가용성 클러스터
 ---
 > Pacemaker 와 Corosync 는 리눅스 환경에서 무중단 고가용성 서비스를 구현하는 표준 클러스터 스택으로, 노드 간 멤버십 통신과 과반 쿼럼 판정, CIB 기반 리소스 제약 조건 스케줄링 및 STONITH 펜싱 격리를 계층별로 나누어 수행합니다.
 
