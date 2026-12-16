@@ -95,6 +95,7 @@ d.path(
     1.5,
     m="ok",
 )
+d.t(BUS_X - 8, 368, "memfd · hugetlbfs", 11, OK, MONO, "end", 600)
 
 # KVM notify <-> backends (kick · irq bidirectional, solid MUTED)
 # KVM notify <-> DPDK·SPDK (straight horizontal at T2_MID + 12 = 444)
@@ -167,7 +168,7 @@ for j, (title, sub) in enumerate(VNET_NODES):
 # vhost-user nodes (bottom track)
 VUSER_NODES = [
     ("DPDK · SPDK", "전용 코어 PMD"),
-    ("커널 우회 큐", "memfd · hugetlbfs"),
+    ("장치 큐", "PMD 폴링"),
     ("물리 NIC · NVMe", "PMD 직결"),
 ]
 for j, (title, sub) in enumerate(VUSER_NODES):
@@ -176,17 +177,22 @@ for j, (title, sub) in enumerate(VUSER_NODES):
     d.t(cx, T2_Y + 26, title, 12 if fam_of(title) == MONO else 13, INK, fam_of(title), "middle", 600)
     d.t(cx, T2_Y + 48, sub, 12 if fam_of(sub) == MONO else 13, MUTED, fam_of(sub), "middle")
 
-# 4) Legend
-d.legend(
-    500,
-    [
-        ("vhost-net", INFO),
-        ("Virtqueue", ACC),
-        ("QEMU 제어(점선)", WARN),
-        ("vhost-user", OK),
-        ("KVM 알림", MUTED),
-    ],
-)
+# 4) Legend (5개 항목을 원래 라벨 그대로 1행에 배치)
+LEGEND_Y = 500
+d.line(12, LEGEND_Y, W - 48, LEGEND_Y, RULE, 0.8)
+d.t(12, LEGEND_Y + 22, "LEGEND", 8, SOFT, MONO, "start")
+LEGEND_ITEMS = [
+    (88, "게스트 · vhost-net", INFO),
+    (244, "공유 Virtqueue (핵심)", ACC),
+    (424, "QEMU 제어 (점선)", WARN),
+    (580, "vhost-user 우회", OK),
+    (724, "KVM 알림", MUTED),
+]
+for lx, lab, c in LEGEND_ITEMS:
+    d.o.append(
+        f'<rect x="{lx}" y="{LEGEND_Y + 12}" width="14" height="12" rx="2" fill="{c}22" stroke="{c}" stroke-width="1.1"/>'
+    )
+    d.t(lx + 22, LEGEND_Y + 22, lab, 11, MUTED, KR, "start")
 
 out = d.save(os.path.join(os.path.dirname(__file__), "..", "02-02.vhost-offload-paths.svg"))
 print("wrote:", out)

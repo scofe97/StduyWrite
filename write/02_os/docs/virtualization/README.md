@@ -29,19 +29,23 @@ updated: 2026-12-15
   - CPU 보호 링·Trap-and-Emulate·VT-x/AMD-V(VMX Root·Non-Root, VMCS, VM Entry/Exit)
   - 메모리 가상화(GVA·GPA·HPA 2단계 변환, Shadow Page Table 과 EPT/NPT, VPID)
   - 1차 축: Intel SDM Vol.3C, AMD APM Vol.2, Linux Kernel MM Docs
-- `02` KVM·QEMU 와 I/O 가상화
+- `02` KVM·QEMU 와 I/O 가상화 — 2편 작성 완료
   - `/dev/kvm` ioctl 과 유저공간 VMM 역할 분리, vCPU 스레드·디바이스 모델
   - I/O 가상화(에뮬레이션·반가상화 `virtio`·하드웨어 패스스루 VFIO·SR-IOV)
   - 1차 축: Linux Kernel Docs(`virt/kvm/api.rst`, `driver-api/vfio.rst`), QEMU Docs, OASIS VIRTIO v1.2 Spec
 - `03` 경계 기술 — 경량 VM·샌드박스·크로스 OS
+  - 아직 작성 전이며, macOS·Windows 에서 리눅스 컨테이너가 어떻게 도는지 묻는 면접 질문에 직접 대응하는 장입니다.
   - Firecracker·Cloud Hypervisor microVM 과 미니멀 VMM 구조
   - Kata Containers·gVisor 컨테이너 샌드박싱과 격리 경계
-  - macOS `Virtualization.framework`·Windows WSL2 경량 리눅스 VM 구동 구조
+  - macOS `Hypervisor.framework`(저수준 VT-x 접근)와 `Virtualization.framework`(고수준 VM 구성)의 두 층 구분, Docker Desktop·OrbStack 이 그 위에서 리눅스 VM 을 띄우는 구조
+  - Windows WSL2 경량 리눅스 VM 구동 구조
+  - 이어받을 문서: [Kubernetes in Action 02-01 §macOS·Windows 구동 원리](../../../08_cloud/book/kubernetes-in-action/02-01.컨테이너와%20가상머신.md#macoswindows-구동-원리), [container-security 05-01](../../../08_cloud/book/container-security/05-01.가상머신%20—%20왜%20VM%20격리가%20더%20강하다고%20하는가.md)·[08-01](../../../08_cloud/book/container-security/08-01.컨테이너%20격리%20강화%20—%20샌드박싱의%20세%20갈래.md)
   - 1차 축: Firecracker·Cloud Hypervisor Docs, Kata·gVisor Architecture Docs, Apple Developer `Virtualization`, Microsoft Learn WSL2
 - `04` 가상화·컨테이너 비교와 관측
   - 컨테이너 = OS 수준 가상화(호스트 커널 공유·격리된 user-space) 정의와 격리 경계·공격 표면·CPU/메모리/I/O 오버헤드 비교
   - 컨테이너 시대 VM 필요성 3축(강한 격리·보안, 이종 OS·특정 커널, 레거시 앱 지원)과 위협 모델별 선택 기준
   - `steal time`·`perf kvm stat`·호스트와 게스트 시야 차이
+  - 컨테이너 내부 원리(`namespace`·`cgroup`·`pivot_root`)는 [02_os/docs/kernel/](../kernel/README.md)과 [07_devops/docs/artifact/container/04-01](../../../07_devops/docs/artifact/container/04-01.rootfs·namespace·pivot_root%20로%20컨테이너%20조립.md)·[04-02](../../../07_devops/docs/artifact/container/04-02.cgroup%20v2%20로%20자원%20직접%20제한.md)가 정본이므로 여기서는 비교·관측만 다루고 링크로 이어받습니다.
   - 1차 축: `perf-kvm(1)`, Linux Kernel Docs(`virt/kvm/`)
 - `05` 가상화 관리 계층과 클라우드 가상화 원리
   - 베어메탈 하이퍼바이저와 관리 계층 — ESXi(VMkernel·VMX·멀티 VM/파드 실행 계층, 자체 드라이버 모델·HCL 호환성 제약 vs KVM 커널 드라이버 생태계)·Xen·`libvirt` 아키텍처
@@ -61,3 +65,6 @@ updated: 2026-12-15
 - 이웃(컨테이너 커널 원리): [02_os/docs/kernel/](../kernel/README.md) — `cgroup`·마운트·OverlayFS·`SELinux`·`namespace` 커널 메커니즘 정본
 - 이웃(OCI 명세·직접 조립 실습): [07_devops/docs/artifact/](../../../07_devops/docs/artifact/README.md) — OCI `runtime-spec`·`rootfs`·`namespace`·`cgroup` 직접 조립 실습
 - 이웃(클러스터·IaaS 오케스트레이션): [08_cloud/ MOC](../../../08_cloud/README.md) — Kubernetes·Service Mesh·OpenStack 제품 설정과 클러스터 운영 경계
+- 이웃(컨테이너 보안·샌드박싱): [container-security](../../../08_cloud/book/container-security/README.md) — VM 격리·컨테이너 샌드박싱 세 갈래
+- 이웃(컨테이너·VM 대비): [Kubernetes in Action 02-01](../../../08_cloud/book/kubernetes-in-action/02-01.컨테이너와%20가상머신.md) — 컨테이너와 가상머신 차이 및 macOS·Windows 구동 원리
+- 활용처(Go 미니 컨테이너 런타임 실습): runners-lab `os/` 도메인(예정, `~/study/runners-lab/os/minirun`)으로 이어집니다.
