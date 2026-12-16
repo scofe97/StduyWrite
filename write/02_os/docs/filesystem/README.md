@@ -35,6 +35,10 @@ updated: 2026-11-30
 | 01-01 | [FHS와 불변 OS — 파일을 어디에 두는가](./01-01.FHS%EC%99%80%20%EB%B6%88%EB%B3%80%20OS%20%E2%80%94%20%ED%8C%8C%EC%9D%BC%EC%9D%84%20%EC%96%B4%EB%94%94%EC%97%90%20%EB%91%90%EB%8A%94%EA%B0%80.md) | FHS 두 축과 관리 주체로 경로가 어떻게 갈리고, OSTree 불변 OS 와 컨테이너에서는 그 경계가 어떻게 바뀌는가? |
 | 01-02 | [systemd 단위 파일은 어디에 있고 어떻게 켜지는가](./01-02.systemd%20%EB%8B%A8%EC%9C%84%20%ED%8C%8C%EC%9D%BC%EC%9D%80%20%EC%96%B4%EB%94%94%EC%97%90%20%EC%9E%88%EA%B3%A0%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%BC%9C%EC%A7%80%EB%8A%94%EA%B0%80.md) | 단위 파일은 어느 경로에 놓이고, `enable` 이 만드는 `.wants/` 링크와 부팅 target 그래프를 따라 어떻게 켜지는가? |
 | 예정 | 파일시스템 종류·구현 (ext4·XFS·tmpfs, inode·저널링) | 로컬 파일시스템의 디스크 구조와 저널링은 어떻게 동작하는가? (How Linux Works 4장, 미작성) |
+| 예정 | XFS 읽기 속도 비교 (WSL·네이티브) | 같은 XFS 디스크·파일을 WSL2(`wsl --mount`, VHDX 안 ext4, `/mnt/c` 9P 경로)와 네이티브 리눅스에서 읽으면 속도가 왜 다른가? (실측 후보. WSL2 VM 구조는 [virtualization](../virtualization/README.md) `03` 몫, 미작성) |
+| 예정 | NTFS 파티션 | 리눅스에서 NTFS 파티션을 읽고 쓰면 무엇이 일어나는가? 커널 `ntfs3` 드라이버와 FUSE `ntfs-3g` 는 무엇이 다르고, MFT 구조와 권한·대소문자는 어떻게 대응되는가? (미작성) |
+| 예정 | Windows NT 커널 파일시스템 | NT 커널의 파일시스템 스택(I/O 관리자·IRP·필터 드라이버·NTFS/ReFS)은 리눅스 VFS 와 어떻게 대응하는가? (미작성) |
+| 예정 | btrfs | CoW·subvolume·snapshot·체크섬·RAID 를 한 파일시스템이 어떻게 함께 하는가? (흩어진 조각을 모으는 정본 후보, 미작성) |
 
 
 

@@ -111,7 +111,7 @@ updated: 2026-12-15
 | [OS 로드맵](os-keywords.md) | 백엔드·Kubernetes 운영자가 OS 문제를 해석하는 학습 순서 |
 | [docs/cmd/](./docs/cmd/README.md) | 리눅스 명령 사용법을 명령별로 모은 조회용 시트 — 13개 하위 폴더 66편(파일·네트워크·프로세스·리소스·보안·서비스·텍스트 등). 책 노트가 원리를, 이 폴더가 옵션과 실행 예를 맡아 다른 리눅스 노트가 링크로 가져다 쓴다 (공식 매뉴얼 기반) |
 | [docs/kernel/](./docs/kernel/README.md) | 커널·컨테이너 메커니즘 5편 — `01` 자원 제어(cgroup v2·위임), `02` 마운트·VFS·스토리지(mount propagation·OverlayFS 사례), `03` 커널 보안(SELinux) |
-| [docs/virtualization/](./docs/virtualization/README.md) | 가상화와 경계 기술 3편(`00~05` 구성) — `00` 가상화 개요·하이퍼바이저 유형·분류 지도(1편), `01` 하드웨어 가상화(CPU·메모리, 2편), `02` KVM·QEMU·I/O, `03` 경계 기술(microVM·Kata/gVisor·macOS/WSL2), `04` 비교·관측, `05` 관리 계층·클라우드 가상화(ESXi·libvirt·OpenStack·KubeVirt) |
+| [docs/virtualization/](./docs/virtualization/README.md) | 가상화와 경계 기술 5편(`00~05` 구성) — `00` 가상화 개요·하이퍼바이저 유형·분류 지도(1편), `01` 하드웨어 가상화(CPU·메모리, 2편), `02` KVM·QEMU·I/O(2편), `03` 경계 기술(microVM·Kata/gVisor·macOS/WSL2), `04` 비교·관측, `05` 관리 계층·클라우드 가상화(ESXi·libvirt·OpenStack·KubeVirt) |
 | [docs/filesystem/](./docs/filesystem/README.md) | 디렉터리 배치(FHS 두 축·`/opt` 번들·OSTree 불변 OS)와 파일시스템 구현(예정) — OverlayFS·mount propagation 은 `docs/kernel/` 이 정본 |
 | [ostep_operating-systems-three-easy-pieces/](./book/ostep_operating-systems-three-easy-pieces/README.md) | OS 동작 원리(가상화·병행성·지속성·분산·보안)를 문제와 선택지 중심으로 푸는 정독본 12편 (『Operating Systems: Three Easy Pieces』 기반) |
 | [learning-modern-linux/](./book/learning-modern-linux/README.md) | 클라우드 네이티브 환경을 전제로 리눅스를 한 바퀴 도는 개론 — 커널·셸·접근 제어·파일시스템·네트워크·관측 (책 기반) |
