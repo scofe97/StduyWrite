@@ -10,7 +10,7 @@ related:
   - ../06_observability/observability-keywords.md
   - ../10_AI/ai-keywords.md
   - ../09_spring/spring-keywords.md
-updated: 2026-12-14
+updated: 2026-12-17
 ---
 
 # DevOps 개발 키워드
@@ -44,21 +44,21 @@ updated: 2026-12-14
 |---|:---:|---|---|
 | CI 파이프라인 원칙 · 빠른 피드백 루프 | 필수 | [Jenkins 제어 범위](../07_devops/docs/jenkins/01-01.Controller%C2%B7Agent%C2%B7Executor%20%EC%99%80%20JENKINS_HOME.md) · [CI/CD 설정](../07_devops/book/fdsd_fundamentals-devops/05-01.How%20to%20Set%20Up%20CI%20CD.md) | Learning Continuous Integration with Jenkins 1장 · Software Engineering at Google 23장 |
 | 빌드 요청에서 실행까지 — 트리거 · 큐 · 익스큐터 배정 | 필수 | [Queue 상태 전이 — Executor 로 가는 길](../07_devops/docs/jenkins/02-02.Queue%20%EC%83%81%ED%83%9C%20%EC%A0%84%EC%9D%B4%20%E2%80%94%20Executor%20%EB%A1%9C%20%EA%B0%80%EB%8A%94%20%EA%B8%B8.md) | Learning Continuous Integration with Jenkins 2장 |
-| 저장소 Webhook 연동 — GitLab 이 연속 네 번 전송에 실패한 webhook 을 자동으로 비활성화하는 조건과 다시 켜는 방법 · 한 번의 push 가 바꾸는 브랜치·태그가 한도(기본 3개)를 넘으면 webhook 이 호출되지 않는 경우 | 선택 | | [GitLab Webhooks](https://docs.gitlab.com/user/project/integrations/webhooks/) |
+| 저장소 Webhook 연동 — GitLab 이 연속 네 번 전송에 실패한 webhook 을 자동으로 비활성화하는 조건과 다시 켜는 방법 · 한 번의 push 가 바꾸는 브랜치·태그가 한도(기본 3개)를 넘으면 webhook 이 호출되지 않는 경우 | 선택 | [Webhook 연동과 머지 게이트](./docs/jenkins/03-04.GitLab%20연동·이미지%20등록%20파이프라인%20설계.md) | [GitLab Webhooks](https://docs.gitlab.com/user/project/integrations/webhooks/) |
 | 사설망 CI 트리거 `pollSCM` 과 동시 빌드 직렬화 `disableConcurrentBuilds` | 추천 | [REST API 로 빌드를 부르고 추적하기](docs/jenkins/08-01.REST%20API%20%EB%A1%9C%20%EB%B9%8C%EB%93%9C%EB%A5%BC%20%EB%B6%80%EB%A5%B4%EA%B3%A0%20%EC%B6%94%EC%A0%81%ED%95%98%EA%B8%B0.md) | |
 | 코드로 파이프라인 정의하기 — Scripted vs Declarative | 필수 | [파이프라인 정의](../07_devops/docs/jenkins/03-01.Pipeline%20as%20Code%20%EC%99%80%20Declarative%20%ED%8F%89%EA%B0%80%20%EA%B7%9C%EC%B9%99.md) · [PaC 유형](../07_devops/book/cicd_cicd-patterns/02-01.Types%20of%20CICD%20Design%20Patterns%20and%20Components.md) | Learning Continuous Integration with Jenkins 6·8장 |
 | Declarative Pipeline 핵심 구조 — pipeline · agent · stages · steps · post | 필수 | [Declarative Pipeline 핵심 구조](../07_devops/docs/jenkins/03-01.Pipeline%20as%20Code%20%EC%99%80%20Declarative%20%ED%8F%89%EA%B0%80%20%EA%B7%9C%EC%B9%99.md) | Learning Continuous Integration with Jenkins 9장 |
 | 파이프라인 패턴 — 병렬 실행 · 조건부 실행(when) · 환경변수 | 필수 | [Pipeline 패턴](../07_devops/docs/jenkins/03-02.%EB%B3%91%EB%A0%AC%C2%B7%EC%8A%B9%EC%9D%B8%C2%B7%EC%9E%AC%EC%8B%9C%EB%8F%84%C2%B7%EC%8B%A4%ED%96%89%EA%B8%B0%20%EC%A0%90%EC%9C%A0.md) · [구조 패턴](../07_devops/book/cicd_cicd-patterns/05-01.Exploring%20Structural%20CICD%20Design%20Patterns.md) | Learning Continuous Integration with Jenkins 9장 |
 | 실패 대응과 셸 실행 위생 — retry · timeout · sh step 위생 | 추천 | [병렬·승인·재시도·실행기 점유](../07_devops/docs/jenkins/03-02.%EB%B3%91%EB%A0%AC%C2%B7%EC%8A%B9%EC%9D%B8%C2%B7%EC%9E%AC%EC%8B%9C%EB%8F%84%C2%B7%EC%8B%A4%ED%96%89%EA%B8%B0%20%EC%A0%90%EC%9C%A0.md) · [sh step 이 실패를 삼키는 이유](../07_devops/docs/jenkins/03-03.sh%20step%20%EC%9D%B4%20%EC%8B%A4%ED%8C%A8%EB%A5%BC%20%EC%82%BC%ED%82%A4%EB%8A%94%20%EC%9D%B4%EC%9C%A0.md) | Software Engineering at Google 18장 |
 | 실행환경으로서의 Agent — 컨트롤러와 에이전트 분리 | 필수 | [실행환경 Agent](../07_devops/docs/jenkins/01-01.Controller%C2%B7Agent%C2%B7Executor%20%EC%99%80%20JENKINS_HOME.md) | Learning Continuous Integration with Jenkins 5장 |
-| Docker with Pipeline — 컨테이너 기반 빌드 격리 | 필수 |  | DevOps Tools for Java Developers 5장 |
+| Docker with Pipeline — 컨테이너 기반 빌드 격리 | 필수 | [컨테이너 빌드와 이미지 등록](./docs/jenkins/03-04.GitLab%20연동·이미지%20등록%20파이프라인%20설계.md) | DevOps Tools for Java Developers 5장 |
 | Kubernetes Jenkins — 동적 Pod 에이전트 프로비저닝 | 추천 | [K8s 위 Jenkins·동적 Pod](../07_devops/docs/jenkins/07-01.K8s%20%EC%9C%84%20Jenkins%C2%B7%EB%8F%99%EC%A0%81%20Pod.md) |  |
 | inbound agent 연결 — JNLP(TCP 포트)와 WebSocket(HTTP(S)) 중 고르기 · 연결이 끊길 때 볼 곳 | 추천 | [Agent 연결 방식](docs/jenkins/01-02.Agent%20%EC%97%B0%EA%B2%B0%C2%B7%EA%B8%B0%EB%8F%99%EA%B3%BC%20JVM%20%EB%91%90%20%EA%B2%B9.md#1-agentcontroller-%EC%97%B0%EA%B2%B0) · [동적 Pod 의 Controller 역연결](docs/jenkins/07-01.K8s%20%EC%9C%84%20Jenkins%C2%B7%EB%8F%99%EC%A0%81%20Pod.md#3-%EB%8F%99%EC%A0%81-pod-agent-%EC%83%9D%EC%84%B1-%ED%9D%90%EB%A6%84) | [Managing Nodes](https://www.jenkins.io/doc/book/managing/nodes/) |
 | GitHub Actions 와 runner 종류 — hosted · self-hosted · ephemeral | 선택 | [CI/CD 설정](../07_devops/book/fdsd_fundamentals-devops/05-01.How%20to%20Set%20Up%20CI%20CD.md) · [일회용 러너와 DooD·DinD 위험](../07_devops/docs/artifact/container/01-04.%EB%8D%B0%EB%AA%AC%20%EC%97%86%EB%8A%94%20%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EB%93%B1%EC%9E%A5%20%EB%B0%B0%EA%B2%BD.md) | Fundamentals of DevOps and Software Delivery 5장 |
 | Pipeline 내구성과 재기동 — CpsFlowExecution 영속화 | 추천 | [Pipeline 내구성과 재기동](../07_devops/docs/jenkins/04-01.%EC%9E%AC%EA%B8%B0%EB%8F%99%EC%9D%84%20%EA%B2%AC%EB%94%94%EB%8A%94%20Pipeline.md) | Learning Continuous Integration with Jenkins 2장 |
 | 공유 라이브러리(Shared Library) — vars 와 src 로 파이프라인 재사용 | 추천 | [공유 라이브러리](../07_devops/docs/jenkins/05-02.Shared%20Library.md) | Learning Continuous Integration with Jenkins 12장 |
 | Multibranch Pipeline — branch-source 기반 PR 자동 빌드 | 추천 | [Multibranch 와 운영 비용](../07_devops/docs/jenkins/03-02.%EB%B3%91%EB%A0%AC%C2%B7%EC%8A%B9%EC%9D%B8%C2%B7%EC%9E%AC%EC%8B%9C%EB%8F%84%C2%B7%EC%8B%A4%ED%96%89%EA%B8%B0%20%EC%A0%90%EC%9C%A0.md#5-multibranch-%EC%99%80-%EC%9A%B4%EC%98%81-%EB%B9%84%EC%9A%A9) | Learning Continuous Integration with Jenkins 12장 |
-| 머지 게이트 — branch protection · required status checks 로 실패한 PR 병합 차단 | 필수 |  |  |
+| 머지 게이트 — branch protection · required status checks 로 실패한 PR 병합 차단 | 필수 | [Webhook 연동과 머지 게이트](./docs/jenkins/03-04.GitLab%20연동·이미지%20등록%20파이프라인%20설계.md) |  |
 | 로컬 검사와 비밀정보 탐지 — pre-commit hook · Gitleaks · CI 재검사 | 추천 |  | [Gitleaks](https://github.com/gitleaks/gitleaks) |
 | 정적 분석과 결함 탐지 — 버그 · 취약점 · 코드 스멜 | 필수 | [정적 분석이 푸는 결함](../07_devops/docs/sonarqube/01-01.%EC%A0%95%EC%A0%81%20%EB%B6%84%EC%84%9D%EC%9D%B4%20%ED%91%B8%EB%8A%94%20%EA%B2%B0%ED%95%A8.md) | Software Engineering at Google 20장 |
 | Clean as You Code — 신규 코드 중심 품질 관리 | 추천 | [Clean as You Code](../07_devops/docs/sonarqube/01-03.Clean%20as%20You%20Code%C2%B7MQR.md) |  |
@@ -79,7 +79,7 @@ updated: 2026-12-14
 | Docker Compose — 여러 컨테이너를 한 파일로 띄우는 로컬 환경 | 추천 |  | [Compose 공식 문서](https://docs.docker.com/compose/) |
 | 빌드 도구 선택과 컨테이너화 — Gradle · Maven · npm | 필수 |  | DevOps Tools for Java Developers 6장 |
 | 컨테이너 이미지 빌드 — multi-stage · BuildKit · Kaniko | 필수 | [이미지 빌더 종류·선택](../07_devops/docs/artifact/container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%C2%B7%EC%84%A0%ED%83%9D.md) · [layer 변경분·whiteout](../07_devops/docs/artifact/container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%C2%B7whiteout.md) | Container Security 6장 · DevOps Tools for Java Developers 3장 |
-| 빌드 캐시 두 종류 — 의존성 캐시와 Docker 레이어 캐시 | 추천 |  |  |
+| 빌드 캐시 두 종류 — 의존성 캐시와 Docker 레이어 캐시 | 추천 | [빌드 캐시·원격 레지스트리·PV 관리](./docs/artifact/container/01-05.빌드%20캐시·원격%20레지스트리·PV%20관리.md) |  |
 | 이미지 layer 재현성 — `COPY` 캐시 판정은 `mtime` 을 빼고 layer tar 는 `mtime` 을 담는다 · `SOURCE_DATE_EPOCH` · `rewrite-timestamp` | 추천 | [같은 파일을 다시 빌드할 때의 digest](../07_devops/docs/artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md#%EA%B0%99%EC%9D%80-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%8B%A4%EC%8B%9C-%EB%B9%8C%EB%93%9C%ED%95%A0-%EB%95%8C%EC%9D%98-digest) | [BuildKit 재현 빌드](https://github.com/moby/buildkit/blob/v0.33.1/docs/build-repro.md) |
 | tag 와 digest — 태그 가변성 한계와 sha256 불변 참조 | 필수 | [이미지 구조·digest](../07_devops/docs/artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md) | Container Security 6장 |
 | Build Once, Deploy Many — 같은 digest 를 staging 에서 prod 로 승격 · 환경마다 다른 값은 이미지에 굽지 않고 배포 단계에서 환경변수로 주입 | 필수 |  | [The Twelve-Factor App — Config](https://12factor.net/config) |
@@ -151,7 +151,7 @@ updated: 2026-12-14
 | AnalysisTemplate — 관측 지표 기반 자동 분석과 실패 시 자동 롤백 | 추천 | [점진적 배포 Canary와 claude-context](../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) · [배포 검증·자동 롤백 — Health Check·Analysis](docs/gitops/01-03.%EB%B0%B0%ED%8F%AC%20%EA%B2%80%EC%A6%9D%C2%B7%EC%9E%90%EB%8F%99%20%EB%A1%A4%EB%B0%B1%20%E2%80%94%20Health%20Check%C2%B7Analysis.md) | [Argo Rollouts](https://argo-rollouts.readthedocs.io/) |
 | Progressive Delivery — 피처 플래그 · Dark Launch · 비즈니스 분리 | 추천 | [배포 전략 패턴](../07_devops/book/cicd_cicd-patterns/06-01.Deployment%20Strategies%20for%20Structural%20Patterns.md) | DevOps Tools for Java Developers 10장 |
 | 배포 후 검증 — smoke test · E2E(Playwright) · 배포 검증 게이트 | 필수 |  |  |
-| Expand and Contract — DB 스키마 변경과 버전 공존 · dual write · backfill | 필수 |  |  |
+| Expand and Contract — DB 스키마 변경과 버전 공존 · dual write · backfill | 필수 | [배포 순서·Sync Wave·Health 경계](./docs/gitops/01-05.배포%20순서·Sync%20Wave·Health%20경계.md) |  |
 | 롤백 메커니즘 구분 — Argo 동기화 · ReplicaSet · Canary 중단 · Git revert · DB 비가역성 | 추천 | [배포 롤백 정책·메커니즘](docs/gitops/01-04.%EB%B0%B0%ED%8F%AC%20%EB%A1%A4%EB%B0%B1%20%EC%A0%95%EC%B1%85%C2%B7%EB%A9%94%EC%BB%A4%EB%8B%88%EC%A6%98.md) | [ArgoCD 공식 문서](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Argo Rollouts](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/) |
 | 블루-그린 배포 · 카나리 배포 · 프로그레시브 딜리버리·롤아웃 · 트래픽 시프팅 · Traffic Splitting | 선택 | [블루-그린 배포](../07_devops/book/aic_ai-infra-claude/05-02.Blue-Green%20%EB%AC%B4%EC%A4%91%EB%8B%A8%20%EC%A0%84%ED%99%98%EA%B3%BC%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%EA%B2%B0%EC%A0%95%20%EA%B8%B0%EB%A1%9D.md) · [카나리 배포](../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) · [프로그레시브 딜리버리·롤아웃](../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) | |
 | 카나리 분석 · 카나리 분석 자동화 · 트래픽 미러링 · 섀도 트래픽 · 트래픽 미러링 검증 · 다크 론치 · 섀도 론치 | 선택 | [트래픽 미러링](../08_cloud/book/istio-in-action/05-01.%EC%9C%84%ED%97%98%EC%97%90%20%EB%85%B8%EC%B6%9C%EB%90%98%EB%8A%94%20%ED%8A%B8%EB%9E%98%ED%94%BD%EC%9D%84%20%EC%A4%84%EC%97%AC%20%EA%B0%80%EB%8A%94%20%EC%88%9C%EC%84%9C.md) | |

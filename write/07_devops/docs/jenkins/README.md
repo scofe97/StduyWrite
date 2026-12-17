@@ -7,7 +7,7 @@ related:
   - ../artifact/README.md
   - ../helm/README.md
   - ../sonarqube/README.md
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # 07_devops/docs/jenkins — Jenkins 의 구조와 동작 원리
@@ -55,6 +55,7 @@ Jenkinsfile 이 평가되는 규칙과, 제어 블록이 실행기를 얼마나 
 | [03-01 Pipeline as Code 와 Declarative 평가 규칙](03-01.Pipeline%20as%20Code%20%EC%99%80%20Declarative%20%ED%8F%89%EA%B0%80%20%EA%B7%9C%EC%B9%99.md) | Declarative 와 Scripted 의 차이, 블록 우선순위, CI 스테이지를 어떤 순서로 둘지 정할 때 |
 | [03-02 병렬·승인·재시도·실행기 점유](03-02.%EB%B3%91%EB%A0%AC%C2%B7%EC%8A%B9%EC%9D%B8%C2%B7%EC%9E%AC%EC%8B%9C%EB%8F%84%C2%B7%EC%8B%A4%ED%96%89%EA%B8%B0%20%EC%A0%90%EC%9C%A0.md) | `retry`·`timeout`·`input`·`parallel`·`when` 이 겹칠 때 실행기가 묶이는 시간을 줄이고 싶을 때 |
 | [03-03 sh step 이 실패를 삼키는 이유](03-03.sh%20step%20%EC%9D%B4%20%EC%8B%A4%ED%8C%A8%EB%A5%BC%20%EC%82%BC%ED%82%A4%EB%8A%94%20%EC%9D%B4%EC%9C%A0.md) | `sh` step 의 실패가 빌드 성공으로 묻히거나, 시크릿을 문자열에 넣는 방식이 안전한지 따질 때 |
+| [03-04 GitLab 연동·이미지 등록 파이프라인 설계](03-04.GitLab%20%EC%97%B0%EB%8F%99%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%93%B1%EB%A1%9D%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%20%EC%84%A4%EA%B3%84.md) | `Jenkinsfile` 배치·GitLab Webhook·머지 게이트·컨테이너 이미지 등록 파이프라인을 설계하고 사전 검증할 때 |
 
 
 ### 4장 내구성

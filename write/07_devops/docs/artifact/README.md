@@ -6,7 +6,7 @@ related:
   - ../../README.md
   - ../jenkins/01-01.Controller·Agent·Executor 와 JENKINS_HOME.md
   - ../../../02_os/docs/virtualization/README.md
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 07_devops/docs/artifact — 빌드 산출물
@@ -23,7 +23,7 @@ updated: 2026-12-15
 
 | 폴더 | 산출물 | 지금 상태 |
 |------|--------|-----------|
-| `container/` | 컨테이너 이미지 | 개념 편 13편 |
+| `container/` | 컨테이너 이미지 | 개념 편 14편 |
 | `package/` | JAR·바이너리 같은 실행 패키지 | 아직 없음. 정본은 아래 「다른 폴더가 맡는 것」 |
 | `vm/` | VM 이미지 | 폴더를 만들지 않았습니다. 아래 「다른 폴더가 맡는 것」 의 fdsd 두 절이 지금의 자리입니다 |
 | `registry/` | 아티팩트·이미지 레지스트리 운영 | 개념 편 하나(01-01 복제·프록시 캐시). 뒤이을 네 편은 「레지스트리 운영」 의 계획 표 |
@@ -50,6 +50,7 @@ updated: 2026-12-15
 | [01-02 rootless 빌드의 조건](container/01-02.rootless%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EC%A1%B0%EA%B1%B4.md) | 컨테이너 이미지 | 특권 없이 빌드하려는데 RUN 단계가 권한 오류로 멈출 때 |
 | [01-03 이미지 빌더 종류·선택](container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%C2%B7%EC%84%A0%ED%83%9D.md) | 컨테이너 이미지 | BuildKit·Buildah·Jib·Buildpacks 가운데 무엇을 쓸지 정할 때 |
 | [01-04 데몬 없는 이미지 빌드의 등장 배경](container/01-04.%EB%8D%B0%EB%AA%AC%20%EC%97%86%EB%8A%94%20%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EB%93%B1%EC%9E%A5%20%EB%B0%B0%EA%B2%BD.md) | 컨테이너 이미지 | kaniko·Buildah 같은 데몬 없는 빌더가 왜 나왔는지, 러너를 빌드마다 지우는 일회용 러너가 DooD·DinD 위험을 어디까지 줄이는지 따질 때 |
+| [01-05 빌드 캐시·원격 레지스트리·PV 관리](container/01-05.%EB%B9%8C%EB%93%9C%20%EC%BA%90%EC%8B%9C%C2%B7%EC%9B%90%EA%B2%A9%20%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%C2%B7PV%20%EA%B4%80%EB%A6%AC.md) | 컨테이너 이미지 | 일회성 CI 빌더에서 Buildx 원격 캐시를 붙이거나, Harbor·Nexus 호환성과 레지스트리·빌더 PV 소진을 다룰 때 |
 
 ### 2장 JDK 이미지
 
@@ -116,7 +117,6 @@ JDK 를 담은 이미지가 왜 제각각인지, JDK 배포판이 왜 여럿인�
 
 - `container/` 도구 시트([cmd/image/](../cmd/README.md#image--이미지-빌드와-레지스트리)): `kaniko.md`(2025-06-03 보관 상태와 이전 경로 포함), `jib.md`, `buildpacks.md`
   - `buildkit` 은 [buildkit](../cmd/image/buildkit.md), `buildah` 는 [buildah](../cmd/image/buildah.md) 시트로 썼습니다
-- `container/01-05.레이어 캐시와 multi-stage.md`
 - `container/01-06.멀티 플랫폼 이미지 빌드.md`
 - `package/01-01.빌드 산출물과 CI 빌드의 조건.md`
 - `registry/` 의 01-02~01-05 네 편: 제목과 다룰 질문은 [레지스트리 운영](#레지스트리-운영)의 계획 표
