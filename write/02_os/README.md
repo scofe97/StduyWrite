@@ -33,7 +33,7 @@ related:
   - ../08_cloud/book/container-security/README.md
   - ../08_cloud/book/networking-and-kubernetes/README.md
   - ../08_cloud/book/learning-coredns/README.md
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 02_os
@@ -127,7 +127,7 @@ updated: 2026-12-15
 |------|------|
 | [네트워크 로드맵](./network-keywords.md) | 연결·리눅스 경로·관측·프록시·오버레이까지 네트워크 문제를 해석하는 학습 순서 |
 | [docs/network/](./docs/network/README.md) | 책 한 권에 묶이지 않는 네트워크 주제를 번호 묶음으로 — `01` TLS·PKI(5편), `02` DNS(1편), `03` 진단·관측(4편) 총 10편. TLS 는 이 폴더가 정본 (RFC·공식 문서 기반) |
-| [docs/proxy/](./docs/proxy/README.md) | 리버스 프록시·L4/L7·TLS·Envoy 9편 — `01` Nginx·HAProxy 공통 메커니즘(헤더 전달·타임아웃·헬스체크·TLS 체인·Server-First 교착), `02` 쿠버네티스 프록시 계층·Envoy 426 설계 (공식 문서·RFC 기반) |
+| [docs/proxy/](./docs/proxy/README.md) | 리버스 프록시·L4/L7·TLS·Envoy 10편 — `01` Nginx·HAProxy·Envoy 공통 메커니즘(헤더 전달·타임아웃·헬스체크·드레인·TLS 체인·Server-First 교착·업스트림 keepalive), `02` 쿠버네티스 프록시 계층·Envoy 426 설계 (공식 문서·RFC 기반) |
 | [docs/mail/](./docs/mail/README.md) | 인터넷 메일이 지금 모양이 된 이유를 RFC 로 따라가는 9편(역사·역할·배달·메일함·전송 보안·발신자 인증·대형 서비스·MTA·앱 발송) |
 | [networking-and-kubernetes/](../08_cloud/book/networking-and-kubernetes/README.md) | 커널 네트워크 메커니즘의 정본 — netns·veth·bridge·netfilter·conntrack·TC·eBPF·kube-proxy·CNI (책 기반, `08_cloud` 소재) |
 | [learning-coredns/](../08_cloud/book/learning-coredns/README.md) | 이름 해석의 *서버* 편 — Corefile·플러그인 체인·존 데이터·쿠버네티스 연동. resolver 클라이언트 측(네트워크 개발 키워드 3단계 · 관측 · N&K 04-03 §5)과 편을 나눠 가진다 (책 기반, `08_cloud` 소재) |

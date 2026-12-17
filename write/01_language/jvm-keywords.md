@@ -12,7 +12,7 @@ related:
   - ../09_spring/spring-keywords.md
   - ../05_data/data-keywords.md
   - ../troubleshooting/01_language/README.md
-updated: 2026-09-23
+updated: 2026-12-17
 ---
 
 # JVM 개발 키워드
@@ -147,6 +147,7 @@ updated: 2026-09-23
 | 분산 추적 · trace ID 와 span | 추천 | [분산 추적](../01_language/book/tsj_troubleshooting-java/12-01.%EB%B6%84%EC%82%B0%20%EC%B6%94%EC%A0%81%20%E2%80%94%20trace%20ID%EC%99%80%20span.md) | Troubleshooting Java 12장 |
 | cascading · retry · timeout 실패 모드 | 추천 | [시스템 장애 모드](../01_language/book/tsj_troubleshooting-java/12-03.%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%9E%A5%EC%95%A0%20%EB%AA%A8%EB%93%9C%20%E2%80%94%20cascading%C2%B7retry%C2%B7timeout.md) | Troubleshooting Java 12장 |
 | 서비스 간 데이터 불일치 · 감사 로그 · 재생 | 선택 | [데이터 불일치](../01_language/book/tsj_troubleshooting-java/13-01.%EC%84%9C%EB%B9%84%EC%8A%A4%20%EA%B0%84%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%B6%88%EC%9D%BC%EC%B9%98%20%E2%80%94%20%EC%8B%9C%EA%B0%84%20%EC%9D%B4%EC%83%81%EA%B3%BC%20%EB%8F%84%EB%A9%94%EC%9D%B8%20%EB%B6%88%EB%B3%80%EC%8B%9D.md) ~ [일관성 측정](../01_language/book/tsj_troubleshooting-java/13-03.%EC%9D%BC%EA%B4%80%EC%84%B1%20%EC%B8%A1%EC%A0%95%20%E2%80%94%20%EC%B2%B4%ED%81%AC%EC%84%AC%C2%B7%ED%95%B4%EC%8B%9C%EC%99%80%20reconciliation.md) | Troubleshooting Java 13장 |
+| JVM Truststore · Keystore · PKCS12 | 추천 | [JVM Truststore·Keystore·PKCS12](docs/jvm/02-01.JVM%20Truststore%C2%B7Keystore%C2%B7PKCS12.md) | Oracle JDK 21 JSSE·keytool · JEP 229 · RFC 7292 |
 
 
 

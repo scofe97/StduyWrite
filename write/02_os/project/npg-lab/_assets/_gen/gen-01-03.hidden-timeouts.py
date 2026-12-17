@@ -1,7 +1,7 @@
 # 01-03-hidden-timeouts — net/http 가 기한 초과를 손님 이탈로 숨기는 자리와 세 함정 대처
-# 본문 요구: 생명선 셋(손님 · net/http 서버 · 프록시 몸통 마디). 함정 셋을 위에서 아래로: 읽기 기한 초과 → 서버가 연결 context 취소 → 기록이 DC 로 보임(마디가 첫 오류를 적어 CT 로 구분), 몸통 EOF 뒤 서버의 뒤 읽기(EOF 에서 기한을 지움), keep-alive 다음 요청이 앞 쓰기 기한을 들고 옴(요청마다 먼저 지움). focal 은 DC 착시.
+# 본문 요구: 생명선 셋(손님 · net/http 서버 · 프록시 몸통 마디). 함정 셋을 위에서 아래로: 읽기 기한 초과 → 서버가 연결 context 취소 → 기록이 DC 로 보임(마디가 첫 오류를 적어 CT 로 구분), 몸통 EOF 뒤 서버의 뒤 읽기(EOF 에서 기한을 지움), 요청 경계·플러시 쓰기 기한(HTTP/1.1 은 finishRequest 뒤 초기화하나 WriteTimeout>0 재설정·HTTP/2 타이머·플러시 만료 대비 진입 시 초기화 후 쓰기 틈 10s 갱신). focal 은 DC 착시.
 # 타입 스펙: type-sequence
-# 사실 출처: 01-03.리버스 프록시 다운스트림 층 — 틈 시계·최소 속도·드레인.md:71-75, ADR 0014:13,59-61,71-73, ch09-slow-post-body.md:21-22,42-45, Go server.go connReader
+# 사실 출처: 01-03.리버스 프록시 다운스트림 층 — 틈 시계·최소 속도·드레인.md:72-82, go/net-http/03-02:177-182,210-225, ADR 0014:13,59-61,71-73, ch09-slow-post-body.md:21-22,42-45, Go 1.25.1 server.go:1029-1033,2116-2117
 import sys
 from pathlib import Path
 
@@ -22,7 +22,7 @@ d = D(
     H,
     "SEQUENCE · NET/HTTP HIDDEN TIMEOUTS & REMEDIES",
     "net/http 가 기한 초과를 숨기는 세 자리와 대처",
-    "Go net/http 표준 서버가 읽기 기한 초과를 연결 취소로 숨겨 DC 로 왜곡하는 함정, EOF 뒤 추가 읽기 함정, keep-alive 쓰기 기한 잔존 함정을 마디에서 대처하는 순서",
+    "Go net/http 표준 서버가 읽기 기한 초과를 연결 취소로 숨겨 DC 로 왜곡하는 함정, EOF 뒤 추가 읽기 함정, 요청 경계·플러시 쓰기 기한 함정을 마디에서 대처하는 순서",
     lead="표준 서버의 연결 취소는 기한 초과를 손님 이탈(DC)로 왜곡하므로, 마디가 첫 오류를 적어 408 CT 로 바로잡습니다.",
 )
 
@@ -98,24 +98,24 @@ d.t(X_SERVER, 482, "서버 뒤 읽기 정상 통과 · 연결 유지", 13, OK, K
 # 구분선 2
 d.line(24, 506, 936, 506, RULE, 0.8, dash="4 4")
 
-# 4. 함정 3: 앞 쓰기 기한 잔존과 초기화 (y = 520 ~ 624)
+# 4. 함정 3: 요청 경계·플러시 쓰기 기한과 초기화 (y = 520 ~ 624)
 d.box(24, 520, 204, 26, fill=PAPER2, stroke=WARN, sw=1.0, r=4)
-d.t(126, 538, "함정 3: 앞 쓰기 기한 잔존", 13, WARN, KR, "middle", 600)
+d.t(126, 538, "함정 3: 요청 경계 쓰기 기한", 13, WARN, KR, "middle", 600)
 
 # 메시지 5: 손님 -> 서버
 d.arrow([(X_CLIENT, 556), (X_SERVER, 556)], c=MUTED, m="ar", sw=1.4)
-d.t((X_CLIENT + X_SERVER) / 2, 544, "keep-alive 다음 요청 도착", 13, INK, KR, "middle")
+d.t((X_CLIENT + X_SERVER) / 2, 544, "새 요청 헤더 도착", 13, INK, KR, "middle")
 
 # 메시지 6: 서버 -> 프록시
 d.arrow([(X_SERVER, 556), (X_PROXY, 556)], c=WARN, m="warn", sw=1.4)
-d.t((X_SERVER + X_PROXY) / 2, 544, "앞선 쓰기 기한 잔존 위험", 13, WARN, KR, "middle")
+d.t((X_SERVER + X_PROXY) / 2, 544, "WriteTimeout > 0 · HTTP/2 타이머", 13, WARN, KR, "middle")
 
-# 대처: 쓰기 기한 초기화 및 응답 정상
+# 대처: 쓰기 기한 초기화 및 응답·플러시 정상 통과
 d.tone(650, 578, 300, 32, OK, r=4, op="18", sw=1.2)
 d.t(X_PROXY, 598, "SetWriteDeadline(time.Time{}) 초기화", 13, OK, KR, "middle", 600)
 
 d.box(360, 578, 240, 32, fill=PAPER2, stroke=OK, sw=1.0, r=4)
-d.t(X_SERVER, 598, "새 요청 응답 쓰기 정상 진행", 13, OK, KR, "middle", 600)
+d.t(X_SERVER, 598, "쓰기 틈 10s · 응답·플러시 통과", 13, OK, KR, "middle", 600)
 
 # 5. 범례
 d.legend(636, [

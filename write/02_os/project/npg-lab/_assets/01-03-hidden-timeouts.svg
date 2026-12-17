@@ -8,7 +8,7 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">net/http 가 기한 초과를 숨기는 세 자리와 대처</title><desc id="dd">Go net/http 표준 서버가 읽기 기한 초과를 연결 취소로 숨겨 DC 로 왜곡하는 함정, EOF 뒤 추가 읽기 함정, keep-alive 쓰기 기한 잔존 함정을 마디에서 대처하는 순서</desc>
+<title id="dt">net/http 가 기한 초과를 숨기는 세 자리와 대처</title><desc id="dd">Go net/http 표준 서버가 읽기 기한 초과를 연결 취소로 숨겨 DC 로 왜곡하는 함정, EOF 뒤 추가 읽기 함정, 요청 경계·플러시 쓰기 기한 함정을 마디에서 대처하는 순서</desc>
 <rect width="960" height="688" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · NET/HTTP HIDDEN TIMEOUTS &amp; REMEDIES</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">net/http 가 기한 초과를 숨기는 세 자리와 대처</text>
@@ -50,15 +50,15 @@
 <text x="480" y="482" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">서버 뒤 읽기 정상 통과 · 연결 유지</text>
 <line x1="24" y1="506" x2="936" y2="506" stroke="rgba(191,192,192,0.22)" stroke-width="0.8" stroke-dasharray="4 4"/>
 <rect x="24" y="520" width="204" height="26" rx="4" fill="#161B22" stroke="#E3B341" stroke-width="1.0"/>
-<text x="126" y="538" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">함정 3: 앞 쓰기 기한 잔존</text>
+<text x="126" y="538" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">함정 3: 요청 경계 쓰기 기한</text>
 <path d="M 160 556 L 480 556" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
-<text x="320.0" y="544" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">keep-alive 다음 요청 도착</text>
+<text x="320.0" y="544" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">새 요청 헤더 도착</text>
 <path d="M 480 556 L 800 556" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
-<text x="640.0" y="544" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">앞선 쓰기 기한 잔존 위험</text>
+<text x="640.0" y="544" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">WriteTimeout &gt; 0 · HTTP/2 타이머</text>
 <rect x="650" y="578" width="300" height="32" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.2"/>
 <text x="800" y="598" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">SetWriteDeadline(time.Time{}) 초기화</text>
 <rect x="360" y="578" width="240" height="32" rx="4" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
-<text x="480" y="598" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">새 요청 응답 쓰기 정상 진행</text>
+<text x="480" y="598" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">쓰기 틈 10s · 응답·플러시 통과</text>
 <line x1="12" y1="636" x2="912" y2="636" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <text x="12" y="658" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
 <rect x="100" y="648" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>

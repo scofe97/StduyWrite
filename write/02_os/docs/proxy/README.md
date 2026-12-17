@@ -9,9 +9,11 @@ source:
 related:
   - ../../README.md
   - ../../os-keywords.md
+  - ../../network-keywords.md
+  - ../../project/npg-lab/README.md
 review:
   status: pending
-updated: 2026-12-14
+updated: 2026-12-17
 ---
 
 # 프록시와 로드밸런서
@@ -23,7 +25,7 @@ updated: 2026-12-14
 > 00 번대는 참고 편 자리, 01 번대는 프록시 공통 메커니즘, 02 번대는 쿠버네티스 환경에서 프록시가 놓이는 계층을 다룹니다.
 
 - **00 참고**: 아직 쓴 편이 없습니다.
-- **01 공통 메커니즘**: Nginx 와 HAProxy 를 나란히 놓고 보는 연재이며, 번호가 읽기 순서입니다. 다루는 주제는 [클라이언트 정보 전달과 신뢰 경계](./01-01.proxy_set_header·option%20forwardfor.md), [502·504 와 시간·크기 제한](./01-02.proxy_read_timeout·client_max_body_size·timeout%20server.md), [백엔드 건강 판정](./01-03.Health%20Checks·max_fails.md), [TLS 인증서 체인](./01-04.SSL%20certificate%20chains·crt.md), [Server-First 프록시 교착](./01-06.ssl_preread·inspect-delay·tls_inspector.md)입니다.
+- **01 공통 메커니즘**: Nginx·HAProxy·Envoy 를 나란히 놓고 보는 연재이며, 번호가 읽기 순서입니다. 앞 네 편은 [클라이언트 정보 전달과 신뢰 경계](./01-01.proxy_set_header·option%20forwardfor.md), [502·504 와 시간·크기 제한](./01-02.proxy_read_timeout·client_max_body_size·timeout%20server.md), [백엔드 건강 판정과 드레인](./01-03.Health%20Checks·max_fails.md), [TLS 인증서 체인과 갱신](./01-04.SSL%20certificate%20chains·crt.md)입니다. 뒤 두 편은 [Server-First 프록시 교착](./01-06.ssl_preread·inspect-delay·tls_inspector.md)과 [업스트림 연결 풀과 유휴 기한](./01-07.upstream%20keepalive·http-reuse·idle%20timeout.md)입니다.
 - **02 놓이는 계층**: 라이브 환경을 실측해 [세 계층의 비교](./02-00.three-layers-overview.md)를 먼저 보고, [API 서버 HA·로드밸런서](../../../08_cloud/docs/kubernetes/operations/01-05.API%20서버%20HA·로드밸런서.md)(정본은 `08_cloud`), [진입 리버스 프록시](./02-02.ingress-reverse-proxy.md), [아웃바운드 격리](./02-03.outbound-isolation.md), [Envoy 426·헬스체크 설계](./02-04.Envoy%20426·헬스체크%20설계.md)를 차례로 다룹니다.
 
 
@@ -38,11 +40,9 @@ updated: 2026-12-14
 
 ### 01 공통 메커니즘
 
-기존 네 편에는 Envoy 를 보태고, 01-01 에는 CDN 이 넘기는 `CF-Connecting-IP`·`True-Client-IP` 도 함께 보탭니다.
+01-01~01-03 의 Envoy 보강은 반영을 마쳤습니다. 기존 편 중 남은 보강 항목은 다음과 같습니다.
 
-- 01-01 보강: Envoy [`use_remote_address`·`xff_num_trusted_hops`](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/http/http_conn_man/headers)
-- 01-02 보강: Envoy [route timeout·idle timeout](https://www.envoyproxy.io/docs/envoy/v1.40.0/faq/configuration/timeouts)
-- 01-03 보강: Envoy [active health check](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/upstream/health_checking)·[outlier detection](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/upstream/outlier)
+- 01-01 보강: CDN 이 넘기는 `CF-Connecting-IP`·`True-Client-IP`
 - 01-04 보강: Envoy [TLS](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/security/ssl)·[SDS](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/security/secret)
 
 새 편 후보는 다음과 같습니다.
@@ -52,8 +52,6 @@ updated: 2026-12-14
   - HAProxy [`mode tcp`·`send-proxy`](https://docs.haproxy.org/2.8/configuration.html)
   - Envoy [`tcp_proxy`](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/listeners/network_filters/tcp_proxy_filter)·[`proxy_protocol`](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/listeners/listener_filters/proxy_protocol)
   - [PROXY protocol 규격](https://www.haproxy.org/download/2.8/doc/proxy-protocol.txt)
-- 01-07 업스트림 keepalive 와 idle timeout 불일치:
-  Nginx [`upstream keepalive`](https://nginx.org/en/docs/http/ngx_http_upstream_module.html), HAProxy [`http-reuse`](https://docs.haproxy.org/2.8/configuration.html), Envoy [timeout 설정](https://www.envoyproxy.io/docs/envoy/v1.40.0/faq/configuration/timeouts)
 - 01-08 부하 분산 알고리즘과 draining: 연결 단위와 요청 단위 분산, HTTP/2·gRPC 장기 연결 편중
   - 구현: Nginx [`upstream`](https://nginx.org/en/docs/http/ngx_http_upstream_module.html), HAProxy [`balance`](https://docs.haproxy.org/2.8/configuration.html), Envoy [load balancers](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/upstream/load_balancing/load_balancers)
 - 01-09 rate limit 과 429: Nginx [`limit_req`](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html), HAProxy [`stick-table`](https://docs.haproxy.org/2.8/configuration.html), Envoy [local rate limit](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/http/http_filters/local_rate_limit_filter)
@@ -86,6 +84,7 @@ HAProxy 는 2.8, Envoy 는 1.40.0 판으로 고정합니다. nginx.org 는 판�
 
 ### Nginx 공식 문서
 - [Module ngx_http_proxy_module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html): `proxy_set_header`, `$proxy_add_x_forwarded_for`, `proxy_pass` 동작 규약
+- [Module ngx_http_upstream_module](https://nginx.org/en/docs/http/ngx_http_upstream_module.html): `keepalive`, `keepalive_timeout`, `max_conns`
 - [Module ngx_http_realip_module](https://nginx.org/en/docs/http/ngx_http_realip_module.html): `set_real_ip_from`, `real_ip_header`, `real_ip_recursive`
 - [Module ngx_http_core_module](https://nginx.org/en/docs/http/ngx_http_core_module.html): `client_max_body_size`, 시간 제한
 - [Configuring HTTPS servers](https://nginx.org/en/docs/http/configuring_https_servers.html): SSL 인증서 체인 구성
@@ -97,6 +96,7 @@ HAProxy 는 2.8, Envoy 는 1.40.0 판으로 고정합니다. nginx.org 는 판�
 
 ### Envoy 공식 문서
 - [Life of a Request](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/life_of_a_request): 요청이 listener·filter chain·cluster 를 지나는 순서
+- [Connection pooling](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/upstream/connection_pooling) · [How do I configure timeouts?](https://www.envoyproxy.io/docs/envoy/v1.40.0/faq/configuration/timeouts): 업스트림 연결 풀과 `idle_timeout`·라우트 기한
 - [TLS Inspector](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/listeners/listener_filters/tls_inspector) · [HTTP Inspector](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/listeners/listener_filters/http_inspector) · [listener.proto](https://www.envoyproxy.io/docs/envoy/v1.40.0/api-v3/config/listener/v3/listener.proto): 초기 바이트 감지 리스너 필터와 `listener_filters_timeout`
 
 ### 프로토콜·서비스 메시 공식 문서
@@ -123,4 +123,5 @@ HAProxy 는 2.8, Envoy 는 1.40.0 판으로 고정합니다. nginx.org 는 판�
 
 - [02_os/ MOC](../../README.md) — OS 공통 기반 및 네트워크
 - [OS 학습 로드맵](../../os-keywords.md) — 네트워크 계층 및 소켓 통신
+- [npg-lab 프로젝트 인덱스](../../project/npg-lab/README.md) — 리버스 프록시 구현·장애 리허설과 ADR
 - [Ingress와 Service Mesh — L7의 두 층](../../../08_cloud/book/networking-and-kubernetes/05-03.Ingress와%20Service%20Mesh%20—%20L7의%20두%20층.md) — 인그레스 컨트롤러와 L7 프록시
