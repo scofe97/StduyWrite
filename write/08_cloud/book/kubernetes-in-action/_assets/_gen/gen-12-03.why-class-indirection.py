@@ -1,48 +1,91 @@
-# 12-03 §2 — 한 단계가 무엇을 가능하게 하나
-# 본문이 "직접 적는 구조였다면 이 구분이 불가능하다"고 반사실로 설명한다. 그러니 두 구조를
-# 나란히 놓고, 위쪽에서 구별이 안 된다는 사실 자체를 보여야 한다.
-# 타입 스펙: type-dependency.md — Ingress 가 무엇을 가리키느냐의 참조 그래프. 직접 controller 이름을 적으면 구별이 안 되고,
-#           클래스를 한 단계 두면 이름이 경계가 된다.
-import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, BAD, MUTED, SOFT, INK, KR, MONO
-import ddx
+# 12-03 §2 — 컨트롤러 직접 지정(Before) vs IngressClass 간접층(After).
+# 타입 스펙: type-architecture-delta — Before · 변경 목록 · After 세 칸.
+#           같은 좌표에 Ingress 둘과 ALB 컨트롤러를 고정하고, ADDED(alb-internal·alb-public)·REWIRED·REMOVED 만 드러낸다.
+#           HTML 메타데이터 계약은 dd 프리미티브 도식이라 적용하지 않고 변경 어휘와 3칸 배치·비색상(+/−) 표지를 따른다.
+# 값 근거: 12-03 §2 본문 및 AWS Load Balancer Controller 공식 문서(ingress.k8s.aws/alb, scheme: internal / internet-facing).
+import sys
+sys.path.insert(0, ".")
+from dd import D, ACC, OK, BAD, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
 
-d = D(1000, 684, "KUBERNETES IN ACTION · 12-03",
-      "설정 묶음마다 붙일 이름이 필요했다",
-      "같은 컨트롤러를 다른 파라미터로 여러 번 쓰려면 컨트롤러 이름 말고 따로 붙일 이름이 있어야 한다. "
-      "참조가 한 단계 늘어나는 대신 설정을 갈라 둘 자리를 얻는다.",
-      "ALB 컨트롤러 하나로 public 과 internal 을 나누려면")
+W, H = 960, 484
+assert W % 4 == 0 and H % 4 == 0
 
-ddx.band(d, 100, 316, "컨트롤러를 직접 적는다면", x=24, w=952)
-for t, cy in (("사내 API", 186), ("외부 공개 API", 262)):
-    ddx.node(d, 170, cy, t, "controller: ingress.k8s.aws/alb", 260, 62, INFO)
-    d.path(f"M 302 {cy} L 400 {cy}", MUTED, 1.4)
-d.path("M 400 186 L 400 262", MUTED, 1.4)
-d.path("M 400 224 L 500 224", MUTED, 1.4, m="ar")
-ddx.node(d, 636, 224, "ALB 컨트롤러", "둘 다 같은 이름을 적었다", 260, 76)
-ddx.tag(d, 874, 224, "구별할 방법이 없다", BAD, 180)
+d = D(W, H, "KUBERNETES IN ACTION · 12-03",
+      "컨트롤러 직접 지정과 IngressClass 간접층 비교",
+      "Before 는 두 Ingress 가 같은 컨트롤러를 직접 가리켜 설정을 구분할 수 없고, "
+      "After 는 alb-internal·alb-public 클래스를 사이에 두어 scheme 파라미터를 분리한다.",
+      "ALB 컨트롤러 하나로 internal·public 설정을 분리하기 전후 구조 차이")
 
-ddx.band(d, 340, 588, "클래스를 한 단계 두면", x=24, w=952)
-for t, cy, cls in (("사내 API", 426, "alb-internal"), ("외부 공개 API", 502, "alb-public")):
-    ddx.node(d, 170, cy, t, f"ingressClassName: {cls}", 260, 62, INFO)
-for cls, param, cy in (("alb-internal", "scheme: internal", 426), ("alb-public", "scheme: internet-facing", 502)):
-    d.o.append(f'<rect x="{480-130}" y="{cy-31}" width="260" height="62" rx="6" '
-               f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-    d.t(480, cy - 6, cls, 12, ACC, MONO, "middle", 600)
-    d.t(480, cy + 16, param, 11, MUTED, MONO)
-    d.path(f"M 302 {cy} L 344 {cy}", ACC, 1.4, m="acc")
-    d.path(f"M 612 {cy} L 650 {cy}", OK, 1.4)
-d.path("M 650 426 L 650 502", OK, 1.4)
-d.path("M 650 464 L 702 464", OK, 1.4, m="ok")
-ddx.node(d, 838, 464, "ALB 컨트롤러", "같은 컨트롤러, 다른 설정", 260, 76, OK)
-d.t(480, 552, "이름이 경계가 되어 앱 쪽은 클래스 이름 하나만 알면 된다", 11, ACC, KR)
+PY, PH, PW = 100, 312, 312
+BX = (24, 624)
+LX, LW = 352, 256
 
-# 한 줄이 폭 1000 예산을 넘어 두 줄로 접는다. 라벨은 <text> 하나로 두고 tspan 으로만 나눈다.
-# tspan 안 글자는 overflow·legibility 센서가 읽지 않으므로 눈으로 확인한다.
-L1 = "클래스 파라미터가 Ingress annotation 을 이긴다. 앱 쪽에서 scheme: internet-facing 을 적어도 "
-L2 = "클래스가 internal 로 못 박아 두었으면 공인 IP 가 열리지 않는다 — 인프라팀의 결정이 뚫리지 않는다."
-d.o.append(f'<text x="24" y="610" text-anchor="start" font-family="{KR}" font-size="11" fill="{MUTED}">'
-           f'<tspan x="24">{L1}</tspan><tspan x="24" dy="18">{L2}</tspan></text>')
-d.legend(636, [("Ingress", INFO), ("갈라 둘 자리", ACC), ("한 컨트롤러", OK), ("구별 불가", BAD)])
+
+def panel(x0, label, after):
+    d.box(x0, PY, PW, PH, PAPER, RULE, 0.9, 8)
+    d.t(x0 + 16, PY + 28, label, 13, ACC if after else SOFT, KR, "start", 600)
+
+    yi = PY + 48      # Ingress 둘 (Before·After 동일 좌표)
+    yc = PY + 144     # 간접층 자리 (After 에서 ADDED)
+    ya = PY + 244     # ALB 컨트롤러 (Before·After 동일 좌표)
+
+    c1, c2 = x0 + 78, x0 + 234
+    if not after:
+        d.path(f"M {c1} {yi+44} L {c1} {ya-2}", BAD, 1.4, m="bad", dash="6 4")
+        d.path(f"M {c2} {yi+44} L {c2} {ya-2}", BAD, 1.4, m="bad", dash="6 4")
+        d.o.append(f'<circle cx="{x0+156}" cy="{yc-12}" r="8" fill="{PAPER}" stroke="{BAD}" stroke-width="1.1"/>')
+        d.t(x0 + 156, yc - 7, "−", 13, BAD, MONO, "middle", 600)
+        d.t(x0 + 156, yc + 20, "ingress.k8s.aws/alb", 11, BAD, MONO, "middle", 600)
+        d.t(x0 + 156, yc + 42, "직접 지정", 13, BAD, KR, "middle")
+    else:
+        d.path(f"M {c1} {yi+44} L {c1} {yc-2}", ACC, 1.5, m="acc", dash="6 4")
+        d.path(f"M {c2} {yi+44} L {c2} {yc-2}", ACC, 1.5, m="acc", dash="6 4")
+        d.path(f"M {c1} {yc+56} L {c1} {ya-2}", OK, 1.4, m="ok")
+        d.path(f"M {c2} {yc+56} L {c2} {ya-2}", OK, 1.4, m="ok")
+
+    # Ingress 둘 (UNCHANGED)
+    for i, name in enumerate(("사내 API", "공개 API")):
+        bx = x0 + 8 + i * 156
+        d.box(bx, yi, 140, 44, PAPER2, MUTED, 1.0, 6)
+        d.t(bx + 70, yi + 27, name, 13, INK, KR, "middle", 600)
+
+    # After 전용 ADDED IngressClass 둘 (둘 다 ADDED 녹색 + '+' 배지)
+    if after:
+        for i, (cls, sch) in enumerate((("alb-internal", "internal"),
+                                        ("alb-public", "internet-facing"))):
+            bx = x0 + 8 + i * 156
+            d.box(bx, yc, 140, 56, PAPER2, OK, 1.2, 6)
+            d.t(bx + 70, yc + 22, cls, 12, OK, MONO, "middle", 600)
+            d.t(bx + 70, yc + 44, sch, 11, MUTED, MONO, "middle")
+            d.o.append(f'<circle cx="{bx+132}" cy="{yc+8}" r="8" fill="{PAPER}" stroke="{OK}" stroke-width="1.1"/>')
+            d.t(bx + 132, yc + 13, "+", 13, OK, MONO, "middle", 600)
+
+    # ALB 컨트롤러 (Before·After 동일 UNCHANGED 회색)
+    d.box(x0 + 8, ya, 296, 52, PAPER2, MUTED, 1.0, 6)
+    d.t(x0 + 156, ya + 22, "ALB 컨트롤러", 13, INK, KR, "middle", 600)
+    d.t(x0 + 156, ya + 42, "클래스별 분리" if after else "설정 구분 불가",
+        13, MUTED, KR, "middle")
+
+
+panel(BX[0], "Before · 직접 지정", False)
+panel(BX[1], "After · 클래스 추가", True)
+
+# 가운데 변경 목록
+d.t(LX + LW // 2, PY + 28, "변경 목록", 13, SOFT, KR, "middle", 600)
+ledger = [
+    ("REMOVED", BAD, "직접 참조", "controller 직접 지정"),
+    ("ADDED", OK, "클래스 둘", "alb-internal · alb-public"),
+    ("REWIRED", ACC, "참조 경로", "ingressClassName 경유"),
+]
+for i, (word, c, obj, l2) in enumerate(ledger):
+    y = PY + 64 + i * 84
+    if i:
+        d.line(LX, y - 16, LX + LW, y - 16, RULE, 0.8)
+    d.t(LX, y + 8, word, 13, c, MONO, "start", 600)
+    d.t(LX + 92, y + 8, obj, 13, INK, KR, "start")
+    is_ascii = all(ord(ch) < 128 or ch in "· " for ch in l2)
+    d.t(LX, y + 36, l2, 12 if is_ascii else 13, MUTED, MONO if is_ascii else KR, "start")
+
+d.legend(436, [("REWIRED", ACC), ("ADDED", OK), ("REMOVED", BAD), ("UNCHANGED", MUTED)])
 d.save("12-03-why-class-indirection.svg")
-print("ok")
+print("ok 12-03-why-class-indirection")

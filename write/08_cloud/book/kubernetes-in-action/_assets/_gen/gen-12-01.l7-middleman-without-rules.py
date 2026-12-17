@@ -1,43 +1,81 @@
-# 12-01 §7 — 규칙이 없어도 중간자가 생긴다
-# 본문이 흔한 오해("Ingress 는 HTTP 를 쓰니까")를 먼저 걷어내고 "차이는 누가 HTTP 를
-# 이해하느냐"로 옮긴다. 그러니 오가는 트래픽은 양쪽 같게 그리고, 중간자의 유무만 달라야 한다.
-# 타입 스펙: type-architecture.md — 클라이언트 · 프록시 · 앱 파드 구성도 두 벌. 가운데 컴포넌트가 있고 없고가 차이다.
-#           2026-08-29 정정: type-data-flow 로 적었으나 그 정본은 역할 레인 1~4 × 단계 열 ×
-#           타입 있는 페이로드 칩이 입력 계약인 데이터 플랫폼 전용 타입이다. 이 그림에 레인은 없다.
-#           type-architecture 의 Best for 에 "data-flow diagrams" 가 그대로 들어 있다.
+# 12-01 §7 — 노드·존 경계 안 L7 프록시 파드 경유 배치 대 L4 직통 배치.
+# 값 출처: 12-01 §7 (규칙 없는 defaultBackend Ingress vs LoadBalancer Service).
+# 타입 스펙: type-deployment
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
-import ddx
+from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, INFO, OK, KR, MONO
 
-d = D(1200, 680, "KUBERNETES IN ACTION · 12-01",
-      "규칙이 하나도 없어도 얻는 것",
-      "LoadBalancer 로 노출한 앱도 HTTP 를 쓴다. 오가는 트래픽은 양쪽 다 같은 HTTP 이고, "
-      "달라지는 것은 그 사이에 HTTP 를 이해하는 자가 서 있느냐다.",
-      "규칙 없이 defaultBackend 만 둔 Ingress")
+W, H = 960, 488
+assert W % 4 == 0 and H % 4 == 0
 
-def row(y0, label, mid, mid_sub, mid_focal, verdict, verdict_c):
-    ddx.band(d, y0, y0 + 216, label, x=24, w=1152)
-    cy = y0 + 116
-    ddx.node(d, 170, cy, "클라이언트", "GET /orders", 210, 84, INFO)
-    ddx.node(d, 990, cy, "앱 파드", "같은 HTTP 를 받는다", 210, 84, INFO)
-    if mid:
-        ddx.node(d, 580, cy, mid, mid_sub, 260, 84, focal=mid_focal)
-        d.path(f"M 278 {cy} L 442 {cy}", MUTED, 1.5, m="ar")
-        d.path(f"M 714 {cy} L 878 {cy}", MUTED, 1.5, m="ar")
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 12-01 §7",
+    "L4 직통 배치와 L7 프록시 중간 배치",
+    "LoadBalancer 직통 배치와 규칙 없는 defaultBackend Ingress 배치를 노드·존 경계와 "
+    "파드 복제본 기준으로 대조한 배포도.",
+    "트래픽은 양쪽 다 HTTP이지만 클러스터 안에 L7 프록시 파드가 서느냐가 다릅니다",
+)
+
+
+def zone(x, y, w, h, title, col=RULE):
+    d.o.append(
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" '
+        f'fill="{PAPER2}" fill-opacity="0.35" stroke="{col}" stroke-width="1.0" stroke-dasharray="5 4"/>'
+    )
+    tw = len(title) * 7.2 + 16
+    d.o.append(f'<rect x="{x + 12}" y="{y - 9}" width="{tw:.0f}" height="18" fill="{PAPER}"/>')
+    d.t(x + 20, y + 4, title, 11, MUTED, MONO, "start", 600)
+
+
+def node_box(x, y, w, h, tag, title, rep, chip_l, chip_r, focal=False, col=INFO):
+    if focal:
+        d.tone(x, y, w, h, ACC, r=6, op="14", sw=1.4)
+        tc = ACC
     else:
-        d.path(f"M 278 {cy} L 878 {cy}", MUTED, 1.5, m="ar")
-        d.t(580, cy - 14, "봉투를 열지 않고 지나 보낸다", 11, SOFT, KR)
-    d.t(580, y0 + 190, verdict, 11, verdict_c, KR)
+        d.box(x, y, w, h, PAPER2, col, 1.1, 6)
+        tc = INK
+    # 타입 태그 (좌상단 사각 박스)
+    d.o.append(f'<rect x="{x + 10}" y="{y + 10}" width="38" height="18" rx="2" fill="{PAPER}" stroke="{tc}" stroke-width="0.9"/>')
+    d.t(x + 29, y + 23, tag, 10, tc, MONO, "middle", 600)
+    # 복제본 배지 (우상단)
+    if rep:
+        d.o.append(f'<rect x="{x + w - 38}" y="{y + 10}" width="28" height="18" rx="2" fill="{PAPER}" stroke="{MUTED}" stroke-width="0.8"/>')
+        d.t(x + w - 24, y + 23, rep, 10, MUTED, MONO, "middle", 600)
+    d.t(x + 56, y + 24, title, 13, tc, KR, "start", 600)
+    # 아티팩트 칩
+    cx, cy, cw = x + 10, y + 40, w - 20
+    d.o.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="28" rx="4" fill="{PAPER}" stroke="{RULE}" stroke-width="0.9"/>')
+    d.t(cx + 10, cy + 18, chip_l, 12, INK, MONO if all(ord(c) < 128 or c in "·:" for c in chip_l) else KR, "start")
+    d.t(cx + cw - 10, cy + 18, chip_r, 11, MUTED, MONO, "end")
 
-row(100, "LoadBalancer 로 노출", None, None, False,
-    "HTTP 를 이해하는 자가 없다 — 할 수 있는 일도 없다", MUTED)
-row(340, "규칙 없는 Ingress 로 노출", "L7 프록시", "봉투를 열어 읽는다", True,
-    "규칙이 없어도 이 중간자가 선다는 것 자체가 이득이다", ACC)
 
-d.t(24, 596, "그 중간자가 서는 순간 인프라 계층에서 가능해지는 것들 — "
-             "TLS 종료 · HTTP 인증 · 쿠키 기반 세션 어피니티 · 헤더 조작 · URL 재작성 · 재시도 · rate limit.",
-     11, MUTED, KR, "start")
-d.t(24, 618, "경로로 가르는 일: 그 중간자가 할 수 있는 여러 일 가운데 하나일 뿐", 11, MUTED, KR, "start")
-d.legend(636, [("오가는 HTTP", INFO), ("HTTP 를 이해하는 자", ACC)])
+# 상단: LoadBalancer L4 직통 배치
+d.t(24, 110, "A. LoadBalancer 직통 배치", 13, SOFT, KR, "start", 600)
+zone(24, 124, 240, 120, "EDGE / L4", RULE)
+zone(324, 124, 612, 120, "CLUSTER / WORKER NODE", INFO)
+
+# 경계 통과 경로 (L4 TCP 직통)
+d.path("M 244 188 L 692 188", INFO, 1.5, m="info")
+d.t(468, 176, "TCP:80 · L4 직통", 12, INFO, KR)
+
+node_box(40, 148, 204, 80, "LB", "LoadBalancer", None, "11.22.33.44", ":80", False, INFO)
+node_box(696, 148, 224, 80, "POD", "웹 앱 파드", "x2", "web-app", "HTTP:8080", False, OK)
+
+# 하단: 규칙 없는 Ingress (L7 프록시 중간 배치)
+d.t(24, 274, "B. 규칙 없는 Ingress 배치 (defaultBackend)", 13, ACC, KR, "start", 600)
+zone(24, 288, 240, 120, "EDGE / L4", RULE)
+zone(324, 288, 612, 120, "CLUSTER / WORKER NODE", ACC)
+
+# 경계 통과 + 내부 경로
+d.path("M 244 352 L 348 352", INFO, 1.5, m="info")
+d.t(294, 340, "HTTP:80", 11, INFO, MONO)
+d.path("M 608 352 L 692 352", ACC, 1.5, m="acc")
+d.t(650, 340, "HTTP:8080", 11, ACC, MONO)
+
+node_box(40, 312, 204, 80, "LB", "LoadBalancer", None, "11.22.33.44", ":80", False, INFO)
+node_box(352, 312, 256, 80, "POD", "L7 프록시 파드", "x2", "TLS·인증·재시도", "L7", True, ACC)
+node_box(696, 312, 224, 80, "POD", "웹 앱 파드", "x2", "web-app", "HTTP:8080", False, OK)
+
+d.legend(440, [("외부 L4 경로", INFO), ("L7 중간자 배치", ACC), ("앱 백엔드 파드", OK)])
 d.save("12-01-l7-middleman-without-rules.svg")
-print("ok")
+print("ok l7-middleman-without-rules")

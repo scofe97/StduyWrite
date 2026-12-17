@@ -1,49 +1,60 @@
-# 12-03 §2 — 이름으로 맞물린다
-# 캡션이 "한 Ingress 에서 나가는 화살표는 언제나 하나"를 못박는다. 그러니 여러 Ingress 가
-# 각자 클래스 하나를 지목하는 그림이어야 하고, 개수 관계가 함께 보여야 한다.
-# 타입 스펙: type-dependency.md — Ingress 셋 → IngressClass 둘 → 컨트롤러 둘의 참조 팬인. 흐르는 것이 아니라 가리키는
-#           관계라 data-flow 가 아니다.
-import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
-import ddx
+# 12-03 §2 — Ingress · IngressClass · 컨트롤러 다대일 참조 관계.
+# 타입 스펙: type-dependency — Ingress 셋 → IngressClass 둘 → 컨트롤러 둘의 참조 팬인.
+#           한 Ingress 는 반드시 클래스 하나만 가리킨다. 기본 클래스 2개+ 시 DefaultIngressClass 어드미션의 생성 거부 반영.
+# 값 근거: 12-03 §2 본문 및 Kubernetes Ingress / DefaultIngressClass 공식 문서.
+import sys
+sys.path.insert(0, ".")
+from dd import D, ACC, INFO, OK, MUTED, INK, PAPER2, KR, MONO
 
-d = D(1000, 654, "KUBERNETES IN ACTION · 12-03",
-      "이름 하나가 처리 주체를 정한다",
-      "Ingress 는 클래스 이름만 알고, 그 클래스가 어느 컨트롤러인지 안다. 컨트롤러를 여럿 두는 의미는 "
-      "트래픽을 나눠 갖는 것이 아니라 Ingress 집합, 곧 일감을 나눠 갖는 것이다.",
-      "spec.ingressClassName → IngressClass.name → spec.controller")
+W, H = 960, 540
+assert W % 4 == 0 and H % 4 == 0
 
-ING = [("사내 관리자 페이지", "ingressClassName: nginx", 190, 0),
-       ("외부 공개 API", "ingressClassName: alb-public", 320, 1),
-       ("사내 API", "ingressClassName: alb-public", 450, 1)]
-for t, s, cy, _ in ING:
-    ddx.node(d, 144, cy, t, s, 240, 84, INFO)
+d = D(W, H, "KUBERNETES IN ACTION · 12-03",
+      "ingressClassName 하나가 처리 컨트롤러를 정한다",
+      "여러 Ingress 가 각자 IngressClass 하나를 지목하고 그 클래스의 spec.controller 가 담당 컨트롤러를 결정한다. "
+      "다중 컨트롤러는 트래픽 분산이 아니라 Ingress 집합의 분담이다.",
+      "spec.ingressClassName → IngressClass.metadata.name → spec.controller")
 
-CLS = [("IngressClass  nginx", "controller: k8s.io/ingress-nginx", 220),
-       ("IngressClass  alb-public", "controller: ingress.k8s.aws/alb", 400)]
-for t, s, cy in CLS:
-    d.box(380, cy - 42, 280, 84, PAPER2, ACC, 1.2, 6)
-    d.t(520, cy - 12, t, 12, ACC, MONO, "middle", 600)
-    d.t(520, cy + 12, s, 11, MUTED, MONO)
+ING = [
+    ("사내 관리자 페이지", "ingressClassName: nginx", 168, 0),
+    ("외부 공개 API", "ingressClassName: alb-public", 280, 1),
+    ("외부 결제 API", "ingressClassName: alb-public", 392, 1),
+]
+for title, sub, cy, _ in ING:
+    d.box(24, cy - 38, 240, 76, PAPER2, INFO, 1.1, 6)
+    d.t(144, cy - 6, title, 14, INFO, KR, "middle", 600)
+    d.t(144, cy + 18, sub, 11, MUTED, MONO, "middle")
 
-CTL = [("ingress-nginx 컨트롤러", "프록시 파드를 세운다", 220),
-       ("AWS Load Balancer 컨트롤러", "ALB 를 프로비저닝한다", 400)]
-for t, s, cy in CTL:
-    ddx.node(d, 846, cy, t, s, 260, 84, OK)
+CLS = [
+    ("IngressClass · nginx", "k8s.io/ingress-nginx", 200),
+    ("IngressClass · alb-public", "ingress.k8s.aws/alb", 348),
+]
+for title, sub, cy in CLS:
+    d.o.append(f'<rect x="364" y="{cy - 40}" width="260" height="80" rx="6" '
+               f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
+    d.t(494, cy - 8, title, 12, ACC, MONO, "middle", 600)
+    d.t(494, cy + 18, sub, 11, MUTED, MONO, "middle")
+
+CTL = [
+    ("NGINX 컨트롤러", "프록시 파드 제어", 200),
+    ("AWS LB 컨트롤러", "ALB 프로비저닝", 348),
+]
+for title, sub, cy in CTL:
+    d.box(696, cy - 38, 240, 76, PAPER2, OK, 1.1, 6)
+    d.t(816, cy - 6, title, 14, OK, KR, "middle", 600)
+    d.t(816, cy + 18, sub, 13, MUTED, KR, "middle")
 
 for i, (_, _, cy, idx) in enumerate(ING):
     ty = CLS[idx][2]
-    ay = ty + (0 if cy == ty else (-12 if cy < ty else 12))
-    bx = 292 + i * 24
-    d.path(f"M 266 {cy} L {bx} {cy} L {bx} {ay} L 374 {ay}", ACC, 1.4, m="acc")
-for _, _, cy in CLS:
-    d.path(f"M 662 {cy} L 710 {cy}", OK, 1.4, m="ok")
+    ay = ty + (0 if cy == ty else (-14 if cy < ty else 14))
+    bx = 296 + i * 20
+    d.path(f"M 266 {cy} L {bx} {cy} L {bx} {ay} L 358 {ay}", ACC, 1.4, m="acc")
 
-d.t(520, 496, "한 Ingress 에서 나가는 화살표는 언제나 하나다", 11, ACC, KR)
-d.t(24, 540, "클래스 생략: 기본 IngressClass 적용 · 기본 부재: 처리하는 컨트롤러 없음, ADDRESS 영구 공백",
-     11, MUTED, KR, "start")
-d.t(24, 562, "반대 경우, 기본 둘 이상: 같은 Ingress 를 여럿이 각자 처리 → 로드밸런서 중복 생성",
-     11, MUTED, KR, "start")
-d.legend(590, [("Ingress", INFO), ("클래스가 잇는다", ACC), ("처리 주체", OK)])
+for _, _, cy in CLS:
+    d.path(f"M 626 {cy} L 690 {cy}", OK, 1.4, m="ok")
+
+d.t(494, 424, "Ingress 1개 → 컨트롤러 1개", 13, ACC, KR, "middle", 600)
+d.t(24, 464, "클래스 생략 — 기본 0개: 컨트롤러별 상이(NGINX·ALB 무시, GKE 생성) · 기본 2개+: 생성 거부", 13, MUTED, KR, "start")
+d.legend(488, [("Ingress", INFO), ("IngressClass", ACC), ("담당 컨트롤러", OK)])
 d.save("12-03-ingressclass-relationship.svg")
-print("ok")
+print("ok 12-03-ingressclass-relationship")

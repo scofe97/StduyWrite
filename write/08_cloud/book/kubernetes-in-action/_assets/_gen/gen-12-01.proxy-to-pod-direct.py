@@ -1,44 +1,60 @@
-# 12-01 §2 — 판단은 목적지를 정하는 자리까지 살아남아야 한다
-# 본문의 결론 문장("판단하는 주체와 목적지를 정하는 주체가 갈리면, 판단은 버려집니다")이
-# 도식의 형태를 정한다. 같은 판단을 두 경로에 태워 어디서 사라지는지를 보인다.
-# 타입 스펙: type-architecture.md — L7 프록시 · 노드 커널 · 파드 구성도 두 벌. 가운데를 거치느냐가 판단의 운명을 가른다.
-#           2026-08-29 정정: type-data-flow 로 적었으나 그 정본은 역할 레인 1~4 × 단계 열 ×
-#           타입 있는 페이로드 칩이 입력 계약인 데이터 플랫폼 전용 타입이다. 이 그림에 레인은 없다.
-#           type-architecture 의 Best for 에 "data-flow diagrams" 가 그대로 들어 있다.
+# 12-01 §2 — ClusterIP 경유 대 파드 IP 직접 전달에서 L7 판단의 보존 여부.
+# 값 출처: 12-01 §2 (카나리 결정, 노드 커널 L4 확률 재선택, 10.244.3.4:8080).
+# 타입 스펙: type-architecture
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, BAD, MUTED, SOFT, INK, KR
+from dd import D, ACC, OK, BAD, MUTED, INK, PAPER2, RULE, KR, MONO
 import ddx
 
-d = D(1160, 656, "KUBERNETES IN ACTION · 12-01",
-      "프록시의 판단이 어디까지 살아남는가",
-      "프록시가 요청을 파싱해 '이건 카나리로'라고 정했다. 그 판단이 목적지에 그대로 닿는지는 "
-      "다음 홉이 그 판단을 읽을 수 있느냐에 달렸다.",
-      "카나리로 보내기로 정한 요청 하나")
+W, H = 960, 504
+assert W % 4 == 0 and H % 4 == 0
 
-def route(y0, label, mid, mid_sub, mid_focal, dest, dest_sub, dest_c, verdict, verdict_c, focal_verdict):
-    ddx.band(d, y0, y0 + 216, label, x=24, w=1112)
-    cy = y0 + 116
-    ddx.node(d, 160, cy, "L7 프록시", "카나리로 보낸다", 200, 84, ACC)
-    if mid:
-        ddx.node(d, 470, cy, mid, mid_sub, 240, 84)
-        d.path(f"M 266 {cy} L 344 {cy}", MUTED, 1.5, m="ar")
-        d.path(f"M 596 {cy} L 674 {cy}", MUTED, 1.5, m="ar")
-        ddx.node(d, 790, cy, dest, dest_sub, 220, 84, dest_c)
-    else:
-        d.path(f"M 266 {cy} L 674 {cy}", OK, 1.5, m="ok")
-        d.t(470, cy - 14, "EndpointSlice 로 이미 아는 주소", 11, OK, KR)
-        ddx.node(d, 790, cy, dest, dest_sub, 220, 84, dest_c)
-    if focal_verdict:
-        ddx.focal_tag(d, 1000, cy, verdict, 180)
-    else:
-        ddx.tag(d, 1000, cy, verdict, verdict_c, 180)
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 12-01 §2",
+    "프록시의 판단이 목적지까지 살아남는 길",
+    "ClusterIP를 거치면 노드 커널의 L4 확률 선택이 L7 카나리 판단을 덮어쓰고, "
+    "EndpointSlice 파드 IP로 직접 보내면 프록시의 판단이 유지된다.",
+    "카나리 파드로 보내기로 정한 요청 한 건",
+)
 
-route(100, "cluster IP 를 거칠 때", "노드 커널", "L4 — 판단을 읽지 못한다", False,
-      "아무 파드", "확률로 다시 고른다", BAD, "판단이 버려진다", BAD, False)
-route(340, "파드로 직접 보낼 때", None, None, False,
-      "카나리 파드", "10.244.3.4:8080", OK, "판단이 닿는다", None, True)
+# 상단: ClusterIP 경유
+ddx.band(d, 100, 260, "ClusterIP 경유", x=24, w=912)
+cy1 = 192
+d.box(48, cy1 - 36, 176, 72, PAPER2, ACC, 1.1, 6)
+d.t(136, cy1 - 6, "L7 프록시", 13, ACC, KR, "middle", 600)
+d.t(136, cy1 + 16, "카나리 결정", 12, MUTED, KR)
 
-d.t(24, 588, "부하 분산 주인이 커널 → 프록시일 때의 동반 기능: 라운드로빈·쿠키 어피니티·재시도·정밀 카나리 · 파드 개수로 비율 맞추기 불필요", 11, MUTED, KR, "start")
-d.legend(608, [("프록시의 판단", ACC), ("닿는 길", OK), ("끊기는 지점", BAD)])
+d.path(f"M 224 {cy1} L 304 {cy1}", MUTED, 1.5, m="ar")
+
+d.box(308, cy1 - 36, 184, 72, PAPER2, RULE, 1.1, 6)
+d.t(400, cy1 - 6, "노드 커널 (L4)", 13, INK, KR, "middle", 600)
+d.t(400, cy1 + 16, "확률로 재선택", 12, MUTED, KR)
+
+d.path(f"M 492 {cy1} L 572 {cy1}", BAD, 1.5, m="bad")
+
+d.box(576, cy1 - 36, 184, 72, PAPER2, BAD, 1.1, 6)
+d.t(668, cy1 - 6, "임의 파드", 13, BAD, KR, "middle", 600)
+d.t(668, cy1 + 16, "무작위 도착", 12, MUTED, KR)
+
+ddx.tag(d, 850, cy1, "판단 유실", BAD, 128)
+
+# 하단: 파드 IP 직접 전달
+ddx.band(d, 280, 440, "파드 IP 직접 전달", x=24, w=912)
+cy2 = 372
+d.box(48, cy2 - 36, 176, 72, PAPER2, ACC, 1.1, 6)
+d.t(136, cy2 - 6, "L7 프록시", 13, ACC, KR, "middle", 600)
+d.t(136, cy2 + 16, "카나리 결정", 12, MUTED, KR)
+
+# 직통 구간: 중간 EndpointSlice IP 라벨
+d.path(f"M 224 {cy2} L 572 {cy2}", OK, 1.5, m="ok")
+d.t(398, cy2 - 14, "EndpointSlice 파드 IP 직통", 12, OK, KR)
+
+d.box(576, cy2 - 36, 184, 72, PAPER2, OK, 1.1, 6)
+d.t(668, cy2 - 6, "카나리 파드", 13, OK, KR, "middle", 600)
+d.t(668, cy2 + 16, "10.244.3.4:8080", 12, MUTED, MONO)
+
+ddx.focal_tag(d, 850, cy2, "판단 유지", 128)
+
+d.legend(456, [("프록시 판단", ACC), ("직통 유지", OK), ("커널 덮어쓰기", BAD)])
 d.save("12-01-proxy-to-pod-direct.svg")
-print("ok")
+print("ok proxy-to-pod-direct")

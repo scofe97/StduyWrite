@@ -1,36 +1,50 @@
-# 12-01 §7 — 안 맞은 요청이 가는 곳
-# 규칙 판정에서 떨어진 요청의 행선지가 주제다. 기본 404 와 defaultBackend 를 나란히 놓고,
-# 서비스를 하나 두는 쓸모 셋을 그 아래 붙인다.
-# 타입 스펙: type-flowchart.md — 규칙 판정 하나에서 두 갈래 — defaultBackend 가 없으면 프록시 기본 404, 있으면 그쪽으로.
+# 12-01 §7 — 규칙에 안 맞은 요청의 분기 (컨트롤러 기본 처리 대 defaultBackend).
+# 값 출처: 12-01 §7 (GET /quotes, 컨트롤러 기본 처리, fun404 서비스, 3대 활용).
+# 타입 스펙: type-flowchart
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, WARN, BAD, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
-import ddx
+from dd import D, ACC, INFO, WARN, MUTED, INK, PAPER2, RULE, KR, MONO
 
-d = D(1180, 600, "KUBERNETES IN ACTION · 12-01",
-      "규칙에서 떨어진 요청을 누가 받나",
-      "어떤 규칙에도 맞지 않는 요청은 기본적으로 프록시의 밋밋한 404 로 끝난다. "
-      "defaultBackend 를 두면 그 요청이 서비스 하나로 모여, 버려지는 대신 쓸 수 있는 것이 된다.",
-      "GET /quotes — 복수형 오타로 온 요청")
+W, H = 960, 444
+assert W % 4 == 0 and H % 4 == 0
 
-ddx.node(d, 160, 280, "안 맞은 요청", "GET /quotes", 220, 84, INFO)
-ddx.node(d, 470, 280, "규칙 판정", "host · path 모두 불일치", 240, 84)
-d.path("M 272 280 L 344 280", MUTED, 1.5, m="ar")
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 12-01 §7",
+    "규칙에서 떨어진 요청의 행선지",
+    "어느 규칙에도 맞지 않는 요청은 defaultBackend가 없으면 컨트롤러 구현에 따라 처리되고(대개 기본 404), "
+    "지정하면 fun404 같은 전용 서비스로 모인다.",
+    "GET /quotes — 어느 host·path 규칙에도 안 맞는 요청",
+)
 
-d.path("M 592 258 L 650 258 L 650 196 L 700 196", WARN, 1.4, m="warn", dash="5 5")
-ddx.node(d, 850, 196, "프록시 기본 404", "텍스트 한 줄로 끝난다", 260, 76, WARN)
-d.t(660, 178, "defaultBackend 가 없으면", 10, WARN, KR)
+# 입력 -> 규칙 판정
+d.box(24, 184, 184, 72, PAPER2, INFO, 1.1, 6)
+d.t(116, 212, "미매칭 요청", 13, INFO, KR, "middle", 600)
+d.t(116, 236, "GET /quotes", 12, MUTED, MONO)
 
-d.path("M 592 302 L 650 302 L 650 380 L 700 380", ACC, 1.5, m="acc")
-ddx.node(d, 850, 380, "defaultBackend", "fun404 서비스로", 260, 76, focal=True)
-d.t(660, 372, "두면", 10, ACC, KR)
+d.path("M 208 220 L 256 220", MUTED, 1.5, m="ar")
 
-USE = ["친절한 404 페이지 — 밋밋한 텍스트 대신",
-       "오타·구버전 경로 흡수 — 안내하거나 리다이렉트",
-       "관측 — 규칙이 빠진 경로를 대시보드로 안다"]
-d.t(24, 470, "서비스를 하나 두는 쓸모 셋", 12, SOFT, KR, "start")
-for i, u in enumerate(USE):
-    d.t(24, 494 + i * 22, f"· {u}", 11, MUTED, KR, "start")
+d.box(260, 184, 188, 72, PAPER2, RULE, 1.1, 6)
+d.t(354, 212, "규칙 판정", 13, INK, KR, "middle", 600)
+d.t(354, 236, "host·path 불일치", 12, MUTED, KR)
 
-d.legend(560, [("떨어진 요청", INFO), ("두지 않았을 때", WARN), ("catch-all", ACC)])
+# 위 갈래: defaultBackend 미지정
+d.path("M 448 202 L 496 202 L 496 144 L 580 144", WARN, 1.4, m="warn", dash="5 4")
+d.t(538, 132, "미지정", 12, WARN, KR)
+
+d.box(584, 108, 352, 72, PAPER2, WARN, 1.1, 6)
+d.t(760, 136, "컨트롤러 기본 처리", 13, WARN, KR, "middle", 600)
+d.t(760, 160, "대개 기본 404 · 기본 백엔드", 12, MUTED, KR)
+
+# 아래 갈래: defaultBackend 지정 (focal)
+d.path("M 448 238 L 496 238 L 496 284 L 580 284", ACC, 1.5, m="acc")
+d.t(538, 272, "지정", 12, ACC, KR)
+
+d.tone(584, 240, 352, 132, ACC, r=6, op="14", sw=1.4)
+d.t(760, 268, "defaultBackend · fun404", 14, ACC, MONO, "middle", 600)
+d.t(760, 294, "친절한 404 · 오타 리다이렉트", 12, INK, KR)
+d.t(760, 318, "누락 라우팅 규칙 관측 집계", 12, MUTED, KR)
+d.t(760, 348, "spec.rules 비면 필수 지정", 12, ACC, KR)
+
+d.legend(396, [("미매칭 요청", INFO), ("컨트롤러 기본 처리", WARN), ("defaultBackend 지정", ACC)])
 d.save("12-01-default-backend.svg")
-print("ok")
+print("ok default-backend")

@@ -1,4 +1,4 @@
-# 12-02 §1 — cert-manager 발급 흐름: 어노테이션 한 줄이 TLS Secret 이 되기까지
+# 12-02 §1 — cert-manager 발급 흐름: annotation 한 줄이 TLS Secret 이 되기까지
 # 타입 스펙: type-sequence
 # 레인 x 는 라벨 폭에 맞춰 직접 고정한다. 인접 레인 왕복이 많도록 API 서버를 cert-manager 왼쪽에 둔다.
 # 축약: cert-manager 컨트롤러 여러 개와 ingress-shim 은 한 레인, 임시 solver 파드는 라벨로만 둔다.
@@ -9,7 +9,7 @@ from dd import D, ACC, INFO, MUTED, INK, PAPER, PAPER2, RULE, KR, MONO
 W = 1000
 d = D(W, 936, "KUBERNETES IN ACTION · 12-02",
       "cert-manager 가 인증서를 발급하는 흐름",
-      "Ingress kiada 의 어노테이션에서 Certificate, CertificateRequest, Order, Challenge 가 차례로 생기고 "
+      "Ingress kiada 의 annotation 에서 Certificate, CertificateRequest, Order, Challenge 가 차례로 생기고 "
       "ACME 서버가 HTTP-01 로 도메인을 확인한 뒤 Secret kiada-tls 가 만들어져 Ingress 컨트롤러가 TLS 를 종료한다.",
       "전제: ClusterIssuer letsencrypt (ACME · HTTP-01) 가 이미 있다")
 
@@ -24,7 +24,7 @@ TOP, BOT = 92, 868
 for k, x, name, sub in LANES:
     d.box(x - 68, TOP, 136, 48, PAPER2, RULE, 1.0)
     d.t(x, TOP + 21, name, 13, INK, font(name), "middle", 600)
-    d.t(x, TOP + 39, sub, 12, MUTED, font(sub))
+    d.t(x, TOP + 39, sub, 13 if font(sub) == KR else 12, MUTED, font(sub))
     d.line(x, TOP + 54, x, BOT, RULE, 1.0, "3 6")
 
 def msg(a, b, y, label, subs=(), c=MUTED, mk="ar", dash=None, at=None):
@@ -33,7 +33,7 @@ def msg(a, b, y, label, subs=(), c=MUTED, mk="ar", dash=None, at=None):
     mx = at if at is not None else (x1 + x2) / 2
     d.t(mx, y - 8, label, 13, INK if c == MUTED else c, font(label), "middle", 600)
     for i, t in enumerate(subs):
-        d.t(mx, y + 17 + i * 16, t, 12, MUTED, font(t))
+        d.t(mx, y + 17 + i * 16, t, 13 if font(t) == KR else 12, MUTED, font(t))
 
 msg("op", "api", 176, "Ingress kiada", ("cert-manager.io/cluster-issuer:", "letsencrypt", "secretName: kiada-tls", "hosts: kiada.example.com"))
 msg("cm", "api", 252, "Certificate kiada-tls", ("dnsNames: kiada.example.com",))

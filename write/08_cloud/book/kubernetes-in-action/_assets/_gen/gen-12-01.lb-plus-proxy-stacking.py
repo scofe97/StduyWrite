@@ -1,53 +1,105 @@
-# 12-01 §2 — Ingress 는 LoadBalancer 를 없앤 게 아니라 그 위에 얹혔다
-# 본문이 "진화가 아니라 계층별 도구"라고 못박으므로, 아래 구조에서도 LB 가 사라지지 않고
-# 프록시 앞에 그대로 남아 있는 것이 도식의 요점이다. 늘어나는 것은 규칙 줄 수뿐이다.
-# 타입 스펙: type-architecture.md — LoadBalancer · 프록시 · 서비스를 어떻게 쌓느냐의 구성도 두 벌.
-#           2026-08-29 정정: type-data-flow 로 적었으나 그 정본은 역할 레인 1~4 × 단계 열 ×
-#           타입 있는 페이로드 칩이 입력 계약인 데이터 플랫폼 전용 타입이다. 이 그림에 레인은 없다.
-#           type-architecture 의 Best for 에 "data-flow diagrams" 가 그대로 들어 있다.
+# 12-01 §2 — 서비스마다 LB N개 배치에서 LB 1개 + L7 프록시 + ClusterIP N개 배치로의 증감.
+# 값 출처: 12-01 §2 (kiada · quote · quiz, 공인 IP 3개 -> 1개, 규칙 3줄).
+# 타입 스펙: type-architecture-delta
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, WARN, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
-import ddx
+from dd import D, ACC, OK, WARN, BAD, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
 
-d = D(1200, 880, "KUBERNETES IN ACTION · 12-01",
-      "LB 셋이냐, LB 하나에 규칙 셋이냐",
-      "서비스를 더 내보낼 때 무엇이 늘어나는지가 두 구조를 가른다. 공인 IP 가 늘면 요금이 늘고, "
-      "규칙 줄이 늘면 아무것도 늘지 않는다.",
-      "kiada · quote · quiz 세 서비스를 밖으로")
+W, H = 980, 488
+assert W % 4 == 0 and H % 4 == 0
 
-SVC = ("kiada", "quote", "quiz")
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 12-01 §2",
+    "LB 셋에서 LB 하나 + L7 프록시로",
+    "서비스마다 LoadBalancer를 두는 구조(Before)와 LoadBalancer 하나 뒤에 L7 프록시와 "
+    "규칙을 두는 구조(After)의 구성요소 증감 비교.",
+    "kiada · quote · quiz 세 서비스를 외부로 노출할 때의 증감",
+)
 
-# 위 — LoadBalancer 셋
-ddx.band(d, 100, 410, "서비스마다 LoadBalancer", x=24, w=1152)
-for i, (nm, y) in enumerate(zip(SVC, (180, 250, 320))):
-    ddx.node(d, 250, y, f"클라이언트 {i+1}", "각자 다른 IP", 180, 58)
-    ddx.node(d, 560, y, "LoadBalancer", f"공인 IP {i+1}", 190, 58, WARN)
-    ddx.node(d, 860, y, nm, "ClusterIP", 150, 58, INFO)
-    d.path(f"M 344 {y} L 461 {y}", MUTED, 1.4, m="ar")
-    d.path(f"M 659 {y} L 781 {y}", MUTED, 1.4, m="ar")
-d.t(1060, 254, "IP 가 서비스 수만큼", 11, WARN, KR)
-d.t(600, 380, "서비스를 하나 더 내보내면 공인 IP 도 하나 더 든다", 11, WARN, KR)
+PY, PH, PW = 100, 320, 344
+BX = (24, 612)
+LX, LW = 384, 212
+YS = (180, 260, 340)
+SVCS = ("kiada", "quote", "quiz")
 
-# 아래 — LB 하나 + 프록시 + 규칙
-ddx.band(d, 434, 744, "LoadBalancer 하나 + 프록시 + 규칙", x=24, w=1152)
-ddx.node(d, 250, 589, "클라이언트", "IP 하나만 안다", 180, 58)
-ddx.node(d, 520, 589, "LoadBalancer", "공인 IP 1 개", 190, 58, OK)
-d.path("M 344 589 L 421 589", MUTED, 1.4, m="ar")
-d.path("M 619 589 L 696 589", MUTED, 1.4, m="ar")
-d.o.append(f'<rect x="700" y="499" width="180" height="180" rx="6" '
-           f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-d.t(790, 528, "L7 프록시", 13, ACC, KR, "middle", 600)
-d.t(790, 549, "규칙으로 가른다", 11, MUTED, KR)
-RULES = ("host: kiada", "path: /quote", "path: /questions")
-for rule, ry, sy, nm in zip(RULES, (588, 613, 638), (519, 589, 659), SVC):
-    d.t(790, ry, rule, 10, ACC, MONO)
-    d.path(f"M 884 {ry-4} L 922 {ry-4} L 922 {sy} L 961 {sy}", ACC, 1.3, m="acc")
-    ddx.node(d, 1040, sy, nm, "ClusterIP", 150, 58, INFO)
-ddx.focal_tag(d, 790, 714, "늘어나는 건 규칙 줄뿐", 200)
+# Before 패널 (서비스마다 LB)
+x0 = BX[0]
+d.box(x0, PY, PW, PH, PAPER, RULE, 0.9, 8)
+d.t(x0 + 16, PY + 28, "Before · 서비스마다 LB", 13, SOFT, KR, "start", 600)
 
-d.t(24, 790, "그러니 NodePort·LoadBalancer·Ingress 는 진화 단계가 아니라 계층별 도구다. "
-             "위가 아래를 대체하지 않고 그 위에 쌓인다.", 11, MUTED, KR, "start")
-d.t(24, 812, "위층이 늘 나은 것도 아님 · L7 경로 라우팅의 대가는 '이 트래픽은 HTTP 다'라는 가정 — DB 연결·gRPC 스트림·게임 UDP 의 정답은 LoadBalancer", 11, MUTED, KR, "start")
-d.legend(832, [("서비스", INFO), ("IP 가 는다", WARN), ("IP 는 하나", OK), ("규칙만 는다", ACC)])
+for i, (svc, cy) in enumerate(zip(SVCS, YS)):
+    lb_x, sv_x = x0 + 16, x0 + 216
+    # 연결선 먼저
+    d.path(f"M {lb_x + 156} {cy} L {sv_x - 4} {cy}", MUTED, 1.4, m="ar")
+    # LB 상자 (1번은 CHANGED, 2·3번은 REMOVED 점선)
+    if i == 0:
+        d.box(lb_x, cy - 26, 156, 52, PAPER2, WARN, 1.2, 6)
+        d.t(lb_x + 78, cy - 4, "LB 1", 13, WARN, MONO, "middle", 600)
+        d.t(lb_x + 78, cy + 16, "공인 IP 1", 12, MUTED, KR)
+        d.o.append(f'<circle cx="{lb_x + 144}" cy="{cy - 14}" r="8" fill="{PAPER}" stroke="{WARN}" stroke-width="1.1"/>')
+        d.t(lb_x + 144, cy - 10, "Δ", 11, WARN, MONO, "middle", 600)
+    else:
+        d.o.append(
+            f'<rect x="{lb_x}" y="{cy - 26}" width="156" height="52" rx="6" '
+            f'fill="{PAPER2}" stroke="{BAD}" stroke-width="1.2" stroke-dasharray="5 4"/>'
+        )
+        d.t(lb_x + 78, cy - 4, f"LB {i + 1}", 13, BAD, MONO, "middle", 600)
+        d.t(lb_x + 78, cy + 16, f"공인 IP {i + 1}", 12, MUTED, KR)
+        d.o.append(f'<circle cx="{lb_x + 144}" cy="{cy - 14}" r="8" fill="{PAPER}" stroke="{BAD}" stroke-width="1.1"/>')
+        d.t(lb_x + 144, cy - 10, "-", 12, BAD, MONO, "middle", 600)
+    # ClusterIP 서비스 (변화 없음 — 조용한 중립 테두리)
+    d.box(sv_x, cy - 26, 112, 52, PAPER2, RULE, 1.0, 6)
+    d.t(sv_x + 56, cy - 4, svc, 13, INK, MONO, "middle", 600)
+    d.t(sv_x + 56, cy + 16, "ClusterIP", 11, MUTED, MONO)
+
+# After 패널 (LB 1 + L7 프록시 + ClusterIP 3)
+x1 = BX[1]
+d.box(x1, PY, PW, PH, PAPER, RULE, 0.9, 8)
+d.t(x1 + 16, PY + 28, "After · LB 1 + L7 프록시", 13, ACC, KR, "start", 600)
+
+lb1_x, prx_x, sv1_x = x1 + 10, x1 + 108, x1 + 226
+# 연결선 먼저 (REWIRED: LB 1 -> L7 프록시 -> 3 SVC)
+d.path(f"M {lb1_x + 80} 260 L {prx_x - 4} 260", ACC, 1.5, m="acc", dash="6 4")
+for cy in YS:
+    d.path(f"M {prx_x + 98} {cy} L {sv1_x - 4} {cy}", ACC, 1.5, m="acc", dash="6 4")
+
+# LB 1 (CHANGED)
+d.box(lb1_x, 232, 80, 56, PAPER2, WARN, 1.2, 6)
+d.t(lb1_x + 40, 256, "LB 1", 13, WARN, MONO, "middle", 600)
+d.t(lb1_x + 40, 276, "IP 1개", 12, MUTED, KR)
+d.o.append(f'<circle cx="{lb1_x + 68}" cy="244" r="8" fill="{PAPER}" stroke="{WARN}" stroke-width="1.1"/>')
+d.t(lb1_x + 68, 248, "Δ", 11, WARN, MONO, "middle", 600)
+
+# L7 프록시 (ADDED + focal)
+d.tone(prx_x, 140, 98, 228, ACC, r=6, op="14", sw=1.4)
+d.o.append(f'<circle cx="{prx_x + 86}" cy="152" r="8" fill="{PAPER}" stroke="{OK}" stroke-width="1.1"/>')
+d.t(prx_x + 86, 156, "+", 12, OK, MONO, "middle", 600)
+d.t(prx_x + 49, 180, "L7 프록시", 12, ACC, KR, "middle", 600)
+for ry, rule in zip((220, 268, 316), ("kiada", "/quote", "/questions")):
+    d.t(prx_x + 49, ry, rule, 11, INK, MONO)
+
+# ClusterIP 서비스 (동일 y 좌표 유지 — 조용한 중립 테두리)
+for svc, cy in zip(SVCS, YS):
+    d.box(sv1_x, cy - 26, 108, 52, PAPER2, RULE, 1.0, 6)
+    d.t(sv1_x + 54, cy - 4, svc, 13, INK, MONO, "middle", 600)
+    d.t(sv1_x + 54, cy + 16, "ClusterIP", 11, MUTED, MONO)
+
+# 가운데 변경 목록 (Ledger)
+d.t(LX + LW // 2, PY + 28, "변경 목록", 13, SOFT, KR, "middle", 600)
+LEDGER = [
+    ("ADDED", OK, "L7 프록시", "규칙 3줄 추가"),
+    ("REMOVED", BAD, "LB 2·3", "공인 IP 2개 제거"),
+    ("CHANGED", WARN, "LB 1", "단일 진입점"),
+    ("REWIRED", ACC, "라우팅", "LB 1→프록시→3 SVC"),
+]
+for i, (word, c, obj, desc) in enumerate(LEDGER):
+    y = PY + 52 + i * 68
+    if i:
+        d.line(LX, y - 10, LX + LW, y - 10, RULE, 0.8)
+    d.t(LX, y + 10, word, 12, c, MONO, "start", 600)
+    d.t(LX + 76, y + 10, obj, 12, INK, KR, "start", 600)
+    d.t(LX, y + 34, desc, 12, MUTED, KR, "start")
+
+d.legend(440, [("ADDED", OK), ("REMOVED", BAD), ("CHANGED", WARN), ("REWIRED", ACC)])
 d.save("12-01-lb-plus-proxy-stacking.svg")
-print("ok")
+print("ok lb-plus-proxy-stacking")

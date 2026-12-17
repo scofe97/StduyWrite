@@ -1,42 +1,58 @@
-# 12-01 진입 — 이름은 여럿, IP 는 하나
-# 캡션이 "DNS 레코드가 모두 같은 Ingress IP 를 가리킨다"를 요구한다. 수렴한 뒤 다시
-# 갈라지는 형태여야 그 말이 눈에 보인다. 수렴점 하나만 focal.
-# 타입 스펙: type-architecture.md — DNS 이름 · 공인 IP · L7 프록시 · ClusterIP 를 잇는 구성도. 수렴 뒤 발산이 논지다.
-#           2026-08-29 정정: type-data-flow 로 적었으나 그 정본은 역할 레인 1~4 × 단계 열 ×
-#           타입 있는 페이로드 칩이 입력 계약인 데이터 플랫폼 전용 타입이다. 이 그림에 레인은 없다.
-#           type-architecture 의 Best for 에 "data-flow diagrams" 가 그대로 들어 있다.
+# 12-01 진입 — 이름은 여럿, 공인 IP는 하나.
+# 값 출처: 12-01 본문 (kiada.example.com, api.example.com/quote, api.example.com/questions, 11.22.33.44).
+# 타입 스펙: type-architecture
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, KR, MONO
-import ddx
+from dd import D, ACC, INFO, OK, MUTED, INK, PAPER2, RULE, KR, MONO
 
-d = D(1220, 560, "KUBERNETES IN ACTION · 12-01",
-      "이름은 여럿, 공인 IP 는 하나",
-      "도메인마다 A 레코드를 두지만 값은 모두 같은 주소다. 갈라 보내는 일은 DNS 가 아니라 "
-      "그 주소 뒤에 선 L7 프록시가 HTTP 를 읽어서 한다.",
-      "kiada · quote · quiz 를 한 IP 로")
+W, H = 960, 424
+assert W % 4 == 0 and H % 4 == 0
 
-HOSTS = [("kiada.example.com", "A → 11.22.33.44"),
-         ("api.example.com/quote", "A → 11.22.33.44"),
-         ("api.example.com/questions", "A → 11.22.33.44")]
-YS = (190, 285, 380)
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 12-01",
+    "이름은 여럿, 공인 IP는 하나",
+    "도메인 A 레코드는 모두 같은 공인 IP를 가리키고, 그 뒤의 L7 프록시가 HTTP 호스트와 "
+    "경로를 읽어 서비스별로 분기한다.",
+    "kiada · quote · quiz 세 서비스를 한 IP로 노출",
+)
+
+HOSTS = [
+    ("kiada.example.com", "A → 11.22.33.44"),
+    ("api.example.com/quote", "A → 11.22.33.44"),
+    ("api.example.com/questions", "A → 11.22.33.44"),
+]
+YS = (148, 232, 316)
+
+# 도메인 -> 수렴선 -> 공인 IP
 for (h, rec), y in zip(HOSTS, YS):
-    ddx.node(d, 190, y, h, rec, 300, 66, INFO)
-    d.path(f"M 342 {y} L 392 {y} L 392 285", MUTED, 1.4) if y != 285 else None
-d.path("M 342 285 L 392 285", MUTED, 1.4)
-d.path("M 392 285 L 452 285", MUTED, 1.5, m="ar")
+    d.box(24, y - 30, 260, 60, PAPER2, INFO, 1.1, 6)
+    d.t(154, y - 6, h, 12, INFO, MONO, "middle", 600)
+    d.t(154, y + 16, rec, 12, MUTED, MONO)
+    if y != YS[1]:
+        d.path(f"M 284 {y} L 316 {y} L 316 {YS[1]}", MUTED, 1.4)
+d.path(f"M 284 {YS[1]} L 360 {YS[1]}", MUTED, 1.5, m="ar")
 
-ddx.node(d, 560, 285, "11.22.33.44", "Ingress 의 공인 IP", 200, 84, focal=True)
-d.path("M 662 285 L 726 285", MUTED, 1.5, m="ar")
-ddx.node(d, 840, 285, "L7 프록시", "HTTP 를 읽어 규칙에 맞춘다", 220, 84)
+# 단일 공인 IP (focal)
+d.tone(364, YS[1] - 40, 156, 80, ACC, r=6, op="14", sw=1.4)
+d.t(442, YS[1] - 6, "11.22.33.44", 14, ACC, MONO, "middle", 600)
+d.t(442, YS[1] + 18, "Ingress 공인 IP", 12, ACC, KR)
 
-d.path("M 952 285 L 990 285", OK, 1.4)
-d.path(f"M 990 {YS[0]} L 990 {YS[-1]}", OK, 1.4)
+d.path(f"M 520 {YS[1]} L 564 {YS[1]}", MUTED, 1.5, m="ar")
+
+# L7 프록시
+d.box(568, YS[1] - 40, 168, 80, PAPER2, RULE, 1.1, 6)
+d.t(652, YS[1] - 6, "L7 프록시", 14, INK, KR, "middle", 600)
+d.t(652, YS[1] + 18, "Host · path 분기", 12, MUTED, KR)
+
+# 분기선 -> 서비스 3종
+d.path(f"M 736 {YS[1]} L 768 {YS[1]}", OK, 1.4)
+d.path(f"M 768 {YS[0]} L 768 {YS[-1]}", OK, 1.4)
 for nm, y in zip(("kiada", "quote", "quiz"), YS):
-    ddx.node(d, 1110, y, nm, "ClusterIP", 160, 66, OK)
-    d.path(f"M 990 {y} L 1026 {y}", OK, 1.4, m="ok")
+    d.path(f"M 768 {y} L 804 {y}", OK, 1.4, m="ok")
+    d.box(808, y - 30, 128, 60, PAPER2, OK, 1.1, 6)
+    d.t(872, y - 6, nm, 13, OK, MONO, "middle", 600)
+    d.t(872, y + 16, "ClusterIP", 12, MUTED, MONO)
 
-d.t(24, 486, "서비스를 더 내보낼 때: DNS 에 추가되는 값은 동일 · 늘어나는 것은 프록시가 읽을 규칙 줄뿐",
-     11, MUTED, KR, "start")
-d.legend(506, [("도메인 이름", INFO), ("모두 가리키는 한 곳", ACC), ("갈라진 목적지", OK)])
+d.legend(376, [("도메인 A 레코드", INFO), ("단일 공인 IP", ACC), ("분기 대상 서비스", OK)])
 d.save("12-01-ingress-overview.svg")
-print("ok")
+print("ok ingress-overview")

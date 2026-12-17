@@ -1,31 +1,52 @@
-# 12-03 §1 — 실패가 양방향이다
-# 상황 둘 × 기준 둘의 교차라 행렬. IP 기준 열에서만 깨지므로 그 열이 판정 축이다.
-# "IP 는 사람이 아니라 경로의 속성"이라는 본문의 한 줄이 아래에 붙는다.
-# 타입 스펙: type-dp-security-matrix.md — 행은 두 상황, 열은 실제 인원·IP 기준·쿠키 기준. 같은 상황에서 두 기준이 갈리는 칸이 논지다.
-import sys; sys.path.insert(0, ".")
-from dd import D, INFO, OK, BAD, MUTED, SOFT, KR
-import ddx
+# 12-03 §1 — IP 기준 어피니티의 양방향 실패 vs 쿠키 기준 식별.
+# 타입 스펙: type-dp-security-matrix — 행은 두 네트워크 상황, 열은 실제 인원·IP 기준·쿠키 기준.
+#           IP 기준 열에서만 깨지므로 그 열을 BAD focal 축으로 둔다. 모든 한글 라벨은 13px 이상이다.
+# 값 근거: 12-03 §1 본문(사무실 NAT 100명, Wi-Fi→LTE 전환, Set-Cookie: SESSION_COOKIE).
+import sys
+sys.path.insert(0, ".")
+from dd import D, OK, BAD, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
 
-d = D(1000, 512, "KUBERNETES IN ACTION · 12-03",
-      "IP 는 사람이 아니라 경로의 속성이다",
-      "IP 기준 어피니티는 양쪽으로 깨진다. 여럿을 한 명으로 합치기도 하고, 한 명을 여럿으로 쪼개기도 한다. "
-      "쿠키는 서버가 그 사용자에게 발급한 표식이라 경로가 아니라 사람에 묶인다.",
-      "L4 Service 는 쿠키를 못 보고, L7 Ingress 는 본다")
+W, H = 960, 412
+assert W % 4 == 0 and H % 4 == 0
 
-ddx.matrix(
-    d, x0=24, hdr_y=140, row_h=92, gap=12, focal_col=2,
-    cols=[(200, "상황"), (220, "실제로는"), (270, "IP 기준"), (226, "쿠키 기준")],
-    rows=[
-        ([("여럿이 한 명으로", "사무실 NAT"), ("100 명", "출발지가 하나로 합쳐진다"),
-          ("전부 같은 파드로", "어피니티를 켠 대가로 분산을 잃는다"),
-          ("100 명을 구별한다", "각자 다른 표식")], BAD),
-        ([("한 명이 여럿으로", "Wi-Fi → LTE"), ("1 명", "주소가 바뀐다"),
-          ("세션이 끊긴다", "아무것도 안 했는데"),
-          ("같은 사람으로 안다", "표식이 그대로")], BAD),
-    ])
+d = D(W, H, "KUBERNETES IN ACTION · 12-03",
+      "IP 는 경로 속성, 쿠키는 사용자 표식",
+      "IP 기준 어피니티는 사무실 NAT 에서 100명을 한 파드에 몰고 모바일 망 전환 시 세션을 끊지만, "
+      "쿠키 기준은 두 상황 모두 사용자를 올바르게 식별한다.",
+      "L4 Service 는 IP 기준만 가능하고, L7 프록시는 HTTP 쿠키로 사용자를 식별합니다")
 
-d.t(24, 396, "쿠키가 묶이는 대상: 사람 · 같은 회선의 100 명 구별 · 회선이 바뀐 1 명도 같은 사람으로 식별 · L7 인 Ingress 의 능력",
-     11, MUTED, KR, "start")
-d.legend(422, [("깨지는 자리", BAD)])
+cols = [(200, "상황"), (204, "실제 상태"), (248, "IP 기준"), (236, "쿠키 기준 (L7)")]
+rows = [
+    [("여럿 → 한 명", "사무실 NAT"), ("사용자 100명", "출발지 IP 1개"),
+     ("파드 1개 집중", "부하 분산 상실"), ("100명 개별 식별", "SESSION_COOKIE")],
+    [("한 명 → 여럿", "Wi-Fi → LTE"), ("사용자 1명", "출발지 IP 변경"),
+     ("다른 파드 배정", "세션 단절"), ("같은 파드 유지", "Set-Cookie 유지")],
+]
+
+x0, hdr_y, row_h, gap = 24, 128, 92, 12
+XS, x = [], x0
+for cw, name in cols:
+    XS.append((x, cw))
+    d.t(x + cw // 2, hdr_y, name, 13, SOFT, KR, "middle", 600)
+    x += cw + gap
+
+for r, cells in enumerate(rows):
+    y = hdr_y + 20 + r * (row_h + gap)
+    for i, ((cx0, cw), (top, sub)) in enumerate(zip(XS, cells)):
+        if i == 2:
+            d.o.append(f'<rect x="{cx0}" y="{y}" width="{cw}" height="{row_h}" rx="6" '
+                       f'fill="{BAD}12" stroke="{BAD}" stroke-width="1.4"/>')
+            tc = BAD
+        elif i == 3:
+            d.box(cx0, y, cw, row_h, PAPER2, OK, 1.1, 6)
+            tc = OK
+        else:
+            d.box(cx0, y, cw, row_h, PAPER2, RULE, 1.0, 6)
+            tc = INK
+        d.t(cx0 + 18, y + 36, top, 14, tc, KR, "start", 600)
+        is_ascii = all(ord(ch) < 128 or ch in "→· " for ch in sub)
+        d.t(cx0 + 18, y + 64, sub, 12 if is_ascii else 13, MUTED, MONO if is_ascii else KR, "start")
+
+d.legend(360, [("IP 어피니티 실패", BAD), ("쿠키 어피니티 정상", OK)])
 d.save("12-03-ip-vs-cookie-affinity.svg")
-print("ok")
+print("ok 12-03-ip-vs-cookie-affinity")
