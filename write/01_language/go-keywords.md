@@ -148,7 +148,7 @@ updated: 2026-10-14
 | 명세 없는 프로토콜 복원 — 참조 구현에 요청을 보내 보며 기록하기 | 선택 | | |
 | SSE — 서버가 미는 스트리밍 HTTP · `text/event-stream` · `http.Flusher` · ping(keepalive) · `r.Context().Done()` · WriteTimeout 을 두지 않는 이유 | 추천 | [SSE·Flusher·ResponseController](docs/go/net-http/03-04.SSE%C2%B7Flusher%C2%B7ResponseController.md) | High Performance Browser Networking 16장 · [http.Flusher](https://pkg.go.dev/net/http#Flusher) |
 | 폴링과 이벤트 구동의 갈림 | 추천 | | |
-| Kafka 클라이언트 — 폴링 루프 · 처리 성공 뒤 오프셋 마킹 · 소비 종료 · franz-go | 선택 | [poll 루프와 종료](../04_messaging/04_BrokerArchitecture/01-06.Consumer%20poll%20%EB%A3%A8%ED%94%84%EC%99%80%20%EC%A2%85%EB%A3%8C.md) · [오프셋 커밋](../04_messaging/04_BrokerArchitecture/01-05.%EC%98%A4%ED%94%84%EC%85%8B%20%EC%BB%A4%EB%B0%8B%20API.md) | |
+| Kafka 클라이언트 — 폴링 루프 · 처리 성공 뒤 오프셋 마킹 · 소비 종료 · franz-go | 선택 | [poll 루프와 종료](../04_messaging/docs/kafka/03-04.Consumer%20poll%20%EB%A3%A8%ED%94%84%EC%99%80%20%EC%A2%85%EB%A3%8C.md) · [오프셋 커밋](../04_messaging/docs/kafka/03-03.%EC%98%A4%ED%94%84%EC%85%8B%20%EC%BB%A4%EB%B0%8B%20API.md) | |
 | franz-go `kgo` 로 소비 · `kadm` 으로 consumer lag 조회 | 선택 | [kgo·kadm](../04_messaging/docs/franz-go/kgo%C2%B7kadm.md) | Kafka for Architects 4장 · [kadm](https://pkg.go.dev/github.com/twmb/franz-go/pkg/kadm) |
 | 프로세스 안 주기 실행 — cron 표현식 · 초 단위 필드 · 시간대 고정 · 작업 panic 복구 · 같은 ID 재등록 · robfig/cron | 선택 | | |
 | 복원력 · 느슨한 결합 · 확장성 | 추천 | | Cloud Native Go 7~9장 |

@@ -11,8 +11,8 @@ source:
   - https://github.com/twmb/franz-go/tree/123ec885bc97/pkg/kfake
 related:
   - ../README.md
-  - ../../04_BrokerArchitecture/06-02.AdminClient 설정·컨슈머그룹·클러스터.md
-  - ../../04_BrokerArchitecture/01-05.오프셋 커밋 API.md
+  - ../kafka/04-02.AdminClient 설정·컨슈머그룹·클러스터.md
+  - ../kafka/03-03.오프셋 커밋 API.md
 created: 2026-11-25
 updated: 2026-11-25
 ---
@@ -27,7 +27,7 @@ updated: 2026-11-25
 
 > 그룹 소비의 기본값은 5초마다 자동 커밋이라서 처리가 끝난 뒤에만 커밋하려면 자동 커밋을 끄고 직접 커밋합니다. lag 은 `kadm` 의 `Client.Lag` 한 번으로 얻고 함수의 `err` 와 그룹별 `Error()` 를 둘 다 확인합니다.
 
-Kafka 에서 오프셋 커밋과 lag 의 개념은 Java 클라이언트 기준으로 [06-02 §3](../../04_BrokerArchitecture/06-02.AdminClient%20설정·컨슈머그룹·클러스터.md)과 [01-05](../../04_BrokerArchitecture/01-05.오프셋%20커밋%20API.md)가 다룹니다. 이 편은 같은 개념을 Go 클라이언트의 옵션과 함수로 옮겨 보입니다.
+Kafka 에서 오프셋 커밋과 lag 의 개념은 Java 클라이언트 기준으로 [04-02 §3](../kafka/04-02.AdminClient%20%EC%84%A4%EC%A0%95%C2%B7%EC%BB%A8%EC%8A%88%EB%A8%B8%EA%B7%B8%EB%A3%B9%C2%B7%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md)과 [03-03](../kafka/03-03.%EC%98%A4%ED%94%84%EC%85%8B%20%EC%BB%A4%EB%B0%8B%20API.md)가 다룹니다. 이 편은 같은 개념을 Go 클라이언트의 옵션과 함수로 옮겨 보입니다.
 
 Kafka 를 Go 로 쓸 때는 두 가지가 필요합니다. 하나는 발행하고 소비하는 클라이언트이고, 다른 하나는 소비가 얼마나 밀렸는지 보는 도구입니다. lag 이 없으면 소비자가 살아 있는데도 처리가 뒤처지는 상황을 알 수 없습니다.
 

@@ -9,8 +9,8 @@ source:
 related:
   - ../README.md
   - ../../README.md
-  - ../../04_BrokerArchitecture/06-02.AdminClient 설정·컨슈머그룹·클러스터.md
-  - ../../04_BrokerArchitecture/01-05.오프셋 커밋 API.md
+  - ../kafka/04-02.AdminClient 설정·컨슈머그룹·클러스터.md
+  - ../kafka/03-03.오프셋 커밋 API.md
 created: 2026-11-25
 updated: 2026-11-25
 ---
@@ -39,8 +39,8 @@ updated: 2026-11-25
 
 | 노트 | 그 노트에서 볼 것 |
 |------|------------------|
-| [AdminClient 설정·컨슈머그룹·클러스터](../../04_BrokerArchitecture/06-02.AdminClient%20설정·컨슈머그룹·클러스터.md) | 커밋 오프셋과 파티션 최신 오프셋의 차이로 lag 을 구하는 흐름 |
-| [오프셋 커밋 API](../../04_BrokerArchitecture/01-05.오프셋%20커밋%20API.md) | 자동 커밋·동기 커밋·비동기 커밋의 동작 차이 |
+| [AdminClient 설정·컨슈머그룹·클러스터](../kafka/04-02.AdminClient%20%EC%84%A4%EC%A0%95%C2%B7%EC%BB%A8%EC%8A%88%EB%A8%B8%EA%B7%B8%EB%A3%B9%C2%B7%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md) | 커밋 오프셋과 파티션 최신 오프셋의 차이로 lag 을 구하는 흐름 |
+| [오프셋 커밋 API](../kafka/03-03.%EC%98%A4%ED%94%84%EC%85%8B%20%EC%BB%A4%EB%B0%8B%20API.md) | 자동 커밋·동기 커밋·비동기 커밋의 동작 차이 |
 
 
 

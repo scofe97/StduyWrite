@@ -8,7 +8,7 @@ source:
 related:
   - ../README.md
   - ../webflux/01-05.에러 처리와 재시도.md
-  - ../../../04_messaging/05_ConsistencyPattern/05-05.Backoff 전략 비교와 선택.md
+  - ../../../04_messaging/docs/error-handling/01-04.Backoff 전략 비교와 선택.md
 updated: 2026-12-17
 ---
 
@@ -44,9 +44,9 @@ Resilience4j 가 그 자리의 *de facto 표준* 입니다. Spring Cloud Circuit
 |------|---------|------|
 | 본 폴더 (`resilience/`) | Resilience4j 5가지 모듈, Spring Boot 자동 구성, Annotation 통합 | 여기 |
 | WebClient 에러·재시도 | `Mono.retryWhen` 의 retry backoff 한정 | [`../webflux/01-05.에러 처리와 재시도.md`](../webflux/01-05.에러%20처리와%20재시도.md) |
-| Kafka Consumer Backoff | Spring Kafka `BackOff` 정책 (FixedBackOff·ExponentialBackOff) | [`../../../04_messaging/05_ConsistencyPattern/05-05.Backoff 전략 비교와 선택.md`](../../../04_messaging/05_ConsistencyPattern/05-05.Backoff%20전략%20비교와%20선택.md) |
-| 메시징 측 Poison Message | DLT 흡수의 한계, 격리 큐 패턴 | [`06-01.Poison Message 처리`](../../../04_messaging/05_ConsistencyPattern/06-01.Poison%20Message%20처리%20—%20DLT%20흡수의%20한계와%20격리%20큐.md) |
-| 메시징 측 Retry Storm | 백오프 jitter, 동시성 제한, 컨슈머 측 서킷 | [`06-02.Retry Storm 방지`](../../../04_messaging/05_ConsistencyPattern/06-02.Retry%20Storm%20방지%20—%20백오프%20jitter·동시성%20제한·서킷.md) |
+| Kafka Consumer Backoff | Spring Kafka `BackOff` 정책 (FixedBackOff·ExponentialBackOff) | [`../../../04_messaging/docs/error-handling/01-04.Backoff 전략 비교와 선택.md`](../../../04_messaging/docs/error-handling/01-04.Backoff%20%EC%A0%84%EB%9E%B5%20%EB%B9%84%EA%B5%90%EC%99%80%20%EC%84%A0%ED%83%9D.md) |
+| 메시징 측 Poison Message | DLT 흡수의 한계, 격리 큐 패턴 | [`02-01.Poison Message 처리`](../../../04_messaging/docs/error-handling/02-01.Poison%20Message%20%EC%B2%98%EB%A6%AC%20%E2%80%94%20DLT%20%ED%9D%A1%EC%88%98%EC%9D%98%20%ED%95%9C%EA%B3%84%EC%99%80%20%EA%B2%A9%EB%A6%AC%20%ED%81%90.md) |
+| 메시징 측 Retry Storm | 백오프 jitter, 동시성 제한, 컨슈머 측 서킷 | [`02-02.Retry Storm 방지`](../../../04_messaging/docs/error-handling/02-02.Retry%20Storm%20%EB%B0%A9%EC%A7%80%20%E2%80%94%20%EB%B0%B1%EC%98%A4%ED%94%84%20jitter%C2%B7%EB%8F%99%EC%8B%9C%EC%84%B1%20%EC%A0%9C%ED%95%9C%C2%B7%EC%84%9C%ED%82%B7.md) |
 | Istio 측 회복탄력성 | 인프라 레벨 retry·timeout·circuit-breaking | [06-01.실패를 견디는 일을 프록시로 옮겼을 때](../../../08_cloud/book/istio-in-action/06-01.%EC%8B%A4%ED%8C%A8%EB%A5%BC%20%EA%B2%AC%EB%94%94%EB%8A%94%20%EC%9D%BC%EC%9D%84%20%ED%94%84%EB%A1%9D%EC%8B%9C%EB%A1%9C%20%EC%98%AE%EA%B2%BC%EC%9D%84%20%EB%95%8C.md) |
 
 > Istio 와 Resilience4j 는 *같은 패턴을 다른 레이어* 에서 적용합니다. Istio 가 *인프라 계층* 에서, Resilience4j 가 *애플리케이션 계층* 에서. 둘은 보완 관계입니다.

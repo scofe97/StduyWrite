@@ -42,7 +42,7 @@
 | Error Budget 정책 | 예산을 다 쓰면 기능 배포를 멈추고 안정화로 돌린다고 미리 합의한 규칙 | [SLO와 알림](../../06_observability/01_Foundations/01-04.SLO와 알림 — Error Budget, Burn Rate.md) |
 | 9 하나당 10배 비용 | 가용성의 자릿수를 하나 올릴 때마다 비용과 복잡도가 크게 느는 경험칙 | |
 | 핵심 사용자 여정 SLO | 결제·탐색·조회처럼 영향이 다른 여정마다 목표를 나누는 방식 | |
-| 합성 SLO | 직렬 의존성은 가용성을 곱해 낮추고 병렬 이중화는 실패 확률을 곱해 줄이는 계산 | [Choreography Saga](../../04_messaging/05_ConsistencyPattern/01-01.Choreography Saga.md) (일부: 2PC 가용성이 참여자 가용성의 곱이라는 언급, 직렬·병렬 계산과 역산 없음) |
+| 합성 SLO | 직렬 의존성은 가용성을 곱해 낮추고 병렬 이중화는 실패 확률을 곱해 줄이는 계산 | [Choreography Saga](../../04_messaging/docs/consistency/01-01.Choreography%20Saga.md) (일부: 2PC 가용성이 참여자 가용성의 곱이라는 언급, 직렬·병렬 계산과 역산 없음) |
 | Burn Rate 다중 창 알람 | 예산이 사라지는 속도를 긴 창과 짧은 창에 함께 걸어 급한 장애에만 호출하는 알람 | [SLO와 알림](../../06_observability/01_Foundations/01-04.SLO와 알림 — Error Budget, Burn Rate.md) |
 | 요청 기반·윈도우 기반 SLO | 좋은 요청 비율과 좋은 시간 창 비율의 차이, 저트래픽에서 생기는 왜곡 | [SLO 를 Prometheus 로](../../06_observability/book/mastering_prometheus/13-01.SLO 를 Prometheus 로 정의하고 알림하기 — 요청·윈도우 기반과 Sloth·Pyrra.md) |
 | Sloth·Pyrra | SLO 선언에서 Prometheus 기록 규칙과 소진율 알람을 만들어 주는 도구 | [SLO 를 Prometheus 로](../../06_observability/book/mastering_prometheus/13-01.SLO 를 Prometheus 로 정의하고 알림하기 — 요청·윈도우 기반과 Sloth·Pyrra.md) |

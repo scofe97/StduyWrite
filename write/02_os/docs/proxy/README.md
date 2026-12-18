@@ -75,7 +75,7 @@ HAProxy 는 2.8, Envoy 는 1.40.0 판으로 고정합니다. nginx.org 는 판�
 - xDS 동기화: [xDS 동기화 프로토콜](../../../08_cloud/docs/istio/02-01.xDS%20동기화%20프로토콜.md)
 - Istio 의 timeout·재시도·outlier detection: [실패를 견디는 일을 프록시로 옮겼을 때](../../../08_cloud/book/istio-in-action/06-01.실패를%20견디는%20일을%20프록시로%20옮겼을%20때.md)
 - Istio Gateway 의 TLS 종료·ext-authz: [Gateway·TLS 종료·ext-authz](../../../08_cloud/docs/istio/03-02.Gateway·TLS%20종료·ext-authz.md)
-- rate limit 알고리즘과 동시성 제한: [처리율 제한기의 다섯 알고리즘](../../../03_architecture/book/system-design/04-01.처리율%20제한기는%20토큰%20버킷·누출%20버킷·고정%20윈도·이동%20윈도%20로그·이동%20윈도%20카운터로%20요청을%20센다.md), [Retry Storm 방지](../../../04_messaging/05_ConsistencyPattern/06-02.Retry%20Storm%20방지%20—%20백오프%20jitter·동시성%20제한·서킷.md)
+- rate limit 알고리즘과 동시성 제한: [처리율 제한기의 다섯 알고리즘](../../../03_architecture/book/system-design/04-01.처리율%20제한기는%20토큰%20버킷·누출%20버킷·고정%20윈도·이동%20윈도%20로그·이동%20윈도%20카운터로%20요청을%20센다.md), [Retry Storm 방지](../../../04_messaging/docs/error-handling/02-02.Retry%20Storm%20%EB%B0%A9%EC%A7%80%20%E2%80%94%20%EB%B0%B1%EC%98%A4%ED%94%84%20jitter%C2%B7%EB%8F%99%EC%8B%9C%EC%84%B1%20%EC%A0%9C%ED%95%9C%C2%B7%EC%84%9C%ED%82%B7.md)
 
 
 

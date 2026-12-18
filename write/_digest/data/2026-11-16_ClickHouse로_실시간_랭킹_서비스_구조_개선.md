@@ -35,10 +35,10 @@
 | `FINAL`·`argMax` 조회 | 병합 전 남은 중복을 조회 시점에 걸러 최신 값을 보장하는 방법 | |
 | `AggregatingMergeTree`·`-State`/`-Merge` | 집계 중간 상태를 저장하고 조회 때 합쳐 최종 값을 내는 엔진과 함수 짝 | |
 | Materialized View (insert 트리거) | 원본에 insert 될 때마다 변환·집계 결과를 대상 테이블에 쓰는 ClickHouse 뷰 | [분석용 컬럼 지향 저장](../../05_data/book/designing-data-intensive-applications/04-05.분석용 컬럼 지향 저장.md) (일부: 결과를 복사해 두는 materialized view·data cube, insert 시점 증분 갱신 없음) |
-| Kafka Engine vs Sink Connector | DB 안 내장 컨슈머와 DB 밖 Kafka Connect 사이의 자원 격리·운영 부담 비교 | [Kafka Connect 아키텍처와 운영 모드](../../04_messaging/01_Connect/04-01.Kafka Connect 아키텍처와 운영 모드.md) (일부: Connect 구조와 운영 모드, DB 내장 컨슈머와의 비교 없음) |
-| Debezium CDC | DB 트랜잭션 로그를 읽어 변경을 Kafka 이벤트로 내보내는 커넥터 | [JDBC Source vs Debezium CDC 실전](../../04_messaging/01_Connect/04-03.JDBC Source vs Debezium CDC 실전.md) |
+| Kafka Engine vs Sink Connector | DB 안 내장 컨슈머와 DB 밖 Kafka Connect 사이의 자원 격리·운영 부담 비교 | [Kafka Connect 아키텍처와 운영 모드](../../04_messaging/docs/connect/02-01.Kafka%20Connect%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EC%99%80%20%EC%9A%B4%EC%98%81%20%EB%AA%A8%EB%93%9C.md) (일부: Connect 구조와 운영 모드, DB 내장 컨슈머와의 비교 없음) |
+| Debezium CDC | DB 트랜잭션 로그를 읽어 변경을 Kafka 이벤트로 내보내는 커넥터 | [JDBC Source vs Debezium CDC 실전](../../04_messaging/docs/connect/02-03.JDBC%20Source%20vs%20Debezium%20CDC%20%EC%8B%A4%EC%A0%84.md) |
 | `MaterializedMySQL` | ClickHouse 가 MySQL binlog 를 직접 읽어 데이터베이스를 복제하는 실험 기능 | |
-| 컨슈머 랙 | 컨슈머가 읽은 위치가 최신 오프셋보다 뒤처진 정도로, 유입 급증 때 커지는 지표 | [신뢰성 검증과 모니터링](../../04_messaging/04_BrokerArchitecture/07-01.신뢰성 검증과 모니터링.md) |
+| 컨슈머 랙 | 컨슈머가 읽은 위치가 최신 오프셋보다 뒤처진 정도로, 유입 급증 때 커지는 지표 | [신뢰성 검증과 모니터링](../../04_messaging/docs/kafka/05-03.%EC%8B%A0%EB%A2%B0%EC%84%B1%20%EA%B2%80%EC%A6%9D%EA%B3%BC%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81.md) |
 | 샤딩 키와 핫스팟 | 인기 종목처럼 키가 몰리면 한 샤드에 부하가 쏠리는 문제와 키 설계 | [샤딩 개요와 키 범위 샤딩](../../05_data/book/designing-data-intensive-applications/07-01.샤딩 개요와 키 범위 샤딩.md) |
 | 캐시 층·cache stampede | OLAP 앞에 캐시를 두어 동시 요청을 받고, 만료 순간 요청이 몰리는 문제를 막는 설계 | [캐싱 전략](../../05_data/docs/caching/01-01.캐싱 전략.md) |
 | Redis Sorted Set 랭킹 | 점수 순 정렬 집합으로 단순 순위를 ms 단위로 답하는 방식 | [NoSQL 비교](../../05_data/docs/datastores/01-01.NoSQL 비교.md) (일부: Sorted Set 리더보드 용도 한 줄, 다차원 필터·시간 창 재계산과의 비교 없음) |

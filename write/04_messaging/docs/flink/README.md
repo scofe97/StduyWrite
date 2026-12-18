@@ -7,8 +7,8 @@ source:
 related:
   - ../README.md
   - ../../README.md
-  - ../../06_StreamProcessing/01-01.Kafka Streams.md
-  - ../../08_advanced/01_variants/01-03.스트림 처리 진화.md
+  - ../stream-processing/01-01.Kafka Streams.md
+  - ../stream-processing/01-03.스트림 처리 진화.md
 updated: 2026-11-18
 ---
 
@@ -80,8 +80,8 @@ DataStream API, Concepts 섹션, Internals, CEP 라이브러리, YARN 배포, �
 | [스트림 처리 — CEP·윈도우·조인](../../../05_data/book/designing-data-intensive-applications/12-03.스트림%20처리%20—%20CEP·윈도우·조인.md) | 『Designing Data-Intensive Applications』 12장 정독 노트 | 윈도우 유형과 스트림 조인의 세 가지 유형 |
 | [시간 추론과 내결함성·12장 종합](../../../05_data/book/designing-data-intensive-applications/12-04.시간%20추론과%20내결함성·12장%20종합.md) | 같은 책 12장 정독 노트 | 이벤트 시간과 처리 시간, 지각 이벤트 처리, 내결함성과 exactly-once |
 | [결정적 스트림 처리 — 워터마크와 스트림 타임](../../../03_architecture/05_edd/02-03.결정적%20스트림%20처리%20—%20워터마크와%20스트림%20타임.md) | 03_architecture/05_edd | 워터마크의 의미와 스트림 타임 |
-| [Kafka Streams](../../06_StreamProcessing/01-01.Kafka%20Streams.md) | 04_messaging/06_StreamProcessing | KStream·KTable, State Store, 윈도우 집계를 Kafka Streams 로 본 설명 |
-| [스트림 처리 진화](../../08_advanced/01_variants/01-03.스트림%20처리%20진화.md) | 04_messaging/08_advanced | Kafka Streams·ksqlDB·Flink·IVM 스트림 DB 를 나란히 놓은 비교. Flink 는 「단계 4 — Apache Flink」 절 |
+| [Kafka Streams](../stream-processing/01-01.Kafka%20Streams.md) | 04_messaging/docs/stream-processing | KStream·KTable, State Store, 윈도우 집계를 Kafka Streams 로 본 설명 |
+| [스트림 처리 진화](../stream-processing/01-03.%EC%8A%A4%ED%8A%B8%EB%A6%BC%20%EC%B2%98%EB%A6%AC%20%EC%A7%84%ED%99%94.md) | 04_messaging/docs/stream-processing | Kafka Streams·ksqlDB·Flink·IVM 스트림 DB 를 나란히 놓은 비교. Flink 는 「단계 4 — Apache Flink」 절 |
 
 
 
