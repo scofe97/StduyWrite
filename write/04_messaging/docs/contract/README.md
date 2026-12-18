@@ -23,7 +23,7 @@ updated: 2026-12-18
 
 - 01 메시지 계약·스키마 기초 (4편) — EIP 메시지 분류, Schema Registry, Avro 직렬화, EventEnvelope·CloudEvents
 - 02 Avro 실전·거버넌스·명세 (5편) — 직렬화 예외 처리, 스키마 진화, 단일 토픽 다중 메시지, AsyncAPI 명세, 거버넌스
-- 03 분산 추적·컨텍스트 헤더 전파 (1편) — MDC `trace-id` 와 W3C `traceparent` 전파(Baggage·라우팅 헤더 보강 예정)
+- 03 분산 추적·Baggage·라우팅 헤더 (1편) — MDC `trace-id`, W3C `traceparent`·`baggage`, 라우팅 헤더 전파
 
 
 

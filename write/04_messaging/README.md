@@ -42,11 +42,11 @@ updated: 2026-12-18
 
 > 공식 문서와 주제별 정본 노트는 `docs/` 아래 12개 폴더에 두며, 단행본 정독 자리는 `book/` 에 비워 두었습니다.
 
-- [`docs/`](docs/README.md) — 12개 주제·제품 폴더 지도와 번호별 요약 (본문 83편 + HTML 시각화 2편)
-  - [`kafka/`](docs/kafka/README.md) — 브로커·로그·토픽, Producer, Consumer, AdminClient, 보안·Quota·모니터링 (20편 + HTML 2편)
+- [`docs/`](docs/README.md) — 12개 주제·제품 폴더 지도와 번호별 요약 (본문 84편 + HTML 시각화 2편)
+  - [`kafka/`](docs/kafka/README.md) — 브로커·로그·토픽, Producer, Consumer, AdminClient, 보안·모니터링·트래픽 격리 (21편 + HTML 2편)
   - [`spring-kafka/`](docs/spring-kafka/README.md) — Spring Kafka 운영·설정 패턴과 공통 정책 설정·검증·이식 (10편)
   - [`error-handling/`](docs/error-handling/README.md) — 예외 처리·DLT·Backoff 와 Poison Message·Retry Storm 장애 격리 (6편)
-  - [`contract/`](docs/contract/README.md) — EIP·Schema Registry·Avro·EventEnvelope·거버넌스·분산 추적 헤더 (10편)
+  - [`contract/`](docs/contract/README.md) — EIP·Schema Registry·Avro·EventEnvelope·거버넌스·분산 추적·라우팅 헤더 (10편)
   - [`consistency/`](docs/consistency/README.md) — Saga, Outbox, Inbox·Exactly-Once, Debezium CDC (15편)
   - [`connect/`](docs/connect/README.md) — Source·Sink 커넥터 개념과 Kafka Connect 운영·SMT·CDC 실전 (5편)
   - [`redpanda/`](docs/redpanda/README.md) — Redpanda 브로커·인증과 Redpanda Connect 문법·실습·장애 복구 (7편)

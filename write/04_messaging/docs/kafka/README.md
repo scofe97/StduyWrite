@@ -19,7 +19,7 @@ updated: 2026-12-18
 
 ## 번호별 주제
 
-> 01장 브로커 바닥 구조에서 시작해 발행(02)·소비(03)·관리(04)·운영 관측(05) 순서로 읽습니다. 06장은 후속 작성 예정 자리입니다.
+> 01장 브로커 바닥 구조에서 시작해 발행(02)·소비(03)·관리(04)·운영 관측(05)·트래픽 격리(06) 순서로 읽습니다.
 
 - 01 브로커·로그·토픽 설계 (4편) — 커밋 로그, Raft 리더 선출, Retention·Compaction·Tombstone, 토픽 설계
 - 02 Producer (3편) — send-path 파이프라인, 전송 모드와 retriable 오류, key·sticky·커스텀 파티셔너
@@ -27,7 +27,7 @@ updated: 2026-12-18
   - 시각화: [리밸런스 프로토콜](./_assets/03-02-rebalance.html) · [오프셋 커밋 API](./_assets/03-03-offset-commit.html)
 - 04 AdminClient (3편) — 토픽 CRUD, 설정·컨슈머 그룹 lag·오프셋 리셋, 파티션·replica 재배치와 테스트
 - 05 보안·Quota·모니터링 (5편) — SASL/ACL/TLS, Quota·Throttling, 신뢰성 검증, Infra·Broker·Client 메트릭
-- 06 트래픽 격리·메시 연동 (예정) — Envoy Kafka 한계와 비동기 Canary·Swimlane 격리(P0-1 `#18` 예정)
+- 06 트래픽 격리·메시 연동 (1편) — Envoy Kafka 한계와 비동기 Canary·Swimlane 격리
 
 
 

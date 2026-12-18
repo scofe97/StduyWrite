@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 664" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Outbox 경계에서 traceparent 와 baggage 를 복원하는 흐름</title><desc id="dd">Request Thread 가 활성 Span 의 traceparent 와 baggage 값을 Outbox DB 에 저장하고 스레드·트랜잭션 경계 단절 뒤 Outbox Poller 가 미발행 행을 읽어 단건 발행은 원격 부모 복원, 배치 발행은 Span Links 로 Kafka Record Headers 에 이어 붙이는 시간순 흐름이다.</desc>
+<rect width="960" height="664" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · OUTBOX TRACE CONTEXT BRIDGE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Outbox 경계에서 traceparent 와 baggage 를 복원하는 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">요청 스레드에서 문자열로 직렬화한 추적·Baggage 값을 폴러가 원격 부모 또는 Span Links 로 복원합니다</text>
+<rect x="28" y="104" width="192" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="124" y="124" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Request Thread</text>
+<text x="124" y="143" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">HTTP · TX</text>
+<rect x="264" y="104" width="192" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="360" y="124" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Outbox DB</text>
+<text x="360" y="143" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">outbox_event</text>
+<rect x="500" y="104" width="192" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="596" y="124" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Outbox Poller</text>
+<text x="596" y="143" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">별도 스레드</text>
+<rect x="736" y="104" width="192" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="832" y="124" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Kafka Broker</text>
+<text x="832" y="143" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Record Headers</text>
+<line x1="124" y1="158" x2="124" y2="600" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="360" y1="158" x2="360" y2="600" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="596" y1="158" x2="596" y2="600" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="832" y1="158" x2="832" y2="600" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="120" y="196" width="8" height="52" rx="2" fill="#F5F5F30F" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="356" y="212" width="8" height="36" rx="2" fill="#F5F5F30F" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="592" y="304" width="8" height="80" rx="2" fill="#F5F5F30F" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="356" y="304" width="8" height="80" rx="2" fill="#F5F5F30F" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="592" y="444" width="8" height="40" rx="2" fill="#F5F5F30F" stroke="#F08A59" stroke-width="0.9"/>
+<rect x="828" y="444" width="8" height="40" rx="2" fill="#F5F5F30F" stroke="#F08A59" stroke-width="0.9"/>
+<rect x="592" y="544" width="8" height="36" rx="2" fill="#F5F5F30F" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="828" y="544" width="8" height="36" rx="2" fill="#F5F5F30F" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="58" y="164" width="132" height="24" rx="4" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="124" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">Span a1b2 활성</text>
+<path d="M 129 224 L 355 224" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="242" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">INSERT 00-4bf9…-a1b2-01</text>
+<text x="242" y="242" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">baggage: x-swimlane=v2</text>
+<line x1="28" y1="272" x2="392" y2="272" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="564" y1="272" x2="932" y2="272" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="478" y="276" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">스레드·TX 경계 단절</text>
+<path d="M 591 316 L 365 316" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="478" y="306" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">SELECT PENDING</text>
+<text x="478" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">미발행 행 조회</text>
+<path d="M 365 372 L 591 372" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="5 4"/>
+<text x="478" y="362" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">00-4bf9…-a1b2-01</text>
+<text x="478" y="390" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">baggage: x-swimlane=v2</text>
+<rect x="500" y="404" width="428" height="188" rx="4" fill="#F5F5F30A" stroke="#F5F5F338" stroke-width="1"/>
+<rect x="500" y="404" width="44" height="18" rx="2" fill="#0D1117" stroke="#F5F5F338" stroke-width="1"/>
+<text x="522" y="417" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">ALT</text>
+<text x="612" y="424" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">[단건 · Parent-Child]</text>
+<path d="M 601 464 L 827 464" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="714" y="454" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">00-4bf9…-c3d4-01</text>
+<text x="714" y="482" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">parent=a1b2 · x-swimlane=v2</text>
+<line x1="508" y1="500" x2="920" y2="500" stroke="#F5F5F333" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="612" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">[배치 · Span Links]</text>
+<path d="M 601 560 L 827 560" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="714" y="550" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">00-9e12…-f7e8-01</text>
+<text x="714" y="578" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">link:[a1b2] · x-swimlane=v2</text>
+<line x1="12" y1="616" x2="912" y2="616" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="638" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="628" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">캡처·DB 조회</text>
+<rect x="248" y="628" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="270" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">스레드 경계 단절</text>
+<rect x="409" y="628" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="431" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">단건 부모 복원</text>
+<rect x="557" y="628" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="579" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">배치 Span Link</text>
+</svg>

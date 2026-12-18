@@ -31,14 +31,14 @@ updated: 2026-12-18
 
 > 앞 번호는 각 폴더 안의 주제 묶음이고, 뒤 번호는 읽기 순서입니다. 편 수는 디스크 기준 본문 수량입니다.
 
-- [kafka/](kafka/README.md) 20편 + HTML 시각화 2편. Apache Kafka 브로커와 클라이언트 원리를 다룹니다.
-  - 01 브로커·로그·토픽 설계 / 02 Producer / 03 Consumer(+ `_assets/` HTML 2편) / 04 AdminClient / 05 보안·Quota·모니터링 / 06 트래픽 격리·메시 연동(예정)
+- [kafka/](kafka/README.md) 21편 + HTML 시각화 2편. Apache Kafka 브로커·클라이언트 원리와 비동기 트래픽 격리를 다룹니다.
+  - 01 브로커·로그·토픽 설계 / 02 Producer / 03 Consumer(+ `_assets/` HTML 2편) / 04 AdminClient / 05 보안·Quota·모니터링 / 06 트래픽 격리·메시 연동
 - [spring-kafka/](spring-kafka/README.md) 10편. Spring Kafka 운영 패턴과 공통 정책 구성을 다룹니다.
   - 01 운영·설정 패턴 / 02 공통 정책 설정·검증·이식
 - [error-handling/](error-handling/README.md) 6편. 메시징 예외 처리와 장애 격리 패턴을 다룹니다.
   - 01 예외 처리·DLT·Backoff / 02 장애 격리·회복탄력성 패턴
-- [contract/](contract/README.md) 10편. 이벤트 스키마·거버넌스와 분산 추적 헤더를 다룹니다.
-  - 01 메시지 계약·스키마 기초 / 02 Avro 실전·거버넌스·명세 / 03 분산 추적·컨텍스트 헤더 전파
+- [contract/](contract/README.md) 10편. 이벤트 스키마·거버넌스와 분산 추적·라우팅 헤더를 다룹니다.
+  - 01 메시지 계약·스키마 기초 / 02 Avro 실전·거버넌스·명세 / 03 분산 추적·Baggage·라우팅 헤더
 - [consistency/](consistency/README.md) 15편. 분산 일관성과 전달 보장 패턴을 다룹니다.
   - 01 Saga / 02 Outbox / 03 Inbox·Exactly-Once / 04 CDC
 - [connect/](connect/README.md) 5편. 커넥터 개념과 Kafka Connect 운영을 다룹니다.
