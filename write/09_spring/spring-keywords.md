@@ -64,13 +64,13 @@ updated: 2026-11-03
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | WAS 와 서블릿 컨테이너 | 필수 | [WAS와 서블릿](../09_spring/01_core/02-01.WAS%EC%99%80%20%EC%84%9C%EB%B8%94%EB%A6%BF%20%E2%80%94%20HTTP%20%EC%B2%98%EB%A6%AC%EC%9D%98%20%ED%86%A0%EB%8C%80.md) | |
-| 내장 톰캣과 SpringApplication | 필수 | [내장 톰캣](../09_spring/01_core/02-02.%EB%82%B4%EC%9E%A5%20%ED%86%B0%EC%BA%A3%EA%B3%BC%20SpringApplication%20%E2%80%94%20JAR%EB%A1%9C%20WAS%EB%A5%BC%20%ED%92%88%EB%8B%A4.md) | Spring in Action 부록 |
+| 내장 톰캣과 SpringApplication | 필수 | [내장 톰캣](../09_spring/01_core/02-02.%EB%82%B4%EC%9E%A5%20%ED%86%B0%EC%BA%A3%EA%B3%BC%20SpringApplication%20%E2%80%94%20JAR%EB%A1%9C%20WAS%EB%A5%BC%20%ED%92%88%EB%8B%A4.md) · [Tomcat 업그레이드·하드닝 호환성](../09_spring/docs/tomcat/02-01.Tomcat%20%EB%B2%84%EC%A0%84%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7%EB%B3%B4%EC%95%88%20%ED%95%98%EB%93%9C%EB%8B%9D%20%ED%98%B8%ED%99%98%EC%84%B1.md) | Spring in Action 부록 |
 | DispatcherServlet 흐름 | 필수 | [Spring MVC](../09_spring/01_core/03-01.Spring%20MVC%20%E2%80%94%20FrontController%EC%97%90%EC%84%9C%20DispatcherServlet%EA%B9%8C%EC%A7%80.md) | Spring in Action 2장 |
 | 핸들러 매핑과 어댑터 | 필수 | [Spring MVC](../09_spring/01_core/03-01.Spring%20MVC%20%E2%80%94%20FrontController%EC%97%90%EC%84%9C%20DispatcherServlet%EA%B9%8C%EC%A7%80.md) | |
 | 메시지 컨버터와 Jackson | 필수 | [메시지 컨버터](../09_spring/02_data-binding/01-01.HTTP%20%EC%9A%94%EC%B2%AD%C2%B7%EC%9D%91%EB%8B%B5%EA%B3%BC%20%EB%A9%94%EC%8B%9C%EC%A7%80%20%EC%BB%A8%EB%B2%84%ED%84%B0.md) | Spring in Action 7장 |
-| 예외 처리 — @ControllerAdvice | 필수 | [예외 처리](../09_spring/01_core/03-02.%EC%98%88%EC%99%B8%20%EC%B2%98%EB%A6%AC%20%E2%80%94%20%EC%84%9C%EB%B8%94%EB%A6%BF%EC%97%90%EC%84%9C%20%40ControllerAdvice%EA%B9%8C%EC%A7%80.md) | |
+| 예외 처리 — @ControllerAdvice | 필수 | [예외 처리](../09_spring/01_core/03-02.%EC%98%88%EC%99%B8%20%EC%B2%98%EB%A6%AC%20%E2%80%94%20%EC%84%9C%EB%B8%94%EB%A6%BF%EC%97%90%EC%84%9C%20%40ControllerAdvice%EA%B9%8C%EC%A7%80.md) · [Tomcat 업그레이드·하드닝 호환성](../09_spring/docs/tomcat/02-01.Tomcat%20%EB%B2%84%EC%A0%84%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7%EB%B3%B4%EC%95%88%20%ED%95%98%EB%93%9C%EB%8B%9D%20%ED%98%B8%ED%99%98%EC%84%B1.md) | |
 | 검증 · 바인딩 · 타입 변환 | 필수 | [메시지 컨버터](../09_spring/02_data-binding/01-01.HTTP%20%EC%9A%94%EC%B2%AD%C2%B7%EC%9D%91%EB%8B%B5%EA%B3%BC%20%EB%A9%94%EC%8B%9C%EC%A7%80%20%EC%BB%A8%EB%B2%84%ED%84%B0.md) | Spring in Action 2장 |
-| 파일 업로드와 멀티파트 | 추천 | [파일 업로드](../09_spring/02_data-binding/01-02.%ED%8C%8C%EC%9D%BC%20%EC%97%85%EB%A1%9C%EB%93%9C%20%E2%80%94%20Multipart.md) | |
+| 파일 업로드와 멀티파트 | 추천 | [파일 업로드](../09_spring/02_data-binding/01-02.%ED%8C%8C%EC%9D%BC%20%EC%97%85%EB%A1%9C%EB%93%9C%20%E2%80%94%20Multipart.md) · [Tomcat 업그레이드·하드닝 호환성](../09_spring/docs/tomcat/02-01.Tomcat%20%EB%B2%84%EC%A0%84%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7%EB%B3%B4%EC%95%88%20%ED%95%98%EB%93%9C%EB%8B%9D%20%ED%98%B8%ED%99%98%EC%84%B1.md) | |
 | JSON 직렬화 심화 | 추천 | [JSON 직렬화 심화](../09_spring/02_data-binding/01-03.JSON%20%EC%A7%81%EB%A0%AC%ED%99%94%20%EC%8B%AC%ED%99%94%20%E2%80%94%20%EC%BB%A4%EC%8A%A4%ED%85%80%20Serializer%C2%B7%40JsonView%C2%B7%EB%8B%A4%ED%98%95%EC%84%B1.md) | |
 | 컨버터 자동 설정 | 추천 | [컨버터 자동 설정](../09_spring/02_data-binding/01-04.%EB%A9%94%EC%8B%9C%EC%A7%80%20%EC%BB%A8%EB%B2%84%ED%84%B0%20%EC%9E%90%EB%8F%99%20%EC%84%A4%EC%A0%95%20%E2%80%94%20WebMvcAutoConfiguration%EA%B3%BC%20%EB%93%B1%EB%A1%9D%20%EA%B2%B0%EC%A0%95.md) | |
 | REST 서비스 만들고 소비하기 | 필수 | [REST 서비스](../09_spring/books/spring-start-here/10.REST%20%EC%84%9C%EB%B9%84%EC%8A%A4.md) | Spring Start Here 10·11장 |
@@ -109,7 +109,7 @@ updated: 2026-11-03
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
-| 스타터와 BOM 버전 관리 | 필수 | [스타터와 버전 관리](../09_spring/07_autoconfig/01-01.%EC%8A%A4%ED%83%80%ED%84%B0%EC%99%80%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC.md) | |
+| 스타터와 BOM 버전 관리 | 필수 | [스타터와 버전 관리](../09_spring/07_autoconfig/01-01.%EC%8A%A4%ED%83%80%ED%84%B0%EC%99%80%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC%20%EB%B2%84%EC%A0%84%20%EA%B4%80%EB%A6%AC.md) · [Tomcat 업그레이드·하드닝 호환성](../09_spring/docs/tomcat/02-01.Tomcat%20%EB%B2%84%EC%A0%84%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7%EB%B3%B4%EC%95%88%20%ED%95%98%EB%93%9C%EB%8B%9D%20%ED%98%B8%ED%99%98%EC%84%B1.md) | |
 | 자동 구성과 @Conditional | 필수 | [자동 구성](../09_spring/07_autoconfig/01-02.%EC%9E%90%EB%8F%99%20%EA%B5%AC%EC%84%B1%20%E2%80%94%20%40AutoConfiguration%EA%B3%BC%20%40Conditional.md) | |
 | 순서 · 게이트 · 기본값 | 필수 | [자동 구성 심화](../09_spring/07_autoconfig/01-04.%EC%9E%90%EB%8F%99%20%EA%B5%AC%EC%84%B1%20%EC%8B%AC%ED%99%94%20%E2%80%94%20%EC%88%9C%EC%84%9C%C2%B7%EA%B2%8C%EC%9D%B4%ED%8A%B8%C2%B7%EA%B8%B0%EB%B3%B8%EA%B0%92%20%EC%A3%BC%EC%9E%85.md) | |
 | 커스텀 스타터 만들기 | 추천 | [커스텀 스타터 만들기](../09_spring/07_autoconfig/01-03.%EC%BB%A4%EC%8A%A4%ED%85%80%20%EC%8A%A4%ED%83%80%ED%84%B0%20%EB%A7%8C%EB%93%A4%EA%B8%B0.md) | |
@@ -161,7 +161,8 @@ updated: 2026-11-03
 | Reactor 와 백프레셔 | 추천 | [이벤트 기반과 NIO](../09_spring/03_network/reactive-net/01-02.%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EA%B8%B0%EB%B0%98%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D%EA%B3%BC%20BIO%20vs%20NIO.md) | Spring in Action 11장 |
 | WebFlux 두 모델 | 추천 | [WebFlux 서버](../09_spring/01_core/04-01.WebFlux%20%EC%84%9C%EB%B2%84%20%E2%80%94%20%EB%A6%AC%EC%95%A1%ED%8B%B0%EB%B8%8C%20%EC%8A%A4%ED%83%9D%EA%B3%BC%20%EC%96%B4%EB%85%B8%ED%85%8C%EC%9D%B4%EC%85%98%20%EB%AA%A8%EB%8D%B8.md) | Spring in Action 12장 |
 | Netty 파이프라인 | 선택 | [채널 파이프라인과 코덱](../09_spring/03_network/reactive-net/01-04.%EC%B1%84%EB%84%90%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%EA%B3%BC%20%EC%BD%94%EB%8D%B1.md) | |
-| SSE 와 신뢰성 | 추천 | [SSE](../09_spring/03_network/realtime/02-01.SSE%20%EC%9B%90%EB%A6%AC%EC%99%80%20Spring%20%EA%B5%AC%ED%98%84.md) | |
+| SSE 와 신뢰성 | 추천 | [SSE](../09_spring/03_network/realtime/02-01.SSE%20%EC%9B%90%EB%A6%AC%EC%99%80%20Spring%20%EA%B5%AC%ED%98%84.md) · [AsyncContext·SseEmitter 플러시](../09_spring/docs/tomcat/01-01.Servlet%20AsyncContext%C2%B7%EB%B9%84%EB%8F%99%EA%B8%B0%20%EB%94%94%EC%8A%A4%ED%8C%A8%EC%B9%98%C2%B7SseEmitter%20%ED%94%8C%EB%9F%AC%EC%8B%9C.md) | |
+| Servlet AsyncContext·SseEmitter 플러시 | 추천 | [AsyncContext·SseEmitter 플러시](../09_spring/docs/tomcat/01-01.Servlet%20AsyncContext%C2%B7%EB%B9%84%EB%8F%99%EA%B8%B0%20%EB%94%94%EC%8A%A4%ED%8C%A8%EC%B9%98%C2%B7SseEmitter%20%ED%94%8C%EB%9F%AC%EC%8B%9C.md) | Jakarta Servlet 6.0 · Spring Framework WebMVC Async |
 | WebSocket 과 STOMP | 추천 | [WebSocket vs STOMP](../09_spring/03_network/realtime/03-03.WebSocket%20vs%20STOMP.md) | |
 | 연결 관리와 재연결 | 추천 | [재연결 전략](../09_spring/03_network/realtime/04-01.%EC%97%B0%EA%B2%B0%20%EA%B4%80%EB%A6%AC%EC%99%80%20%EC%9E%AC%EC%97%B0%EA%B2%B0%20%EC%A0%84%EB%9E%B5.md) | |
 | Web Push — 연결이 끊긴 브라우저에 푸시 서비스를 거쳐 알림을 보낸다 · VAPID · 페이로드 암호화 · Service Worker | 선택 | | [RFC 8030](https://www.rfc-editor.org/rfc/rfc8030) · [RFC 8292](https://www.rfc-editor.org/rfc/rfc8292) · [RFC 8291](https://www.rfc-editor.org/rfc/rfc8291) |

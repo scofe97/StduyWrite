@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 496" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">BOM 일괄 상향과 커스터마이저 보완 의존 구조</title><desc id="dd">build.gradle의 tomcat.version과 starter-tomcat이 BOM으로 모여 내장 Tomcat 3종을 일괄 해소하고, Boot 3.2.3 프로퍼티 공백은 커스터마이저가 core 커넥터에 직접 보완하는 의존 그래프</desc>
+<rect width="920" height="496" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">TOMCAT COMPAT · 02-01 §1</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">BOM 일괄 상향과 커스터마이저 보완 의존 구조</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">배지(N in)는 해당 노드로 모이는 직접 의존·설정 경로 수입니다</text>
+<rect x="28" y="100" width="244" height="56" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="42" y="126" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">build.gradle</text>
+<text x="42" y="146" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12.5" font-weight="400" fill="#8B98A9">tomcat.version=10.1.63</text>
+<rect x="215.2" y="112" width="44.8" height="20" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="237.6" y="126" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#3FB98C">0 in</text>
+<rect x="300" y="100" width="232" height="56" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="314" y="126" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">starter-tomcat</text>
+<text x="314" y="146" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">3.2.3 묶음</text>
+<rect x="475.2" y="112" width="44.8" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="497.6" y="126" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#6A95D8">0 in</text>
+<rect x="568" y="100" width="324" height="56" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="582" y="126" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">ServerProperties</text>
+<text x="582" y="146" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">3.2.3 미지원</text>
+<rect x="835.2" y="112" width="44.8" height="20" rx="4" fill="#0D1117" stroke="#E3B341" stroke-width="0.9"/>
+<text x="857.6" y="126" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#E3B341">0 in</text>
+<rect x="64" y="212" width="432" height="60" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="78" y="238" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">spring-boot-dependencies</text>
+<text x="78" y="258" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12.5" font-weight="400" fill="#8B98A9">BOM 3.2.3</text>
+<rect x="439.2" y="224" width="44.8" height="20" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="461.6" y="238" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#3FB98C">2 in</text>
+<rect x="568" y="212" width="324" height="60" rx="6" fill="#F08A5912" stroke="#F08A59" stroke-width="1.4"/>
+<text x="582" y="238" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">TomcatConnectorCustomizer</text>
+<text x="582" y="258" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">maxPart* 설정</text>
+<rect x="835.2" y="224" width="44.8" height="20" rx="4" fill="#0D1117" stroke="#F08A59" stroke-width="0.9"/>
+<text x="857.6" y="238" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#F08A59">1 in</text>
+<path d="M 152 156 L 152 184 L 208 184 L 208 210" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="140" y="178" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#3FB98C">덮어쓰기</text>
+<path d="M 416 156 L 416 184 L 356 184 L 356 210" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="428" y="178" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#6A95D8">위임</text>
+<path d="M 732 156 L 732 210" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 4"/>
+<text x="744" y="188" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#E3B341">공백 보완</text>
+<rect x="20" y="332" width="880" height="96" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="323.0" width="82.96" height="18.0" fill="#0D1117"/>
+<text x="40" y="336.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">/app/libs</text>
+<rect x="28" y="356" width="272" height="60" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="42" y="382" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">tomcat-embed-websocket</text>
+<text x="42" y="402" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12.5" font-weight="400" fill="#8B98A9">10.1.63</text>
+<rect x="243.2" y="368" width="44.8" height="20" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="265.6" y="382" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#3FB98C">1 in</text>
+<rect x="320" y="356" width="240" height="60" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="334" y="382" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">tomcat-embed-el</text>
+<text x="334" y="402" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12.5" font-weight="400" fill="#8B98A9">10.1.63</text>
+<rect x="503.2" y="368" width="44.8" height="20" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="525.6" y="382" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#3FB98C">1 in</text>
+<rect x="580" y="356" width="312" height="60" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="594" y="382" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">tomcat-embed-core</text>
+<text x="594" y="402" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">10.1.63 · 커넥터</text>
+<rect x="835.2" y="368" width="44.8" height="20" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="857.6" y="382" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#3FB98C">2 in</text>
+<path d="M 172 272 L 172 354" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 304 272 L 304 304 L 440 304 L 440 354" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 436 272 L 436 292 L 664 292 L 664 354" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="552" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#3FB98C">일괄 해소</text>
+<path d="M 784 272 L 784 354" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="796" y="308" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#F08A59">직접 주입</text>
+<line x1="12" y1="452" x2="872" y2="452" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="474" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="464" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="122" y="474" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">BOM 일괄 해소</text>
+<rect x="261" y="464" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="283" y="474" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">스타터 위임</text>
+<rect x="383" y="464" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="405" y="474" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">프로퍼티 공백</text>
+<rect x="518" y="464" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="540" y="474" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">커스터마이저 보완</text>
+</svg>

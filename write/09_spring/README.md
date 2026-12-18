@@ -8,7 +8,7 @@ related:
   - ../03_architecture/README.md
   - ../04_messaging/README.md
   - ../05_data/README.md
-updated: 2026-12-07
+updated: 2026-12-18
 ---
 
 # Spring 학습 통합 MOC
@@ -31,7 +31,7 @@ updated: 2026-12-07
 | 메시징 | [`04_messaging/`](../04_messaging/) | `@KafkaListener`, Producer Config, Error Handler (스프링 부분은 `docs/spring-kafka`·`docs/error-handling` 등 주제별로 배치) |
 | 영속성 | [`05_data/`](../05_data/) | [QueryDSL 6.12 학습 묶음](../05_data/03_persistence/querydsl/README.md) (Spring Data JPA, R2DBC, `@Transactional` 예정) |
 
-- Boot 자체는 [`07_autoconfig/`](07_autoconfig/), 내장 톰캣은 [`01_core/02-02`](01_core/), 액츄에이터·메트릭은 `06_observability/05_SpringActuator/`에 정식 문서로 작성되었습니다.
+- Boot 자체는 [`07_autoconfig/`](07_autoconfig/), 내장 톰캣 입문은 [01_core/02-02](01_core/), 비동기 서블릿·버전 업그레이드 호환성 심화는 [docs/tomcat/](docs/tomcat/README.md)에 있습니다. 액츄에이터·메트릭은 `06_observability/05_SpringActuator/`에 정식 문서로 작성되었습니다.
 - 트랜잭션 본체는 [`05_data/03_persistence/jpa/04-01`](../05_data/03_persistence/jpa/04-01.%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98.md)에 두고, 검증은 [`02_data-binding/`](02_data-binding/)에서 다룹니다.
 - 도메인 결합도가 큰 주제는 기존 위치 그대로 두고, Spring 본질 영역에 신설할 후보만 여기에 둡니다.
 - 현재 검토 중인 신설 후보는 없습니다. 신설 시점은 최소 5편 확보 시 신설, 미만이면 기존 카테고리 하위에서 시작한다는 기준을 따릅니다.
@@ -70,6 +70,7 @@ updated: 2026-12-07
 | [06_events/](06_events/) | 4편 | 스프링 이벤트 — @EventListener vs @TransactionalEventListener·트랜잭션 Phase·전파 조합·내부 동작·동기/비동기(@Async) |
 | [07_autoconfig/](07_autoconfig/) | 7편 | 스프링 부트 자동 구성·외부 설정 — 스타터/BOM·@AutoConfiguration·@Conditional·커스텀 스타터·외부 설정·@ConfigurationProperties·프로필 |
 | [docs/spring-security/](docs/spring-security/README.md) | 5편 | Spring Security · Tomcat 요청 흐름 · HttpSession/SessionRegistry · CSRF · 동시 세션 만료 · 로그인 실패/X-Forwarded-For |
+| [docs/tomcat/](docs/tomcat/README.md) | 2편 | Servlet AsyncContext·비동기 디스패치·SseEmitter 플러시, Spring Boot BOM 내장 Tomcat 상향·보안 하드닝 호환성 |
 
 
 
