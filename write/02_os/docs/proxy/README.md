@@ -13,7 +13,7 @@ related:
   - ../../project/npg-lab/README.md
 review:
   status: pending
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 프록시와 로드밸런서
@@ -22,11 +22,12 @@ updated: 2026-12-17
 
 ## 번호별 주제
 
-> 00 번대는 참고 편 자리, 01 번대는 프록시 공통 메커니즘, 02 번대는 쿠버네티스 환경에서 프록시가 놓이는 계층을 다룹니다.
+> 00 번대는 참고 편 자리, 01 번대는 프록시 공통 메커니즘, 02 번대는 쿠버네티스 환경에서 프록시가 놓이는 계층, 03 번대는 프로토콜 전환과 스트리밍을 다룹니다.
 
 - **00 참고**: 아직 쓴 편이 없습니다.
 - **01 공통 메커니즘**: Nginx·HAProxy·Envoy 를 나란히 놓고 보는 연재이며, 번호가 읽기 순서입니다. 앞 네 편은 [클라이언트 정보 전달과 신뢰 경계](./01-01.proxy_set_header·option%20forwardfor.md), [502·504 와 시간·크기 제한](./01-02.proxy_read_timeout·client_max_body_size·timeout%20server.md), [백엔드 건강 판정과 드레인](./01-03.Health%20Checks·max_fails.md), [TLS 인증서 체인과 갱신](./01-04.SSL%20certificate%20chains·crt.md)입니다. 뒤 두 편은 [Server-First 프록시 교착](./01-06.ssl_preread·inspect-delay·tls_inspector.md)과 [업스트림 연결 풀과 유휴 기한](./01-07.upstream%20keepalive·http-reuse·idle%20timeout.md)입니다.
 - **02 놓이는 계층**: 라이브 환경을 실측해 [세 계층의 비교](./02-00.three-layers-overview.md)를 먼저 보고, [API 서버 HA·로드밸런서](../../../08_cloud/docs/kubernetes/operations/01-05.API%20서버%20HA·로드밸런서.md)(정본은 `08_cloud`), [진입 리버스 프록시](./02-02.ingress-reverse-proxy.md), [아웃바운드 격리](./02-03.outbound-isolation.md), [Envoy 426·헬스체크 설계](./02-04.Envoy%20426·헬스체크%20설계.md)를 차례로 다룹니다.
+- **03 프로토콜 전환·스트리밍**: [WebSocket 프록시와 Upgrade·Connection 전달](./03-01.WebSocket%20프록시와%20Upgrade·Connection%20전달.md)에서 hop-by-hop 헤더 제거, HTTP/1.0·HTTP/2(RFC 8441) 제약, Nginx·HAProxy·Envoy 의 업그레이드 설정과 `1006` 유휴 끊김 진단을 다룹니다.
 
 
 
@@ -60,7 +61,7 @@ updated: 2026-12-17
 보류한 주제는 다음과 같습니다.
 
 - 재시도와 실패 분류: Nginx [`proxy_next_upstream`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html), HAProxy [`retries`·`redispatch`](https://docs.haproxy.org/2.8/configuration.html)
-- half-close·배압·버퍼링, WebSocket·gRPC 스트리밍: [WebSocket proxying](https://nginx.org/en/docs/http/websocket.html), Envoy [HTTP upgrades](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/http/upgrades)
+- half-close·배압·버퍼링, gRPC 스트리밍 (WebSocket 은 [03-01](./03-01.WebSocket%20프록시와%20Upgrade·Connection%20전달.md)으로 승격해 작성 완료)
 - reload 와 graceful shutdown: [Controlling nginx](https://nginx.org/en/docs/control.html), HAProxy [`hard-stop-after`](https://docs.haproxy.org/2.8/configuration.html)
 - 액세스 로그의 타이밍 지표와 response flag: Envoy [access logging](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/observability/access_log/usage)
 - CDN 뒤 오리진 보호(CDN IP 허용·클라이언트 인증서 확인)

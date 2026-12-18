@@ -10,7 +10,7 @@ related:
   - ../02_os/os-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/network-keywords.md
-updated: 2026-11-29
+updated: 2026-12-18
 ---
 
 # 관측 가능성 개발 키워드
@@ -44,7 +44,7 @@ updated: 2026-11-29
 | 로그 형식 · 구조화 필드 · 민감정보 제거 | 필수 | [계측 표준](../06_observability/book/observability_with_grafana/02-01.%EA%B3%84%EC%B8%A1%20%E2%80%94%20%EB%A1%9C%EA%B7%B8%20%ED%98%95%EC%8B%9D%C2%B7%EB%A9%94%ED%8A%B8%EB%A6%AD%20%ED%83%80%EC%9E%85%C2%B7%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%8B%B1%20%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C%C2%B7%EC%9D%B8%ED%94%84%EB%9D%BC%20%ED%91%9C%EC%A4%80.md) | Observability with Grafana 2장 |
 | 로그 출력과 수집의 갈림 — 파일 회전 대 stdout · kubelet 의 로그 회전 · 노드 수집기 | 추천 | [로그 수집 경로](../07_devops/book/aic_ai-infra-claude/04-02.%EB%A1%9C%EA%B7%B8%EC%99%80%20%EC%95%8C%EB%A6%BC%20%E2%80%94%20Loki%C2%B7Fluent%20Bit%C2%B7PrometheusRule.md) | Production Kubernetes 9장 |
 | counter · gauge · histogram · summary | 필수 | [데이터 모델](../06_observability/book/mastering_prometheus/03-01.%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%AA%A8%EB%8D%B8.md) | Prometheus Up & Running 3장 |
-| exposition · exporter · 클라이언트 라이브러리 | 필수 | | Prometheus Up & Running 4장 |
+| exposition · exporter · 클라이언트 라이브러리 | 필수 | [mysqld_exporter 수집·권한](./docs/exporters/01-01.mysqld_exporter%20수집%20구조와%20최소%20권한.md) · [Node Exporter 해부](./book/mastering_prometheus/08-01.Node%20Exporter%20—%20exporter%20의%20해부와%20collector.md) | Prometheus Up & Running 4장 |
 | 라벨 설계와 카디널리티 한계 | 필수 | [데이터 모델](../06_observability/book/mastering_prometheus/03-01.%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%AA%A8%EB%8D%B8.md) | Prometheus Up & Running 5장 |
 | OpenTelemetry 로 계측하기 | 필수 | [Prometheus와 OTel](../06_observability/book/mastering_prometheus/14-01.Prometheus%20%EC%99%80%20OpenTelemetry%20%ED%86%B5%ED%95%A9%20%E2%80%94%20%EA%B7%9C%EA%B2%A9%C2%B7Collector%C2%B7OTLP%20%EC%88%98%EC%8B%A0%EA%B5%AC.md) | Observability Engineering 7장 |
 | 트레이싱 프로토콜 · 컨텍스트 전파 | 필수 | [계측 표준](../06_observability/book/observability_with_grafana/02-01.%EA%B3%84%EC%B8%A1%20%E2%80%94%20%EB%A1%9C%EA%B7%B8%20%ED%98%95%EC%8B%9D%C2%B7%EB%A9%94%ED%8A%B8%EB%A6%AD%20%ED%83%80%EC%9E%85%C2%B7%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%8B%B1%20%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C%C2%B7%EC%9D%B8%ED%94%84%EB%9D%BC%20%ED%91%9C%EC%A4%80.md) | Distributed Tracing 2·3장 |
@@ -69,7 +69,7 @@ updated: 2026-11-29
 | 서비스 디스커버리와 relabeling | 필수 | [SD와 relabeling](../06_observability/book/mastering_prometheus/04-01.%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%99%80%20relabeling.md) | Mastering Prometheus 4장 |
 | 컨테이너와 Kubernetes 지표 | 필수 | [k8s 로드맵](../08_cloud/k8s-keywords.md) | Prometheus Up & Running 9장 |
 | Node Exporter 해부와 collector — node_exporter 가 노드 지표를 내보내고 Prometheus 가 긁어 Alertmanager 로 알림을 보내는 연결 | 추천 | [Node Exporter](../06_observability/book/mastering_prometheus/08-01.Node%20Exporter%20%E2%80%94%20exporter%20%EC%9D%98%20%ED%95%B4%EB%B6%80%EC%99%80%20collector.md) | Mastering Prometheus 8장 · [Node exporter 가이드](https://prometheus.io/docs/guides/node-exporter/) · [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) |
-| Prometheus 배포와 Operator · `kube-prometheus-stack`(`kube-state-metrics` · admission webhook · `node-exporter` DaemonSet 권한) | 추천 | [Prometheus 배포](../06_observability/book/mastering_prometheus/02-01.Prometheus%20%EB%B0%B0%ED%8F%AC%20%E2%80%94%20%EC%8A%A4%ED%83%9D%20%EA%B5%AC%EC%84%B1%EC%9A%94%EC%86%8C%EC%99%80%20Operator.md) | Mastering Prometheus 2장 |
+| Prometheus 배포와 Operator · `kube-prometheus-stack`(`kube-state-metrics` · admission webhook · `node-exporter` DaemonSet 권한) | 추천 | [Prometheus 배포](../06_observability/book/mastering_prometheus/02-01.Prometheus%20%EB%B0%B0%ED%8F%AC%20%E2%80%94%20%EC%8A%A4%ED%83%9D%20%EA%B5%AC%EC%84%B1%EC%9A%94%EC%86%8C%EC%99%80%20Operator.md) · [Alloy·node_exporter 최소 권한](./02_LGTMStack/02-02.Grafana%20Alloy.md) | Mastering Prometheus 2장 |
 
 
 

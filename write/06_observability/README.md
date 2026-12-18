@@ -3,7 +3,7 @@ title: 06_observability MOC
 tags: [moc, observability, grafana, tempo, loki, opentelemetry, 305p]
 status: published
 related: []
-updated: 2026-12-07
+updated: 2026-12-18
 ---
 
 # 06_observability
@@ -29,8 +29,8 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
 | 1단계 · 관측 가능성의 자리 | 5편 | 구조화 이벤트가 기본 단위 |
-| 2단계 · 계측 | 4편 | exposition · exporter · 클라이언트 라이브러리 |
-| 3단계 · 지표와 PromQL | 7편 | 집계 연산자 · 이항 연산자 · 함수 |
+| 2단계 · 계측 | 6편 | — |
+| 3단계 · 지표와 PromQL | 8편 | 집계 연산자 · 이항 연산자 · 함수 |
 | 4단계 · 로그와 트레이스 | 8편 | 트레이싱 배포 · 오버헤드 · 샘플링 |
 | 5단계 · 알림과 SLO | 4편 | SLI · SLO · 에러 버짓 |
 | 6단계 · 확장과 운영 | 7편 | — |
@@ -60,6 +60,8 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 
 ### docs — 개념 노트
 
+- [docs/exporters/](./docs/exporters/README.md) — 데이터베이스·미들웨어 Prometheus exporter 수집 구조, 최소 권한 계정, 고카디널리티 차단과 스크레이프 운영 가드를 다룹니다.
+  - [01-01.mysqld_exporter 수집 구조와 최소 권한.md](./docs/exporters/01-01.mysqld_exporter%20수집%20구조와%20최소%20권한.md) — 멀티 타깃 `/probe` 연동, 최소 권한 계정·`.my.cnf`, 기본·선택 수집기 카디널리티 경계, 스크레이프 운영 가드
 - [docs/incident-management/](docs/incident-management/README.md) — 장애 대응 SOP·런북·포스트모템을 쓸 자리입니다. 본문 문서는 아직 없습니다.
 
 ### 단행본 정독·기타 폴더
