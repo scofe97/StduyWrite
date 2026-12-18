@@ -5,7 +5,7 @@ status: draft
 related:
   - ../README.md
   - ../../devops-keywords.md
-updated: 2026-12-08
+updated: 2026-12-17
 ---
 
 # Git 원리와 협업 규칙
@@ -25,4 +25,4 @@ updated: 2026-12-08
   - 02-01 trunk-based development·GitHub Flow: 아직 없음
   - 02-02 머지 게이트(branch protection·required status checks): 아직 없음
 - 03 커밋 전 검사
-  - 03-01 pre-commit·Gitleaks·CI 재검사: 아직 없음
+  - [03-01 Git 시크릿 유출 탐지와 차단](03-01.pre-commit·Gitleaks·CI%20시크릿%20탐지.md)
