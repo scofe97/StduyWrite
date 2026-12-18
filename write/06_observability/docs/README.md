@@ -1,0 +1,41 @@
+---
+title: 06_observability/docs — 관측 공식 문서 노트
+tags: [moc, observability, official-docs, exporters, incident-management, opentelemetry, platform]
+status: draft
+related:
+  - ../README.md
+  - ../observability-keywords.md
+  - exporters/README.md
+  - incident-management/README.md
+  - opentelemetry/README.md
+  - platform/README.md
+updated: 2026-12-19
+---
+
+# 관측 공식 문서 노트
+
+---
+
+> 단행본 정독과 분리해 공식 문서와 1차 자료로 정리한 관측 운영 노트 8편의 지도입니다. 각 폴더의 읽기 순서와 상세 주제는 하위 README에서 확인합니다.
+
+## 폴더별 주제
+
+> 앞 번호는 폴더 안의 주제 묶음이고 뒤 번호는 읽기 순서입니다. 편 수는 디스크 기준 본문 수량입니다.
+
+- [exporters/](exporters/README.md) 2편. 데이터베이스·미들웨어 exporter 운영과 합성 모니터링 프로브를 다룹니다.
+  - 01 데이터베이스·미들웨어 exporter / 02 합성 모니터링·프로브 exporter
+- [incident-management/](incident-management/README.md) 4편. 장애 대응 절차와 메트릭·로그 상관 분석, AI 보조 RCA를 다룹니다.
+  - 01 장애 대응 SOP·런북·포스트모템·상관 분석과 AI 보조 RCA
+- [opentelemetry/](opentelemetry/README.md) 1편. Kubernetes 환경의 OTel 자동계측과 Collector 샘플링·보호 가드를 다룹니다.
+  - 01 자동계측과 Collector 운영
+- [platform/](platform/README.md) 1편. 상용 통합 관측 SaaS와 오픈소스 스택의 아키텍처·비용·종속을 비교합니다.
+  - 01 통합 관측 플랫폼 비교
+
+
+
+## 관련 문서
+
+- [06_observability MOC](../README.md) — 관측성 대분류 전체 지도와 경계 기준
+- [observability-keywords.md](../observability-keywords.md) — 단계별 개념 키워드와 정본 노트 연결 표
+- [04_messaging/docs](../../04_messaging/docs/README.md) — 비동기 메시징 계층의 분산 추적·Baggage 헤더 전파 정본
+- [07_devops/docs](../../07_devops/docs/README.md) — CI/CD·GitOps 시크릿 전달과 운영 거버넌스 공식 문서 노트

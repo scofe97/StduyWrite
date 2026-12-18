@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 852" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">RDS Multi-AZ 자동 페일오버와 논리 삭제 PITR 복구 흐름</title><desc id="dd">상단 ALT 구간은 AZ-a Primary 장애 시 동기 Standby 가 자동 승격하고 DNS CNAME 이 갱신되는 흐름(RPO=0, RTO 60~120초)을, 하단 ALT 구간은 14:00 DROP TABLE 사고 시 03:00 스냅샷과 03:00~13:59 S3 WAL·binlog 로 신규 RDS 인스턴스를 생성해 전환하는 흐름을 보인다.</desc>
+<rect width="984" height="852" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">RDS SEQUENCE · MULTI-AZ AUTO-FAILOVER VS PITR RECOVERY</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">RDS Multi-AZ 자동 페일오버와 논리 삭제 PITR 복구 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">물리 장애는 Multi-AZ 가 DNS CNAME 으로 자동 승격하지만, 논리 삭제는 즉시 복제되어 PITR 로 새 DB 를 복원해야 합니다</text>
+<rect x="34" y="100" width="164" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="116" y="120" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">App · DNS</text>
+<text x="116" y="139" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CNAME · 연결</text>
+<rect x="222" y="100" width="164" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="304" y="120" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Standby</text>
+<text x="304" y="139" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">AZ-b · 동기 복제</text>
+<rect x="410" y="100" width="164" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="492" y="120" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Primary</text>
+<text x="492" y="139" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">AZ-a · 원본 DB</text>
+<rect x="598" y="100" width="164" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="680" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">S3 백업</text>
+<text x="680" y="139" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">스냅샷 · 5분 로그</text>
+<rect x="786" y="100" width="164" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="868" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">신규 RDS</text>
+<text x="868" y="139" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">PITR 복원 DB</text>
+<line x1="116" y1="154" x2="116" y2="784" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="304" y1="154" x2="304" y2="784" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="492" y1="154" x2="492" y2="784" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="680" y1="154" x2="680" y2="784" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="868" y1="154" x2="868" y2="784" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="28" y="268" width="928" height="504" rx="4" fill="#F5F5F30A" stroke="#F5F5F338" stroke-width="1"/>
+<rect x="28" y="268" width="44" height="18" rx="2" fill="#0D1117" stroke="#F5F5F338" stroke-width="1"/>
+<text x="50" y="281" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">ALT</text>
+<text x="132" y="284" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">[Multi-AZ 물리 장애]</text>
+<line x1="36" y1="496" x2="948" y2="496" stroke="#F5F5F333" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="132" y="516" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">[논리 삭제 · PITR]</text>
+<rect x="488" y="172" width="8" height="76" rx="2" fill="#F5F5F30F" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="300" y="176" width="8" height="28" rx="2" fill="#F5F5F30F" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="676" y="220" width="8" height="28" rx="2" fill="#F5F5F30F" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="300" y="384" width="8" height="88" rx="2" fill="#F5F5F30F" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="112" y="396" width="8" height="76" rx="2" fill="#F5F5F30F" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="676" y="628" width="8" height="32" rx="2" fill="#F5F5F30F" stroke="#F08A59" stroke-width="0.9"/>
+<rect x="864" y="628" width="8" height="36" rx="2" fill="#F5F5F30F" stroke="#F08A59" stroke-width="0.9"/>
+<rect x="864" y="720" width="8" height="28" rx="2" fill="#F5F5F30F" stroke="#E3B341" stroke-width="0.9"/>
+<rect x="112" y="720" width="8" height="28" rx="2" fill="#F5F5F30F" stroke="#E3B341" stroke-width="0.9"/>
+<path d="M 484 188 L 314 188" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="398" y="179" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">동기 물리 복제</text>
+<text x="398" y="206" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">RPO = 0</text>
+<path d="M 500 232 L 670 232" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="586" y="223" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">스냅샷 · 5분 로그</text>
+<text x="586" y="250" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">03:00 + WAL·binlog</text>
+<rect x="449.9" y="304" width="84.3" height="24" rx="4" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="492" y="321" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">AZ-a 장애</text>
+<rect x="232.7" y="344" width="142.5" height="24" rx="4" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="304" y="361" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Primary 자동 승격</text>
+<path d="M 296 408 L 126 408" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="210" y="399" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">DNS CNAME 갱신</text>
+<text x="210" y="426" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">RTO 60~120초</text>
+<path d="M 124 456 L 294 456" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="210" y="447" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">동일 주소 재연결</text>
+<text x="210" y="474" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">TTL 60초 이하</text>
+<rect x="428.4" y="532" width="127.1" height="24" rx="4" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="492" y="549" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">14:00 DROP TABLE</text>
+<path d="M 484 588 L 314 588" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="398" y="579" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">삭제도 동기 복제</text>
+<text x="398" y="606" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Multi-AZ 방어 불가</text>
+<path d="M 688 644 L 858 644" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="774" y="635" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">03:00+로그(~13:59)</text>
+<text x="774" y="662" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">신규 인스턴스 복원</text>
+<rect x="803.9" y="680" width="128.2" height="24" rx="4" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="868" y="697" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">원본 유지 · 검증</text>
+<path d="M 124 736 L 858 736" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="210" y="727" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">신규 주소 전환</text>
+<text x="210" y="754" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">검증 후 컷오버</text>
+<line x1="12" y1="804" x2="936" y2="804" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="826" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="816" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="826" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">평시 복제·백업</text>
+<rect x="248" y="816" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="270" y="826" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">장애·삭제 전파</text>
+<rect x="396" y="816" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="418" y="826" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">자동 승격·재연결</text>
+<rect x="557" y="816" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="579" y="826" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">PITR 복원(핵심)</text>
+<rect x="744" y="816" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="766" y="826" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">검증·주소 전환</text>
+</svg>

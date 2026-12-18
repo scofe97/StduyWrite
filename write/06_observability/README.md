@@ -1,14 +1,16 @@
 ---
 title: 06_observability MOC
-tags: [moc, observability, grafana, tempo, loki, opentelemetry, 305p]
+tags: [moc, observability, grafana, tempo, loki, opentelemetry]
 status: published
-related: []
-updated: 2026-12-18
+related:
+  - observability-keywords.md
+  - docs/README.md
+updated: 2026-12-19
 ---
 
 # 06_observability
 
-> 로깅·메트릭·트레이싱 세 축과 Grafana LGTM 스택 운영 문서, 그리고 305P 실 운영기록을 모읍니다.
+> 로깅·메트릭·트레이싱 세 축과 Grafana LGTM 스택, OpenTelemetry·Exporter·장애 관리 운영 문서를 모읍니다.
 
 
 
@@ -29,12 +31,12 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
 | 1단계 · 관측 가능성의 자리 | 5편 | 구조화 이벤트가 기본 단위 |
-| 2단계 · 계측 | 6편 | — |
+| 2단계 · 계측 | 8편 | — |
 | 3단계 · 지표와 PromQL | 8편 | 집계 연산자 · 이항 연산자 · 함수 |
-| 4단계 · 로그와 트레이스 | 8편 | 트레이싱 배포 · 오버헤드 · 샘플링 |
-| 5단계 · 알림과 SLO | 4편 | SLI · SLO · 에러 버짓 |
-| 6단계 · 확장과 운영 | 7편 | — |
-| 7단계 · 플랫폼 | 8편 | — |
+| 4단계 · 로그와 트레이스 | 12편 | — |
+| 5단계 · 알림과 SLO | 10편 | — |
+| 6단계 · 확장과 운영 | 8편 | — |
+| 7단계 · 플랫폼 | 12편 | — |
 
 
 
@@ -60,31 +62,39 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 
 ### docs — 개념 노트
 
-- [docs/exporters/](./docs/exporters/README.md) — 데이터베이스·미들웨어 Prometheus exporter 수집 구조, 최소 권한 계정, 고카디널리티 차단과 스크레이프 운영 가드를 다룹니다.
-  - [01-01.mysqld_exporter 수집 구조와 최소 권한.md](./docs/exporters/01-01.mysqld_exporter%20수집%20구조와%20최소%20권한.md) — 멀티 타깃 `/probe` 연동, 최소 권한 계정·`.my.cnf`, 기본·선택 수집기 카디널리티 경계, 스크레이프 운영 가드
+공식 문서·1차 자료 기반 관측 운영 노트 전체 지도는 [docs/README.md](docs/README.md)(4개 폴더 총 8편)에서 확인합니다.
+
+- [docs/exporters/](docs/exporters/README.md) — 데이터베이스·미들웨어 exporter와 합성 모니터링 프로브 운영 총 2편을 다룹니다.
+  - [01-01.mysqld_exporter 수집 구조와 최소 권한.md](docs/exporters/01-01.mysqld_exporter%20수집%20구조와%20최소%20권한.md) — 멀티 타깃 `/probe` 연동, 최소 권한 계정·`.my.cnf`, 기본·선택 수집기 카디널리티 경계, 스크레이프 운영 가드
+  - [02-01.Blackbox Exporter·합성 모니터링.md](docs/exporters/02-01.Blackbox%20Exporter·합성%20모니터링.md) — `/probe` 4종 모듈, 멀티 타깃 relabeling, 단계 지연·인증서 만료 알림
 - [docs/incident-management/](docs/incident-management/README.md) — 장애 대응 SOP·런북·포스트모템과 메트릭·로그 상관 분석·AI 보조 RCA 총 4편을 다룹니다.
   - [01-01.장애 대응 SOP.md](docs/incident-management/01-01.장애%20대응%20SOP.md) — 탐지·분류·원인 분석·복구·보고 표준 절차
   - [01-02.런북.md](docs/incident-management/01-02.런북.md) — 알림별 실행 절차 작성과 점검 기준
   - [01-03.포스트모템.md](docs/incident-management/01-03.포스트모템.md) — 사고 회고와 후속 조치 마감
   - [01-04.메트릭·로그 상관 분석과 AI 보조 RCA.md](docs/incident-management/01-04.메트릭·로그%20상관%20분석과%20AI%20보조%20RCA.md) — `node_exporter`·Loki 라벨 조인, 시간축 교차 조사, MCP 읽기 전용 AI 보조 RCA
+- [docs/opentelemetry/](docs/opentelemetry/README.md) — Kubernetes OTel 자동계측과 Collector 샘플링·운영 가드 1편을 다룹니다.
+  - [01-01.OTel Operator 자동계측·Collector 샘플링.md](docs/opentelemetry/01-01.OTel%20Operator%20자동계측·Collector%20샘플링.md) — CRD 주입, 2티어 Tail 샘플링, `memory_limiter` 보호 가드
+- [docs/platform/](docs/platform/README.md) — 상용 통합 관측 SaaS와 오픈소스 스택의 아키텍처·비용·종속 비교 1편을 다룹니다.
+  - [01-01.Datadog·LGTM 통합 관측 비교.md](docs/platform/01-01.Datadog·LGTM%20통합%20관측%20비교.md) — 수집·상관 구조, 4대 과금 축, 비용 통제와 OTel 이중 전송
 
-### 단행본 정독·기타 폴더
+### 단행본 정독
 
-- [book/mastering_prometheus/](book/mastering_prometheus/README.md) — *Mastering Prometheus*(Packt) 단행본 정독 노트 20편(15개 장)입니다. Prometheus를 운영·확장(extend) 관점에서 훑습니다. Thanos·VictoriaMetrics 저장 계층, promtool·Pint CI 검증, Sloth·Pyrra SLO 도구, OTel 통합을 다룹니다. 각 편은 책 사실 대조와 실측 및 정오표 검증을 거쳤습니다. MOC는 [book/mastering_prometheus/README.md](book/mastering_prometheus/README.md)입니다.
-- `LGTM/` — LGTM 스택 추가 자료 (TBD)
-- `_practice/` — 코드 실습 자산 (LGTM lab PoC)
+- [book/mastering_prometheus/](book/mastering_prometheus/README.md) — *Mastering Prometheus*(Packt) 24편(15개 장 본문 22편 + 용어집·치트시트 2편)입니다. Thanos·VictoriaMetrics, promtool·Pint CI, Sloth·Pyrra, OTel 통합을 다룹니다.
+- [book/observability_with_grafana/](book/observability_with_grafana/README.md) — *Observability with Grafana*(Packt) 12편(1~12장)입니다. LGTM 스택과 계측·LogQL·TraceQL·대시보드·사고 관리·IaC·플랫폼·RUM을 다룹니다.
+- [book/dgos_opensearch/](book/dgos_opensearch/README.md) — *The Definitive Guide to OpenSearch*(O'Reilly) 14편(전권)입니다. 역색인 검색·로그 분석 엔진의 색인·쿼리·집계·보안·모니터링·스케일링을 다룹니다.
 
 
 
-## 예정 주제 — 관측 저장소 심화 (TBD)
+## 관측 저장소 심화
 
 > LGTM 스택(Mimir·Loki)이 메트릭·로그를 저장하는 한 가지 답이라면, 같은 문제를 다른 방식으로 푸는 저장 계층이 현장에 흔합니다. Prometheus 원본 생태계의 장기저장(Thanos)과 역색인 기반 로그 검색(OpenSearch)을 LGTM 대비 관점으로 익힙니다.
 
-- **Thanos** — ✅ *작성됨.* 단일 노드 보존과 수평 확장 부재를 메우는 장기보존·글로벌 쿼리·다운샘플링 계층입니다. Mimir([02-05](02_LGTMStack/02-05.Grafana%20Mimir.md))와 같은 문제를 푸는 다른 해법이라 나란히 비교하면 좋습니다. 장기 데이터의 저장 백엔드로 오브젝트 스토리지(→ `05_data`의 MinIO편)를 씁니다. (실환경 예시: CMP 3.0.4 dataplatform이 Prometheus→Thanos→MinIO 구성)
+- **Thanos** — ✅ *작성됨.* 단일 노드 보존과 수평 확장 부재를 메우는 장기보존·글로벌 쿼리·다운샘플링 계층입니다. Mimir([02-05](02_LGTMStack/02-05.Grafana%20Mimir.md))와 같은 문제를 푸는 다른 해법이라 나란히 비교하면 좋습니다. 장기 데이터는 오브젝트 스토리지(S3·MinIO 등, [`05_data`](../05_data/README.md))에 저장합니다.
   - 정독 노트: 저장 경로 [10-01](book/mastering_prometheus/10-01.Thanos%20저장%20경로%20—%20Sidecar·Compactor·Store.md) · 쿼리 경로 [10-02](book/mastering_prometheus/10-02.Thanos%20쿼리%20경로%20—%20Query·Query%20Frontend·Ruler·Receiver.md) · Mimir·VictoriaMetrics 대조 [09-02](book/mastering_prometheus/09-02.VictoriaMetrics%20와%20Grafana%20Mimir.md)
-- **OpenSearch** — 역색인 기반 로그·검색 분석 엔진(Elasticsearch 포크)입니다. Loki([02-03](02_LGTMStack/02-03.Grafana%20Loki.md))가 라벨 기반 최소 인덱싱이라면 OpenSearch는 전문(full-text) 역색인입니다. 저장 비용과 쿼리 표현력의 트레이드오프가 정반대라는 점이 대비 포인트입니다.
+- **OpenSearch** — ✅ *작성됨.* 역색인 기반 로그·검색 분석 엔진(Elasticsearch 포크)입니다. Loki([02-03](02_LGTMStack/02-03.Grafana%20Loki.md))가 라벨 기반 최소 인덱싱이라면 OpenSearch는 전문(full-text) 역색인입니다. 저장 비용과 쿼리 표현력의 트레이드오프가 정반대라는 점이 대비 포인트입니다.
+  - 정독 노트: [dgos_opensearch MOC](book/dgos_opensearch/README.md) (14개 장 전권) · 색인 [04-01](book/dgos_opensearch/04-01.데이터%20색인%20—%20인덱스·매핑·애널라이저.md) · 분석·시각화 [07-01](book/dgos_opensearch/07-01.분석과%20시각화%20—%20집계·대시보드·관측성.md) · 모니터링·DR [13-01](book/dgos_opensearch/13-01.모니터링·백업·복구%20—%20지표·admission%20control·DR.md)
 
-경계: 신호 4단계 모델·PromQL·LogQL 기본은 [`01_Foundations/`](01_Foundations/)와 [`02_LGTMStack/`](02_LGTMStack/)에 있습니다. 여기 예정 범위는 비-LGTM 저장 계층(Thanos·OpenSearch)의 구조와 LGTM 대비만 다룹니다. 오브젝트 스토리지 자체는 [`../05_data/`](../05_data/README.md)로 갑니다.
+경계: 신호 4단계 모델·PromQL·LogQL 기본은 [`01_Foundations/`](01_Foundations/)와 [`02_LGTMStack/`](02_LGTMStack/)에 있습니다. 여기 범위는 비-LGTM 저장 계층(Thanos·OpenSearch)의 구조와 LGTM 대비만 다룹니다. 오브젝트 스토리지 자체는 [`../05_data/`](../05_data/README.md)로 갑니다.
 
 
 
