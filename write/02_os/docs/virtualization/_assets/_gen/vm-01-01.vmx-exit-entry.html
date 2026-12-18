@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=608, initial-scale=1.0" />
+<title>Intel VT-x 직교 모드와 VM Exit·Entry</title>
+<style>
+  :root {
+    --bg: #0D1117;
+    --surface: #161B22;
+    --surface-deep: #10151C;
+    --border: #30363D;
+    --ok: #3FB98C;
+    --warn: #E3B341;
+    --bad: #F0616D;
+    --info: #6A95D8;
+    --acc: #F08A59;
+    --text: #F5F5F3;
+    --muted: #8B98A9;
+    --soft: #5E6B7E;
+    --sans: 'Geist', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    --mono: 'Geist Mono', 'JetBrains Mono', 'SF Mono', 'Noto Sans Mono CJK KR', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1080px;
+    height: 608px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 608px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  /* Header (flat tone matching 01-01.ring-protection-and-popf.gif) */
+  #header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 76px;
+    padding: 12px 24px 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    z-index: 10;
+  }
+
+  .title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: var(--soft);
+  }
+
+  .main-title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  /* Mini Stepper */
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .step-arrow {
+    color: var(--soft);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  /* Timeline Progress Track */
+  #timeline-track {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 1080px;
+    height: 3px;
+    background: #1C2128;
+    z-index: 12;
+  }
+
+  #timeline-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--info);
+  }
+
+  /* Left Flat Vector SVG Canvas */
+  #diagram-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 608px;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* Bottom Status Bar under Left Diagram */
+  #left-status {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    width: 520px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 9;
+  }
+
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .status-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Right Flat Diagram Panel */
+  #right-panel {
+    position: absolute;
+    top: 94px;
+    right: 24px;
+    width: 492px;
+    height: 494px;
+    z-index: 10;
+  }
+
+  .scene-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    opacity: 0;
+  }
+
+  .d-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+
+  .d-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .tag-ok   { color: var(--ok);   background: #12251E; border: 1px solid var(--ok); }
+  .tag-warn { color: var(--warn); background: #241E11; border: 1px solid var(--warn); }
+  .tag-bad  { color: var(--bad);  background: #271519; border: 1px solid var(--bad); }
+  .tag-info { color: var(--info); background: #141E2E; border: 1px solid var(--info); }
+  .tag-acc  { color: var(--acc);  background: #261913; border: 1px solid var(--acc); }
+
+  .mono { font-family: var(--mono); font-weight: 600; }
+  .c-ok   { color: var(--ok); }
+  .c-warn { color: var(--warn); }
+  .c-bad  { color: var(--bad); }
+  .c-info { color: var(--info); }
+  .c-acc  { color: var(--acc); }
+  .c-mut  { color: var(--muted); }
+
+  /* Inline Flow Boxes */
+  .flow-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 9px 10px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .f-node {
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 11.8px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .f-arrow {
+    font-family: var(--sans);
+    font-size: 11.2px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Mode Table (Scene 1) */
+  .mode-table {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mode-row {
+    display: grid;
+    grid-template-columns: 102px 62px 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .mode-row.hi-ok {
+    background: #111F1A;
+    border-color: var(--ok);
+  }
+
+  .mode-row.hi-info {
+    background: #131C2A;
+    border-color: var(--info);
+  }
+
+  /* Scene 2 Step Pipeline */
+  .pipe-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .pipe-step {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 12.2px;
+    color: var(--muted);
+  }
+
+  .pipe-step .st-k {
+    font-family: var(--sans);
+    font-size: 11.2px;
+    font-weight: 700;
+    text-align: center;
+    padding: 3px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .pipe-step .st-r {
+    font-family: var(--mono);
+    font-size: 11.2px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pipe-connector {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1;
+    color: var(--soft);
+  }
+
+  /* Exit Reason Rows (Scene 2 Bottom) */
+  .reason-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .reason-row {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+  }
+
+  /* Pill Row */
+  .pill-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .mini-pill {
+    flex: 1;
+    text-align: center;
+    padding: 5px 6px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .mini-pill.p-acc  { border-color: #7D4A32; color: #F5B698; background: #1D1512; }
+  .mini-pill.p-info { border-color: #365077; color: #A8C4EE; background: #121926; }
+  .mini-pill.p-ok   { border-color: #2B6D57; color: #7EE0BB; background: #10201A; }
+
+  .sub-note {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.2px;
+    color: var(--muted);
+    padding: 0 2px;
+  }
+
+  /* Final Summary Table in Scene 3 */
+  .sum-card {
+    background: var(--surface);
+    border: 1px solid var(--acc);
+    border-radius: 8px;
+    padding: 11px 14px;
+  }
+
+  .sum-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sum-row {
+    display: grid;
+    grid-template-columns: 114px 146px 1fr;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 11.8px;
+  }
+
+  .sum-row.sum-bad {
+    background: #1F1216;
+    border-color: var(--bad);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Header -->
+  <div id="header">
+    <div class="title-block">
+      <div class="eyebrow">INTEL VT-X · VMCS · 01-01</div>
+      <div class="main-title">VT-x 직교 모드와 <span class="mono c-warn">VM Exit</span>·<span class="mono c-ok">Entry</span></div>
+    </div>
+    <div class="stepper">
+      <div id="pill-1" class="step-pill">1. 직교 모드 · VMCS</div>
+      <span class="step-arrow">→</span>
+      <div id="pill-2" class="step-pill">2. VM Exit · 전환</div>
+      <span class="step-arrow">→</span>
+      <div id="pill-3" class="step-pill">3. VMM · VM Entry</div>
+    </div>
+  </div>
+  <div id="timeline-track"><div id="timeline-fill"></div></div>
+
+  <!-- Pure Flat 2D Vector Diagram SVG (Left Zone x=24..544, y=94..526) -->
+  <svg id="diagram-svg" viewBox="0 0 1080 608" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ar-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 0.5 L 8 4 L 0 7.5 z" fill="#F0616D"/>
+      </marker>
+      <marker id="ar-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 0.5 L 8 4 L 0 7.5 z" fill="#3FB98C"/>
+      </marker>
+      <marker id="ar-warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 0.5 L 8 4 L 0 7.5 z" fill="#E3B341"/>
+      </marker>
+      <marker id="ar-info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 0.5 L 8 4 L 0 7.5 z" fill="#6A95D8"/>
+      </marker>
+      <marker id="ar-acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 0.5 L 8 4 L 0 7.5 z" fill="#F08A59"/>
+      </marker>
+      <marker id="ar-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 0.5 L 8 4 L 0 7.5 z" fill="#5E6B7E"/>
+      </marker>
+    </defs>
+
+    <!-- Left Diagram Zone Frame -->
+    <rect x="24" y="94" width="520" height="432" rx="8" fill="#10151C" stroke="#30363D" stroke-width="1"/>
+
+    <!-- ==================== SCENE 1A: §1 SINGLE-RING PROBLEM RECAP ==================== -->
+    <g id="s1-problem" opacity="0">
+      <rect x="50" y="122" width="468" height="314" rx="8" fill="#161B22" stroke="#F0616D" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="284" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#F0616D">§1 문제 · 단일 보호 링 강등 (0 / 1 / 3)</text>
+
+      <!-- Ring 3 Guest App -->
+      <rect x="74" y="166" width="420" height="46" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+      <text x="92" y="187" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#3FB98C">Ring 3</text>
+      <text x="150" y="187" font-size="12" font-weight="600" fill="#F5F5F3">게스트 앱 (CPL=3)</text>
+      <text x="478" y="193" text-anchor="end" font-size="11" fill="#8B98A9">일반 연산 직접 실행</text>
+      <text x="92" y="203" font-size="10.2" fill="#5E6B7E">비특권 사용자 공간</text>
+
+      <!-- Ring 1 Deprivileged Guest OS (POPF silent failure) -->
+      <rect x="74" y="224" width="420" height="72" rx="6" fill="#211819" stroke="#F0616D" stroke-width="1.6"/>
+      <text x="92" y="246" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#E3B341">Ring 1</text>
+      <text x="150" y="246" font-size="12.2" font-weight="700" fill="#F5F5F3">강등된 게스트 OS</text>
+      <text x="478" y="246" text-anchor="end" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#F0616D">CPL=1 &gt; IOPL=0</text>
+      <path id="s1-popf-line" d="M 94 274 L 312 274" fill="none" stroke="#F0616D" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ar-bad)"/>
+      <circle id="s1-popf-tok" cx="94" cy="274" r="5" fill="#F0616D" stroke="#F5F5F3" stroke-width="1.4"/>
+      <g transform="translate(324, 260)">
+        <rect width="154" height="26" rx="5" fill="#2A1419" stroke="#F0616D" stroke-width="1.2"/>
+        <text x="77" y="17" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#F0616D">POPF → NO TRAP ✕</text>
+      </g>
+
+      <!-- Ring 0 VMM -->
+      <rect x="74" y="308" width="420" height="48" rx="6" fill="#1D1512" stroke="#F08A59" stroke-width="1.4"/>
+      <text x="92" y="330" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#F08A59">Ring 0</text>
+      <text x="150" y="330" font-size="12" font-weight="700" fill="#F5F5F3">호스트 VMM (CPL=0)</text>
+      <text x="478" y="336" text-anchor="end" font-size="11.5" font-weight="600" fill="#8B98A9">트랩 미발생 · 미개입</text>
+      <text x="92" y="346" font-size="10.2" fill="#8B98A9">64비트 페이징: Ring 0~2 압축으로 경계 충돌</text>
+
+      <!-- Bottom two problem chips -->
+      <rect x="74" y="374" width="204" height="40" rx="6" fill="#0D1117" stroke="#59272D" stroke-width="1.2"/>
+      <text x="176" y="391" text-anchor="middle" font-size="11.2" font-weight="700" fill="#F5B5BC">비특권 민감 명령 17개</text>
+      <text x="176" y="406" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10" fill="#8B98A9">POPF · SGDT 무음 실패</text>
+
+      <rect x="290" y="374" width="204" height="40" rx="6" fill="#0D1117" stroke="#59272D" stroke-width="1.2"/>
+      <text x="392" y="391" text-anchor="middle" font-size="11.2" font-weight="700" fill="#F5B5BC">Ring -1 확장 불가</text>
+      <text x="392" y="406" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10" fill="#8B98A9">CS.CPL 2-bit(0~3) 고정</text>
+
+      <!-- Bottom Alert Pill -->
+      <g transform="translate(114, 456)">
+        <rect width="340" height="36" rx="18" fill="#271519" stroke="#F0616D" stroke-width="1.4"/>
+        <text x="170" y="22.5" text-anchor="middle" font-size="12.2" font-weight="700" fill="#F0616D">해법: 기존 링과 직교하는 새 실행 모드 도입 →</text>
+      </g>
+    </g>
+
+    <!-- ==================== PERSISTENT ORTHOGONAL VT-X ARCHITECTURE (1B / 2 / 3) ==================== -->
+    <g id="ortho-base" opacity="0">
+      <!-- LEFT DOMAIN: VMX Non-Root (Guest VM) -->
+      <g id="dom-nonroot">
+        <rect x="38" y="108" width="214" height="228" rx="8" fill="#121A1F" stroke="#3FB98C" stroke-width="1.5"/>
+        <line x1="38" y1="136" x2="252" y2="136" stroke="#243832" stroke-width="1"/>
+        <text x="50" y="126" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#3FB98C">VMX Non-Root</text>
+        <text x="240" y="126" text-anchor="end" font-size="11" font-weight="600" fill="#8B98A9">게스트 VM</text>
+
+        <!-- Non-Root Ring 3: Guest App -->
+        <rect id="box-nr-r3" x="50" y="146" width="190" height="64" rx="6" fill="#161B22" stroke="#2B6D57" stroke-width="1.3"/>
+        <text x="145" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#F5F5F3">Ring 3 · 게스트 앱</text>
+        <text id="lbl-nr-r3-sub" x="145" y="185" text-anchor="middle" font-size="10.2" font-weight="600" fill="#3FB98C"><tspan font-family="'Geist Mono','JetBrains Mono',monospace">CPL=3</tspan> · 일반 연산 직접 실행</text>
+        <line x1="68" y1="199" x2="222" y2="199" stroke="#22302B" stroke-width="1.6" stroke-linecap="round"/>
+
+        <!-- Non-Root Ring 0: Guest OS -->
+        <rect id="box-nr-r0" x="50" y="248" width="190" height="76" rx="6" fill="#11221C" stroke="#3FB98C" stroke-width="1.8"/>
+        <text x="145" y="271" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F5F5F3">Ring 0 · 게스트 OS</text>
+        <text x="145" y="289" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10.8" font-weight="700" fill="#3FB98C">CPL=0 · 독립 커널</text>
+        <text id="lbl-nr-r0-sub" x="145" y="310" text-anchor="middle" font-size="10.4" font-weight="600" fill="#7EE0BB">POPF 정상 갱신 · 수정 없음 ✓</text>
+      </g>
+
+      <!-- CENTER ORTHOGONAL AXIS DIVIDER -->
+      <g id="ortho-divider">
+        <line x1="284" y1="114" x2="284" y2="332" stroke="#5E6B7E" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <rect x="257" y="210" width="54" height="26" rx="5" fill="#0D1117" stroke="#6A95D8" stroke-width="1.2"/>
+        <text x="284" y="227" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6A95D8">직교 축</text>
+      </g>
+
+      <!-- RIGHT DOMAIN: VMX Root (Host VMM) -->
+      <g id="dom-root">
+        <rect x="316" y="108" width="214" height="228" rx="8" fill="#131924" stroke="#6A95D8" stroke-width="1.5"/>
+        <line x1="316" y1="136" x2="530" y2="136" stroke="#25344D" stroke-width="1"/>
+        <text x="328" y="126" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#6A95D8">VMX Root</text>
+        <text x="518" y="126" text-anchor="end" font-size="11" font-weight="600" fill="#8B98A9">호스트 VMM</text>
+
+        <!-- Root Ring 3: Userspace VMM (QEMU) -->
+        <rect id="box-r-r3" x="328" y="146" width="190" height="64" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.3"/>
+        <text id="lbl-r-r3-t1" x="423" y="167" text-anchor="middle" font-size="11.8" font-weight="700" fill="#CBD5E1">Ring 3 · 유저 VMM (QEMU)</text>
+        <text x="423" y="185" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10.4" font-weight="600" fill="#8B98A9">CPL=3 · 유저공간</text>
+        <text id="lbl-r-r3-sub" x="423" y="201" text-anchor="middle" font-size="10.2" fill="#8B98A9">I/O(30) 장치 에뮬레이션</text>
+
+        <!-- Root Ring 0: Host Kernel VMM / KVM -->
+        <rect id="box-r-r0" x="328" y="248" width="190" height="76" rx="6" fill="#151F30" stroke="#6A95D8" stroke-width="1.8"/>
+        <text x="423" y="271" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F5F5F3">Ring 0 · VMM / KVM</text>
+        <text x="423" y="289" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10.8" font-weight="700" fill="#6A95D8">CPL=0 · 호스트 커널</text>
+        <text id="lbl-r-r0-sub" x="423" y="310" text-anchor="middle" font-size="10.3" font-weight="600" fill="#A8C4EE">물리 HW · VMX 명령 제어</text>
+      </g>
+
+      <!-- BOTTOM HARDWARE BRIDGE: CPU · VMCS (4KB · 6영역) -->
+      <g id="vmcs-bridge">
+        <rect id="box-vmcs-outer" x="38" y="392" width="492" height="122" rx="8" fill="#141923" stroke="#6A95D8" stroke-width="1.5"/>
+        <line x1="38" y1="418" x2="530" y2="418" stroke="#25344D" stroke-width="1"/>
+        <text x="52" y="409" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">CPU · VMCS</text>
+        <text x="132" y="409" font-size="11" font-weight="600" fill="#6A95D8">4KB · 6개 논리 영역</text>
+        <text x="518" y="409" text-anchor="end" font-size="10.5" fill="#8B98A9">vCPU당 1개 · 하드웨어 자동 전환</text>
+
+        <!-- Slot 1: Guest-state -->
+        <rect id="vmcs-s1" x="50" y="434" width="144" height="70" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1.3"/>
+        <text id="vmcs-s1-t1" x="122" y="453" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#6A95D8">① Guest-state</text>
+        <text x="122" y="471" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10" fill="#F5F5F3">RIP·RSP·RFLAGS</text>
+        <text x="122" y="489" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10" fill="#8B98A9">CR0 / CR3 / CR4</text>
+
+        <!-- Inter-slot connector 1 -> 2 -->
+        <path id="vmcs-c12" d="M 196 469 L 209 469" fill="none" stroke="#5E6B7E" stroke-width="1.8" marker-end="url(#ar-muted)"/>
+
+        <!-- Slot 2: Exit Info & Control -->
+        <rect id="vmcs-s2" x="212" y="434" width="144" height="70" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1.3"/>
+        <text id="vmcs-s2-t1" x="284" y="453" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#E3B341">② Exit Info · Ctrl</text>
+        <text x="284" y="471" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10" fill="#F5F5F3">Reason 10·12·30</text>
+        <text x="284" y="489" text-anchor="middle" font-size="10" fill="#8B98A9">Exec·Exit·Entry 제어</text>
+
+        <!-- Inter-slot connector 2 -> 3 -->
+        <path id="vmcs-c23" d="M 358 469 L 371 469" fill="none" stroke="#5E6B7E" stroke-width="1.8" marker-end="url(#ar-muted)"/>
+
+        <!-- Slot 3: Host-state -->
+        <rect id="vmcs-s3" x="374" y="434" width="144" height="70" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1.3"/>
+        <text id="vmcs-s3-t1" x="446" y="453" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#F08A59">③ Host-state</text>
+        <text x="446" y="471" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10" fill="#F5F5F3">VMM RIP · RSP</text>
+        <text x="446" y="489" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10" fill="#8B98A9">Host CR3 · Seg</text>
+      </g>
+    </g>
+
+    <!-- Scene 1B Resolution Callout in Corridor (y=351) -->
+    <g id="s1-resolve-badge" opacity="0">
+      <rect x="64" y="351" width="440" height="28" rx="14" fill="#12251E" stroke="#3FB98C" stroke-width="1.3"/>
+      <text x="284" y="369" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3FB98C">Non-Root Ring 0 (CPL=0) 독립 실행 → POPF 무음 실패 근본 해소 ✓</text>
+    </g>
+
+    <!-- ==================== SCENE 2 OVERLAY: DIRECT EXEC + SYSCALL + VM EXIT ==================== -->
+    <g id="s2-layer" opacity="0">
+      <!-- 2A-1: Direct Execution track inside Non-Root Ring 3 -->
+      <path id="s2-direct-path" d="M 68 199 L 222 199" fill="none" stroke="#3FB98C" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+      <circle id="s2-direct-tok" cx="68" cy="199" r="4.2" fill="#3FB98C" stroke="#F5F5F3" stroke-width="1.3" opacity="0"/>
+
+      <!-- 2A-2: syscall arrow (Non-Root Ring 3 -> Non-Root Ring 0) -->
+      <path id="s2-sys-path" d="M 108 212 L 108 245" fill="none" stroke="#3FB98C" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ar-ok)" opacity="0"/>
+      <circle id="s2-sys-tok" cx="108" cy="212" r="4.8" fill="#3FB98C" stroke="#F5F5F3" stroke-width="1.4" opacity="0"/>
+      <g id="s2-sys-pill" transform="translate(120, 217)" opacity="0">
+        <rect width="114" height="24" rx="5" fill="#12251E" stroke="#3FB98C" stroke-width="1.2"/>
+        <text x="57" y="15.5" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10.2" font-weight="700" fill="#3FB98C">syscall (커널)</text>
+      </g>
+
+      <!-- 2B: Hardware VM Exit arrow DOWN (Non-Root Ring 0 -> VMCS Slot 1) -->
+      <path id="s2-exit-path" d="M 122 325 L 122 390" fill="none" stroke="#E3B341" stroke-width="3" stroke-linecap="round" marker-end="url(#ar-warn)" opacity="0"/>
+      <circle id="s2-exit-tok" cx="122" cy="325" r="5.2" fill="#E3B341" stroke="#F5F5F3" stroke-width="1.5" opacity="0"/>
+      <g id="s2-exit-pill" transform="translate(136, 352)" opacity="0">
+        <rect width="134" height="24" rx="5" fill="#241E11" stroke="#E3B341" stroke-width="1.3"/>
+        <text x="67" y="15.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#E3B341">① VM Exit · 상태 저장</text>
+      </g>
+
+      <!-- 2C: VMCS internal sweep track (Slot 1 -> Slot 2 -> Slot 3) -->
+      <path id="s2-vmcs-sweep12" d="M 194 469 L 210 469" fill="none" stroke="#E3B341" stroke-width="2.8" marker-end="url(#ar-warn)" opacity="0"/>
+      <path id="s2-vmcs-sweep23" d="M 356 469 L 372 469" fill="none" stroke="#E3B341" stroke-width="2.8" marker-end="url(#ar-warn)" opacity="0"/>
+
+      <!-- 2D: Host-state load arrow UP (VMCS Slot 3 -> Root Ring 0) -->
+      <path id="s2-host-path" d="M 446 390 L 446 327" fill="none" stroke="#E3B341" stroke-width="3" stroke-linecap="round" marker-end="url(#ar-warn)" opacity="0"/>
+      <circle id="s2-host-tok" cx="446" cy="390" r="5.2" fill="#E3B341" stroke="#F5F5F3" stroke-width="1.5" opacity="0"/>
+      <g id="s2-host-pill" transform="translate(298, 352)" opacity="0">
+        <rect width="136" height="24" rx="5" fill="#241E11" stroke="#E3B341" stroke-width="1.3"/>
+        <text x="68" y="15.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#E3B341">③ Host 적재 → Root</text>
+      </g>
+    </g>
+
+    <!-- ==================== SCENE 3 OVERLAY: VMM KVM / QEMU FORK + VMRESUME / VM ENTRY ==================== -->
+    <g id="s3-layer" opacity="0">
+      <!-- 3A: VMREAD / VMWRITE between Root Ring 0 and VMCS Slot 2 -->
+      <path id="s3-vmrw-path" d="M 344 326 L 344 389" fill="none" stroke="#6A95D8" stroke-width="2.6" stroke-dasharray="5 3" marker-end="url(#ar-info)" opacity="0"/>
+      <circle id="s3-vmrw-tok" cx="344" cy="326" r="4.8" fill="#6A95D8" stroke="#F5F5F3" stroke-width="1.4" opacity="0"/>
+      <g id="s3-vmrw-pill" transform="translate(216, 352)" opacity="0">
+        <rect width="120" height="24" rx="5" fill="#141E2E" stroke="#6A95D8" stroke-width="1.3"/>
+        <text x="60" y="15.5" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10" font-weight="700" fill="#6A95D8">VMREAD·VMWRITE</text>
+      </g>
+
+      <!-- 3B: High-cost QEMU branch (Root Ring 0 <-> Root Ring 3) -->
+      <path id="s3-qemu-up" d="M 358 247 L 358 213" fill="none" stroke="#F0616D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ar-bad)" opacity="0"/>
+      <path id="s3-qemu-dn" d="M 374 213 L 374 247" fill="none" stroke="#F0616D" stroke-width="2.6" stroke-dasharray="4 3" marker-end="url(#ar-bad)" opacity="0"/>
+      <circle id="s3-qemu-tok-up" cx="358" cy="247" r="4.8" fill="#F0616D" stroke="#F5F5F3" stroke-width="1.3" opacity="0"/>
+      <circle id="s3-qemu-tok-dn" cx="374" cy="213" r="4.8" fill="#F0616D" stroke="#F5F5F3" stroke-width="1.3" opacity="0"/>
+      <g id="s3-qemu-pill" transform="translate(386, 217)" opacity="0">
+        <rect width="132" height="24" rx="5" fill="#271519" stroke="#F0616D" stroke-width="1.3"/>
+        <text x="66" y="15.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#F0616D">I/O(30) · 고비용 스위치</text>
+      </g>
+
+      <!-- 3C: VMRESUME DOWN (Root Ring 0 -> VMCS) -->
+      <path id="s3-resume-path" d="M 492 325 L 492 390" fill="none" stroke="#F08A59" stroke-width="3" stroke-linecap="round" marker-end="url(#ar-acc)" opacity="0"/>
+      <circle id="s3-resume-tok" cx="492" cy="325" r="5.2" fill="#F08A59" stroke="#F5F5F3" stroke-width="1.5" opacity="0"/>
+      <g id="s3-resume-pill" transform="translate(376, 352)" opacity="0">
+        <rect width="106" height="24" rx="5" fill="#261913" stroke="#F08A59" stroke-width="1.3"/>
+        <text x="53" y="15.5" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10.2" font-weight="700" fill="#F08A59">VMRESUME 요청</text>
+      </g>
+
+      <!-- 3D: VMCS Guest-state restore bar (dedicated bus channel y=426 between header divider y=418 and slots y=434) -->
+      <path id="s3-restore-bar" d="M 492 426 L 94 426" fill="none" stroke="#3FB98C" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#ar-ok)" opacity="0"/>
+      <circle id="s3-restore-tok" cx="492" cy="426" r="4.2" fill="#3FB98C" stroke="#F5F5F3" stroke-width="1.3" opacity="0"/>
+
+      <!-- 3E: VM Entry UP (VMCS Slot 1 -> Non-Root Ring 0) -->
+      <path id="s3-entry-path" d="M 88 390 L 88 327" fill="none" stroke="#3FB98C" stroke-width="3" stroke-linecap="round" marker-end="url(#ar-ok)" opacity="0"/>
+      <circle id="s3-entry-tok" cx="88" cy="390" r="5.2" fill="#3FB98C" stroke="#F5F5F3" stroke-width="1.5" opacity="0"/>
+      <g id="s3-entry-pill" transform="translate(100, 352)" opacity="0">
+        <rect width="104" height="24" rx="12" fill="#12251E" stroke="#3FB98C" stroke-width="1.3"/>
+        <text x="52" y="15.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3FB98C">VM Entry · 복원 ✓</text>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Left Bottom Status Strip -->
+  <div id="left-status">
+    <div id="status-chip" class="status-chip tag-bad">§1 문제</div>
+    <div id="status-text" class="status-text">단일 링 강등: Ring 1 게스트 OS의 POPF 무음 실패 · 링 압축 ✕</div>
+  </div>
+
+  <!-- Right Flat Diagram Panel -->
+  <div id="right-panel">
+
+    <!-- SCENE 1 PANEL (0.00s ~ 3.90s) -->
+    <div id="panel-1" class="scene-panel">
+      <div class="d-card" style="border-color: var(--bad);">
+        <div class="d-hdr">
+          <span class="tag tag-bad">BEFORE · §1 단일 링 강등</span>
+          <span class="c-bad" style="font-size:11.8px; font-weight:700;">Ring 1 무음 실패 ✕</span>
+        </div>
+        <div class="flow-line">
+          <div class="f-node">Ring 1 게스트 OS</div>
+          <span class="f-arrow c-bad"><span class="mono">── POPF ──▶</span></span>
+          <div class="f-node" style="border-color: var(--bad); color: #F5B5BC;">NO TRAP · IF=1 유지</div>
+        </div>
+      </div>
+
+      <div id="s1-ortho-card" class="d-card" style="border-color: var(--info); opacity: 0.16;">
+        <div class="d-hdr">
+          <span class="tag tag-info">AFTER · Intel VT-x 직교 모드</span>
+          <span class="mono c-ok" style="font-size:11.2px;">CS.CPL 2-bit 유지</span>
+        </div>
+        <div class="mode-table">
+          <div class="mode-row hi-ok">
+            <span class="mono c-ok">Non-Root R0</span>
+            <span class="mono c-ok">CPL=0</span>
+            <span style="font-weight:600;">게스트 OS 직접 실행 · 수정 없음 ✓</span>
+          </div>
+          <div class="mode-row">
+            <span class="mono c-ok">Non-Root R3</span>
+            <span class="mono c-mut">CPL=3</span>
+            <span class="c-mut">게스트 앱 · 일반 연산 직접 실행</span>
+          </div>
+          <div class="mode-row hi-info">
+            <span class="mono c-info">Root R0</span>
+            <span class="mono c-info">CPL=0</span>
+            <span style="font-weight:600;">VMM / KVM · 물리 HW · VMX 제어</span>
+          </div>
+          <div class="mode-row">
+            <span class="mono c-mut">Root R3</span>
+            <span class="mono c-mut">CPL=3</span>
+            <span class="c-mut">유저공간 VMM (QEMU · I/O 장치)</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="s1-vmcs-card" class="d-card" style="padding: 10px 14px; border-color: var(--acc); opacity: 0.16;">
+        <div class="d-hdr" style="margin-bottom: 6px;">
+          <span class="tag tag-acc">4KB VMCS · 6개 논리 영역</span>
+          <span class="c-mut" style="font-size:11.2px; font-weight:600;">vCPU당 1개 할당</span>
+        </div>
+        <div class="pill-row" style="margin-top: 0;">
+          <div class="mini-pill p-info">Guest / Host-state</div>
+          <div class="mini-pill p-acc">Exec·Exit·Entry 제어</div>
+          <div class="mini-pill p-ok">Exit Info 사유 기록</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 2 PANEL (4.00s ~ 9.55s) -->
+    <div id="panel-2" class="scene-panel">
+      <div id="s2-card-a" class="d-card" style="border-color: var(--ok);">
+        <div class="d-hdr">
+          <span class="tag tag-ok">1. Non-Root 실행</span>
+          <span class="mono c-ok" style="font-size:11.5px;">CPL=3 → CPL=0</span>
+        </div>
+        <div class="flow-line">
+          <div class="f-node" style="border-color:#2B6D57;">앱 (R3) 직접 실행</div>
+          <span class="f-arrow c-ok"><span class="mono">── syscall ──▶</span></span>
+          <div class="f-node" style="background:#12251E; border-color:var(--ok); color:var(--ok);">OS (R0) 민감 명령</div>
+        </div>
+      </div>
+
+      <div id="s2-card-b" class="d-card" style="border-color: var(--warn);">
+        <div class="d-hdr">
+          <span class="tag tag-warn">2. 하드웨어 VM Exit · VMCS 전환</span>
+          <span class="mono c-warn" style="font-size:11px;">CPUID(10)·HLT(12)·I/O(30)</span>
+        </div>
+        <div class="pipe-list">
+          <div id="s2-step-1" class="pipe-step">
+            <span class="st-k tag-info">① 저장</span>
+            <span>Guest-state 저장</span>
+            <span class="st-r c-info">RIP·RSP·RFLAGS·CR</span>
+          </div>
+          <div class="pipe-connector">↓</div>
+          <div id="s2-step-2" class="pipe-step">
+            <span class="st-k tag-warn">② 기록</span>
+            <span>Exit Reason 기록</span>
+            <span class="st-r c-warn">10 · 12 · 30</span>
+          </div>
+          <div class="pipe-connector">↓</div>
+          <div id="s2-step-3" class="pipe-step">
+            <span class="st-k tag-acc">③ 적재</span>
+            <span>Host-state 적재</span>
+            <span class="st-r c-acc">VMM RIP·CR3 → Root</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-card" style="padding: 10px 14px; border-color: var(--info);">
+        <div class="d-hdr" style="margin-bottom: 6px;">
+          <span class="tag tag-info">VM Exit 원인 분류</span>
+          <span class="mono c-mut" style="font-size:11px;">Linux vmx.h 기준</span>
+        </div>
+        <div class="reason-rows">
+          <div class="reason-row">
+            <span class="c-warn" style="font-weight:700;">무조건적</span>
+            <span class="mono" style="font-size:11.2px; color:#F5F5F3;">CPUID(10) · INVD(13) · VMCALL(18)</span>
+          </div>
+          <div class="reason-row">
+            <span class="c-info" style="font-weight:700;">설정형</span>
+            <span class="mono" style="font-size:11.2px; color:#CBD5E1;">HLT(12) · CR(28) · I/O(30) · EPT(48)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 3 PANEL (9.65s ~ 15.80s + 6.00s Freeze) -->
+    <div id="panel-3" class="scene-panel" style="gap: 9px;">
+      <!-- Card 1: KVM Fast Path -->
+      <div id="s3-card-kvm" class="d-card" style="padding: 11px 14px; border-color: var(--info);">
+        <div class="d-hdr" style="margin-bottom: 7px;">
+          <span class="tag tag-info">KVM 빠른 경로 · Root Ring 0</span>
+          <span class="c-ok" style="font-size:11.5px; font-weight:700;">호스트 커널 내 종료 ✓</span>
+        </div>
+        <div class="flow-line" style="padding: 7px 9px;">
+          <div class="f-node mono c-info" style="border-color:#365077;">VMREAD 판독</div>
+          <span class="f-arrow c-mut">→</span>
+          <div class="f-node">CPUID(10)·HLT(12) 에뮬</div>
+          <span class="f-arrow c-mut">→</span>
+          <div class="f-node mono c-ok" style="border-color:#2B6D57;">VMWRITE RIP</div>
+        </div>
+        <div class="sub-note">
+          <span><span class="mono c-info">CPUID(10)</span> 가상 플래그 채움</span>
+          <span><span class="mono c-warn">HLT(12)</span> vCPU 대기 · 코어 양보</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Cost Fork (QEMU) + VMRESUME -->
+      <div id="s3-card-qemu" class="d-card" style="padding: 11px 14px; border-color: var(--bad); background: #1B1317;">
+        <div class="d-hdr" style="margin-bottom: 7px;">
+          <span class="tag tag-bad">비용 분기 · I/O(30) 유저 VMM 위임</span>
+          <span class="c-bad" style="font-size:11.5px; font-weight:700;">추가 스위치 · 고비용 ▲</span>
+        </div>
+        <div class="flow-line" style="padding: 7px 9px; border-color: #59272D;">
+          <div class="f-node" style="border-color: var(--info);">KVM (Root R0)</div>
+          <span class="f-arrow c-bad">⇄ 컨텍스트 스위치 ⇄</span>
+          <div class="f-node" style="border-color: var(--bad); color: #F5B5BC;">QEMU (Root R3)</div>
+        </div>
+        <div id="s3-entry-pills" class="pill-row">
+          <div class="mini-pill p-acc mono">VMRESUME 실행</div>
+          <div class="mini-pill p-info">Guest-state 복원</div>
+          <div class="mini-pill p-ok">Non-Root 재개 ✓</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Final 3-Flow Cost Summary (Frozen cleanly for 6.00s) -->
+      <div id="s3-summary" class="sum-card">
+        <div class="d-hdr" style="margin-bottom: 7px;">
+          <span class="c-acc" style="font-size:12px; font-weight:700;">3흐름 비용 비교 요약</span>
+          <span class="c-mut" style="font-size:11.2px; font-weight:600;">초당 Exit 빈도·경로가 핵심</span>
+        </div>
+        <div class="sum-rows">
+          <div class="sum-row">
+            <span style="font-weight:700;">1. 일반 연산</span>
+            <span class="mono c-mut" style="font-size:10.8px;">Non-Root 직접 실행</span>
+            <span class="c-ok" style="text-align:right; font-weight:700;">베어메탈 근접 ✓</span>
+          </div>
+          <div class="sum-row">
+            <span style="font-weight:700;">2. 커널 VM Exit</span>
+            <span class="mono c-mut" style="font-size:10.8px;">CPUID(10) · HLT(12)</span>
+            <span class="c-warn" style="text-align:right; font-weight:700;">KVM 내 종료 · <span class="mono">VMRESUME</span></span>
+          </div>
+          <div class="sum-row sum-bad">
+            <span style="font-weight:700;">3. 유저 I/O Exit</span>
+            <span class="mono c-mut" style="font-size:10.8px;">I/O(30) → QEMU</span>
+            <span class="c-bad" style="text-align:right; font-weight:700;">유저 스위치 · 고비용 ▲</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  const ACTIVE_DURATION_SEC = 15.8;
+  const HOLD_DURATION_SEC = 6.0;
+
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const prog = (t, t0, t1) => clamp((t - t0) / (t1 - t0), 0, 1);
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeInOut = (x) => {
+    x = clamp(x);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  };
+  const qSteps = (x, steps) => Math.round(clamp(x) * steps) / steps;
+  const $ = (id) => document.getElementById(id);
+
+  function parseHex(hex) {
+    const h = hex.replace('#', '');
+    return [
+      parseInt(h.slice(0, 2), 16),
+      parseInt(h.slice(2, 4), 16),
+      parseInt(h.slice(4, 6), 16),
+    ];
+  }
+
+  function lerpHex(hexA, hexB, p) {
+    const k = clamp(p);
+    if (k <= 0) return hexA;
+    if (k >= 1) return hexB;
+    const a = parseHex(hexA);
+    const b = parseHex(hexB);
+    const r = Math.round(a[0] + (b[0] - a[0]) * k);
+    const g = Math.round(a[1] + (b[1] - a[1]) * k);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * k);
+    return (
+      '#' +
+      r.toString(16).padStart(2, '0') +
+      g.toString(16).padStart(2, '0') +
+      bl.toString(16).padStart(2, '0')
+    ).toUpperCase();
+  }
+
+  function statusDipOpacity(t, boundaries, halfWin = 0.14, minOp = 0.15) {
+    let op = 1;
+    for (let i = 0; i < boundaries.length; i++) {
+      const dist = Math.abs(t - boundaries[i]);
+      if (dist < halfWin) {
+        const cur = minOp + (1 - minOp) * qSteps(easeInOut(dist / halfWin), 3);
+        if (cur < op) op = cur;
+      }
+    }
+    return op;
+  }
+
+  const PILL_STYLES = {
+    idle:    { color: '#8B98A9', bg: '#161B22', border: '#30363D' },
+    active1: { color: '#6A95D8', bg: '#141E2E', border: '#6A95D8' },
+    active2: { color: '#E3B341', bg: '#221D11', border: '#E3B341' },
+    active3: { color: '#F08A59', bg: '#231914', border: '#F08A59' },
+    done:    { color: '#F5F5F3', bg: '#12211C', border: '#2B6D57' },
+  };
+
+  function applyPillBlend(el, styleA, styleB, p) {
+    const k = clamp(p);
+    el.style.color = lerpHex(styleA.color, styleB.color, k);
+    el.style.backgroundColor = lerpHex(styleA.bg, styleB.bg, k);
+    el.style.borderColor = lerpHex(styleA.border, styleB.border, k);
+  }
+
+  const STATUS_BOUNDARIES = [1.80, 3.95, 5.45, 6.75, 7.75, 9.60, 11.45, 13.10, 14.48];
+
+  // Measure SVG paths once
+  const s1PopfLine = $('s1-popf-line');
+  const lenS1Popf = s1PopfLine.getTotalLength();
+
+  const pDirect = $('s2-direct-path');
+  const pSys = $('s2-sys-path');
+  const pExit = $('s2-exit-path');
+  const pHost = $('s2-host-path');
+  const pVmrw = $('s3-vmrw-path');
+  const pQemuUp = $('s3-qemu-up');
+  const pQemuDn = $('s3-qemu-dn');
+  const pResume = $('s3-resume-path');
+  const pRestore = $('s3-restore-bar');
+  const pEntry = $('s3-entry-path');
+
+  const lenDirect = pDirect.getTotalLength();
+  const lenSys = pSys.getTotalLength();
+  const lenExit = pExit.getTotalLength();
+  const lenHost = pHost.getTotalLength();
+  const lenVmrw = pVmrw.getTotalLength();
+  const lenQemuUp = pQemuUp.getTotalLength();
+  const lenQemuDn = pQemuDn.getTotalLength();
+  const lenResume = pResume.getTotalLength();
+  const lenRestore = pRestore.getTotalLength();
+  const lenEntry = pEntry.getTotalLength();
+
+  function setPathDraw(el, totalLen, p) {
+    p = clamp(p);
+    el.style.strokeDasharray = `${totalLen}`;
+    el.style.strokeDashoffset = `${totalLen * (1 - p)}`;
+  }
+
+  function setLineGrow(el, x0, y0, x1, y1, p) {
+    const k = clamp(p);
+    if (k <= 0.001) {
+      el.setAttribute('opacity', '0');
+      el.setAttribute('d', `M ${x0} ${y0} L ${x0} ${y0}`);
+      return;
+    }
+    const cx = x0 + (x1 - x0) * k;
+    const cy = y0 + (y1 - y0) * k;
+    el.setAttribute('d', `M ${x0} ${y0} L ${cx.toFixed(1)} ${cy.toFixed(1)}`);
+    el.setAttribute('opacity', qSteps(easeOut(clamp(k / 0.15)), 3).toFixed(3));
+  }
+
+  function placeOnLine(el, x0, y0, x1, y1, p, visible) {
+    if (!visible || p <= 0 || p >= 1) {
+      el.setAttribute('opacity', '0');
+      return;
+    }
+    const k = clamp(p);
+    el.setAttribute('cx', (x0 + (x1 - x0) * k).toFixed(1));
+    el.setAttribute('cy', (y0 + (y1 - y0) * k).toFixed(1));
+    el.setAttribute('opacity', edgeFade(k, 0.08).toFixed(3));
+  }
+
+  function edgeFade(p, edge = 0.08) {
+    const fadeIn = clamp(p / edge);
+    const fadeOut = clamp((1 - p) / edge);
+    return Math.min(fadeIn, fadeOut);
+  }
+
+  function placeCircle(el, pathEl, totalLen, p, visible) {
+    if (!visible || p <= 0 || p >= 1) {
+      el.setAttribute('opacity', '0');
+      return;
+    }
+    const pt = pathEl.getPointAtLength(totalLen * clamp(p));
+    el.setAttribute('cx', pt.x.toFixed(1));
+    el.setAttribute('cy', pt.y.toFixed(1));
+    el.setAttribute('opacity', edgeFade(p, 0.08).toFixed(3));
+  }
+
+  function placeGroup(el, pathEl, totalLen, p, visible) {
+    if (!visible || p <= 0 || p >= 1) {
+      el.setAttribute('opacity', '0');
+      return;
+    }
+    const pt = pathEl.getPointAtLength(totalLen * clamp(p));
+    el.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+    el.setAttribute('opacity', edgeFade(p, 0.08).toFixed(3));
+  }
+
+  function setPipeBlend(el, p, activeBorder) {
+    const k = clamp(p);
+    el.style.color = lerpHex('#8B98A9', '#F5F5F3', k);
+    el.style.borderColor = lerpHex('#30363D', activeBorder, k);
+    el.style.background = lerpHex('#0D1117', '#1A222D', k);
+  }
+
+  function blendBox(el, p, baseFill, hiFill, baseStroke, hiStroke) {
+    const k = clamp(p);
+    el.setAttribute('fill', lerpHex(baseFill, hiFill, k));
+    el.setAttribute('stroke', lerpHex(baseStroke, hiStroke, k));
+  }
+
+  // Deterministic timeline (ACTIVE_DURATION_SEC = 15.8s + 6.0s end hold):
+  // Scene 1: 0.00 ~ 4.00s (0.00~1.75 §1 single-ring problem, 1.80~3.55 orthogonal VT-x + VMCS, 3.55~3.90 fade-out, 3.90~4.00 breather)
+  // Scene 2: 4.00 ~ 9.60s (4.00~4.38 fade-in, 4.10~8.75 direct/syscall/VM Exit/VMCS ①②③/Root, 8.75~9.15 dwell, 9.15~9.55 fade-out)
+  // Scene 3: 9.65 ~ 15.80s (9.65~10.05 fade-in, 9.80~11.40 KVM VMREAD/WRITE, 11.45~13.05 QEMU I/O fork, 13.10~14.65 VMRESUME/VM Entry, 14.10~15.80 3-flow summary) + 6.00s freeze
+  window.setTime = function (tSec) {
+    const t = clamp(tSec, 0, ACTIVE_DURATION_SEC + HOLD_DURATION_SEC);
+
+    // Timeline bar reaches 100% at ACTIVE_DURATION_SEC and blends color smoothly
+    const fill = $('timeline-fill');
+    fill.style.width = `${(clamp(t / ACTIVE_DURATION_SEC, 0, 1) * 100).toFixed(2)}%`;
+
+    const pStep12 = qSteps(easeInOut(prog(t, 3.55, 4.35)), 4);
+    const pStep23 = qSteps(easeInOut(prog(t, 9.15, 10.05)), 4);
+
+    if (t < 6.5) {
+      fill.style.background = lerpHex('#6A95D8', '#E3B341', pStep12);
+    } else {
+      fill.style.background = lerpHex('#E3B341', '#F08A59', pStep23);
+    }
+
+    // Stepper pills smooth blend
+    const p1 = $('pill-1'), p2 = $('pill-2'), p3 = $('pill-3');
+    applyPillBlend(p1, PILL_STYLES.active1, PILL_STYLES.done, pStep12);
+    if (t < 6.5) {
+      applyPillBlend(p2, PILL_STYLES.idle, PILL_STYLES.active2, pStep12);
+    } else {
+      applyPillBlend(p2, PILL_STYLES.active2, PILL_STYLES.done, pStep23);
+    }
+    applyPillBlend(p3, PILL_STYLES.idle, PILL_STYLES.active3, pStep23);
+
+    // Half-screen staggered dip-to-bg transitions (keeps GIF diff_mode=rectangle strictly half-width):
+    // 1->2: Left elements fade out 3.38~3.62 -> Right panel-1 fades out 3.64~3.90 -> 0.10s breather -> Right panel-2 fades in 4.00~4.34 -> Left scene 2 starts 4.38
+    // 2->3: Left scene 2 fades out 9.02~9.28 -> Right panel-2 fades out 9.30~9.56 -> 0.09s breather -> Right panel-3 fades in 9.65~9.98 -> Left scene 3 starts 10.02
+    const p1LeftOut = qSteps(easeInOut(prog(t, 3.38, 3.62)), 4);
+    const p1Out = qSteps(easeInOut(prog(t, 3.64, 3.90)), 5);
+    const p1Op = 1 - p1Out;
+
+    const p2In = qSteps(easeInOut(prog(t, 4.00, 4.34)), 5);
+    const p2LeftOut = 1 - qSteps(easeInOut(prog(t, 9.02, 9.28)), 4);
+    const p2Out = 1 - qSteps(easeInOut(prog(t, 9.30, 9.56)), 5);
+    const p2Op = p2In * p2Out;
+    const p2Y = Math.round(6 * (1 - p2In));
+
+    const p3In = qSteps(easeInOut(prog(t, 9.65, 9.98)), 5);
+    const p3Op = p3In;
+    const p3Y = Math.round(6 * (1 - p3In));
+
+    $('panel-1').style.opacity = p1Op.toFixed(3);
+    $('panel-1').style.transform = 'translateY(0px)';
+
+    $('panel-2').style.opacity = p2Op.toFixed(3);
+    $('panel-2').style.transform = `translateY(${p2Y}px)`;
+
+    $('panel-3').style.opacity = p3Op.toFixed(3);
+    $('panel-3').style.transform = `translateY(${p3Y}px)`;
+
+    const s1Prob = $('s1-problem');
+    const orthoBase = $('ortho-base');
+    const s1Resolve = $('s1-resolve-badge');
+    const s2Layer = $('s2-layer');
+    const s3Layer = $('s3-layer');
+    const chip = $('status-chip');
+    const stxt = $('status-text');
+
+    // Status bar dip at every text boundary
+    const stOp = statusDipOpacity(t, STATUS_BOUNDARIES, 0.12, 0.15);
+    chip.style.opacity = stOp.toFixed(3);
+    stxt.style.opacity = stOp.toFixed(3);
+
+    // Smooth sub-label swap synchronized with LEFT-only transition windows (zero cross-screen dirty rects)
+    let subOp = 1;
+    if (t >= 3.38 && t < 3.62) subOp = 1 - p1LeftOut;
+    else if (t >= 3.62 && t < 4.36) subOp = 0;
+    else if (t >= 4.36 && t < 4.54) subOp = qSteps(easeOut(prog(t, 4.36, 4.54)), 2);
+    else if (t >= 9.02 && t < 9.28) subOp = p2LeftOut;
+    else if (t >= 9.28 && t < 10.02) subOp = 0;
+    else if (t >= 10.02 && t < 10.22) subOp = qSteps(easeOut(prog(t, 10.02, 10.22)), 2);
+
+    const nrSubOp = subOp * statusDipOpacity(t, [14.22], 0.12, 0.0);
+    const r3SubOp = statusDipOpacity(t, [11.55], 0.12, 0.0);
+    const lblNrR0Sub = $('lbl-nr-r0-sub');
+    const lblRR0Sub = $('lbl-r-r0-sub');
+    const lblRR3Sub = $('lbl-r-r3-sub');
+    lblNrR0Sub.setAttribute('opacity', nrSubOp.toFixed(3));
+    lblRR0Sub.setAttribute('opacity', subOp.toFixed(3));
+    lblRR3Sub.setAttribute('opacity', r3SubOp.toFixed(3));
+
+    if (t < 3.95) {
+      lblNrR0Sub.textContent = 'POPF 정상 갱신 · 수정 없음 ✓';
+      lblNrR0Sub.setAttribute('fill', '#7EE0BB');
+      lblRR0Sub.textContent = '물리 HW · VMX 명령 제어';
+      lblRR0Sub.setAttribute('fill', '#A8C4EE');
+      lblRR3Sub.textContent = 'I/O(30) 장치 에뮬레이션';
+      lblRR3Sub.setAttribute('fill', '#8B98A9');
+    } else if (t < 9.60) {
+      lblNrR0Sub.textContent = 'CPUID(10) · HLT(12) · I/O(30)';
+      lblNrR0Sub.setAttribute('fill', '#E3B341');
+      lblRR0Sub.textContent = 'VMM 핸들러 진입 대상';
+      lblRR0Sub.setAttribute('fill', '#E3B341');
+      lblRR3Sub.textContent = 'I/O(30) 장치 에뮬레이션';
+      lblRR3Sub.setAttribute('fill', '#8B98A9');
+    } else {
+      lblNrR0Sub.textContent = t < 14.22 ? 'VMCS 대기 → 복귀 대기' : 'Non-Root 실행 재개 ✓';
+      lblNrR0Sub.setAttribute('fill', t < 14.22 ? '#8B98A9' : '#3FB98C');
+      lblRR0Sub.textContent = 'VMREAD · 에뮬레이션 · VMWRITE';
+      lblRR0Sub.setAttribute('fill', '#A8C4EE');
+      lblRR3Sub.textContent = t < 11.55 ? 'I/O(30) 장치 에뮬레이션' : '추가 컨텍스트 스위치 (고비용)';
+      lblRR3Sub.setAttribute('fill', t < 11.55 ? '#8B98A9' : '#F5B5BC');
+    }
+
+    // Dynamic highlight pulses on persistent orthogonal boxes (strictly inside LEFT windows)
+    const boxNrR0 = $('box-nr-r0');
+    const boxRR0 = $('box-r-r0');
+    const boxRR3 = $('box-r-r3');
+    const lblRR3T1 = $('lbl-r-r3-t1');
+    const vmcsS1 = $('vmcs-s1');
+    const vmcsS2 = $('vmcs-s2');
+    const vmcsS3 = $('vmcs-s3');
+
+    const pNrWarn = qSteps(easeInOut(prog(t, 5.52, 5.76)), 2) * p2LeftOut;
+    const pNrOk = qSteps(easeInOut(prog(t, 14.10, 14.38)), 2);
+    if (t < 9.60) {
+      blendBox(boxNrR0, pNrWarn, '#11221C', '#241E11', '#3FB98C', '#E3B341');
+    } else {
+      blendBox(boxNrR0, pNrOk, '#121922', '#12261F', '#30363D', '#3FB98C');
+    }
+
+    const pRootWarn = qSteps(easeInOut(prog(t, 8.20, 8.50)), 2) * p2LeftOut;
+    const pRootInfo = qSteps(easeOut(prog(t, 10.02, 10.22)), 2);
+    if (t < 9.60) {
+      blendBox(boxRR0, pRootWarn, '#151F30', '#241E11', '#6A95D8', '#E3B341');
+    } else {
+      blendBox(boxRR0, pRootInfo, '#151F30', '#16243A', '#6A95D8', '#6A95D8');
+    }
+
+    const pQemuHi = qSteps(easeInOut(prog(t, 11.55, 11.82)), 2);
+    blendBox(boxRR3, pQemuHi, '#161B22', '#261419', '#30363D', '#F0616D');
+    lblRR3T1.setAttribute('fill', lerpHex('#CBD5E1', '#F0616D', pQemuHi));
+
+    const pS1Warn = qSteps(easeInOut(prog(t, 5.65, 5.90)), 2) * p2LeftOut;
+    const pS2Warn = qSteps(easeInOut(prog(t, 6.75, 7.00)), 2) * p2LeftOut;
+    const pS3Warn = qSteps(easeInOut(prog(t, 7.75, 8.00)), 2) * p2LeftOut;
+    const pS2Info = qSteps(easeInOut(prog(t, 10.05, 10.30)), 2) * (1 - qSteps(easeInOut(prog(t, 13.02, 13.22)), 2));
+    const pS3Acc  = qSteps(easeInOut(prog(t, 13.15, 13.42)), 2);
+    const pS1Ok   = qSteps(easeInOut(prog(t, 13.75, 14.02)), 2);
+
+    if (t < 9.60) {
+      blendBox(vmcsS1, pS1Warn, '#0D1117', '#1E1A11', '#30363D', '#E3B341');
+      blendBox(vmcsS2, pS2Warn, '#0D1117', '#221C11', '#30363D', '#E3B341');
+      blendBox(vmcsS3, pS3Warn, '#0D1117', '#221A12', '#30363D', '#F08A59');
+    } else {
+      blendBox(vmcsS1, pS1Ok, '#0D1117', '#11221B', '#30363D', '#3FB98C');
+      blendBox(vmcsS2, pS2Info, '#0D1117', '#131D2D', '#30363D', '#6A95D8');
+      blendBox(vmcsS3, pS3Acc, '#0D1117', '#221712', '#30363D', '#F08A59');
+    }
+
+    // ==================== SCENE 1 (0.00 ~ 3.95s) ====================
+    if (t < 3.95) {
+      s2Layer.setAttribute('opacity', '0');
+      s3Layer.setAttribute('opacity', '0');
+
+      if (t < 1.80) {
+        const pIn = qSteps(easeOut(prog(t, 0.0, 0.30)), 3);
+        const pOut = 1 - qSteps(easeInOut(prog(t, 1.42, 1.74)), 3);
+        s1Prob.setAttribute('opacity', (pIn * pOut).toFixed(3));
+        orthoBase.setAttribute('opacity', '0');
+        s1Resolve.setAttribute('opacity', '0');
+
+        const tMove = Math.min(t, 1.38);
+        s1PopfLine.style.strokeDashoffset = `${-(tMove * 44)}`;
+        const tp = (tMove * 0.90) % 1;
+        placeCircle($('s1-popf-tok'), s1PopfLine, lenS1Popf, tp, t < 1.42);
+
+        $('s1-ortho-card').style.opacity = '0.16';
+        $('s1-vmcs-card').style.opacity = '0.16';
+
+        chip.className = 'status-chip tag-bad';
+        chip.textContent = '§1 문제';
+        stxt.textContent = '단일 링 강등: Ring 1 게스트 OS의 POPF 무음 실패 · 링 압축 ✕';
+      } else {
+        s1Prob.setAttribute('opacity', '0');
+        // Staggered Left (1.82~2.14) -> Right cards (2.20~2.54) so bounding boxes stay half-width!
+        const pOrtho = qSteps(easeOut(prog(t, 1.82, 2.14)), 3);
+        orthoBase.setAttribute('opacity', pOrtho.toFixed(3));
+        $('dom-nonroot').setAttribute('opacity', '1');
+        $('ortho-divider').setAttribute('opacity', '1');
+        $('dom-root').setAttribute('opacity', '1');
+        $('vmcs-bridge').setAttribute('opacity', '1');
+
+        const resOp = qSteps(easeOut(prog(t, 2.60, 2.86)), 2) * (1 - p1LeftOut);
+        s1Resolve.setAttribute('opacity', resOp.toFixed(3));
+
+        const pRight1B = qSteps(easeOut(prog(t, 2.20, 2.54)), 3);
+        $('s1-ortho-card').style.opacity = (0.16 + 0.84 * pRight1B).toFixed(3);
+        $('s1-vmcs-card').style.opacity = (0.16 + 0.84 * pRight1B).toFixed(3);
+
+        chip.className = 'status-chip tag-info';
+        chip.textContent = 'VT-x 해결';
+        stxt.textContent = '직교 모드(Root/Non-Root) + 4KB VMCS → 게스트 CPL=0 유지 ✓';
+      }
+      return;
+    }
+
+    // ==================== SCENE 2 (3.95 ~ 9.60s) ====================
+    if (t < 9.60) {
+      s1Prob.setAttribute('opacity', '0');
+      s1Resolve.setAttribute('opacity', '0');
+      s3Layer.setAttribute('opacity', '0');
+      orthoBase.setAttribute('opacity', '1');
+      $('dom-nonroot').setAttribute('opacity', '1');
+      $('ortho-divider').setAttribute('opacity', '1');
+      $('dom-root').setAttribute('opacity', '1');
+      $('vmcs-bridge').setAttribute('opacity', '1');
+      s2Layer.setAttribute('opacity', p2LeftOut.toFixed(3));
+
+      // 2A-1: Direct execution inside Non-Root Ring 3 (4.38 ~ 4.86s, after panel-2 fade-in)
+      const pDir = easeInOut(prog(t, 4.38, 4.86));
+      pDirect.setAttribute('opacity', qSteps(easeOut(prog(t, 4.38, 4.50)), 2).toFixed(3));
+      setPathDraw(pDirect, lenDirect, pDir);
+      placeCircle($('s2-direct-tok'), pDirect, lenDirect, pDir, t >= 4.38 && t < 4.92);
+
+      // 2A-2: syscall Ring 3 -> Ring 0 (4.82 ~ 5.30s)
+      const pSysDraw = easeInOut(prog(t, 4.82, 5.26));
+      setLineGrow(pSys, 108, 212, 108, 245, pSysDraw);
+      placeOnLine($('s2-sys-tok'), 108, 212, 108, 245, pSysDraw, t >= 4.82 && t < 5.32);
+      $('s2-sys-pill').setAttribute('opacity', qSteps(easeOut(prog(t, 4.92, 5.18)), 2).toFixed(3));
+
+      // 2B: VM Exit DOWN Non-Root Ring 0 -> VMCS Slot 1 (5.58 ~ 6.40s)
+      const pExitDraw = easeInOut(prog(t, 5.58, 6.40));
+      setLineGrow(pExit, 122, 325, 122, 390, pExitDraw);
+      placeOnLine($('s2-exit-tok'), 122, 325, 122, 390, pExitDraw, t >= 5.58 && t < 6.46);
+      $('s2-exit-pill').setAttribute('opacity', qSteps(easeOut(prog(t, 5.72, 6.02)), 2).toFixed(3));
+
+      // 2C: VMCS internal sweep 1->2 (6.55~6.80) and 2->3 (7.55~7.80)
+      $('s2-vmcs-sweep12').setAttribute('opacity', qSteps(easeOut(prog(t, 6.55, 6.80)), 2).toFixed(3));
+      $('s2-vmcs-sweep23').setAttribute('opacity', qSteps(easeOut(prog(t, 7.55, 7.80)), 2).toFixed(3));
+
+      // 2D: Host-state load UP VMCS Slot 3 -> Root Ring 0 (7.88 ~ 8.62s) + 0.40s dwell
+      const pHostDraw = easeInOut(prog(t, 7.88, 8.62));
+      setLineGrow(pHost, 446, 390, 446, 327, pHostDraw);
+      placeOnLine($('s2-host-tok'), 446, 390, 446, 327, pHostDraw, t >= 7.88 && t < 8.68);
+      $('s2-host-pill').setAttribute('opacity', qSteps(easeOut(prog(t, 8.00, 8.32)), 2).toFixed(3));
+
+      // Right panel smooth focus & 3-step pipeline blend (staggered away from Left motion!)
+      const pFocusB = qSteps(easeInOut(prog(t, 5.32, 5.48)), 2);
+      $('s2-card-a').style.opacity = (1 - 0.28 * pFocusB).toFixed(3);
+      $('s2-card-b').style.opacity = (0.45 + 0.55 * pFocusB).toFixed(3);
+
+      const pPipe1 = qSteps(easeInOut(prog(t, 5.36, 5.50)) * (1 - easeInOut(prog(t, 6.50, 6.64))), 2);
+      const pPipe2 = qSteps(easeInOut(prog(t, 6.64, 6.76)) * (1 - easeInOut(prog(t, 7.54, 7.66))), 2);
+      const pPipe3 = qSteps(easeInOut(prog(t, 7.66, 7.80)), 2);
+      setPipeBlend($('s2-step-1'), pPipe1, '#6A95D8');
+      setPipeBlend($('s2-step-2'), pPipe2, '#E3B341');
+      setPipeBlend($('s2-step-3'), pPipe3, '#F08A59');
+
+      if (t < 5.45) {
+        chip.className = 'status-chip tag-ok';
+        chip.textContent = 'Non-Root';
+        stxt.textContent = '일반 연산은 Ring 3 직접 실행 · 커널 요청은 syscall 진입';
+      } else if (t < 6.75) {
+        chip.className = 'status-chip tag-warn';
+        chip.textContent = 'VM Exit';
+        stxt.textContent = 'CPUID(10)·HLT(12)·I/O(30) → ① VMCS Guest-state 자동 저장';
+      } else if (t < 7.75) {
+        chip.className = 'status-chip tag-warn';
+        chip.textContent = 'Exit Reason';
+        stxt.textContent = '② VMCS Exit Info에 사유 번호(10·12·30)와 맥락 기록';
+      } else {
+        chip.className = 'status-chip tag-acc';
+        chip.textContent = 'Root 진입';
+        stxt.textContent = '③ Host-state(VMM RIP·CR3) 적재 → VMX Root Ring 0 전환';
+      }
+      return;
+    }
+
+    // ==================== SCENE 3 (9.60 ~ 15.80s + 6.00s Freeze) ====================
+    s1Prob.setAttribute('opacity', '0');
+    s1Resolve.setAttribute('opacity', '0');
+    s2Layer.setAttribute('opacity', '0');
+    orthoBase.setAttribute('opacity', '1');
+    $('dom-nonroot').setAttribute('opacity', '1');
+    $('ortho-divider').setAttribute('opacity', '1');
+    $('dom-root').setAttribute('opacity', '1');
+    $('vmcs-bridge').setAttribute('opacity', '1');
+    s3Layer.setAttribute('opacity', qSteps(easeOut(prog(t, 10.02, 10.22)), 2).toFixed(3));
+
+    // 3A: VMREAD / VMWRITE (10.04 ~ 11.20s, starts AFTER right panel-3 fade-in completes at 9.98s!)
+    const pVmrwDraw = easeInOut(prog(t, 10.04, 11.05));
+    pVmrw.setAttribute('opacity', qSteps(easeOut(prog(t, 10.04, 10.22)), 2).toFixed(3));
+    if (t >= 10.04) {
+      pVmrw.style.strokeDashoffset = `${-(Math.min(t, 11.20) - 10.04) * 24}`;
+    }
+    placeCircle($('s3-vmrw-tok'), pVmrw, lenVmrw, pVmrwDraw, t >= 10.04 && t < 11.12);
+    $('s3-vmrw-pill').setAttribute('opacity', qSteps(easeOut(prog(t, 10.12, 10.38)), 2).toFixed(3));
+
+    // 3B: Cost Fork -> Right QEMU card wakes 11.24~11.44 (RIGHT only) -> Left QEMU branch runs 11.55~12.96 (LEFT only)
+    const pRightQemu = qSteps(easeOut(prog(t, 11.24, 11.44)), 2);
+    $('s3-card-qemu').style.opacity = (0.25 + 0.75 * pRightQemu).toFixed(3);
+
+    const pQUp = easeInOut(prog(t, 11.60, 12.22));
+    setLineGrow(pQemuUp, 358, 247, 358, 213, pQUp);
+    placeOnLine($('s3-qemu-tok-up'), 358, 247, 358, 213, pQUp, t >= 11.60 && t < 12.28);
+
+    const pQDn = easeInOut(prog(t, 12.28, 12.90));
+    pQemuDn.setAttribute('opacity', qSteps(easeOut(prog(t, 12.28, 12.42)), 2).toFixed(3));
+    if (t >= 12.28) {
+      pQemuDn.style.strokeDashoffset = `${-(Math.min(t, 13.00) - 12.28) * 22}`;
+    }
+    placeOnLine($('s3-qemu-tok-dn'), 374, 213, 374, 247, pQDn, t >= 12.28 && t < 12.96);
+    $('s3-qemu-pill').setAttribute('opacity', pQemuHi.toFixed(3));
+
+    // 3C: VMRESUME DOWN (13.10 ~ 13.60s)
+    const pResDraw = easeInOut(prog(t, 13.10, 13.60));
+    setLineGrow(pResume, 492, 325, 492, 390, pResDraw);
+    placeOnLine($('s3-resume-tok'), 492, 325, 492, 390, pResDraw, t >= 13.10 && t < 13.66);
+    $('s3-resume-pill').setAttribute('opacity', pS3Acc.toFixed(3));
+
+    // 3D: VMCS Guest-state restore sweep Right -> Left (13.52 ~ 13.98s)
+    const pRestDraw = easeInOut(prog(t, 13.52, 13.98));
+    setLineGrow(pRestore, 492, 426, 94, 426, pRestDraw);
+    if (t >= 13.52) {
+      pRestore.style.strokeDashoffset = `${-(Math.min(t, 14.36) - 13.52) * 26}`;
+    }
+    placeOnLine($('s3-restore-tok'), 492, 426, 94, 426, pRestDraw, t >= 13.52 && t < 14.04);
+
+    // 3E: VM Entry UP VMCS Slot 1 -> Non-Root Ring 0 (13.84 ~ 14.36s)
+    const pEntDraw = easeInOut(prog(t, 13.84, 14.36));
+    setLineGrow(pEntry, 88, 390, 88, 327, pEntDraw);
+    placeOnLine($('s3-entry-tok'), 88, 390, 88, 327, pEntDraw, t >= 13.84 && t < 14.42);
+    $('s3-entry-pill').setAttribute('opacity', pNrOk.toFixed(3));
+
+    // Right-side entry pills + final 3-flow summary fade in cleanly AFTER left-side & status bar settle (14.66~15.16s, RIGHT half only!)
+    const pSummaryRight = qSteps(easeOut(prog(t, 14.66, 15.16)), 3);
+    $('s3-entry-pills').style.opacity = (0.20 + 0.80 * pSummaryRight).toFixed(3);
+    $('s3-summary').style.opacity = (0.14 + 0.86 * pSummaryRight).toFixed(3);
+
+    if (t < 11.45) {
+      chip.className = 'status-chip tag-info';
+      chip.textContent = 'KVM 빠른 경로';
+      stxt.textContent = 'VMREAD 판독 → CPUID(10)·HLT(12) 에뮬레이션 → VMWRITE RIP';
+    } else if (t < 13.10) {
+      chip.className = 'status-chip tag-bad';
+      chip.textContent = 'QEMU 고비용';
+      stxt.textContent = 'I/O(30)은 커널 밖 유저 VMM(QEMU) 추가 컨텍스트 스위치 ▲';
+    } else if (t < 14.48) {
+      chip.className = 'status-chip tag-acc';
+      chip.textContent = 'VMRESUME';
+      stxt.textContent = 'VMRESUME 실행 → VMCS Guest-state 복원 → Non-Root 재개 ✓';
+    } else {
+      chip.className = 'status-chip tag-ok';
+      chip.textContent = '비용 비교';
+      stxt.textContent = '오버헤드 핵심: 초당 VM Exit 빈도 + 커널(KVM) vs 유저(QEMU)';
+    }
+  };
+
+  window.setTime(ACTIVE_DURATION_SEC);
+})();
+</script>
+</body>
+</html>

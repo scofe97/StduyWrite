@@ -1,0 +1,61 @@
+Prompt & Build Log — 01-01.ring-protection-and-popf.gif (Flat Vector Diagram Remake)
+====================================================================================
+
+1. Summary
+----------
+- Output asset: ../01-01.ring-protection-and-popf.gif
+- Source HTML/SVG: ./vm-01-01.ring-protection-and-popf.html
+- Renderer script: ./vm-01-01.render-gif.js
+- Visual style: Pure 2D flat vector diagram (SVG + HTML), zero AI photorealistic background,
+  100% matched to ../01-01.chapter-overview.svg dark palette.
+- Resolution: 1080x608 (16:9)
+- Frame rate & duration: 12 fps active (174 frames, 14.48s) + final static summary freeze
+  (600cs + 4cs = 6.04s), total 176 frames / 20.52s
+- File size: 881,541 bytes (0.84 MB; target <= 1.2 MB, hard cap <= 2.5 MB)
+
+2. Color Palette (SSOT — matches 01-01.chapter-overview.svg)
+------------------------------------------------------------
+- Background: #0D1117
+- Surface:    #161B22
+- Border:     #30363D
+- OK / Pass:  #3FB98C
+- Warn / Trap:#E3B341
+- Block / Bad:#F0616D
+- Info / Ring:#6A95D8
+- Key Accent: #F08A59
+- Primary Ink:#F5F5F3
+- Muted Ink:  #8B98A9
+
+3. Storyboard Timeline (deterministic window.setTime(tSec))
+-----------------------------------------------------------
+- Scene 1 (0.0s ~ 3.5s) — 1. 왜 보호 링?
+  - 0.0~1.75s: Unprotected hardware box (디스크·I/O 컨트롤러, 페이지 테이블·인터럽트)
+    pierced directly by App A/B/C red arrows -> 격리 붕괴 X.
+  - 1.75~3.5s: 4 flat concentric vector rings (Ring 0~3) + CS.CPL 경계선 appear with
+    4-tier Ring table.
+- Scene 2 (3.5s ~ 8.5s) — 2. 정상 차단·Trap
+  - 3.6~5.4s (Path A, #3FB98C): 일반 연산 token executes directly inside Ring 3 (CPL=3).
+  - 5.4~8.5s (Path B, #F0616D -> #E3B341 -> #3FB98C): 특권 명령 blocked at Ring 0 border
+    (CPL=3 != 0) -> Trap 예외 jump into Ring 0 kernel -> 대리 처리 후 복귀.
+- Scene 3 (8.5s ~ 14.5s active + 14.5s ~ 20.5s 6.0s freeze) — 3. POPF 무음 실패
+  - Virtualization layout: Ring 0 = VMM (CPL=0, IOPL=0), Ring 1 = 게스트 OS (CPL=1 > IOPL=0).
+  - Contrast: Ring 0 POPF updates EFLAGS.IF (1 -> 0) vs Ring 1 POPF triggers NO TRAP,
+    silently ignores IF/privileged flags (EFLAGS.IF = 1 유지), Ring 0 VMM 미개입.
+  - Final 6.0s freeze holds complete Scene 3 diagram + 3-flow comparison table cleanly.
+
+4. Reproducible Build Command
+-----------------------------
+NODE_PATH="$HOME/.nvm/versions/node/v20.18.1/lib/node_modules" \
+PLAYWRIGHT_BROWSERS_PATH="$HOME/Library/Caches/ms-playwright" \
+"$HOME/.nvm/versions/node/v20.18.1/bin/node" ./vm-01-01.render-gif.js
+
+Preview 6 keyframes only:
+NODE_PATH="$HOME/.nvm/versions/node/v20.18.1/lib/node_modules" \
+PLAYWRIGHT_BROWSERS_PATH="$HOME/Library/Caches/ms-playwright" \
+"$HOME/.nvm/versions/node/v20.18.1/bin/node" ./vm-01-01.render-gif.js --preview
+
+5. Encoding Parameters (ffmpeg 2-pass)
+--------------------------------------
+- Pass 1: palettegen=max_colors=256:stats_mode=diff
+- Pass 2: paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle (-fps_mode passthrough -loop 0)
+- Concat demuxer holds final summary frame (frame_0174.png) for 6.00s.

@@ -10,7 +10,7 @@ d = D(
     H,
     "PROTECTION RINGS · 01-01",
     "링 강등(0/1/3)과 동적 바이너리 변환",
-    "네이티브 0/3 배치와 링 강등의 POPF 무음 실패, VMware BT 의 기본 블록 스캔 및 번역 캐시 치환 비교",
+    "네이티브 0/3 배치와 링 강등의 POPF 무음 실패, Ring 0 VMM 바이너리 변환기의 기본 블록 스캔·치환과 Ring 1 번역 캐시 실행 비교",
     "네이티브(0/3), 링 강등(0/1/3), 동적 바이너리 변환(BT)이 Ring 0~3 을 쓰는 방식을 비교합니다.",
 )
 
@@ -68,8 +68,8 @@ cells = [
     # 열 2: VMware BT
     (2, 0, "게스트 앱", "직접 실행", KR, OK, False),
     (2, 1, "미사용", "", KR, None, False),
-    (2, 2, "게스트 OS (BT)", "기본 블록 스캔", KR, ACC, True),
-    (2, 3, "VMM · 번역 캐시", "민감 명령 치환", KR, WARN, False),
+    (2, 2, "게스트 OS (번역 캐시)", "치환 코드 실행", KR, WARN, False),
+    (2, 3, "VMM · 바이너리 변환기", "기본 블록 스캔 · 치환", KR, ACC, True),
 ]
 
 for ci, ri, title, sub, sub_fam, tc, focal in cells:
@@ -89,10 +89,10 @@ for ci, ri, title, sub, sub_fam, tc, focal in cells:
     else:
         d.t(cx, y + 33, title, 13, SOFT, KR, "middle", 400)
 
-# 열 2 내부 흐름: Ring 1 기본 블록 스캔 → Ring 0 번역 캐시 치환
+# 열 2 내부 흐름: Ring 0 VMM 기본 블록 스캔·치환 → Ring 1 게스트 OS 번역 캐시 실행
 bt_cx = COL_X0 + 2 * COL_STRIDE + COL_W // 2
-y_from = ROW_Y0 + 2 * ROW_STRIDE + ROW_H  # 344
-y_to = ROW_Y0 + 3 * ROW_STRIDE  # 364
+y_from = ROW_Y0 + 3 * ROW_STRIDE  # 364 (Ring 0 상단)
+y_to = ROW_Y0 + 2 * ROW_STRIDE + ROW_H  # 344 (Ring 1 하단)
 d.arrow([(bt_cx, y_from), (bt_cx, y_to)], c=ACC, m="acc", sw=1.6)
 
 d.legend(
@@ -101,7 +101,7 @@ d.legend(
         ("직접 실행", OK),
         ("기본 계층", INFO),
         ("무음 실패", BAD),
-        ("BT 스캔 (핵심)", ACC),
+        ("BT 변환 (핵심)", ACC),
         ("번역 캐시", WARN),
     ],
 )

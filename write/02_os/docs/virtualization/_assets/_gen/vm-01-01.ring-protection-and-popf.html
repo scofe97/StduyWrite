@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=608, initial-scale=1.0" />
+<title>x86 보호 링 동작과 POPF 무음 실패</title>
+<style>
+  :root {
+    --bg: #0D1117;
+    --surface: #161B22;
+    --surface-deep: #10151C;
+    --border: #30363D;
+    --ok: #3FB98C;
+    --warn: #E3B341;
+    --bad: #F0616D;
+    --info: #6A95D8;
+    --acc: #F08A59;
+    --text: #F5F5F3;
+    --muted: #8B98A9;
+    --soft: #5E6B7E;
+    --sans: 'Geist', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    --mono: 'Geist Mono', 'JetBrains Mono', 'SF Mono', 'Noto Sans Mono CJK KR', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1080px;
+    height: 608px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 608px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  /* Header (flat tone matching 01-01.chapter-overview.svg) */
+  #header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 76px;
+    padding: 12px 24px 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    z-index: 10;
+  }
+
+  .title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: var(--soft);
+  }
+
+  .main-title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  /* Mini Stepper */
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .step-pill.active-1 {
+    color: var(--acc);
+    background: #231914;
+    border-color: var(--acc);
+  }
+
+  .step-pill.active-2 {
+    color: var(--warn);
+    background: #221D11;
+    border-color: var(--warn);
+  }
+
+  .step-pill.active-3 {
+    color: var(--bad);
+    background: #241418;
+    border-color: var(--bad);
+  }
+
+  .step-pill.done {
+    color: var(--text);
+    background: #12211C;
+    border-color: #2B6D57;
+  }
+
+  .step-arrow {
+    color: var(--soft);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  /* Timeline Progress Track */
+  #timeline-track {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 1080px;
+    height: 3px;
+    background: #1C2128;
+    z-index: 12;
+  }
+
+  #timeline-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--acc);
+  }
+
+  /* Left Flat Vector SVG Canvas */
+  #diagram-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 608px;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* Bottom Status Bar under Left Diagram */
+  #left-status {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    width: 520px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 9;
+  }
+
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .status-text {
+    font-size: 12.2px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Right Flat Diagram Panel */
+  #right-panel {
+    position: absolute;
+    top: 94px;
+    right: 24px;
+    width: 492px;
+    height: 494px;
+    z-index: 10;
+  }
+
+  .scene-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+  }
+
+  .d-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 15px;
+  }
+
+  .d-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .tag-ok   { color: var(--ok);   background: #12251E; border: 1px solid var(--ok); }
+  .tag-warn { color: var(--warn); background: #241E11; border: 1px solid var(--warn); }
+  .tag-bad  { color: var(--bad);  background: #271519; border: 1px solid var(--bad); }
+  .tag-info { color: var(--info); background: #141E2E; border: 1px solid var(--info); }
+  .tag-acc  { color: var(--acc);  background: #261913; border: 1px solid var(--acc); }
+
+  .mono { font-family: var(--mono); font-weight: 600; }
+  .c-ok   { color: var(--ok); }
+  .c-warn { color: var(--warn); }
+  .c-bad  { color: var(--bad); }
+  .c-info { color: var(--info); }
+  .c-acc  { color: var(--acc); }
+  .c-mut  { color: var(--muted); }
+
+  /* Inline Flow Boxes */
+  .flow-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 10px 11px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .f-node {
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .f-arrow {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Ring Hierarchy Table (Scene 1) */
+  .ring-table {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ring-row {
+    display: grid;
+    grid-template-columns: 78px 74px 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 12.2px;
+  }
+
+  .ring-row.hi-r0 {
+    background: #1D1512;
+    border-color: var(--acc);
+  }
+
+  .ring-row.hi-r3 {
+    background: #111D19;
+    border-color: #2B6D57;
+  }
+
+  /* Scene 2 Step Pipeline */
+  .pipe-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pipe-step {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .pipe-step .st-k {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    padding: 3px 6px;
+    border-radius: 4px;
+  }
+
+  .pipe-step .st-r {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pipe-connector {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--soft);
+  }
+
+  /* Scene 3 POPF Register Comparison */
+  .reg-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 12.2px;
+  }
+
+  .bit-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .bit-1   { color: var(--warn); background: #262011; border: 1px solid var(--warn); }
+  .bit-0   { color: var(--ok);   background: #12261F; border: 1px solid var(--ok); }
+  .bit-bad { color: var(--bad);  background: #2A1419; border: 1px solid var(--bad); }
+
+  .pill-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .mini-pill {
+    flex: 1;
+    text-align: center;
+    padding: 5px 6px;
+    border-radius: 5px;
+    font-size: 11.2px;
+    font-weight: 600;
+    background: var(--bg);
+    border: 1px solid #59272D;
+    color: #F5B5BC;
+    white-space: nowrap;
+  }
+
+  /* Final Summary Table in Scene 3 */
+  .sum-card {
+    background: var(--surface);
+    border: 1px solid var(--acc);
+    border-radius: 8px;
+    padding: 11px 14px;
+  }
+
+  .sum-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sum-row {
+    display: grid;
+    grid-template-columns: 114px 134px 1fr;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .sum-row.sum-bad {
+    background: #1F1216;
+    border-color: var(--bad);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Header -->
+  <div id="header">
+    <div class="title-block">
+      <div class="eyebrow">PROTECTION RINGS · 01-01</div>
+      <div class="main-title">x86 보호 링 동작과 <span class="mono c-bad">POPF</span> 무음 실패</div>
+    </div>
+    <div class="stepper">
+      <div id="pill-1" class="step-pill">1. 왜 보호 링?</div>
+      <span class="step-arrow">→</span>
+      <div id="pill-2" class="step-pill">2. 정상 차단·Trap</div>
+      <span class="step-arrow">→</span>
+      <div id="pill-3" class="step-pill">3. POPF 무음 실패</div>
+    </div>
+  </div>
+  <div id="timeline-track"><div id="timeline-fill"></div></div>
+
+  <!-- Pure Flat 2D Vector Diagram SVG (Left Zone cx=286, cy=310) -->
+  <svg id="diagram-svg" viewBox="0 0 1080 608" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ar-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 0.5 L 8 4 L 0 7.5 z" fill="#F0616D"/>
+      </marker>
+      <marker id="ar-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 0.5 L 8 4 L 0 7.5 z" fill="#3FB98C"/>
+      </marker>
+      <marker id="ar-warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 0.5 L 8 4 L 0 7.5 z" fill="#E3B341"/>
+      </marker>
+      <marker id="ar-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0.5 L 8 4 L 0 7.5 z" fill="#8B98A9"/>
+      </marker>
+    </defs>
+
+    <!-- Subtle flat canvas frame for Left Diagram Zone -->
+    <rect x="24" y="94" width="520" height="432" rx="8" fill="#10151C" stroke="#30363D" stroke-width="1"/>
+
+    <!-- ==================== SCENE 1A: NO BOUNDARY (INTRUSION) ==================== -->
+    <g id="s1-unprotected" opacity="0">
+      <!-- Outer App Nodes -->
+      <g transform="translate(42, 134)">
+        <rect width="108" height="44" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+        <text x="54" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F5F5F3">앱 A</text>
+        <text x="54" y="35" text-anchor="middle" font-size="10.5" fill="#8B98A9">사용자 프로세스</text>
+      </g>
+      <g transform="translate(42, 396)">
+        <rect width="108" height="44" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+        <text x="54" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F5F5F3">앱 B</text>
+        <text x="54" y="35" text-anchor="middle" font-size="10.5" fill="#8B98A9">사용자 프로세스</text>
+      </g>
+      <g transform="translate(422, 134)">
+        <rect width="108" height="44" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+        <text x="54" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F5F5F3">앱 C</text>
+        <text x="54" y="35" text-anchor="middle" font-size="10.5" fill="#8B98A9">사용자 프로세스</text>
+      </g>
+
+      <!-- Unprotected Hardware Target Box -->
+      <rect x="184" y="232" width="204" height="146" rx="8" fill="#161B22" stroke="#F0616D" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="286" y="258" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F0616D">하드웨어 자원 · 경계 없음</text>
+      <rect x="202" y="272" width="168" height="36" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <text x="286" y="294" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F5F5F3">디스크 · I/O 컨트롤러</text>
+      <rect x="202" y="320" width="168" height="36" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+      <text x="286" y="342" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F5F5F3">페이지 테이블 · 인터럽트</text>
+
+      <!-- Direct Intrusion Arrows -->
+      <path id="s1-arr-1" d="M 150 174 L 210 270" fill="none" stroke="#F0616D" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#ar-bad)"/>
+      <path id="s1-arr-2" d="M 150 404 L 210 344" fill="none" stroke="#F0616D" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#ar-bad)"/>
+      <path id="s1-arr-3" d="M 422 174 L 362 270" fill="none" stroke="#F0616D" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#ar-bad)"/>
+
+      <!-- Moving Intruder Tokens -->
+      <circle id="s1-tok-1" cx="150" cy="174" r="5.5" fill="#F0616D" stroke="#F5F5F3" stroke-width="1.5"/>
+      <circle id="s1-tok-2" cx="150" cy="404" r="5.5" fill="#F0616D" stroke="#F5F5F3" stroke-width="1.5"/>
+      <circle id="s1-tok-3" cx="422" cy="174" r="5.5" fill="#F0616D" stroke="#F5F5F3" stroke-width="1.5"/>
+
+      <!-- Alert Pill -->
+      <g transform="translate(174, 412)">
+        <rect width="224" height="34" rx="17" fill="#271519" stroke="#F0616D" stroke-width="1.5"/>
+        <text x="112" y="21.5" text-anchor="middle" font-size="13" font-weight="700" fill="#F0616D">직접 침범 → 격리 붕괴 ✕</text>
+      </g>
+    </g>
+
+    <!-- ==================== 4 FLAT CONCENTRIC PROTECTION RINGS ==================== -->
+    <g id="concentric-rings" opacity="0">
+      <!-- Ring 3 (Outer, r=194) -->
+      <circle id="c-r3" cx="286" cy="310" r="194" fill="#121A20" stroke="#3FB98C" stroke-width="1.8"/>
+      <!-- Ring 2 (r=150) -->
+      <circle id="c-r2" cx="286" cy="310" r="150" fill="#141A23" stroke="#30363D" stroke-width="1.2"/>
+      <!-- Ring 1 (r=106) -->
+      <circle id="c-r1" cx="286" cy="310" r="106" fill="#161E2B" stroke="#6A95D8" stroke-width="1.6"/>
+      <!-- Ring 0 (Core, r=60) -->
+      <circle id="c-r0" cx="286" cy="310" r="60"  fill="#221713" stroke="#F08A59" stroke-width="2.6"/>
+
+      <!-- Clean Top-Axis Ring Band Labels -->
+      <text id="lbl-r3" x="286" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#3FB98C">Ring 3 · 사용자 앱</text>
+      <text id="lbl-r2" x="286" y="186" text-anchor="middle" font-size="11" font-weight="500" fill="#5E6B7E">Ring 2 (미사용)</text>
+      <text id="lbl-r1" x="286" y="230" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6A95D8">Ring 1 (미사용)</text>
+
+      <!-- Ring 0 Center Text -->
+      <text id="lbl-r0-t1" x="286" y="298" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#F08A59">Ring 0</text>
+      <text id="lbl-r0-t2" x="286" y="317" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F5F5F3">커널</text>
+      <text id="lbl-r0-t3" x="286" y="335" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10.5" font-weight="600" fill="#8B98A9">CPL=0</text>
+    </g>
+
+    <!-- Scene 1B CS.CPL Boundary Callout -->
+    <g id="s1-cpl-callout" opacity="0">
+      <line x1="346" y1="310" x2="386" y2="310" stroke="#F08A59" stroke-width="1.6"/>
+      <circle cx="346" cy="310" r="4" fill="#F08A59"/>
+      <g transform="translate(386, 294)">
+        <rect width="138" height="32" rx="6" fill="#161B22" stroke="#F08A59" stroke-width="1.4"/>
+        <text x="69" y="20" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#F08A59">CS.CPL 경계선</text>
+      </g>
+    </g>
+
+    <!-- ==================== SCENE 2: PATH A (DIRECT) & PATH B (TRAP) ==================== -->
+    <g id="s2-layer" opacity="0">
+      <!-- Path A: Green arc along LEFT half of Ring 3 (r=172) -->
+      <g id="s2-start-a" transform="translate(38, 154)" opacity="0">
+        <rect width="114" height="24" rx="5" fill="#12251E" stroke="#3FB98C" stroke-width="1.1"/>
+        <text x="57" y="16" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10.5" font-weight="700" fill="#3FB98C">경로 A · CPL=3</text>
+      </g>
+      <path id="s2-path-a" d="M 154 199 A 172 172 0 0 0 164 432" fill="none" stroke="#3FB98C" stroke-width="3" stroke-linecap="round" marker-end="url(#ar-ok)"/>
+      <!-- Moving Token A -->
+      <g id="s2-tok-a" opacity="0">
+        <rect x="-32" y="-11" width="64" height="22" rx="11" fill="#12251E" stroke="#3FB98C" stroke-width="1.6"/>
+        <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3FB98C">일반 연산</text>
+      </g>
+      <g id="s2-badge-a" transform="translate(38, 456)" opacity="0">
+        <rect width="160" height="28" rx="14" fill="#12251E" stroke="#3FB98C" stroke-width="1.3"/>
+        <text x="80" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3FB98C">일반 연산 · 직접 실행 ✓</text>
+      </g>
+
+      <!-- Path B1: Red privileged command from lower-right Ring 3 hitting Ring 0 wall -->
+      <path id="s2-path-b1" d="M 408 432 L 331 355" fill="none" stroke="#F0616D" stroke-width="3" stroke-linecap="round" marker-end="url(#ar-bad)" opacity="0"/>
+      <g id="s2-tok-b1" opacity="0">
+        <rect x="-32" y="-11" width="64" height="22" rx="11" fill="#271519" stroke="#F0616D" stroke-width="1.6"/>
+        <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F0616D">특권 명령</text>
+      </g>
+
+      <!-- Wall Impact Stop X at (330, 354) -->
+      <g id="s2-block-x" transform="translate(330, 354)" opacity="0">
+        <circle r="13" fill="#271519" stroke="#F0616D" stroke-width="2"/>
+        <path d="M -5 -5 L 5 5 M 5 -5 L -5 5" stroke="#F5F5F3" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g id="s2-block-pill" transform="translate(364, 456)" opacity="0">
+        <rect width="166" height="28" rx="6" fill="#271519" stroke="#F0616D" stroke-width="1.3"/>
+        <text x="83" y="18" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#F0616D">차단 (CPL=3 ≠ 0) ✕</text>
+      </g>
+
+      <!-- Path B2: Amber Trap jump into Ring 0 -->
+      <path id="s2-path-b2" d="M 339 346 Q 378 328 347 310" fill="none" stroke="#E3B341" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#ar-warn)" opacity="0"/>
+      <circle id="s2-tok-b2" cx="339" cy="346" r="5" fill="#E3B341" stroke="#F5F5F3" stroke-width="1.5" opacity="0"/>
+      <g id="s2-trap-pill" transform="translate(388, 314)" opacity="0">
+        <rect width="144" height="28" rx="6" fill="#241E11" stroke="#E3B341" stroke-width="1.3"/>
+        <text x="72" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E3B341">Trap 예외 → Ring 0</text>
+      </g>
+
+      <!-- Path B3: Green Return from Ring 0 back to Ring 3 -->
+      <path id="s2-path-b3" d="M 339 282 Q 394 252 438 229" fill="none" stroke="#3FB98C" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#ar-ok)" opacity="0"/>
+      <circle id="s2-tok-b3" cx="339" cy="282" r="5.5" fill="#3FB98C" stroke="#F5F5F3" stroke-width="1.6" opacity="0"/>
+      <g id="s2-ret-pill" transform="translate(382, 186)" opacity="0">
+        <rect width="148" height="28" rx="14" fill="#12251E" stroke="#3FB98C" stroke-width="1.3"/>
+        <text x="74" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3FB98C">대리 처리 후 복귀 ✓</text>
+      </g>
+    </g>
+
+    <!-- ==================== SCENE 3: POPF SILENT FAILURE (RING 1) ==================== -->
+    <g id="s3-layer" opacity="0">
+      <!-- Ring 1 Active Highlight Ring -->
+      <circle id="s3-r1-hi" cx="286" cy="310" r="106" fill="none" stroke="#E3B341" stroke-width="2.6"/>
+
+      <!-- Blocked/Missing Trap dotted line (Ring 1 -> Ring 0 VMM) -->
+      <path id="s3-notrap-line" d="M 218 368 L 244 348" fill="none" stroke="#8B98A9" stroke-width="2" stroke-dasharray="4 4"/>
+      <g id="s3-notrap-x" transform="translate(231, 357)" opacity="0">
+        <circle r="11.5" fill="#271519" stroke="#F0616D" stroke-width="2"/>
+        <path d="M -4.2 -4.2 L 4.2 4.2 M 4.2 -4.2 L -4.2 4.2" stroke="#F0616D" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- POPF red arc staying strictly INSIDE Ring 1 (r=83, lower half) -->
+      <path id="s3-popf-arc" d="M 206 332 A 83 83 0 0 0 366 332" fill="none" stroke="#F0616D" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ar-bad)" opacity="0"/>
+      <g id="s3-tok-popf" opacity="0">
+        <rect x="-24" y="-11" width="48" height="22" rx="11" fill="#271519" stroke="#F0616D" stroke-width="1.6"/>
+        <text x="0" y="4" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#F0616D">POPF</text>
+      </g>
+
+      <!-- NO TRAP Callout (Lower-Left) -->
+      <g id="s3-notrap-badge" opacity="0">
+        <line x1="221" y1="366" x2="188" y2="412" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <g transform="translate(36, 412)">
+          <rect width="176" height="44" rx="6" fill="#271519" stroke="#F0616D" stroke-width="1.4"/>
+          <text x="88" y="19" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#F0616D">POPF → NO TRAP ✕</text>
+          <text x="88" y="36" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="10.5" font-weight="600" fill="#F5F5F3">CPL=1 &gt; IOPL=0</text>
+        </g>
+      </g>
+
+      <!-- Silent Ignore Outcome Callout (Lower-Right) -->
+      <g id="s3-ignore-badge" opacity="0">
+        <line x1="368" y1="348" x2="404" y2="412" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <g transform="translate(356, 412)">
+          <rect width="176" height="44" rx="6" fill="#271519" stroke="#F0616D" stroke-width="1.4"/>
+          <text x="88" y="19" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#F0616D">EFLAGS.IF = 1 유지</text>
+          <text x="88" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#CBD5E1">IF·특권 플래그 무음 무시</text>
+        </g>
+      </g>
+
+      <!-- VMM Idle Callout (Upper-Right) -->
+      <g id="s3-vmm-badge" opacity="0">
+        <line x1="344" y1="294" x2="384" y2="278" stroke="#8B98A9" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="344" cy="294" r="3.5" fill="#8B98A9"/>
+        <g transform="translate(384, 260)">
+          <rect width="146" height="34" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+          <text x="73" y="21" text-anchor="middle" font-size="11.5" font-weight="700" fill="#CBD5E1">Ring 0 VMM 미개입</text>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Left Bottom Status Strip -->
+  <div id="left-status">
+    <div id="status-chip" class="status-chip tag-bad">경계 없음</div>
+    <div id="status-text" class="status-text">앱이 디스크·페이지 테이블에 직접 접근 → 격리 붕괴 ✕</div>
+  </div>
+
+  <!-- Right Flat Diagram Panel -->
+  <div id="right-panel">
+
+    <!-- SCENE 1 PANEL (0.0s ~ 4.0s) -->
+    <div id="panel-1" class="scene-panel">
+      <div class="d-card" style="border-color: var(--bad);">
+        <div class="d-hdr">
+          <span class="tag tag-bad">BEFORE · 권한 경계 없음</span>
+          <span class="c-bad" style="font-size:12px; font-weight:700;">격리 붕괴 ✕</span>
+        </div>
+        <div class="flow-line">
+          <div class="f-node">일반 앱</div>
+          <span class="f-arrow c-bad">── 직접 접근 ──▶</span>
+          <div class="f-node" style="border-color: var(--bad); color: #F5B5BC;">디스크 · 페이지 테이블</div>
+        </div>
+      </div>
+
+      <div id="s1-ring-card" class="d-card" style="border-color: var(--acc); opacity: 0.15;">
+        <div class="d-hdr">
+          <span class="tag tag-acc">AFTER · x86 보호 링 4계층</span>
+          <span class="mono c-info" style="font-size:11.5px;">CS.CPL (2-bit: 0~3)</span>
+        </div>
+        <div class="ring-table">
+          <div class="ring-row hi-r0">
+            <span class="mono c-acc">Ring 0</span>
+            <span class="mono c-acc">CPL=0</span>
+            <span style="font-weight:600;">커널 모드 · 하드웨어·페이지 제어</span>
+          </div>
+          <div class="ring-row">
+            <span class="mono c-info">Ring 1</span>
+            <span class="mono c-mut">CPL=1</span>
+            <span class="c-mut">중간 권한 (범용 OS 미사용)</span>
+          </div>
+          <div class="ring-row">
+            <span class="mono c-mut">Ring 2</span>
+            <span class="mono c-mut">CPL=2</span>
+            <span class="c-mut">중간 권한 (범용 OS 미사용)</span>
+          </div>
+          <div class="ring-row hi-r3">
+            <span class="mono c-ok">Ring 3</span>
+            <span class="mono c-ok">CPL=3</span>
+            <span style="font-weight:600;">사용자 앱 · 비특권 일반 연산</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="s1-rule-strip" class="d-card" style="padding: 10px 14px; border-color: var(--border); opacity: 0.15;">
+        <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+          <span class="c-mut">권한 검사 규칙</span>
+          <span class="c-info" style="font-weight:700;">숫자 작을수록 고특권 · 명령마다 <span class="mono">CPL</span> 검사</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 2 PANEL (4.0s ~ 9.6s) -->
+    <div id="panel-2" class="scene-panel">
+      <div id="s2-card-a" class="d-card" style="border-color: var(--ok);">
+        <div class="d-hdr">
+          <span class="tag tag-ok">경로 A · 일반 연산</span>
+          <span class="c-ok" style="font-size:12px; font-weight:700;"><span class="mono">CPL=3</span> · 통과 ✓</span>
+        </div>
+        <div class="flow-line">
+          <div class="f-node" style="border-color:#2B6D57;">Ring 3 앱</div>
+          <span class="f-arrow c-ok"><span class="mono">── ADD·CMP ──▶</span></span>
+          <div class="f-node" style="background:#12251E; border-color:var(--ok); color:var(--ok);">CPU 직접 실행 ✓</div>
+        </div>
+      </div>
+
+      <div id="s2-card-b" class="d-card" style="border-color: var(--warn);">
+        <div class="d-hdr">
+          <span class="tag tag-bad">경로 B · 특권 명령</span>
+          <span class="c-warn" style="font-size:12px; font-weight:700;"><span class="mono">CR3</span> 수정 · <span class="mono">HLT</span></span>
+        </div>
+        <div class="pipe-list">
+          <div id="s2-step-1" class="pipe-step">
+            <span class="st-k tag-bad">1. 차단</span>
+            <span>Ring 0 경계 권한 검사</span>
+            <span class="st-r mono c-bad">CPL=3 ≠ 0 ✕</span>
+          </div>
+          <div class="pipe-connector">↓</div>
+          <div id="s2-step-2" class="pipe-step">
+            <span class="st-k tag-warn">2. Trap</span>
+            <span>CPU 예외 → 커널 진입</span>
+            <span class="st-r mono c-warn">CPL: 3 → 0</span>
+          </div>
+          <div class="pipe-connector">↓</div>
+          <div id="s2-step-3" class="pipe-step">
+            <span class="st-k tag-ok">3. 복귀</span>
+            <span>커널 검증·대리 처리</span>
+            <span class="st-r c-ok">Ring 3 복귀 ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-card" style="padding: 10px 14px; border-color: var(--info);">
+        <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+          <span class="c-mut">Trap-and-Emulate 조건</span>
+          <span class="c-info" style="font-weight:700;">민감 명령 ⊂ 특권 명령 (반드시 <span class="mono">Trap</span>)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 3 PANEL (9.65s ~ 15.8s + 6.0s Freeze) -->
+    <div id="panel-3" class="scene-panel" style="gap: 10px;">
+      <!-- Ring 0 Normal POPF -->
+      <div id="s3-card-ok" class="d-card" style="padding: 11px 14px; border-color: var(--ok);">
+        <div class="d-hdr" style="margin-bottom: 8px;">
+          <span class="tag tag-ok">정상 · Ring 0 (네이티브 OS)</span>
+          <span class="mono c-ok" style="font-size:11.5px;">CPL=0, IOPL=0</span>
+        </div>
+        <div class="reg-strip">
+          <span class="c-mut">EFLAGS.IF</span>
+          <span style="display:flex; align-items:center; gap:8px;">
+            <span class="bit-cell bit-1">1</span>
+            <span class="c-ok">── POPF ──▶</span>
+            <span id="s3-ok-bit" class="bit-cell bit-1">1</span>
+          </span>
+          <span id="s3-ok-stat" class="c-ok" style="font-family:var(--sans); font-size:12px; font-weight:700;">실행 전</span>
+        </div>
+      </div>
+
+      <!-- Ring 1 Silent Failure POPF -->
+      <div id="s3-card-bad" class="d-card" style="padding: 11px 14px; border-color: var(--bad); background: #1B1317;">
+        <div class="d-hdr" style="margin-bottom: 8px;">
+          <span class="tag tag-bad">무음 실패 · Ring 1 (게스트 OS)</span>
+          <span class="mono c-bad" style="font-size:11.5px;">CPL=1 &gt; IOPL=0</span>
+        </div>
+        <div class="reg-strip" style="border-color: #59272D;">
+          <span class="c-mut">EFLAGS.IF</span>
+          <span style="display:flex; align-items:center; gap:8px;">
+            <span class="bit-cell bit-1">1</span>
+            <span class="c-bad">── NO TRAP ──▶</span>
+            <span class="bit-cell bit-bad">1 유지</span>
+          </span>
+          <span class="c-bad" style="font-family:var(--sans); font-size:12px; font-weight:700;">무음 무시 ✕</span>
+        </div>
+        <div class="pill-row">
+          <div class="mini-pill">Trap 미발생</div>
+          <div class="mini-pill">IF·특권 플래그 무시</div>
+          <div class="mini-pill">Ring 0 VMM 미개입</div>
+        </div>
+      </div>
+
+      <!-- Final 3-Flow Summary Diagram Box (Frozen cleanly for 6.0s) -->
+      <div id="s3-summary" class="sum-card">
+        <div class="d-hdr" style="margin-bottom: 8px;">
+          <span class="c-acc" style="font-size:12px; font-weight:700;">3단계 핵심 비교 요약</span>
+          <span class="c-mut" style="font-size:11.5px; font-weight:600;">비특권 민감 명령 17개</span>
+        </div>
+        <div class="sum-rows">
+          <div class="sum-row">
+            <span style="font-weight:700;">1. 일반 연산</span>
+            <span class="mono c-mut" style="font-size:11px;">Ring 3 (CPL=3)</span>
+            <span class="c-ok" style="text-align:right; font-weight:700;">직접 실행 ✓</span>
+          </div>
+          <div class="sum-row">
+            <span style="font-weight:700;">2. 특권 명령</span>
+            <span class="mono c-mut" style="font-size:11px;">CR3 · HLT</span>
+            <span class="c-warn" style="text-align:right; font-weight:700;">차단 → Trap → Ring 0</span>
+          </div>
+          <div class="sum-row sum-bad">
+            <span style="font-weight:700;">3. Ring 1 <span class="mono c-bad">POPF</span></span>
+            <span class="mono c-mut" style="font-size:10.5px;">CPL=1 &gt; IOPL=0</span>
+            <span class="c-bad" style="text-align:right; font-weight:700;"><span class="mono">NO TRAP</span> · <span class="mono">IF=1</span> 유지</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  const ACTIVE_DURATION_SEC = 15.8;
+  const HOLD_DURATION_SEC = 6.0;
+
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const prog = (t, t0, t1) => clamp((t - t0) / (t1 - t0), 0, 1);
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeInOut = (x) => {
+    x = clamp(x);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  };
+  const qSteps = (x, steps) => Math.round(clamp(x) * steps) / steps;
+  const $ = (id) => document.getElementById(id);
+
+  function parseHex(hex) {
+    const h = hex.replace('#', '');
+    return [
+      parseInt(h.slice(0, 2), 16),
+      parseInt(h.slice(2, 4), 16),
+      parseInt(h.slice(4, 6), 16),
+    ];
+  }
+
+  function lerpHex(hexA, hexB, p) {
+    const k = clamp(p);
+    if (k <= 0) return hexA;
+    if (k >= 1) return hexB;
+    const a = parseHex(hexA);
+    const b = parseHex(hexB);
+    const r = Math.round(a[0] + (b[0] - a[0]) * k);
+    const g = Math.round(a[1] + (b[1] - a[1]) * k);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * k);
+    return (
+      '#' +
+      r.toString(16).padStart(2, '0') +
+      g.toString(16).padStart(2, '0') +
+      bl.toString(16).padStart(2, '0')
+    ).toUpperCase();
+  }
+
+  function statusDipOpacity(t, boundaries, halfWin = 0.14, minOp = 0.15) {
+    let op = 1;
+    for (let i = 0; i < boundaries.length; i++) {
+      const dist = Math.abs(t - boundaries[i]);
+      if (dist < halfWin) {
+        const cur = minOp + (1 - minOp) * qSteps(easeInOut(dist / halfWin), 3);
+        if (cur < op) op = cur;
+      }
+    }
+    return op;
+  }
+
+  const PILL_STYLES = {
+    idle:    { color: '#8B98A9', bg: '#161B22', border: '#30363D' },
+    active1: { color: '#F08A59', bg: '#231914', border: '#F08A59' },
+    active2: { color: '#E3B341', bg: '#221D11', border: '#E3B341' },
+    active3: { color: '#F0616D', bg: '#241418', border: '#F0616D' },
+    done:    { color: '#F5F5F3', bg: '#12211C', border: '#2B6D57' },
+  };
+
+  function applyPillBlend(el, styleA, styleB, p) {
+    const k = clamp(p);
+    el.style.color = lerpHex(styleA.color, styleB.color, k);
+    el.style.backgroundColor = lerpHex(styleA.bg, styleB.bg, k);
+    el.style.borderColor = lerpHex(styleA.border, styleB.border, k);
+  }
+
+  const STATUS_BOUNDARIES = [1.80, 3.95, 5.95, 7.05, 8.00, 9.60, 11.45, 13.90];
+
+  // Measure SVG paths once
+  const s1Arr1 = $('s1-arr-1'), s1Arr2 = $('s1-arr-2'), s1Arr3 = $('s1-arr-3');
+  const lenS1_1 = s1Arr1.getTotalLength();
+  const lenS1_2 = s1Arr2.getTotalLength();
+  const lenS1_3 = s1Arr3.getTotalLength();
+
+  const pathA = $('s2-path-a');
+  const pathB1 = $('s2-path-b1');
+  const pathB2 = $('s2-path-b2');
+  const pathB3 = $('s2-path-b3');
+  const pathPopf = $('s3-popf-arc');
+
+  const lenA = pathA.getTotalLength();
+  const lenB1 = pathB1.getTotalLength();
+  const lenB2 = pathB2.getTotalLength();
+  const lenB3 = pathB3.getTotalLength();
+  const lenPopf = pathPopf.getTotalLength();
+
+  function setPathDraw(el, totalLen, p) {
+    p = clamp(p);
+    el.style.strokeDasharray = `${totalLen}`;
+    el.style.strokeDashoffset = `${totalLen * (1 - p)}`;
+  }
+
+  function edgeFade(p, edge = 0.08) {
+    const fadeIn = clamp(p / edge);
+    const fadeOut = clamp((1 - p) / edge);
+    return Math.min(fadeIn, fadeOut);
+  }
+
+  function placeCircle(el, pathEl, totalLen, p, visible) {
+    if (!visible || p <= 0 || p >= 1) {
+      el.setAttribute('opacity', '0');
+      return;
+    }
+    const pt = pathEl.getPointAtLength(totalLen * clamp(p));
+    el.setAttribute('cx', pt.x.toFixed(1));
+    el.setAttribute('cy', pt.y.toFixed(1));
+    el.setAttribute('opacity', edgeFade(p, 0.08).toFixed(3));
+  }
+
+  function placeGroup(el, pathEl, totalLen, p, visible) {
+    if (!visible || p <= 0 || p >= 1) {
+      el.setAttribute('opacity', '0');
+      return;
+    }
+    const pt = pathEl.getPointAtLength(totalLen * clamp(p));
+    el.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+    el.setAttribute('opacity', edgeFade(p, 0.08).toFixed(3));
+  }
+
+  function setPipeBlend(el, p, activeBorder) {
+    const k = clamp(p);
+    el.style.color = lerpHex('#8B98A9', '#F5F5F3', k);
+    el.style.borderColor = lerpHex('#30363D', activeBorder, k);
+    el.style.background = lerpHex('#0D1117', '#1A222D', k);
+  }
+
+  // Deterministic timeline (ACTIVE_DURATION_SEC = 15.8s + 6.0s end hold):
+  // Scene 1: 0.00 ~ 4.00s (0.00~1.80 unprotected, 1.80~3.55 rings, 3.55~3.90 fade-out, 3.90~4.00 breather)
+  // Scene 2: 4.00 ~ 9.60s (4.00~4.38 fade-in, 4.05~8.75 paths A & B, 8.75~9.15 dwell, 9.15~9.55 fade-out)
+  // Ring morph (2 -> 3): 9.25 ~ 9.95s (color lerp; labels fade out 9.25~9.55, swap at 9.60, fade in 9.65~9.95)
+  // Scene 3: 9.65 ~ 15.80s active (9.65~10.05 fade-in, settles before 15.80s) + 6.00s freeze
+  window.setTime = function (tSec) {
+    const t = clamp(tSec, 0, ACTIVE_DURATION_SEC + HOLD_DURATION_SEC);
+
+    // Timeline bar reaches 100% at ACTIVE_DURATION_SEC and blends color smoothly across scene boundaries
+    const fill = $('timeline-fill');
+    fill.style.width = `${(clamp(t / ACTIVE_DURATION_SEC, 0, 1) * 100).toFixed(2)}%`;
+
+    const pStep12 = qSteps(easeInOut(prog(t, 3.55, 4.35)), 4);
+    const pStep23 = qSteps(easeInOut(prog(t, 9.15, 10.05)), 4);
+
+    if (t < 6.5) {
+      fill.style.background = lerpHex('#F08A59', '#E3B341', pStep12);
+    } else {
+      fill.style.background = lerpHex('#E3B341', '#F0616D', pStep23);
+    }
+
+    // Stepper pills with smooth color/bg/border transitions
+    const p1 = $('pill-1'), p2 = $('pill-2'), p3 = $('pill-3');
+    p1.className = 'step-pill';
+    p2.className = 'step-pill';
+    p3.className = 'step-pill';
+
+    applyPillBlend(p1, PILL_STYLES.active1, PILL_STYLES.done, pStep12);
+    if (t < 6.5) {
+      applyPillBlend(p2, PILL_STYLES.idle, PILL_STYLES.active2, pStep12);
+    } else {
+      applyPillBlend(p2, PILL_STYLES.active2, PILL_STYLES.done, pStep23);
+    }
+    applyPillBlend(p3, PILL_STYLES.idle, PILL_STYLES.active3, pStep23);
+
+    // Sequential dip-to-bg right panels (fade-out ~0.35s -> breather 0.10s -> fade-in ~0.38s + translateY 6px -> 0)
+    const p1Out = qSteps(easeInOut(prog(t, 3.55, 3.90)), 5);
+    const p1Op = 1 - p1Out;
+
+    const p2In = qSteps(easeInOut(prog(t, 4.00, 4.38)), 5);
+    const p2Out = 1 - qSteps(easeInOut(prog(t, 9.15, 9.55)), 5);
+    const p2Op = p2In * p2Out;
+    const p2Y = Math.round(6 * (1 - p2In));
+
+    const p3In = qSteps(easeInOut(prog(t, 9.65, 10.05)), 5);
+    const p3Op = p3In;
+    const p3Y = Math.round(6 * (1 - p3In));
+
+    const panel1 = $('panel-1');
+    const panel2 = $('panel-2');
+    const panel3 = $('panel-3');
+
+    panel1.style.opacity = p1Op.toFixed(3);
+    panel1.style.transform = 'translateY(0px)';
+
+    panel2.style.opacity = p2Op.toFixed(3);
+    panel2.style.transform = `translateY(${p2Y}px)`;
+
+    panel3.style.opacity = p3Op.toFixed(3);
+    panel3.style.transform = `translateY(${p3Y}px)`;
+
+    const s1Unp = $('s1-unprotected');
+    const rings = $('concentric-rings');
+    const s1Callout = $('s1-cpl-callout');
+    const s2Layer = $('s2-layer');
+    const s3Layer = $('s3-layer');
+    const chip = $('status-chip');
+    const stxt = $('status-text');
+
+    // Bottom status bar smooth dip at every text change boundary (±0.14s: 1 -> 0.15 -> 1)
+    const stOp = statusDipOpacity(t, STATUS_BOUNDARIES, 0.14, 0.15);
+    chip.style.opacity = stOp.toFixed(3);
+    stxt.style.opacity = stOp.toFixed(3);
+
+    // Concentric rings color morph (Scene 2 -> Scene 3 over 9.25 ~ 9.95s)
+    const pMorph = qSteps(easeInOut(prog(t, 9.25, 9.95)), 5);
+    $('c-r3').setAttribute('stroke', lerpHex('#3FB98C', '#30363D', pMorph));
+    $('c-r1').setAttribute('stroke', lerpHex('#6A95D8', '#E3B341', pMorph));
+    $('c-r1').setAttribute('fill', lerpHex('#161E2B', '#211C13', pMorph));
+
+    // Ring 0 stroke: #F08A59 baseline with smooth amber Trap pulse during Scene 2 (7.40 ~ 8.25s)
+    const pR0Pulse = qSteps(easeInOut(prog(t, 7.40, 7.60)) * (1 - easeInOut(prog(t, 8.05, 8.25))), 3);
+    $('c-r0').setAttribute('stroke', lerpHex('#F08A59', '#E3B341', pR0Pulse));
+
+    // Ring text fade-out (9.25~9.55s) -> swap at t=9.60s (opacity 0) -> fade-in (9.65~9.95s)
+    let lblOp = 1;
+    if (t >= 9.25 && t < 9.55) {
+      lblOp = 1 - qSteps(easeInOut(prog(t, 9.25, 9.55)), 4);
+    } else if (t >= 9.55 && t <= 9.65) {
+      lblOp = 0;
+    } else if (t > 9.65 && t < 9.95) {
+      lblOp = qSteps(easeInOut(prog(t, 9.65, 9.95)), 4);
+    }
+    const lblOpStr = lblOp.toFixed(3);
+    const lblR3 = $('lbl-r3');
+    const lblR1 = $('lbl-r1');
+    const lblR0T2 = $('lbl-r0-t2');
+    const lblR0T3 = $('lbl-r0-t3');
+
+    lblR3.setAttribute('opacity', lblOpStr);
+    lblR1.setAttribute('opacity', lblOpStr);
+    lblR0T2.setAttribute('opacity', lblOpStr);
+    lblR0T3.setAttribute('opacity', lblOpStr);
+
+    if (t < 9.60) {
+      lblR3.textContent = 'Ring 3 · 사용자 앱';
+      lblR3.setAttribute('fill', '#3FB98C');
+      lblR1.textContent = 'Ring 1 (미사용)';
+      lblR1.setAttribute('fill', '#6A95D8');
+      lblR0T2.textContent = '커널';
+      lblR0T3.textContent = 'CPL=0';
+    } else {
+      lblR3.textContent = 'Ring 3 · 게스트 앱';
+      lblR3.setAttribute('fill', '#8B98A9');
+      lblR1.textContent = 'Ring 1 · 게스트 OS';
+      lblR1.setAttribute('fill', '#E3B341');
+      lblR0T2.textContent = 'VMM';
+      lblR0T3.textContent = 'CPL=0 · IOPL=0';
+    }
+
+    // ==================== SCENE 1 (0.00 ~ 3.95s) ====================
+    if (t < 3.95) {
+      s2Layer.setAttribute('opacity', '0');
+      s3Layer.setAttribute('opacity', '0');
+
+      if (t < 1.80) {
+        const pIn = qSteps(easeOut(prog(t, 0.0, 0.35)), 4);
+        const pOut = 1 - qSteps(easeInOut(prog(t, 1.45, 1.80)), 4);
+        s1Unp.setAttribute('opacity', (pIn * pOut).toFixed(3));
+        rings.setAttribute('opacity', '0');
+        s1Callout.setAttribute('opacity', '0');
+
+        const dash = -(t * 42);
+        s1Arr1.style.strokeDashoffset = `${dash}`;
+        s1Arr2.style.strokeDashoffset = `${dash}`;
+        s1Arr3.style.strokeDashoffset = `${dash}`;
+
+        const tp = (t * 0.85) % 1;
+        placeCircle($('s1-tok-1'), s1Arr1, lenS1_1, tp, true);
+        placeCircle($('s1-tok-2'), s1Arr2, lenS1_2, (tp + 0.33) % 1, true);
+        placeCircle($('s1-tok-3'), s1Arr3, lenS1_3, (tp + 0.66) % 1, true);
+
+        $('s1-ring-card').style.opacity = '0.16';
+        $('s1-rule-strip').style.opacity = '0.16';
+
+        chip.className = 'status-chip tag-bad';
+        chip.textContent = '경계 없음';
+        stxt.textContent = '앱이 디스크·페이지 테이블에 직접 접근 → 격리 붕괴 ✕';
+      } else {
+        s1Unp.setAttribute('opacity', '0');
+        const pRings = qSteps(easeOut(prog(t, 1.80, 2.45)), 4);
+        rings.setAttribute('opacity', pRings.toFixed(3));
+        $('c-r0').setAttribute('opacity', qSteps(easeOut(prog(t, 1.80, 2.10)), 4).toFixed(3));
+        $('c-r1').setAttribute('opacity', qSteps(easeOut(prog(t, 1.95, 2.25)), 4).toFixed(3));
+        $('c-r2').setAttribute('opacity', qSteps(easeOut(prog(t, 2.05, 2.35)), 4).toFixed(3));
+        $('c-r3').setAttribute('opacity', qSteps(easeOut(prog(t, 2.15, 2.50)), 4).toFixed(3));
+
+        const calloutOp = qSteps(easeOut(prog(t, 2.40, 2.85)), 4) * (1 - p1Out);
+        s1Callout.setAttribute('opacity', calloutOp.toFixed(3));
+
+        const pCard = qSteps(easeOut(prog(t, 1.90, 2.50)), 4);
+        $('s1-ring-card').style.opacity = (0.16 + 0.84 * pCard).toFixed(3);
+        $('s1-rule-strip').style.opacity = (0.16 + 0.84 * pCard).toFixed(3);
+
+        chip.className = 'status-chip tag-info';
+        chip.textContent = 'CS.CPL 활성';
+        stxt.textContent = '4겹 보호 링(Ring 0~3) 구축 · 명령마다 CPU가 CPL 검사';
+      }
+      return;
+    }
+
+    // ==================== SCENE 2 (3.95 ~ 9.60s) ====================
+    if (t < 9.60) {
+      s1Unp.setAttribute('opacity', '0');
+      s1Callout.setAttribute('opacity', '0');
+      s3Layer.setAttribute('opacity', '0');
+      rings.setAttribute('opacity', '1');
+      $('c-r0').setAttribute('opacity', '1');
+      $('c-r1').setAttribute('opacity', '1');
+      $('c-r2').setAttribute('opacity', '1');
+      $('c-r3').setAttribute('opacity', '1');
+      s2Layer.setAttribute('opacity', p2Op.toFixed(3));
+
+      // Path A (4.05 ~ 5.70s): Normal op directly executed inside Ring 3
+      $('s2-start-a').setAttribute('opacity', qSteps(easeOut(prog(t, 4.05, 4.40)), 4).toFixed(3));
+      const pA = easeInOut(prog(t, 4.20, 5.60));
+      pathA.setAttribute('opacity', qSteps(easeOut(prog(t, 4.20, 4.32)), 3).toFixed(3));
+      setPathDraw(pathA, lenA, pA);
+      placeGroup($('s2-tok-a'), pathA, lenA, pA, t >= 4.20 && t < 5.70);
+      $('s2-badge-a').setAttribute('opacity', qSteps(easeOut(prog(t, 5.25, 5.70)), 4).toFixed(3));
+
+      // Path B1 (5.95 ~ 7.10s): Privileged command blocked at Ring 0 border
+      const pB1 = easeInOut(prog(t, 5.95, 6.80));
+      pathB1.setAttribute('opacity', qSteps(easeOut(prog(t, 5.95, 6.07)), 3).toFixed(3));
+      setPathDraw(pathB1, lenB1, pB1);
+      placeGroup($('s2-tok-b1'), pathB1, lenB1, pB1, t >= 5.95 && t < 6.85);
+      $('s2-block-x').setAttribute('opacity', qSteps(easeOut(prog(t, 6.75, 7.00)), 4).toFixed(3));
+      $('s2-block-pill').setAttribute('opacity', qSteps(easeOut(prog(t, 6.80, 7.10)), 4).toFixed(3));
+
+      // Path B2 (7.05 ~ 7.90s): Trap jump into Ring 0
+      const pB2 = easeInOut(prog(t, 7.05, 7.90));
+      pathB2.setAttribute('opacity', qSteps(easeOut(prog(t, 7.05, 7.25)), 4).toFixed(3));
+      if (t >= 7.05) {
+        pathB2.style.strokeDashoffset = `${-(t - 7.05) * 26}`;
+      }
+      placeCircle($('s2-tok-b2'), pathB2, lenB2, pB2, t >= 7.05 && t < 7.95);
+      $('s2-trap-pill').setAttribute('opacity', qSteps(easeOut(prog(t, 7.15, 7.50)), 4).toFixed(3));
+
+      // Path B3 (8.00 ~ 8.75s): Return to Ring 3 + 0.40s dwell (8.75 ~ 9.15s)
+      const pB3 = easeInOut(prog(t, 8.00, 8.75));
+      pathB3.setAttribute('opacity', qSteps(easeOut(prog(t, 8.00, 8.20)), 4).toFixed(3));
+      if (t >= 8.00) {
+        pathB3.style.strokeDashoffset = `${-(t - 8.00) * 24}`;
+      }
+      placeCircle($('s2-tok-b3'), pathB3, lenB3, pB3, t >= 8.00 && t < 8.80);
+      $('s2-ret-pill').setAttribute('opacity', qSteps(easeOut(prog(t, 8.20, 8.60)), 4).toFixed(3));
+
+      // Right panel smooth focus transition (Card A -> Card B) & pipe step blends
+      const pFocusB = qSteps(easeInOut(prog(t, 5.75, 6.05)), 3);
+      $('s2-card-a').style.opacity = (1 - 0.28 * pFocusB).toFixed(3);
+      $('s2-card-b').style.opacity = (0.45 + 0.55 * pFocusB).toFixed(3);
+
+      const pPipe1 = qSteps(easeInOut(prog(t, 5.95, 6.13)) * (1 - easeInOut(prog(t, 6.95, 7.13))), 3);
+      const pPipe2 = qSteps(easeInOut(prog(t, 7.05, 7.23)) * (1 - easeInOut(prog(t, 7.90, 8.08))), 3);
+      const pPipe3 = qSteps(easeInOut(prog(t, 8.00, 8.18)), 3);
+      setPipeBlend($('s2-step-1'), pPipe1, '#F0616D');
+      setPipeBlend($('s2-step-2'), pPipe2, '#E3B341');
+      setPipeBlend($('s2-step-3'), pPipe3, '#3FB98C');
+
+      if (t < 5.95) {
+        chip.className = 'status-chip tag-ok';
+        chip.textContent = 'CPL=3 · 통과 ✓';
+        stxt.textContent = '경로 A: 일반 연산은 Ring 3 안에서 CPU 직접 실행';
+      } else if (t < 7.05) {
+        chip.className = 'status-chip tag-bad';
+        chip.textContent = 'CPL=3 ≠ 0 · 차단';
+        stxt.textContent = '경로 B: 특권 명령이 Ring 0 경계에서 차단';
+      } else if (t < 8.00) {
+        chip.className = 'status-chip tag-warn';
+        chip.textContent = 'Trap → CPL=0';
+        stxt.textContent = 'Trap 예외 발생 → Ring 0 커널 핸들러 전환';
+      } else {
+        chip.className = 'status-chip tag-ok';
+        chip.textContent = '복귀 → CPL=3';
+        stxt.textContent = '커널 대리 처리 완료 후 Ring 3 복귀 ✓';
+      }
+      return;
+    }
+
+    // ==================== SCENE 3 (9.60 ~ 15.80s + 6.0s Freeze) ====================
+    s1Unp.setAttribute('opacity', '0');
+    s1Callout.setAttribute('opacity', '0');
+    s2Layer.setAttribute('opacity', '0');
+    rings.setAttribute('opacity', '1');
+    $('c-r0').setAttribute('opacity', '1');
+    $('c-r1').setAttribute('opacity', '1');
+    $('c-r2').setAttribute('opacity', '1');
+    $('c-r3').setAttribute('opacity', '1');
+    s3Layer.setAttribute('opacity', p3Op.toFixed(3));
+
+    // Ring 0 baseline POPF (9.65 ~ 11.40s)
+    const okBit = $('s3-ok-bit');
+    const okStat = $('s3-ok-stat');
+    const okDip = statusDipOpacity(t, [10.75], 0.12, 0.15);
+    okBit.style.opacity = okDip.toFixed(3);
+    okStat.style.opacity = okDip.toFixed(3);
+    if (t < 10.75) {
+      okBit.textContent = '1';
+      okBit.className = 'bit-cell bit-1';
+      okStat.textContent = '실행 전';
+    } else {
+      okBit.textContent = '0';
+      okBit.className = 'bit-cell bit-0';
+      okStat.textContent = '갱신 ✓';
+    }
+    $('s3-card-ok').style.opacity = '1';
+
+    // Ring 1 Guest OS POPF -> NO TRAP silent failure (11.20 ~ 13.65s)
+    $('s3-card-bad').style.opacity = (0.25 + 0.75 * qSteps(easeOut(prog(t, 11.20, 11.65)), 4)).toFixed(3);
+
+    const pPopf = easeInOut(prog(t, 11.45, 13.25));
+    pathPopf.setAttribute('opacity', qSteps(easeOut(prog(t, 11.45, 11.57)), 3).toFixed(3));
+    setPathDraw(pathPopf, lenPopf, pPopf);
+    placeGroup($('s3-tok-popf'), pathPopf, lenPopf, pPopf, t >= 11.45 && t < 13.35);
+
+    $('s3-notrap-x').setAttribute('opacity', qSteps(easeOut(prog(t, 12.05, 12.50)), 4).toFixed(3));
+    $('s3-notrap-badge').setAttribute('opacity', qSteps(easeOut(prog(t, 12.25, 12.75)), 4).toFixed(3));
+    $('s3-ignore-badge').setAttribute('opacity', qSteps(easeOut(prog(t, 12.85, 13.35)), 4).toFixed(3));
+    $('s3-vmm-badge').setAttribute('opacity', qSteps(easeOut(prog(t, 13.15, 13.65)), 4).toFixed(3));
+
+    // Final 3-flow comparison summary settles cleanly before t=15.80s freeze
+    $('s3-summary').style.opacity = (0.12 + 0.88 * qSteps(easeOut(prog(t, 13.70, 14.55)), 5)).toFixed(3);
+
+    if (t < 11.45) {
+      chip.className = 'status-chip tag-warn';
+      chip.textContent = 'CPL=1 > IOPL=0';
+      stxt.textContent = '가상화 배치: Ring 0=VMM · Ring 1=게스트 OS (IOPL=0)';
+    } else if (t < 13.90) {
+      chip.className = 'status-chip tag-bad';
+      chip.textContent = 'NO TRAP ✕';
+      stxt.textContent = 'Ring 1 POPF → 예외 없이 IF=1 유지 · VMM 미개입';
+    } else {
+      chip.className = 'status-chip tag-bad';
+      chip.textContent = '무음 실패 ✕';
+      stxt.textContent = '비특권 민감 명령(POPF 등 17개) → Trap-and-Emulate 실패';
+    }
+  };
+
+  window.setTime(ACTIVE_DURATION_SEC);
+})();
+</script>
+</body>
+</html>
