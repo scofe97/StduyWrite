@@ -9,7 +9,7 @@ related:
   - cncf-certification/README.md
   - istio/README.md
   - cmd/README.md
-updated: 2026-12-14
+updated: 2026-12-18
 ---
 
 # 08_cloud/docs
@@ -33,7 +33,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 [`cmd/`](cmd/README.md) 는 제품 폴더가 아니라 컨테이너·쿠버네티스 명령어 시트 자리입니다. 지금은 `container/` 에 docker·podman 시트 네 편이 있고, 나머지는 분류와 후보 명령만 정해 두었습니다.
 
-제품 안의 하위 폴더 규칙은 그 폴더의 README 가 정합니다. `kubernetes/` 는 문서를 묶음 폴더 여덟 개에 나눠 두고 파일명에 `{장}-{절}.` 번호를 붙입니다. 지금 있는 일곱은 `architecture/`·`scheduling/`·`operations/`·`api/`·`workloads/`·`networking/`·`storage/` 이고, 예약 하나는 `security/` 입니다. 새 제품을 다루게 되면 그 제품 폴더를 만들고 이 표에 한 줄을 더합니다. 제품 단위의 예외는 [`public-cloud/`](public-cloud/README.md) 하나입니다. 규칙은 아래 「예정 주제」에 있습니다.
+제품 안의 하위 폴더 규칙은 그 폴더의 README 가 정합니다. `kubernetes/` 는 문서를 묶음 폴더 여덟 개(`architecture/`·`scheduling/`·`operations/`·`api/`·`workloads/`·`networking/`·`storage/`·`security/`)에 나눠 두고 파일명에 `{장}-{절}.` 번호를 붙입니다. 새 제품을 다루게 되면 그 제품 폴더를 만들고 이 표에 한 줄을 더합니다. 제품 단위의 예외는 [`public-cloud/`](public-cloud/README.md) 하나입니다. 규칙은 아래 「예정 주제」에 있습니다.
 
 
 
@@ -52,6 +52,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 - 워크로드 — 01 파드 수명과 갱신(파드 템플릿 변경·재기동) · 02 자원 한도와 장애 사례
 - 네트워킹 — 01 Service·Ingress 운영과 진단
 - 스토리지 — 01 PVC 수명과 장애
+- 보안 — 01 신원·인가(TLS·API 접근 보안, ServiceAccount·워크로드 신원·RBAC) · 02 파드 보안(PodSecurity·securityContext·PSA)
 
 ### 그 밖 제품
 

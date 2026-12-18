@@ -64,7 +64,7 @@ updated: 2026-12-18
     - OS 패키지 미러(`createrepo` 등)는 [리눅스 명령어 시트](../../../02_os/docs/cmd/README.md) 의 pkg 후보가 맡습니다
 - 02 — etcd 와 업그레이드: [etcd 헬스와 유지보수](operations/02-01.etcd%20%ED%97%AC%EC%8A%A4%C2%B7%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98.md), [클러스터 업그레이드와 백업·복구](operations/02-02.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7ETCD%20%EB%B0%B1%EC%97%85%C2%B7%EB%B3%B5%EA%B5%AC.md)
   - 후보 · 우선순위 중 · 인증서 갱신 뒤 이어지는 것 — kubeconfig 교체와 Argo CD 클러스터 자격 재등록까지 이어지는 연쇄
-    - 근거 [인증서 만료 점검과 갱신](api/01-02.TLS%C2%B7API%20%EC%A0%91%EA%B7%BC%20%EB%B3%B4%EC%95%88.md#3-%EC%9D%B8%EC%A6%9D%EC%84%9C-%EB%A7%8C%EB%A3%8C-%EC%A0%90%EA%B2%80%EA%B3%BC-%EA%B0%B1%EC%8B%A0) · [Argo CD 원격 클러스터 등록과 삭제](../../../07_devops/book/argocd-up-and-running/07-01.%EC%97%AC%EB%9F%AC%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EA%B4%80%EB%A6%AC%ED%95%98%EA%B8%B0%20%E2%80%94%20%ED%97%88%EB%B8%8C%20%EC%95%A4%20%EC%8A%A4%ED%8F%AC%ED%81%AC%C2%B7%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20Secret%C2%B7%EB%A9%80%ED%8B%B0%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EB%B0%B0%ED%8F%AC.md#2-%EC%9B%90%EA%B2%A9-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EB%93%B1%EB%A1%9D%EA%B3%BC-%EC%82%AD%EC%A0%9C)
+    - 근거 [인증서 만료 점검과 갱신](security/01-01.TLS%C2%B7API%20%EC%A0%91%EA%B7%BC%20%EB%B3%B4%EC%95%88.md#3-%EC%9D%B8%EC%A6%9D%EC%84%9C-%EB%A7%8C%EB%A3%8C-%EC%A0%90%EA%B2%80%EA%B3%BC-%EA%B0%B1%EC%8B%A0) · [Argo CD 원격 클러스터 등록과 삭제](../../../07_devops/book/argocd-up-and-running/07-01.%EC%97%AC%EB%9F%AC%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EA%B4%80%EB%A6%AC%ED%95%98%EA%B8%B0%20%E2%80%94%20%ED%97%88%EB%B8%8C%20%EC%95%A4%20%EC%8A%A4%ED%8F%AC%ED%81%AC%C2%B7%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20Secret%C2%B7%EB%A9%80%ED%8B%B0%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EB%B0%B0%ED%8F%AC.md#2-%EC%9B%90%EA%B2%A9-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-%EB%93%B1%EB%A1%9D%EA%B3%BC-%EC%82%AD%EC%A0%9C)
   - 후보 · 우선순위 중 · Velero 네임스페이스 백업·복구 — CSI snapshot·data mover. etcd 백업은 [etcd 스냅샷과 복구](operations/02-02.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7ETCD%20%EB%B0%B1%EC%97%85%C2%B7%EB%B3%B5%EA%B5%AC.md#3-etcd-%EC%8A%A4%EB%83%85%EC%83%B7%EA%B3%BC-%EB%B3%B5%EA%B5%AC) 가 정본입니다
     - 근거 [Velero 로 네임스페이스 옮기기](../../book/production-kubernetes/02-02.Deployment%20Models%20%E2%80%94%20%EB%A8%B8%EC%8B%A0%20%EC%9E%90%EB%8F%99%ED%99%94%EC%99%80%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C.md#%EC%84%B8-%EA%B0%80%EC%A7%80-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C-%EC%A0%84%EB%9E%B5%EC%9D%98-%EB%B9%84%EC%9A%A9%EA%B3%BC-%EC%9C%84%ED%97%98)
 - 03 — 관측과 진단: [모니터링 개요와 트러블슈팅 루틴](operations/03-01.%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%EA%B0%9C%EC%9A%94%C2%B7%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%20%EB%A3%A8%ED%8B%B4.md), [자원 모니터링 파이프라인](operations/03-02.%EC%9E%90%EC%9B%90%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8.md)
@@ -77,8 +77,8 @@ updated: 2026-12-18
 
 ### API (`api/`)
 
-- 01 — 접속과 인증: [kubeconfig 와 여러 클러스터](api/01-01.kubeconfig%C2%B7%EC%97%AC%EB%9F%AC%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%A0%91%EA%B7%BC.md), [TLS 와 API 접근 보안](api/01-02.TLS%C2%B7API%20%EC%A0%91%EA%B7%BC%20%EB%B3%B4%EC%95%88.md)
-  - 경계: `01-02` 는 API 접속·PKI 경계를 다루며, `security/` 편이 늘면 클러스터 하드닝 축과의 이관을 검토합니다
+- 01 — 접속과 인증: [kubeconfig 와 여러 클러스터](api/01-01.kubeconfig%C2%B7%EC%97%AC%EB%9F%AC%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%A0%91%EA%B7%BC.md)
+  - 경계: 클러스터 PKI·워크로드 신원·인가·파드 보안은 `security/` 가 맡습니다
 - 02 — 조회와 출력: [kubectl 출력 형식](api/02-01.kubectl%20%EC%B6%9C%EB%A0%A5%20%ED%98%95%EC%8B%9D.md), [JSONPath 고급 조회](api/02-02.JSONPath%C2%B7kubectl%20%EA%B3%A0%EA%B8%89%20%EC%A1%B0%ED%9A%8C.md), [Pod STATUS 열 계산](api/02-03.Pod%20STATUS%20%EC%97%B4%20%EA%B3%84%EC%82%B0.md)
   - 경계: 이 장은 출력·조회 메커니즘 원리를 다루며, `kubectl` 명령·옵션 시트는 [클라우드 명령어 시트](../cmd/README.md#k8s--클러스터-조작) 가 맡습니다
 - 03 — API 서버 상태: [헬스 엔드포인트](api/03-01.API%20%EC%84%9C%EB%B2%84%20%ED%97%AC%EC%8A%A4%20%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8.md)
@@ -124,10 +124,12 @@ updated: 2026-12-18
 
 ### 보안 (`security/`)
 
-폴더는 첫 편을 쓸 때 만듭니다.
-
-- 후보 — 인가와 정책
-  - 후보 · 우선순위 중 · [Validating Admission Policy](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/)
+- 01 — 신원·인가: [TLS 와 API 접근 보안](security/01-01.TLS%C2%B7API%20%EC%A0%91%EA%B7%BC%20%EB%B3%B4%EC%95%88.md), [ServiceAccount·워크로드 신원·RBAC](security/01-02.ServiceAccount%C2%B7%EC%9B%8C%ED%81%AC%EB%A1%9C%EB%93%9C%20%EC%8B%A0%EC%9B%90%C2%B7RBAC.md)
+  - 후보: OIDC 사용자 인증·Dex ([k8s-keywords.md](../../k8s-keywords.md) 5단계)
+- 02 — 파드 보안: [PodSecurity·securityContext·PSA](security/02-01.PodSecurity%C2%B7securityContext%C2%B7PSA.md)
+- 03 — 정책 강제 (후보): `ValidatingAdmissionPolicy`(CEL, [공식 문서](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/)), Kyverno·Gatekeeper 정책 강제
+- 04 — 비밀·암호화 (후보): Secret 저장 암호화(`EncryptionConfiguration`·KMS), External Secrets Operator(ESO)
+- 05 — 감사·점검 (후보): Audit Policy·API 접근 하드닝·CIS Benchmark
 
 
 
