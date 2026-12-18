@@ -62,7 +62,11 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 
 - [docs/exporters/](./docs/exporters/README.md) — 데이터베이스·미들웨어 Prometheus exporter 수집 구조, 최소 권한 계정, 고카디널리티 차단과 스크레이프 운영 가드를 다룹니다.
   - [01-01.mysqld_exporter 수집 구조와 최소 권한.md](./docs/exporters/01-01.mysqld_exporter%20수집%20구조와%20최소%20권한.md) — 멀티 타깃 `/probe` 연동, 최소 권한 계정·`.my.cnf`, 기본·선택 수집기 카디널리티 경계, 스크레이프 운영 가드
-- [docs/incident-management/](docs/incident-management/README.md) — 장애 대응 SOP·런북·포스트모템을 쓸 자리입니다. 본문 문서는 아직 없습니다.
+- [docs/incident-management/](docs/incident-management/README.md) — 장애 대응 SOP·런북·포스트모템과 메트릭·로그 상관 분석·AI 보조 RCA 총 4편을 다룹니다.
+  - [01-01.장애 대응 SOP.md](docs/incident-management/01-01.장애%20대응%20SOP.md) — 탐지·분류·원인 분석·복구·보고 표준 절차
+  - [01-02.런북.md](docs/incident-management/01-02.런북.md) — 알림별 실행 절차 작성과 점검 기준
+  - [01-03.포스트모템.md](docs/incident-management/01-03.포스트모템.md) — 사고 회고와 후속 조치 마감
+  - [01-04.메트릭·로그 상관 분석과 AI 보조 RCA.md](docs/incident-management/01-04.메트릭·로그%20상관%20분석과%20AI%20보조%20RCA.md) — `node_exporter`·Loki 라벨 조인, 시간축 교차 조사, MCP 읽기 전용 AI 보조 RCA
 
 ### 단행본 정독·기타 폴더
 
@@ -95,15 +99,15 @@ RED·USE 는 [01-03.시그널 모델](01_Foundations/01-03.%EC%8B%9C%EA%B7%B8%EB
 
 
 
-## 예정 주제 — 장애 관리
+## 장애 관리
 
 > 알림이 울린 뒤에 누가 무엇을 판단하고, 그 기록을 어떻게 후속 조치로 닫는지 배울 자리입니다.
 
-폴더와 README 는 만들었고 본문 문서는 아직 없습니다. 세 편은 앞 편을 전제로 읽는 연재라 번호를 붙입니다.
+본문 4편(`01-01`~`01-04`)이 작성돼 있습니다. 네 편은 앞 편을 전제로 읽는 연재라 번호를 붙입니다.
 
-| 자리 | 범위 | 첫 편 후보 |
+| 자리 | 범위 | 작성된 문서 (4편) |
 |---|---|---|
-| [`docs/incident-management/`](docs/incident-management/README.md) | 탐지·대응·복구·회고의 전 주기(온콜·런북·SOP·포스트모템) | `01-01.장애 대응 SOP.md` → `01-02.런북.md` → `01-03.포스트모템.md` |
+| [`docs/incident-management/`](docs/incident-management/README.md) | 탐지·대응·복구·회고의 전 주기(온콜·런북·SOP·포스트모템)와 메트릭·로그 상관 분석·AI 보조 RCA | `01-01.장애 대응 SOP.md` → `01-02.런북.md` → `01-03.포스트모템.md` → `01-04.메트릭·로그 상관 분석과 AI 보조 RCA.md` |
 
 경계는 이렇습니다.
 

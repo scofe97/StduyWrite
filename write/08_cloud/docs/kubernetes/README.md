@@ -7,7 +7,7 @@ related:
   - ../../README.md
   - ../cmd/README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-14
+updated: 2026-12-18
 ---
 
 # 쿠버네티스 공식문서 정독
@@ -107,8 +107,7 @@ updated: 2026-12-14
 - 01 — Service·Ingress 운영과 진단: [Ingress TLS 와 Secret 갱신](networking/01-01.Ingress%20TLS%C2%B7Secret%20%EA%B0%B1%EC%8B%A0.md), [Service·Ingress 접속 불가 진단](networking/01-02.Service%C2%B7Ingress%20%EC%A0%91%EC%86%8D%20%EB%B6%88%EA%B0%80%20%EC%A7%84%EB%8B%A8.md)
   - 후보 · 우선순위 중 · [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/)
 - 02 — CNI 와 가상화 네트워크: [포트 보안·CNI 오버레이 선택](networking/02-01.%ED%8F%AC%ED%8A%B8%20%EB%B3%B4%EC%95%88%C2%B7CNI%20%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%20%EC%84%A0%ED%83%9D.md) — 포트 보안 차단 원리, 해결 세 갈래, Calico 오버레이·BGP 와 MTU 계산
-- 후보 — Ingress 이전과 외부 연결
-  - 후보 · 우선순위 상 · Ingress NGINX 은퇴 대응 — Gateway API 나 다른 컨트롤러로 옮기는 길 ([k8s-keywords.md](../../k8s-keywords.md) 3단계)
+- 03 — Ingress 이전과 외부 연결: [Ingress·Istio·Gateway API 전환](networking/03-01.Ingress%C2%B7Istio%C2%B7Gateway%20API%20%EC%A0%84%ED%99%98.md) — NGINX 어노테이션 1:1 매핑, 라우트·인증 정책 이관, 병행 LB 무중단 전환
   - 후보 · 우선순위 중 · selector 없는 Service 와 EndpointSlice 로 클러스터 밖 VM 을 Ingress 뒤에 두기
 - 후보 — CNI
   - 후보 · 우선순위 상 · [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)
@@ -116,7 +115,7 @@ updated: 2026-12-14
 
 ### 스토리지 (`storage/`)
 
-- 01 — PVC 수명과 장애: [NFS CSI 와 PVC 수명](storage/01-01.NFS%20CSI%C2%B7PVC%20%EC%88%98%EB%AA%85%C2%B7%EB%B6%88%EB%B3%80%EC%84%B1.md), [PVC 장애 진단](storage/01-02.PVC%20%EC%9E%A5%EC%95%A0%20%EC%A7%84%EB%8B%A8.md)
+- 01 — PVC 수명과 장애: [NFS CSI 와 PVC 수명](storage/01-01.NFS%20CSI%C2%B7PVC%20%EC%88%98%EB%AA%85%C2%B7%EB%B6%88%EB%B3%80%EC%84%B1.md)(삭제 정책·PVC 불변성·Retain 정리·MinIO 아카이빙·복구), [PVC 장애 진단](storage/01-02.PVC%20%EC%9E%A5%EC%95%A0%20%EC%A7%84%EB%8B%A8.md)
 - 후보 — CSI
   - 후보 · 우선순위 상 · [Volumes 의 csi 절](https://kubernetes.io/docs/concepts/storage/volumes/#csi) · [kubernetes-csi 문서](https://kubernetes-csi.github.io/docs/)
     - 근거 [StorageClass와 CSI 드라이버](../../book/kubernetes-in-action/10-01.PV%C2%B7PVC%C2%B7StorageClass%EC%99%80%20%EB%8F%99%EC%A0%81%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%A0%80%EB%8B%9D.md#7-storageclass와-csi)
