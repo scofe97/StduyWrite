@@ -145,7 +145,7 @@ tcpdump -nn -c 4 -r ~/study/runners-lab/net/paw/04-tls/pcap/a1-handshake.pcap
 
 ```bash
 # 결과
-reading from file /Users/simbohyeon/study/runners-lab/net/paw/04-tls/pcap/a1-handshake.pcap, link-type EN10MB (Ethernet)
+reading from file ~/study/runners-lab/net/paw/04-tls/pcap/a1-handshake.pcap, link-type EN10MB (Ethernet)
 00:24:17.510945 IP 203.0.113.3.52066 > 203.0.113.2.4433: Flags [S], seq 3990368839, win 64240, options [mss 1460,sackOK,TS val 2903332709 ecr 0,nop,wscale 10], length 0
 00:24:17.511700 IP 203.0.113.3.52066 > 203.0.113.2.4433: Flags [S], seq 3990368839, win 64240, options [mss 1460,sackOK,TS val 2903332709 ecr 0,nop,wscale 10], length 0
 00:24:17.512394 IP 203.0.113.2.4433 > 203.0.113.3.52066: Flags [S.], seq 3749399912, ack 3990368840, win 65160, options [mss 1460,sackOK,TS val 447681464 ecr 2903332709,nop,wscale 10], length 0
@@ -168,7 +168,7 @@ tcpdump -nn -c 3 -r ~/study/runners-lab/net/paw/04-tls/pcap/a1-handshake.pcap \
 
 ```bash
 # 결과
-reading from file /Users/simbohyeon/study/runners-lab/net/paw/04-tls/pcap/a1-handshake.pcap, link-type EN10MB (Ethernet)
+reading from file ~/study/runners-lab/net/paw/04-tls/pcap/a1-handshake.pcap, link-type EN10MB (Ethernet)
 00:24:17.510945 IP 203.0.113.3.52066 > 203.0.113.2.4433: Flags [S], seq 3990368839, win 64240, options [mss 1460,sackOK,TS val 2903332709 ecr 0,nop,wscale 10], length 0
 00:24:17.511700 IP 203.0.113.3.52066 > 203.0.113.2.4433: Flags [S], seq 3990368839, win 64240, options [mss 1460,sackOK,TS val 2903332709 ecr 0,nop,wscale 10], length 0
 00:24:17.512394 IP 203.0.113.2.4433 > 203.0.113.3.52066: Flags [S.], seq 3749399912, ack 3990368840, win 65160, options [mss 1460,sackOK,TS val 447681464 ecr 2903332709,nop,wscale 10], length 0

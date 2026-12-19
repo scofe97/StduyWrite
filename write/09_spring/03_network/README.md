@@ -69,7 +69,7 @@ flowchart TB
 
 | 폴더 | 다루는 범위 | 분량 | 비고 |
 |------|------------|------|------|
-| [webflux/](webflux/) | WebClient 입문·빌드·요청·응답·에러·필터·multipart·동기/비동기·테스트·TPS 사례 | 11편 | Spring Framework 6.2 / Reactor Netty 1.1 기준. 2026-05-09 작성 |
+| [webflux/](webflux/) | WebClient 입문·빌드·요청·응답·에러·필터·multipart·동기/비동기·테스트·실무 사례 | 11편 | Spring Framework 6.2 / Reactor Netty 1.1 기준. 2026-05-09 작성 |
 | [feign/](feign/) | OpenFeign 입문(WebClient 비교 포함) + 기본 설정과 인터페이스 선언 | 2편 (압축본) | Spring Cloud 2023.0.x 기준. 2026-05-27 작성 |
 | [reactive-net/](reactive-net/) | Reactor Netty — WebClient·WebFlux 가 올라타는 전송 엔진. 입문·이벤트 모델·부트스트랩·파이프라인·버퍼·서버·클라이언트 | 7편 | netty raw 이관 완료. 2026-05-30 작성 |
 | [realtime/](realtime/) | SSE·WebSocket·STOMP 실시간 통신. 통신 모델·HTTP/2 기반·SSE·WebSocket 프로토콜·STOMP·연결관리·메시지 동기화 | 10편 | raw 이관 + 프로토콜 이론·Spring 보강. 2026-05-30 작성 |

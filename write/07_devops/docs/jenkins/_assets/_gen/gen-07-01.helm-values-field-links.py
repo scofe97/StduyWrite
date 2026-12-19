@@ -103,7 +103,7 @@ spec:
 
 # ---- 렌더 파일 대조 ----
 RENDER = pathlib.Path(os.environ.get("JK0701_RENDER", "/private/tmp/cc-jk0701helmfl/rendered.yaml"))
-MD = pathlib.Path("/Users/simbohyeon/runners-high/write/07_devops/docs/jenkins")
+MD = pathlib.Path(__file__).resolve().parents[2]
 
 
 def rows_of(yaml):

@@ -38,7 +38,7 @@ Jenkins 파이프라인 문법 자체는 `../jenkins/` 가 담당합니다. 다�
 | 문서 기준 | SonarQube Server **2026.1 LTA** | 현행 Long-Term Active |
 | 실습 서버 | Community Build **26.1.0.118079** | 2026.1 과 같은 세대. 26.1 에서 들어간 JDK 요구와 Quality Gate fudge factor 변경이 본문과 맞습니다 |
 | branch plugin | **26.1.0** | 서드파티. SonarQube 와 major.minor 를 맞춥니다 |
-| Jenkins JDK | **17** | TPS 의 Corretto 17 환경과 맞추려고 골랐습니다. JRE 자동 프로비저닝이 켜져 있으면 빌드 JDK 와 스캐너 런타임이 분리되는데, 4장 실행 로그가 이를 확인했습니다 |
+| Jenkins JDK | **17** | 대상 플랫폼의 Corretto 17 환경과 맞추려고 골랐습니다. JRE 자동 프로비저닝이 켜져 있으면 빌드 JDK 와 스캐너 런타임이 분리되는데, 4장 실행 로그가 이를 확인했습니다 |
 
 2026.1 LTA 이미지는 Developer 에디션 이상이라 로컬에 띄울 수 없습니다. 무료로 쓸 수 있는 것은 Community Build 뿐이고, 여기서는 branch 와 PR 분석이 빠집니다. 그 빈자리를 서드파티 플러그인으로 메우는데, **학습 한정 구성이지 실무 권장 구성이 아닙니다.** 에디션 경계 자체는 6장에서 다룹니다.
 

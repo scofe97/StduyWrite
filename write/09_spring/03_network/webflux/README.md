@@ -16,7 +16,7 @@ updated: 2026-05-09
 
 ---
 
-> Spring Framework 6.2 / Spring Boot 3.3+ 환경에서 외부 HTTP 호출을 다루는 학습자가 공식 문서의 유스케이스를 한 번에 훑고, TPS `operator/ticket/approval` 모듈의 실제 어댑터 코드까지 같이 읽도록 묶은 11편이다. RestTemplate 대체로 WebClient를 처음 잡은 사람부터, 운영 코드의 `.block()` 호출 한 줄을 두고 고민하는 사람까지를 대상으로 한다.
+> Spring Framework 6.2 / Spring Boot 3.3+ 환경에서 외부 HTTP 호출을 다루는 학습자가 공식 문서의 유스케이스를 한 번에 훑고, 결재 연동 모듈(`approval-operator`)의 어댑터 코드 예시까지 같이 읽도록 묶은 11편이다. RestTemplate 대체로 WebClient를 처음 잡은 사람부터, 운영 코드의 `.block()` 호출 한 줄을 두고 고민하는 사람까지를 대상으로 한다.
 
 
 
@@ -26,7 +26,7 @@ updated: 2026-05-09
 
 RestTemplate은 6.0 이후 maintenance mode에 들어갔다. 새 기능이 추가되지 않고, 새 프로젝트에서는 권장되지 않는다. 그렇다고 모든 호출을 비동기 Reactor 파이프라인으로 옮기는 것이 정답이냐 하면 그것도 아니다. 6.1에서 등장한 `RestClient`가 동기 호출의 자리를 차지하면서, WebClient는 "비동기·스트리밍·고동시성"에 집중하는 분업 구조가 만들어졌다.
 
-본 묶음은 그 분업이 왜 그렇게 갈렸는지를 첫 챕터에서 정리한 다음, WebClient를 골랐을 때 마주치는 빌드·요청·응답·에러·필터·multipart·테스트의 7개 영역을 공식 문서 순서대로 따라간다. 마지막에는 TPS `ApprovalUrlAdapter`를 꺼내, 위 7개 영역이 한 클래스에서 어떻게 엮이는지 풀어 본다.
+본 묶음은 그 분업이 왜 그렇게 갈렸는지를 첫 챕터에서 정리한 다음, WebClient를 골랐을 때 마주치는 빌드·요청·응답·에러·필터·multipart·테스트의 7개 영역을 공식 문서 순서대로 따라간다. 마지막에는 결재 연동 어댑터 `ApprovalUrlAdapter`를 꺼내, 위 7개 영역이 한 클래스에서 어떻게 엮이는지 풀어 본다.
 
 
 
@@ -45,7 +45,7 @@ RestTemplate은 6.0 이후 maintenance mode에 들어갔다. 새 기능이 추�
 | 02-01 | [Multipart와 파일 업·다운로드](02-01.Multipart와%20파일%20업·다운로드.md) | `MultipartBodyBuilder`, `ByteArrayResource` 익명 override, 다운로드 트레이드오프 |
 | 02-02 | [동기·비동기 결정](02-02.동기·비동기%20결정%20(block%20안티패턴).md) | `.block()` 허용/금지 영역, RestClient 대체 시점, MVC 통합 |
 | 02-03 | [테스트](02-03.테스트%20(MockWebServer와%20WebTestClient).md) | OkHttp `MockWebServer`, `WebTestClient.bindToServer`, 필터 단위 테스트 |
-| 02-04 | [TPS ApprovalUrlAdapter 사례 분석](02-04.실무%20사례%20-%20TPS%20ApprovalUrlAdapter.md) | Hexagonal port, 호출 시점 codecs, 동적 메타 호출, multipart 평탄화, `.block()`, 예외 wrap |
+| 02-04 | [ApprovalUrlAdapter 사례 분석](02-04.실무%20사례%20-%20ApprovalUrlAdapter.md) | Hexagonal port, 호출 시점 codecs, 동적 메타 호출, multipart 평탄화, `.block()`, 예외 wrap |
 
 처음 보는 학습자는 01-01부터 순서대로 따라간다. RestTemplate에서 옮겨 오는 입장이라면 01-01과 01-04(응답 처리)부터 보고 02-02(동기 결정)에서 본인 코드와 비교하는 흐름이 빠르다. multipart 업로드만 급하다면 02-01과 02-04로 직행해도 된다.
 
@@ -98,22 +98,22 @@ RestTemplate은 6.0 이후 maintenance mode에 들어갔다. 새 기능이 추�
 
 
 
-## TPS 인용 매핑
+## 실무 사례 인용 매핑
 
-> 02-* 챕터들은 TPS `operator` 모듈(commit `b8de25e7`)의 어댑터 코드를 발췌한다. 어느 챕터가 어느 라인을 인용하는지 미리 정리한다.
+> 02-* 챕터들은 결재 연동 모듈(`approval-operator`)의 어댑터 코드를 발췌해 범용화한 예시다. 어느 챕터가 어느 라인을 인용하는지 미리 정리한다.
 
 | 챕터 | 인용 위치 | 패턴 |
 |------|----------|------|
 | 01-02 | `ApprovalUrlAdapter.java:72-73` | `WebClient.Builder` + `codecs(maxInMemorySize)` 호출 시점 빌드 |
 | 01-03 | `ApprovalUrlAdapter.java:102-108` | 동적 `method(httpMethod)` + `headers(Consumer)` + `uri(...)` |
-| 01-04 | `ApprovalUrlAdapter.java:175` | `.retrieve().bodyToMono(TpsResponse.class).block()` |
+| 01-04 | `ApprovalUrlAdapter.java:175` | `.retrieve().bodyToMono(ApiResponse.class).block()` |
 | 01-05 | `ApprovalUrlAdapter.java:177-190` + `ApprovalUrlInvocationException` | 응답코드 검증 후 도메인 예외 wrap |
 | 01-06 | `ApprovalUrlAdapter.java:170-173` | 필터 미사용, 호출부 직접 로깅의 한계 |
 | 02-01 | `ApprovalUrlAdapter.java:113-158` | `MultipartBodyBuilder` + `ByteArrayResource` 익명 + `flattenAndAppend` |
 | 02-02 | `ApprovalUrlAdapter.java:75-176` | `for` 루프 + `.block()` 순차 실행, RestClient 후보 분석 |
 | 02-04 | 어댑터 전체 + `ApprovalUrlPort` + `ApprovalUrlInvocationException` | 6요소 종합 풀이 |
 
-원본 파일 경로: `tps-gitlab2/operator/ticket/src/main/java/org/okestro/tps/operator/ticket/approval/`
+예시 패키지 경로: `com.example.approval`
 
 
 

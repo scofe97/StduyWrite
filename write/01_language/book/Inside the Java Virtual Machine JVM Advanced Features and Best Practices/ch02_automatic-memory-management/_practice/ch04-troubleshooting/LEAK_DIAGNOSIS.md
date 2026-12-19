@@ -15,7 +15,7 @@
 ## 진단 체인과 관측 결과
 
 ### ① jps -l — 프로세스 식별
-여러 JVM(Gradle/IDEA/TPS operator) 사이에서 `-l`의 풀네임 덕에 `70805 LeakDemo`를 정확히 골랐다.
+여러 JVM(Gradle/IDEA/배포 플랫폼 operator) 사이에서 `-l`의 풀네임 덕에 `70805 LeakDemo`를 정확히 골랐다.
 다른 모든 도구가 vmid를 인자로 받으므로 진단은 jps로 시작한다.
 
 ### ② jstat -gcutil <pid> 250 20 — 누수 추세 관찰 (256MB 회차 실측)

@@ -27,7 +27,7 @@ ArgoCD UI에서 수동 등록:
   ...
 ```
 
-서비스가 적을 때는 문제없지만, TPS처럼 20개 이상의 서비스를 관리하면 Application 등록/삭제를 일일이 UI에서 해야 하고, 어떤 환경에 무엇이 배포되어 있는지 Git으로 추적할 수 없다.
+서비스가 적을 때는 문제없지만, 대규모 플랫폼처럼 20개 이상의 서비스를 관리하면 Application 등록/삭제를 일일이 UI에서 해야 하고, 어떤 환경에 무엇이 배포되어 있는지 Git으로 추적할 수 없다.
 
 ## App-of-Apps 패턴
 
@@ -37,7 +37,7 @@ ArgoCD UI에서 수동 등록:
 
 ```
 ArgoCD에 수동 등록하는 것은 딱 1개:
-  루트 Application: trb-mgm
+  루트 Application: platform-mgm
     ↓ Helm 렌더링
     자식 Application: loki        (자동 생성)
     자식 Application: prometheus  (자동 생성)
@@ -65,51 +65,51 @@ ArgoCD에 수동 등록하는 것은 딱 1개:
 
 ```
 argocd-apps/app-of-apps/dev/
-├── trb-mgm-application.yaml   ← 모니터링 네임스페이스 루트
-├── trb-oss-application.yaml   ← OSS 도구 네임스페이스 루트
-├── trb-app-application.yaml   ← 애플리케이션 네임스페이스 루트
-└── trb-app-tmp-application.yaml
+├── platform-mgm-application.yaml   ← 모니터링 네임스페이스 루트
+├── platform-oss-application.yaml   ← OSS 도구 네임스페이스 루트
+├── platform-app-application.yaml   ← 애플리케이션 네임스페이스 루트
+└── platform-app-tmp-application.yaml
 ```
 
 각 파일이 ArgoCD의 `Application` 리소스 하나다. 이것들만 ArgoCD에 수동으로 등록(`kubectl apply`)하면, 나머지는 모두 자동으로 관리된다.
 
 ```yaml
-# trb-mgm-application.yml의 내용
+# platform-mgm-application.yml의 내용
 kind: Application
 apiVersion: argoproj.io/v1alpha1
 metadata:
-  name: trb-mgm
-  namespace: trb-oss          # ArgoCD가 설치된 네임스페이스
+  name: platform-mgm
+  namespace: platform-oss     # ArgoCD가 설치된 네임스페이스
 spec:
   destination:
-    namespace: trb-mgm         # 배포 대상 네임스페이스
+    namespace: platform-mgm    # 배포 대상 네임스페이스
     server: https://kubernetes.default.svc
   project: default
   source:
     helm:
       valueFiles:
       - values-dev.yaml        # 환경별 values 파일
-    path: argocd-apps/app-of-apps/charts/trb-mgm  # ← 이 경로의 Helm 차트를 렌더링
-    repoURL: https://bitbucket.org/okestrolab/tps_manifest.git
+    path: argocd-apps/app-of-apps/charts/platform-mgm  # ← 이 경로의 Helm 차트를 렌더링
+    repoURL: https://git.example.com/platform/deploy-manifest.git
 ```
 
-- 핵심은 `source.path`입니다. 이 루트 Application이 `charts/trb-mgm/` 디렉토리를 Helm 차트로 렌더링하면, 그 안의 `templates/` 파일들이 자식 Application으로 생성된다.
+- 핵심은 `source.path`입니다. 이 루트 Application이 `charts/platform-mgm/` 디렉토리를 Helm 차트로 렌더링하면, 그 안의 `templates/` 파일들이 자식 Application으로 생성된다.
 
 ### 루트 Application 등록 방법
 
 이 루트 Application yaml을 ArgoCD에 등록하는 방법은 두 가지입니다.
 
-**CLI 방식** (실제 TPS에서 사용):
+**CLI 방식** (실제 환경에서 사용):
 
 ```bash
-kubectl apply -f argocd-apps/app-of-apps/dev/trb-mgm-application.yaml
+kubectl apply -f argocd-apps/app-of-apps/dev/platform-mgm-application.yaml
 ```
 
 - 이 명령을 한 번 실행하면 ArgoCD가 해당 Application을 인식하고, 이후 자식 Application 생성부터 실제 배포까지 모두 자동으로 처리한다.
 
 **UI 방식** (소규모 환경에서 사용): ArgoCD UI에서 `+ NEW APP` 버튼을 눌러 수동으로 동일한 설정을 입력할 수도 있다. 
 
-- 하지만 yaml 파일로 관리하면 Git에 이력이 남고 환경 복구가 쉽기 때문에, TPS처럼 여러 환경을 운영하는 경우 CLI 방식이 표준이다.
+- 하지만 yaml 파일로 관리하면 Git에 이력이 남고 환경 복구가 쉽기 때문에, 대규모 플랫폼처럼 여러 환경을 운영하는 경우 CLI 방식이 표준이다.
 - 등록 후에는 ArgoCD UI에서 트리 형태로 루트 Application과 자식 Application들을 확인할 수 있다.
 
 ### 2단계 path 참조 구조 (혼동 주의)
@@ -117,9 +117,9 @@ kubectl apply -f argocd-apps/app-of-apps/dev/trb-mgm-application.yaml
 이 구조에서 `path`가 두 번 등장하는데, 각각 역할이 다르다. 이 차이를 이해하지 못하면 "values-dev.yaml이 어디 있는 거지?"라는 혼란에 빠진다.
 
 ```bash
-# [1단계] 루트 Application (trb-mgm-application.yaml)
-  source.path: argocd-apps/app-of-apps/charts/trb-mgm    # ← Application "생성기" 차트
-  source.helm.valueFiles: values-dev.yaml                # ← charts/trb-mgm/values-dev.yaml
+# [1단계] 루트 Application (platform-mgm-application.yaml)
+  source.path: argocd-apps/app-of-apps/charts/platform-mgm  # ← Application "생성기" 차트
+  source.helm.valueFiles: values-dev.yaml                # ← charts/platform-mgm/values-dev.yaml
 
      ↓ Helm 렌더링으로 자식 Application 생성
 
@@ -130,20 +130,20 @@ kubectl apply -f argocd-apps/app-of-apps/dev/trb-mgm-application.yaml
 
 - 1단계의 `path`는 "어떤 Application들을 만들지"를 정의하는 **메타 차트**를 가리킨다. 
 - 2단계의 `path`(템플릿에서 `{{ .Values.loki.helmPath }}`로 주입됨)는 Loki의 Deployment, Service 같은 **실제 K8s 리소스**를 만드는 차트를 가리킨다.
-- `valueFiles`의 `values-dev.yaml`도 마찬가지로, 1단계에서는 `charts/trb-mgm/values-dev.yaml`을, 2단계에서는 `helm-charts/loki-stack/values-dev.yaml`을 각각 참조한다. 같은 파일명이지만 위치와 역할이 완전히 다르다.
+- `valueFiles`의 `values-dev.yaml`도 마찬가지로, 1단계에서는 `charts/platform-mgm/values-dev.yaml`을, 2단계에서는 `helm-charts/loki-stack/values-dev.yaml`을 각각 참조한다. 같은 파일명이지만 위치와 역할이 완전히 다르다.
 
 ## charts(Application 생성기)
 
 ```
 argocd-apps/app-of-apps/charts/
-├── trb-mgm/                    ← 모니터링 관련 서비스들
+├── platform-mgm/               ← 모니터링 관련 서비스들
 │   ├── Chart.yaml              ← Helm 차트 메타데이터
 │   ├── values-dev.yaml         ← dev 환경 설정
 │   └── templates/
 │       ├── loki-stack.yaml     ← Loki ArgoCD Application 템플릿
 │       └── kube-prometheus-stack.yaml  ← Prometheus ArgoCD Application 템플릿
 │
-└── trb-oss/                    ← OSS 도구 서비스들
+└── platform-oss/               ← OSS 도구 서비스들
     ├── Chart.yaml
     ├── values-dev.yaml
     └── templates/
@@ -167,10 +167,10 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: loki
-  namespace: trb-oss
+  namespace: platform-oss
 spec:
   destination:
-    namespace: {{ .Values.application.destination.namespace }}  # trb-mgm
+    namespace: {{ .Values.application.destination.namespace }}  # platform-mgm
     server: {{ .Values.application.destination.server }}
   project: {{ .Values.application.project }}
   source:
@@ -191,7 +191,7 @@ spec:
 
 ### values-dev.yaml(환경별 제어)
 
-`charts/trb-mgm/values-dev.yaml`이 환경별 설정의 핵심이다:
+`charts/platform-mgm/values-dev.yaml`이 환경별 설정의 핵심이다:
 
 ```yaml
 # 공통 설정 (모든 자식 Application이 공유)
@@ -200,7 +200,7 @@ application:
     valuesFiles:
       - values-dev.yaml       # 각 helm-charts/*/values-dev.yaml을 사용
   destination:
-    namespace: trb-mgm
+    namespace: platform-mgm
     server: https://kubernetes.default.svc
   project: default
   syncPolicy:
@@ -211,7 +211,7 @@ application:
     - ServerSideApply=true
 
 repository:
-  url: https://bitbucket.org/okestrolab/tps_manifest.git
+  url: https://git.example.com/platform/deploy-manifest.git
   branch: main
 
 # 서비스별 활성화/비활성화
@@ -259,7 +259,7 @@ helm-charts/
 ├── nexus/                      ← 아티팩트 저장소
 ├── minio/                      ← 오브젝트 스토리지
 ├── sonarqube/                  ← 코드 품질
-├── tps-helm/                   ← TPS 애플리케이션
+├── deploy-helm/                ← 애플리케이션
 └── ...                         ← 총 22개 차트
 ```
 
@@ -287,13 +287,13 @@ argocd-apps의 템플릿에 있는 `path: {{ .Values.loki.helmPath }}`가 바로
 ### Git Push에서 클러스터 반영까지
 
 ```
-개발자: Git push (tps_manifest 레포)
+개발자: Git push (deploy-manifest 레포)
          │
          ▼
 ArgoCD: 3분마다 Git 폴링 (또는 webhook)
          │
          ▼
-루트 App (trb-mgm): argocd-apps/app-of-apps/charts/trb-mgm/ 렌더링
+루트 App (platform-mgm): argocd-apps/app-of-apps/charts/platform-mgm/ 렌더링
          │
          ├── templates/loki-stack.yaml  →  Application "loki" 생성/업데이트
          ├── templates/kube-prometheus-stack.yaml  →  Application "prometheus" 생성/업데이트
@@ -320,23 +320,23 @@ K8s 클러스터: DaemonSet, ConfigMap, ServiceAccount 등 생성
 ### 트리 구조 전체 요약
 
 ```
-tps_manifest/
+deploy-manifest/
 │
 ├── argocd-apps/                             "무엇을 배포할지"
 │   └── app-of-apps/
 │       ├── dev/
-│       │   ├── trb-mgm-application.yaml     루트 App (ArgoCD에 수동 등록)
-│       │   ├── trb-oss-application.yaml     루트 App
-│       │   └── trb-app-application.yaml     루트 App
+│       │   ├── platform-mgm-application.yaml 루트 App (ArgoCD에 수동 등록)
+│       │   ├── platform-oss-application.yaml 루트 App
+│       │   └── platform-app-application.yaml 루트 App
 │       └── charts/
-│           ├── trb-mgm/                     모니터링 (Loki, Prometheus, Alloy)
+│           ├── platform-mgm/                모니터링 (Loki, Prometheus, Alloy)
 │           │   ├── Chart.yaml
 │           │   ├── values-dev.yaml          서비스 활성화/비활성화 + 공통 설정
 │           │   └── templates/
 │           │       ├── loki-stack.yaml       → helm-charts/loki-stack/
 │           │       ├── kube-prometheus-stack.yaml → helm-charts/kube-prometheus-stack/
 │           │       └── alloy.yaml           → helm-charts/alloy/ (신규)
-│           └── trb-oss/                     OSS 도구 (Jenkins, GitLab, Harbor...)
+│           └── platform-oss/                OSS 도구 (Jenkins, GitLab, Harbor...)
 │               ├── values-dev.yaml
 │               └── templates/
 │                   ├── jenkins.yaml         → helm-charts/jenkins/

@@ -67,7 +67,7 @@ $ jstack <pid> | grep -c '"Thread-'
 
 ### 0. 환경 (매 터미널마다)
 ```bash
-export JAVA_HOME=/Users/simbohyeon/Library/Java/JavaVirtualMachines/temurin-21.0.3/Contents/Home
+export JAVA_HOME=$(/usr/libexec/java_home -v 21)  # 또는 JDK 21 설치 경로
 export PATH=$JAVA_HOME/bin:$PATH
 cd ~/jvm-practice/ch05-optimization/native-thread-oom
 ```

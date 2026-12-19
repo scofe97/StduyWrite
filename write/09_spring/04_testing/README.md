@@ -46,7 +46,7 @@ Spring Boot 3.x 기준으로 단위 테스트에서 외부 시스템 E2E까지�
 | 02-02 | [EmbeddedKafka·Testcontainers로 메시징 테스트](02-02.EmbeddedKafka·Testcontainers로%20메시징%20테스트.md) | `@EmbeddedKafka`, DLQ 라우팅, `ErrorHandlingDeserializer`, `@RetryableTopic` 컴파일 가드 |
 | 02-03 | [ArchUnit으로 아키텍처 가드레일](02-03.ArchUnit으로%20아키텍처%20가드레일.md) | slices/noClasses DSL, 헥사고날 5룰 베이스라인, false-positive 회피와 점진 도입 |
 | 02-04 | [WireMock과 외부 시스템 E2E](02-04.WireMock과%20외부%20시스템%20E2E.md) | `wm.stubFor` 응답 주입, 스케줄러 자동 실행 억제, "stub 미설정 = 호출 안 됨" 음성 검증, `@Transactional` reflection 가드 |
-| 02-05 | [TPS 메시징 플로우 종합 E2E](02-05.TPS%20메시징%20플로우%20종합%20E2E.md) | API → Outbox → Kafka → Consumer 풀 흐름, race 흡수 폴링, CloudEvents 헤더, ThreadLocal 누수 방지 |
+| 02-05 | [메시징 플로우 종합 E2E](02-05.메시징%20플로우%20종합%20E2E.md) | API → Outbox → Kafka → Consumer 풀 흐름, race 흡수 폴링, CloudEvents 헤더, ThreadLocal 누수 방지 |
 
 
 
@@ -57,7 +57,7 @@ Spring Boot 3.x 기준으로 단위 테스트에서 외부 시스템 E2E까지�
 1. **왜 이 단계가 필요한가** — 다른 단계로는 잡지 못하는 결함이 무엇인지를 한 문단으로 설명합니다.
 2. **핵심 API와 어노테이션** — 표나 짧은 코드 예로 결정적 차이를 보입니다.
 3. **함정과 회피** — Ryuk 비활성으로 인한 컨테이너 누수, schema-registry timeout 30초, ThreadLocal 누수 같은 실제 사고 사례를 정리합니다.
-4. **TPS 사례** — operator·message-lib·executor 모듈에서 짧게 인용합니다. 사내 도메인이 본질이 아닌 인용은 일반화하고, 흐름이 본질인 인용은 그대로 둡니다. 종합 챕터(02-05)는 사례 분석에 한 챕터를 통째로 씁니다.
+4. **적용 사례** — operator·message-lib·executor 모듈에서 짧게 인용합니다. 도메인 고유 명칭이 본질이 아닌 인용은 일반화하고, 흐름이 본질인 인용은 그대로 둡니다. 종합 챕터(02-05)는 사례 분석에 한 챕터를 통째로 씁니다.
 
 
 

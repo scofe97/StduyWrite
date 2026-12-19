@@ -16,7 +16,7 @@ Set CursorBlink false
 
 # 셋업: 닫지 않는 서버를 배경으로 띄운다. 학습 내용이 아니므로 Hide 로 감춘다.
 Hide
-Type "cd /private/tmp/claude-501/-Users-simbohyeon-claude/bd0a735e-d469-4873-bc70-abb5e9e7dd1b/scratchpad/lab"
+Type "cd /tmp/close-wait-lab"
 Enter
 Type "go run no-close-server.go > /dev/null 2>&1 &"
 Enter

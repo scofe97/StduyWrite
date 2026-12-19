@@ -57,7 +57,7 @@ QueryDSL은 그 지점에서 들어온다. 정적 타입 메타모델(Q클래스
 | 03-05 | [window 함수 없는 JPA QueryDSL의 ROW_NUMBER 대체](03-05.window%20%ED%95%A8%EC%88%98%20%EC%97%86%EB%8A%94%20JPA%20QueryDSL%EC%9D%98%20ROW_NUMBER%20%EB%8C%80%EC%B2%B4.md) | 상관 sub-select + `CaseBuilder` 정렬로 `ROW_NUMBER`/`PARTITION BY` 의미 동등 표현, group by 이식성 함정 |
 | 03-06 | [스프링 데이터 페이징 통합](03-06.%EC%8A%A4%ED%94%84%EB%A7%81%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%ED%8E%98%EC%9D%B4%EC%A7%95%20%ED%86%B5%ED%95%A9.md) | `JpaRepository` + `MemberRepositoryCustom` + `Impl` 합치기, 분리 카운트 패턴, `PageableExecutionUtils.getPage` |
 
-처음 학습자는 01-01부터 순서대로. 1장을 끝낸 시점에 *표준 QueryDSL 문법으로 일반 검색* 을 짤 수 있다. 운영 코드(예: TPS operator 결재 도메인)에서 PathBuilder·서브쿼리·NULLS LAST·countDistinct 가 등장하면 2장으로. 2장까지 끝내면 *운영 코드의 모든 QueryDSL API* 를 1차 이해할 수 있다. 3장은 팀에 적용하는 패턴 — 운영 코드베이스의 비표준 패턴을 마주쳤다면 03-03, 재고·결제처럼 동시성 충돌이 도메인에 박혀 있다면 03-04, native SQL의 CTE·window 함수를 JPA로 옮겨야 한다면 03-05 를 먼저 펼친다.
+처음 학습자는 01-01부터 순서대로. 1장을 끝낸 시점에 *표준 QueryDSL 문법으로 일반 검색* 을 짤 수 있다. 운영 코드(예: 결재 도메인)에서 PathBuilder·서브쿼리·NULLS LAST·countDistinct 가 등장하면 2장으로. 2장까지 끝내면 *운영 코드의 모든 QueryDSL API* 를 1차 이해할 수 있다. 3장은 팀에 적용하는 패턴 — 운영 코드베이스의 비표준 패턴을 마주쳤다면 03-03, 재고·결제처럼 동시성 충돌이 도메인에 박혀 있다면 03-04, native SQL의 CTE·window 함수를 JPA로 옮겨야 한다면 03-05 를 먼저 펼친다.
 
 
 

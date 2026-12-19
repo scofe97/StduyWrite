@@ -2,7 +2,7 @@
 # 01-01 §3·§4 요청 종류(웹 UI·API / Git HTTPS / Git SSH)별 GitLab 처리 경로와 Puma 우회 지점
 """01-01 GitLab 요청 경로 비교 — 도식 생성기.
 
-실행: cd /Users/simbohyeon/runners-high/write/07_devops/docs/gitlab/_assets && python3 -B _gen/gen-01-01.request-paths.py
+실행: cd write/07_devops/docs/gitlab/_assets && python3 -B _gen/gen-01-01.request-paths.py
 """
 import pathlib
 import sys
