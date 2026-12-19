@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">선언형 모듈과 command·shell 의 멱등성 판정 분기</title><desc id="dd">Task 실행 시 선언형 모듈은 현재 상태를 조회해 목표와 같으면 ok로 건너뛰고 다르면 변경 후 changed와 Handler notify를 발생시키며, command·shell은 creates·removes 조건으로 스킵하거나 실행 후 changed_when 평가로 ok와 changed를 구분하는 흐름도.</desc>
+<rect width="960" height="720" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ANSIBLE · IDEMPOTENCY DECISION FLOW</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">선언형 모듈과 command·shell 의 멱등성 판정 분기</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">선언형 모듈은 목표 상태를 먼저 대조해 스킵하지만, command·shell 은 방어 조건이 없으면 매번 changed 를 반환합니다.</text>
+<path d="M 460 136 L 460 164" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M 340 204 L 152 204 Q 144 204 144 212 L 144 276" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 580 204 L 772 204 Q 780 204 780 212 L 780 276" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 144 328 L 144 364" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 144 436 L 144 596" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 240 400 L 348 400 Q 356 400 356 408 L 356 480" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 356 532 L 356 596" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 676 312 L 572 312 Q 564 312 564 320 L 564 508" fill="none" stroke="#3FB98C" stroke-width="1.5"/>
+<path d="M 564 516 L 564 596" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 780 348 L 780 396" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 780 444 L 780 476" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 676 512 L 570 512" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 780 548 L 780 596" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<rect x="376" y="100" width="168" height="36" rx="18" fill="#8B98A916" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="460" y="123" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">Task 실행</text>
+<polygon points="460,164 580,204 460,244 340,204" fill="#F08A591A" stroke="#F08A59" stroke-width="1.6"/>
+<text x="460" y="198" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">선언형 모듈?</text>
+<text x="460" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">apt·copy·systemd</text>
+<rect x="48" y="276" width="192" height="52" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="144" y="298" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">현재 상태 조회</text>
+<text x="144" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">패키지·파일·유닛</text>
+<polygon points="144,364 240,400 144,436 48,400" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="144" y="404" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">목표 상태 일치?</text>
+<rect x="272" y="480" width="168" height="52" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="356" y="502" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">변경 적용</text>
+<text x="356" y="522" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">선언 상태 반영</text>
+<polygon points="780,276 884,312 780,348 676,312" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="780" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#E3B341">creates·removes?</text>
+<text x="780" y="326" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">충족 시 스킵</text>
+<rect x="688" y="396" width="184" height="48" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="780" y="417" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">명령 실행</text>
+<text x="780" y="435" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">rc·stdout</text>
+<polygon points="780,476 884,512 780,548 676,512" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="780" y="508" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#E3B341">changed_when?</text>
+<text x="780" y="526" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기본: 항상 참</text>
+<circle cx="564" cy="512" r="4" fill="#F5F5F3"/>
+<rect x="70" y="596" width="148" height="44" rx="22" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="144" y="623" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">ok · 스킵</text>
+<rect x="264" y="596" width="184" height="44" rx="22" fill="#E3B34118" stroke="#E3B341" stroke-width="1.3"/>
+<text x="356" y="623" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#E3B341">changed · notify</text>
+<rect x="480" y="596" width="168" height="44" rx="22" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="564" y="623" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">ok (스킵·미변경)</text>
+<rect x="688" y="596" width="184" height="44" rx="22" fill="#F0616D18" stroke="#F0616D" stroke-width="1.3"/>
+<text x="780" y="623" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F0616D">changed · notify</text>
+<text x="244" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#6A95D8">예</text>
+<text x="680" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">아니오 (command·shell)</text>
+<text x="132" y="476" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">예</text>
+<text x="300" y="388" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">아니오</text>
+<text x="620" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">예</text>
+<text x="792" y="376" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">아니오</text>
+<text x="620" y="500" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">false</text>
+<text x="792" y="576" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F0616D">true</text>
+<line x1="12" y1="668" x2="912" y2="668" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="690" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="680" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">핵심 분기(Focal)</text>
+<rect x="300" y="680" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="322" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">선언형 검사</text>
+<rect x="422" y="680" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="444" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">스킵·변경 없음</text>
+<rect x="570" y="680" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="592" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">변경·조건 평가</text>
+<rect x="718" y="680" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="740" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">미방어 재변경</text>
+</svg>

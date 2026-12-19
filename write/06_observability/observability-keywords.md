@@ -103,7 +103,7 @@ updated: 2026-12-19
 | SLO 를 Prometheus 로 정의하기 · burn rate | 필수 | [Prometheus SLO](../06_observability/book/mastering_prometheus/13-01.SLO%20%EB%A5%BC%20Prometheus%20%EB%A1%9C%20%EC%A0%95%EC%9D%98%ED%95%98%EA%B3%A0%20%EC%95%8C%EB%A6%BC%ED%95%98%EA%B8%B0%20%E2%80%94%20%EC%9A%94%EC%B2%AD%C2%B7%EC%9C%88%EB%8F%84%EC%9A%B0%20%EA%B8%B0%EB%B0%98%EA%B3%BC%20Sloth%C2%B7Pyrra.md) | Mastering Prometheus 13장 |
 | 합성 모니터링 · Blackbox Exporter — 외부 프로브 · DNS·TCP·TLS·HTTP 단계 지연 · 인증서 만료 알림 | 추천 | [Blackbox Exporter·합성 모니터링](docs/exporters/02-01.Blackbox%20Exporter·합성%20모니터링.md) | Observability with Grafana 9장 · [blackbox_exporter](https://github.com/prometheus/blackbox_exporter) |
 | 사고 관리 · 온콜 · 지휘 체계 | 추천 | [장애 대응 SOP](docs/incident-management/01-01.장애%20대응%20SOP.md) · [런북](docs/incident-management/01-02.런북.md) · [사고 관리](../06_observability/book/observability_with_grafana/09-01.%EC%82%AC%EA%B3%A0%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EA%B8%88%EC%9D%80%EB%8F%99%20%EC%A7%80%ED%9C%98%C2%B7SLI%20%EC%95%8C%EB%A6%BC%C2%B7IRM%20%EB%8F%84%EA%B5%AC%20%EC%85%8B.md) | Site Reliability Engineering 9장 |
-| Toil — 반복 운영 일을 재고 상한 두기 | 추천 | | Site Reliability Engineering 5장 |
+| Toil — 반복 운영 일을 재고 상한 두기 | 추천 | [Toil 측정·상한·자동화 기준](../07_devops/docs/platform/01-04.Toil%20측정·상한·자동화%20기준.md) | Site Reliability Engineering 5장 |
 | 사고에서 배우기 · 포스트모템 | 추천 | [포스트모템](docs/incident-management/01-03.포스트모템.md) | Site Reliability Engineering 10장 |
 | 근거의 출처를 함께 남기기 | 추천 | | |
 | SLO 기반 신뢰성 | 추천 | | Observability Engineering 11장 |

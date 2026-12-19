@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 656" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Argo Workflows DAG 의존·아티팩트·onExit 구조</title><desc id="dd">진단 수집 Pod(A) 완료 후 로그 아카이브(B, S3 Artifact)와 메트릭 스냅샷(C, output parameter)이 병렬 실행된다. 두 작업이 모두 완료되면 fan-in 2인 suspend 승인 대기(D)로 합류하고, argo resume 뒤 복구 실행 Pod(E)가 동작한다. 워크플로 성공·실패와 무관하게 onExit 종료 핸들러가 결과 보고와 임시 리소스 정리를 수행한다.</desc>
+<rect width="928" height="656" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DEPENDENCY GRAPH · 03-02 · ARGO WORKFLOWS DAG</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Argo Workflows DAG 의존·아티팩트·onExit 구조</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">A 완료 뒤 B(Artifact)와 C(param)가 병렬 실행돼 승인 게이트 D(2 in)로 합류하고, 종료 시 onExit 가 항상 실행됩니다</text>
+<rect x="24" y="104" width="576" height="484" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="36" y="95.0" width="164.79999999999998" height="18.0" fill="#0D1117"/>
+<text x="44" y="108.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">DAG · auto-remediate</text>
+<path d="M 312 192 L 312 220 L 152 220 L 152 252" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 312 192 L 312 220 L 472 220 L 472 252" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 152 316 L 152 344 L 288 344 L 288 376" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 472 316 L 472 344 L 336 344 L 336 376" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="188" y="368" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">S3 Artifact</text>
+<text x="436" y="368" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">param (JSON)</text>
+<path d="M 312 440 L 312 500" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="328" y="474" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">argo resume</text>
+<path d="M 600 532 L 696 532" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="5 4"/>
+<text x="648" y="514" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">항상 실행</text>
+<rect x="208" y="128" width="208" height="64" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="370" y="136" width="38" height="18" rx="3" fill="#0D1117" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="389" y="148" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">0 in</text>
+<text x="222" y="154" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">A · 진단 수집</text>
+<text x="222" y="176" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Pod · 상태 점검</text>
+<rect x="48" y="252" width="208" height="64" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="210" y="260" width="38" height="18" rx="3" fill="#0D1117" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="229" y="272" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">1 in</text>
+<text x="62" y="278" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">B · 로그 아카이브</text>
+<text x="62" y="300" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Pod · S3 Artifact</text>
+<rect x="368" y="252" width="208" height="64" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="530" y="260" width="38" height="18" rx="3" fill="#0D1117" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="549" y="272" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">1 in</text>
+<text x="382" y="278" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">C · 메트릭 스냅샷</text>
+<text x="382" y="300" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Pod · output param</text>
+<rect x="208" y="376" width="208" height="64" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<rect x="370" y="384" width="38" height="18" rx="3" fill="#F08A5928" stroke="#F08A59" stroke-width="0.9"/>
+<text x="389" y="396" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">2 in</text>
+<text x="222" y="402" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">D · 승인 대기</text>
+<text x="222" y="424" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">suspend: {}</text>
+<rect x="208" y="500" width="208" height="64" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="370" y="508" width="38" height="18" rx="3" fill="#0D1117" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="389" y="520" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#3FB98C">1 in</text>
+<text x="222" y="526" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">E · 복구 실행</text>
+<text x="222" y="548" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Pod · retryStrategy</text>
+<rect x="696" y="500" width="208" height="64" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="858" y="508" width="38" height="18" rx="3" fill="#0D1117" stroke="#E3B341" stroke-width="0.9"/>
+<text x="877" y="520" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#E3B341">EXIT</text>
+<text x="710" y="526" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">onExit · 정리</text>
+<text x="710" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">결과 보고 · 자원 정리</text>
+<line x1="12" y1="608" x2="880" y2="608" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="630" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="620" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="630" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">진단·수집 Pod</text>
+<rect x="261" y="620" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="283" y="630" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">승인 게이트(Focal)</text>
+<rect x="474" y="620" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="496" y="630" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">복구 실행 Pod</text>
+<rect x="635" y="620" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="657" y="630" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">종료 정리(onExit)</text>
+</svg>

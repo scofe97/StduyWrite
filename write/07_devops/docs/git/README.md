@@ -5,7 +5,7 @@ status: draft
 related:
   - ../README.md
   - ../../devops-keywords.md
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # Git 원리와 협업 규칙
@@ -22,7 +22,7 @@ updated: 2026-12-17
   - [01-01 git 덮어쓰기와 복구](01-01.git%20덮어쓰기와%20복구.md)
   - 01-02 cherry-pick 이 diff 를 적용하는 원리: 아직 없음
 - 02 브랜치와 병합 규칙
-  - 02-01 trunk-based development·GitHub Flow: 아직 없음
+  - [02-01 Trunk-Based Development·GitHub Flow](02-01.Trunk-Based%20Development·GitHub%20Flow.md)
   - 02-02 머지 게이트(branch protection·required status checks): 아직 없음
 - 03 커밋 전 검사
   - [03-01 Git 시크릿 유출 탐지와 차단](03-01.pre-commit·Gitleaks·CI%20시크릿%20탐지.md)

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 544" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">단일 State 결합과 계층별 State 분할의 폭발 반경 비교</title><desc id="dd">좌측 단일 prod.tfstate 는 VPC·RDS·EKS·App 이 한 잠금과 폭발 반경에 묶여 App 변경 실수가 기반 인프라까지 전파된다. 우측은 prod/network·eks·app 세 계층으로 State 를 분리해 독립 잠금과 단방향 읽기 참조로 폭발 반경을 격리한다.</desc>
+<rect width="920" height="544" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · 01-01 · STATE BLAST RADIUS SPLIT</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">단일 State 결합과 계층별 State 분할의 폭발 반경 비교</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">State 를 계층별로 나누면 독립 잠금이 생기고 App 변경의 폭발 반경이 기반망으로 번지지 않습니다</text>
+<rect x="20" y="104" width="344" height="372" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="95.0" width="196.0" height="18.0" fill="#0D1117"/>
+<text x="40" y="108.2" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">단일 prod.tfstate</text>
+<rect x="396" y="104" width="504" height="372" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="408" y="95.0" width="184.0" height="18.0" fill="#0D1117"/>
+<text x="416" y="108.2" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">계층별 분리 (prod/)</text>
+<line x1="380" y1="104" x2="380" y2="476" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 4"/>
+<rect x="40" y="132" width="304" height="48" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="192" y="152" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">단일 Lock · 전체 Refresh</text>
+<text x="192" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">prod.tfstate.tflock</text>
+<rect x="40" y="212" width="304" height="180" rx="6" fill="#F0616D0C" stroke="#F0616D" stroke-width="1.2"/>
+<text x="192" y="232" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">공유 Blast Radius</text>
+<path d="M 192 180 L 192 212" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 192 392 L 192 424" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<rect x="56" y="248" width="128" height="56" rx="6" fill="#0D1117"/>
+<rect x="56" y="248" width="128" height="56" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="120" y="271" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">VPC · Subnet</text>
+<text x="120" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">10.0.0.0/16</text>
+<rect x="200" y="248" width="128" height="56" rx="6" fill="#0D1117"/>
+<rect x="200" y="248" width="128" height="56" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="264" y="271" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">RDS</text>
+<text x="264" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">db.r6g.large</text>
+<rect x="56" y="320" width="128" height="56" rx="6" fill="#0D1117"/>
+<rect x="56" y="320" width="128" height="56" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="120" y="343" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">EKS</text>
+<text x="120" y="363" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">v1.31</text>
+<rect x="200" y="320" width="128" height="56" rx="6" fill="#0D1117"/>
+<rect x="200" y="320" width="128" height="56" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.4"/>
+<text x="264" y="343" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">App</text>
+<text x="264" y="363" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F0616D">변경 대상</text>
+<rect x="40" y="424" width="304" height="40" rx="6" fill="#F0616D18" stroke="#F0616D" stroke-width="1.2"/>
+<text x="192" y="449" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">App 실수 → VPC·RDS 영향</text>
+<path d="M 760 216 L 760 256" fill="none" stroke="#6A95D8" stroke-width="1.6" marker-end="url(#info)"/>
+<text x="748" y="240" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">SSM / remote_state</text>
+<path d="M 760 340 L 760 380" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="748" y="364" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">단방향 참조</text>
+<rect x="416" y="132" width="464" height="84" rx="8" fill="#0D1117"/>
+<rect x="416" y="132" width="464" height="84" rx="8" fill="#6A95D80E" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="428" y="144" width="208" height="60" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="532" y="167" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">prod/network.tfstate</text>
+<text x="532" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Lock #1 · 저빈도</text>
+<rect x="652" y="144" width="216" height="60" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="760" y="167" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">VPC · Subnet</text>
+<text x="760" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">SSM 출력</text>
+<rect x="416" y="256" width="464" height="84" rx="8" fill="#0D1117"/>
+<rect x="416" y="256" width="464" height="84" rx="8" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="428" y="268" width="208" height="60" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="532" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">prod/eks.tfstate</text>
+<text x="532" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Lock #2 · 중빈도</text>
+<rect x="652" y="268" width="216" height="60" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="760" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">EKS · RDS</text>
+<text x="760" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">SSM 출력</text>
+<rect x="416" y="380" width="464" height="84" rx="8" fill="#0D1117"/>
+<rect x="416" y="380" width="464" height="84" rx="8" fill="#F08A591A" stroke="#F08A59" stroke-width="1.6"/>
+<rect x="428" y="392" width="208" height="60" rx="6" fill="#161B22" stroke="#F08A59" stroke-width="1.1"/>
+<text x="532" y="415" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">prod/app.tfstate</text>
+<text x="532" y="436" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">Lock #3 · 고빈도</text>
+<rect x="652" y="392" width="216" height="60" rx="6" fill="#161B22" stroke="#F08A59" stroke-width="1.3"/>
+<text x="760" y="415" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">App · Ingress</text>
+<text x="760" y="436" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">반경 격리</text>
+<line x1="12" y1="500" x2="872" y2="500" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="522" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="512" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="122" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">단일 State 결합</text>
+<rect x="287" y="512" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="309" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">기반 계층</text>
+<rect x="396" y="512" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="418" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">플랫폼 계층</text>
+<rect x="518" y="512" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="540" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">격리 계층(Focal)</text>
+</svg>
