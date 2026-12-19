@@ -5,7 +5,7 @@ status: final
 related:
   - ./devops-keywords.md
   - ./docs/README.md
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # 07_devops
@@ -26,13 +26,13 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
 
 키워드 파일: [devops-keywords.md](devops-keywords.md)
 
-총 177개 가운데 필수 39·추천 99·선택 39개이며, 151개에 고유 문서 128편이 연결됐고 빈 필수 키워드는 2건입니다. `roadmap-coverage.mjs --roadmap devops` 는 낱말 454개를 집계했습니다(덮임 5 · 후보 71 · 없음 378).
+총 177개 가운데 필수 39·추천 99·선택 39개이며, 152개에 고유 문서 133편이 연결됐고 빈 필수 키워드는 1건입니다. `roadmap-coverage.mjs --roadmap devops` 는 낱말 454개를 집계했습니다(덮임 5 · 후보 71 · 없음 378).
 
 | 묶음 | 키워드 (필수/추천/선택) | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|---|
 | 1단계 · 전달 모델 | 12 (5/4/3) | 14편 | — |
 | 2단계 · CI 파이프라인 | 26 (10/10/6) | 25편 | — |
-| 3단계 · 산출물 | 15 (6/7/2) | 13편 | 빌드 도구 선택과 컨테이너화 — Gradle · Maven · npm |
+| 3단계 · 산출물 | 15 (6/7/2) | 18편 | — |
 | 4단계 · 패키징 | 17 (2/13/2) | 15편 | — |
 | 5단계 · GitOps | 15 (4/9/2) | 18편 | — |
 | 6단계 · 점진 배포 | 15 (6/5/4) | 15편 | — |
@@ -51,13 +51,14 @@ Jenkins 파이프라인 그루비 작성법은 여기로 배치합니다. 반면
   - [`argocd-up-and-running/`](book/argocd-up-and-running/README.md) — 《Argo CD: Up and Running》 정독 노트 16편 (1~14장 완독, 5단계 GitOps)
   - [`cicd_cicd-patterns/`](book/cicd_cicd-patterns/README.md) — 《CI/CD Design Patterns》 정독 노트 14편 (1~14장 완독)
   - [`fdsd_fundamentals-devops/`](book/fdsd_fundamentals-devops/README.md) — 《Fundamentals of DevOps and Software Delivery》 11편 (전권)
-- [`docs/`](docs/README.md) — 공식 문서 기반 노트 13개 폴더 총 113편 (세부 지도: [docs/README.md](docs/README.md))
+- [`docs/`](docs/README.md) — 공식 문서 기반 노트 14개 폴더 총 127편 (세부 지도: [docs/README.md](docs/README.md))
   - [`artifact/`](docs/artifact/README.md) — 16편 (`container/` 14 · `registry/` 2). 이미지 빌드·OCI 규격과 레지스트리 승격
   - [`cmd/`](docs/cmd/README.md) — 6편 (`image/` 6편). 컨테이너·K8s 명령은 [08_cloud 시트](../08_cloud/docs/cmd/README.md)
   - [`git/`](docs/git/README.md) — 3편. 덮어쓰기·복구, TBD·GitHub Flow, pre-commit·Gitleaks 시크릿 탐지
   - [`gitlab/`](docs/gitlab/README.md) — 1편. GitLab 구성 요소와 요청 경로 (19.8 공식 문서 기준)
   - [`gitops/`](docs/gitops/README.md) — 10편. 배포 전략·Argo Rollouts·smoke/E2E·k6, Kargo, Flux v2·Flagger
   - [`governance/`](docs/governance/README.md) — 3편. [패치·취약점 위험도](docs/governance/패치·취약점%20위험도.md), [변경 관리](docs/governance/변경%20관리.md), [OPA·conftest·PR 위험 등급 게이트](docs/governance/OPA·conftest·PR%20위험%20등급%20게이트.md)
+  - [`gradle/`](docs/gradle/README.md) — 14편. 빌드 모델, 의존성·버전 해석, 저장소·캐시, Build Cache·소스셋, 패키징·CI
   - [`helm/`](docs/helm/README.md) — 14편. 릴리스·차트 작성·렌더 테스트·Hook·Helmfile·CRD·보안·리소스 편입
   - [`iac/`](docs/iac/README.md) — 5편. Terraform·Atlantis, Ansible·Role·Vault, Crossplane·Composition
   - [`jenkins/`](docs/jenkins/README.md) — 26편. Controller·Agent·Queue·Pipeline·Groovy·보안·운영·REST API·`wfapi`

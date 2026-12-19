@@ -10,7 +10,7 @@ related:
   - ../06_observability/observability-keywords.md
   - ../10_AI/ai-keywords.md
   - ../09_spring/spring-keywords.md
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # DevOps 개발 키워드
@@ -78,9 +78,9 @@ updated: 2026-12-19
 |---|:---:|---|---|
 | 컨테이너 실행과 점검 — `docker run` · `logs` · `exec` · `inspect` · 포트 · 볼륨 · 네트워크 · containerd 용 CLI 인 nerdctl | 필수 | [docker 와 nerdctl 차이](docs/artifact/container/03-05.docker%20%EC%99%80%20nerdctl%20%EC%9D%98%20%EC%B0%A8%EC%9D%B4.md), [nerdctl 시트](../08_cloud/docs/cmd/container/03-01.nerdctl.md) | DevOps Tools for Java Developers 3장 |
 | Docker Compose — 여러 컨테이너를 한 파일로 띄우는 로컬 환경 | 추천 |  | [Compose 공식 문서](https://docs.docker.com/compose/) |
-| 빌드 도구 선택과 컨테이너화 — Gradle · Maven · npm | 필수 |  | DevOps Tools for Java Developers 6장 |
+| 빌드 도구 선택과 컨테이너화 — Gradle · Maven · npm | 필수 | [빌드 도구](docs/gradle/01-01.%EB%B9%8C%EB%93%9C%20%EB%8F%84%EA%B5%AC.md) · [패키징·배포·CI](docs/gradle/05-01.%ED%8C%A8%ED%82%A4%EC%A7%95%C2%B7%EB%B0%B0%ED%8F%AC%C2%B7CI.md) · [Gradle 문서](docs/gradle/README.md) | DevOps Tools for Java Developers 6장 |
 | 컨테이너 이미지 빌드 — multi-stage · BuildKit · Kaniko | 필수 | [이미지 빌더 종류·선택](../07_devops/docs/artifact/container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%C2%B7%EC%84%A0%ED%83%9D.md) · [layer 변경분·whiteout](../07_devops/docs/artifact/container/03-02.layer%20%EB%B3%80%EA%B2%BD%EB%B6%84%C2%B7whiteout.md) | Container Security 6장 · DevOps Tools for Java Developers 3장 |
-| 빌드 캐시 두 종류 — 의존성 캐시와 Docker 레이어 캐시 | 추천 | [빌드 캐시·원격 레지스트리·PV 관리](./docs/artifact/container/01-05.빌드%20캐시·원격%20레지스트리·PV%20관리.md) |  |
+| 빌드 캐시 두 종류 — 의존성 캐시와 Docker 레이어 캐시 | 추천 | [빌드 캐시·원격 레지스트리·PV 관리](./docs/artifact/container/01-05.빌드%20캐시·원격%20레지스트리·PV%20관리.md) · [저장소와 캐시](docs/gradle/03-01.%EC%A0%80%EC%9E%A5%EC%86%8C%EC%99%80%20%EC%BA%90%EC%8B%9C.md) · [Build Cache 심화](docs/gradle/04-02.Build%20Cache%20%EC%8B%AC%ED%99%94.md) |  |
 | 이미지 layer 재현성 — `COPY` 캐시 판정은 `mtime` 을 빼고 layer tar 는 `mtime` 을 담는다 · `SOURCE_DATE_EPOCH` · `rewrite-timestamp` | 추천 | [같은 파일을 다시 빌드할 때의 digest](../07_devops/docs/artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md#%EA%B0%99%EC%9D%80-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%8B%A4%EC%8B%9C-%EB%B9%8C%EB%93%9C%ED%95%A0-%EB%95%8C%EC%9D%98-digest) | [BuildKit 재현 빌드](https://github.com/moby/buildkit/blob/v0.33.1/docs/build-repro.md) |
 | tag 와 digest — 태그 가변성 한계와 sha256 불변 참조 | 필수 | [이미지 구조·digest](../07_devops/docs/artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md) | Container Security 6장 |
 | Build Once, Deploy Many — 같은 digest 를 staging 에서 prod 로 승격 · 환경마다 다른 값은 이미지에 굽지 않고 배포 단계에서 환경변수로 주입 | 필수 | [같은 digest 로 환경 승격](docs/artifact/registry/01-02.같은%20digest%20로%20환경%20승격.md) | [The Twelve-Factor App — Config](https://12factor.net/config) |

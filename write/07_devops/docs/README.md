@@ -1,6 +1,6 @@
 ---
 title: 07_devops/docs — 공식 문서 기반 노트
-tags: [moc, devops, jenkins, gitlab, sonarqube, helm, kustomize, gitops, container, iac, platform, official-docs]
+tags: [moc, devops, jenkins, gitlab, sonarqube, gradle, helm, kustomize, gitops, container, iac, platform, official-docs]
 status: draft
 source:
   - https://www.jenkins.io/doc/
@@ -13,12 +13,12 @@ related:
   - ../devops-keywords.md
 review:
   status: pending
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # 공식 문서 기반 DevOps 노트
 ---
-> CI 서버가 빌드를 받아 실행하는 길, 빌드가 만든 산출물의 구조, 산출물을 환경에 올려 점진적으로 배포·자동화하고 되돌리는 길을 공식 문서와 소스 기준으로 풀어 쓴 폴더 열세 개의 지도입니다. 폴더마다 README 가 있어 자세한 순서는 거기서 봅니다.
+> CI 서버가 빌드를 받아 실행하는 길, 빌드가 만든 산출물의 구조, 산출물을 환경에 올려 점진적으로 배포·자동화하고 되돌리는 길을 공식 문서와 소스 기준으로 풀어 쓴 폴더 열네 개의 지도입니다. 폴더마다 README 가 있어 자세한 순서는 거기서 봅니다.
 
 ## 번호별 주제
 
@@ -40,6 +40,13 @@ updated: 2026-12-19
   - 04 CI 통합: Jenkins 연계, Web API, 인증·토큰, Webhook
   - 05 운영: 설치·용량 산정, 업그레이드·LTA 정책, 모니터링·트러블슈팅
   - 06 에디션과 확장: 에디션 경계, Advanced Security·AI 기능
+- [gradle/](gradle/README.md) 14편. Gradle 빌드 모델, 의존성·버전 해석, 저장소·캐시, Build Cache·소스셋, 패키징·CI 를 다룹니다.
+  - 01 빌드 도구 개요: Maven·Gradle 모델 비교와 태스크 기반 빌드
+  - 02 의존성 관리: 의존성 키워드·실습, 패턴 심화, Variant·버전 관리
+  - 03 저장소와 캐시: 저장소 선언, 의존성 캐시와 검증, 실습
+  - 04 명령어·Build Cache·소스셋: 명령어·Spring 운영과 실습, Build Cache 심화, 소스셋과 커스텀 태스크
+  - 05 패키징·배포·CI: 산출물 패키징·배포·CI 연동과 실습
+  - 06 학습 로드맵: 학습 순서와 체크리스트
 - [artifact/](artifact/README.md) 컨테이너 14편, 레지스트리 2편(총 16편). 빌드 산출물과 보관소를 다룹니다.
   - container 01 컨테이너 안 빌드: 문제가 되는 이유, rootless 조건, 빌더 선택, 데몬 없는 빌드의 등장 배경, 빌드 캐시·원격 레지스트리·PV 관리
   - container 02 JDK 이미지: 이미지마다 JDK 모양이 다른 이유, JDK 배포판이 여럿인 이유
@@ -110,7 +117,7 @@ updated: 2026-12-19
 - 취약점 스캔 원리·SBOM·서명: [Container Security 정독 노트](../../08_cloud/book/container-security/)
 - 컨테이너 실행 명령·Podman·docker 그룹: [08_cloud 명령어 시트](../../08_cloud/docs/cmd/README.md), [nerdctl 시트](../../08_cloud/docs/cmd/container/03-01.nerdctl.md)
 - 트래픽 미러링·A/B·피처 플래그: [Istio in Action 정독 노트](../../08_cloud/book/istio-in-action/)
-- Java 빌드와 패키징(Gradle·Maven): [06_Build](../../01_language/java/06_Build/)
+- Java 패키지·JAR·클래스패스와 WAR·실행 JAR 구조: [01_language/docs/jvm](../../01_language/docs/jvm/README.md)
 
 
 

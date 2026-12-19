@@ -6,14 +6,14 @@ related:
   - ../../README.md
   - ../jenkins/01-01.Controller·Agent·Executor 와 JENKINS_HOME.md
   - ../../../02_os/docs/virtualization/README.md
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # 빌드 산출물
 
 ---
 
-> CI 가 소스를 받아 무엇을 만들어 내는지, 그 산출물을 어디서 어떤 도구로 굽고 저장·유통하는지를 다루는 자리입니다. 언어별 빌드 설정의 깊은 내용은 언어 폴더가 맡고, 여기서는 CI/CD 파이프라인과 레지스트리에서 보이는 모습만 봅니다.
+> CI 가 소스를 받아 무엇을 만들어 내는지, 그 산출물을 어디서 어떤 도구로 굽고 저장·유통하는지를 다루는 자리입니다. Gradle 빌드 설정·의존성·캐시의 깊은 내용은 [gradle/](../gradle/README.md) 가, 언어 고유 컴파일·바이너리 규칙은 언어 폴더가 맡고, 여기서는 CI/CD 파이프라인과 레지스트리에서 보이는 모습만 봅니다.
 
 먼저 읽기: [01-04 데몬 없는 이미지 빌드의 등장 배경](container/01-04.데몬%20없는%20이미지%20빌드의%20등장%20배경.md) — 프로세스 격리 계보와 OCI 표준 분리를 따라 데몬 없는 빌더의 등장 흐름을 보는 큰 그림
 
@@ -151,7 +151,7 @@ OCI(Open Container Initiative)는 컨테이너 이미지 형식과 실행 규격
 
 > 같은 주제를 다른 폴더가 이미 깊게 다루면 여기서 다시 쓰지 않고 링크만 둡니다.
 
-- Java 빌드와 패키징: [패키징·배포·CI](../../../01_language/java/06_Build/05-01.%ED%8C%A8%ED%82%A4%EC%A7%95%C2%B7%EB%B0%B0%ED%8F%AC%C2%B7CI.md) — 산출물 종류, Wrapper 로 맞추는 재현성, Jenkinsfile·GitHub Actions 예시
+- Java 빌드와 패키징: [패키징·배포·CI](../gradle/05-01.%ED%8C%A8%ED%82%A4%EC%A7%95%C2%B7%EB%B0%B0%ED%8F%AC%C2%B7CI.md) — 산출물 종류, Wrapper 로 맞추는 재현성, Jenkinsfile·GitHub Actions 예시
 - Go 빌드: [Go 바이너리의 빌드 정보와 GOOS·GOARCH](../../../01_language/book/lgo_learning-go/11-04.Go%20%EB%B0%94%EC%9D%B4%EB%84%88%EB%A6%AC%EB%8A%94%20%EB%B9%8C%EB%93%9C%20%EC%A0%95%EB%B3%B4%EB%A5%BC%20%ED%92%88%EA%B3%A0%20GOOS%C2%B7GOARCH%20%EC%99%80%20%EB%B9%8C%EB%93%9C%20%ED%83%9C%EA%B7%B8%EB%A1%9C%20%EB%8C%80%EC%83%81%EC%9D%84%20%EA%B0%80%EB%A6%BD%EB%8B%88%EB%8B%A4.md)
 - VM 이미지: [Server Templating Tools](../../book/fdsd_fundamentals-devops/02-01.How%20to%20Manage%20Your%20Infrastructure%20as%20Code.md#28-server-templating-tools)(Packer 로 굽는 이미지)와 [VM 오케스트레이션](../../book/fdsd_fundamentals-devops/03-01.How%20to%20Manage%20Your%20Apps.md#34-vm-오케스트레이션-vm-orchestration)
 - 하드웨어 가상화·하이퍼바이저·KVM/QEMU·경계 기술: 정본은 [02_os/docs/virtualization/](../../../02_os/docs/virtualization/README.md) 가 맡습니다
