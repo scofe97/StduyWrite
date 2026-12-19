@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 676" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">client-go Informer 내부 데이터 파이프라인</title><desc id="dd">API Server 에서 Reflector 가 List-Watch 로 변경을 수집해 DeltaFIFO 에 적재합니다. Informer 가 DeltaFIFO 에서 꺼낸 델타로 로컬 Indexer/Lister 캐시를 갱신한 뒤 ResourceEventHandler 를 호출하고, 핸들러는 객체 키(ns/pod-a)만 Workqueue 에 넣어 중복을 병합합니다. Controller Worker 는 큐에서 키를 꺼내 로컬 Lister 캐시에서 DeepCopy 로 객체를 읽어 Reconcile 을 수행합니다.</desc>
+<rect width="960" height="676" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DATA FLOW · CLIENT-GO INFORMER PIPELINE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">client-go Informer 내부 데이터 파이프라인</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Reflector·DeltaFIFO 가 로컬 캐시를 갱신하고, 핸들러는 키(ns/pod-a)만 Workqueue 에 넘겨 Worker 가 Lister 로 조정합니다</text>
+<rect x="156" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="174" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">01</text>
+<text x="174" y="129" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">WATCH</text>
+<rect x="328" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="346" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">02</text>
+<text x="346" y="129" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">DELTA</text>
+<rect x="500" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="518" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">03</text>
+<text x="518" y="129" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">CACHE</text>
+<rect x="672" y="98" width="36" height="16" rx="8" fill="#F08A5928" stroke="#F08A59" stroke-width="0.9"/>
+<text x="690" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">04</text>
+<text x="690" y="129" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">QUEUE</text>
+<rect x="844" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="862" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">05</text>
+<text x="862" y="129" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">SYNC</text>
+<line x1="16" y1="140" x2="948" y2="140" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="44" y="188" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">API</text>
+<text x="44" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">API 서버</text>
+<rect x="88" y="256" width="860" height="116" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="256" x2="948" y2="256" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="44" y="304" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#3FB98C">CACHE</text>
+<text x="44" y="328" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">로컬 캐시</text>
+<line x1="16" y1="372" x2="948" y2="372" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="44" y="420" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">INF</text>
+<text x="44" y="444" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Informer</text>
+<rect x="88" y="488" width="860" height="116" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="488" x2="948" y2="488" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="44" y="536" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">CTRL</text>
+<text x="44" y="560" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">컨트롤러</text>
+<line x1="16" y1="604" x2="948" y2="604" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="88" y1="96" x2="88" y2="604" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<path d="M 174 240 L 174 388" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 248 430 L 272 430" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 346 388 L 346 314 L 444 314" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 518 356 L 518 388" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 592 430 L 690 430 L 690 504" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<rect x="626" y="398" width="96" height="22" rx="4" fill="#0D1117"/>
+<text x="674" y="413" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">키: ns/pod-a</text>
+<path d="M 764 546 L 788 546" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 592 314 L 862 314 L 862 504" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 3"/>
+<rect x="100" y="156" width="148" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="174" y="181" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">API Server</text>
+<text x="174" y="205" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Watch Cache</text>
+<text x="174" y="227" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Pod · rv=1050</text>
+<rect x="100" y="388" width="148" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="174" y="413" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Reflector</text>
+<text x="174" y="437" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ListAndWatch</text>
+<text x="174" y="459" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">410 Relist</text>
+<rect x="272" y="388" width="148" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="346" y="413" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">DeltaFIFO</text>
+<text x="346" y="437" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Add·Upd·Del</text>
+<text x="346" y="459" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Sync (resync)</text>
+<rect x="444" y="272" width="148" height="84" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="518" y="297" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">Indexer · Lister</text>
+<text x="518" y="321" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">로컬 캐시</text>
+<text x="518" y="343" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">DeepCopy</text>
+<rect x="444" y="388" width="148" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="518" y="413" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">EventHandler</text>
+<text x="518" y="437" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">OnAdd·Update</text>
+<text x="518" y="459" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">동기 콜백</text>
+<rect x="616" y="504" width="148" height="84" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="690" y="529" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Workqueue</text>
+<text x="690" y="553" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">중복 키 병합</text>
+<text x="690" y="575" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">백오프 재시도</text>
+<rect x="788" y="504" width="148" height="84" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="862" y="529" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">Worker</text>
+<text x="862" y="553" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Lister 읽기</text>
+<text x="862" y="575" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Reconcile</text>
+<line x1="12" y1="628" x2="912" y2="628" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="650" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="640" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">수집·전달</text>
+<rect x="209" y="640" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="231" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">캐시·조정</text>
+<rect x="318" y="640" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="340" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">키 큐 병합 (핵심)</text>
+</svg>

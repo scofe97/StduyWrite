@@ -8,7 +8,7 @@ related:
   - ../03_architecture/README.md
   - ../04_messaging/README.md
   - ../05_data/README.md
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Spring 학습 통합 MOC
@@ -31,7 +31,7 @@ updated: 2026-12-18
 | 메시징 | [`04_messaging/`](../04_messaging/) | `@KafkaListener`, Producer Config, Error Handler (스프링 부분은 `docs/spring-kafka`·`docs/error-handling` 등 주제별로 배치) |
 | 영속성 | [`05_data/`](../05_data/) | [QueryDSL 6.12 학습 묶음](../05_data/03_persistence/querydsl/README.md) (Spring Data JPA, R2DBC, `@Transactional` 예정) |
 
-- Boot 자체는 [`07_autoconfig/`](07_autoconfig/), 내장 톰캣 입문은 [01_core/02-02](01_core/), 비동기 서블릿·버전 업그레이드 호환성 심화는 [docs/tomcat/](docs/tomcat/README.md)에 있습니다. 액츄에이터·메트릭은 `06_observability/05_SpringActuator/`에 정식 문서로 작성되었습니다.
+- Boot 자체는 [`07_autoconfig/`](07_autoconfig/), 내장 톰캣 입문은 [01_core/02-02](01_core/), 비동기 서블릿·버전 업그레이드 호환성 심화는 [docs/tomcat/](docs/tomcat/README.md)에 있습니다. 액츄에이터·Micrometer·Prometheus 메트릭 계측 정본은 [docs/actuator/](docs/actuator/README.md)에 있습니다.
 - 트랜잭션 본체는 [`05_data/03_persistence/jpa/04-01`](../05_data/03_persistence/jpa/04-01.%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98.md)에 두고, 검증은 [`02_data-binding/`](02_data-binding/)에서 다룹니다.
 - 도메인 결합도가 큰 주제는 기존 위치 그대로 두고, Spring 본질 영역에 신설할 후보만 여기에 둡니다.
 - 현재 검토 중인 신설 후보는 없습니다. 신설 시점은 최소 5편 확보 시 신설, 미만이면 기존 카테고리 하위에서 시작한다는 기준을 따릅니다.
@@ -46,15 +46,17 @@ updated: 2026-12-18
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
-| 1단계 · 컨테이너와 빈 | 7편 | — |
-| 2단계 · 프록시와 AOP | 4편 | — |
-| 3단계 · 요청 처리 | 11편 | — |
-| 4단계 · 트랜잭션과 이벤트 | 4편 | — |
-| 5단계 · 부트가 조립하는 세계 | 8편 | — |
-| 6단계 · 외부 통신과 회복탄력성 | 11편 | — |
-| 7단계 · 비동기와 실시간 | 8편 | — |
-| 8단계 · 보안과 운영 | 0편 | 필터 체인이 먼저다 · 인증과 사용자 · 비밀번호 · 엔드포인트 인가 · 액츄에이터 엔드포인트 · Micrometer 와 메트릭 |
-| 9단계 · 테스트와 배포 | 10편 | — |
+| 1단계 · 컨테이너와 빈 | 9편 | — |
+| 2단계 · 프록시와 AOP | 5편 | — |
+| 3단계 · 요청 처리 | 15편 | — |
+| 4단계 · 트랜잭션과 이벤트 | 13편 | — |
+| 5단계 · 부트가 조립하는 세계 | 9편 | — |
+| 6단계 · 외부 통신과 회복탄력성 | 26편 | — |
+| 7단계 · 비동기와 실시간 | 11편 | — |
+| 8단계 · 보안과 운영 | 13편 | — |
+| 9단계 · 테스트와 배포 | 14편 | — |
+
+> 위 `다룬 문서` 는 `spring-keywords.md` 각 단계의 `노트` 열에 연결된 고유 문서 수(타 카테고리 정본 포함)입니다. `roadmap-coverage.mjs --roadmap spring` 텍스트 대조(노트 `| 키워드 |` 표 기준)는 덮임 2 · 후보 39 · 없음 226입니다.
 
 
 
@@ -69,8 +71,12 @@ updated: 2026-12-18
 | [05_aop/](05_aop/) | 4편 | 횡단 관심사·필터/인터셉터·JDK 동적 프록시·프록시 팩토리·빈 후처리기·@Aspect · 템플릿·콜백·ThreadLocal — AOP 등장 직전 · 스프링 스케줄링/Quartz · @Async·@Cacheable·@Retryable |
 | [06_events/](06_events/) | 4편 | 스프링 이벤트 — @EventListener vs @TransactionalEventListener·트랜잭션 Phase·전파 조합·내부 동작·동기/비동기(@Async) |
 | [07_autoconfig/](07_autoconfig/) | 7편 | 스프링 부트 자동 구성·외부 설정 — 스타터/BOM·@AutoConfiguration·@Conditional·커스텀 스타터·외부 설정·@ConfigurationProperties·프로필 |
+| [docs/actuator/](docs/actuator/README.md) | 2편 | Spring Boot 3.4·3.5 Actuator 엔드포인트·접근 제어·3단 보안 격리·K8s 프로브·우아한 종료, Micrometer·Observation API·Prometheus 메트릭·카디널리티 설계 |
 | [docs/spring-security/](docs/spring-security/README.md) | 5편 | Spring Security · Tomcat 요청 흐름 · HttpSession/SessionRegistry · CSRF · 동시 세션 만료 · 로그인 실패/X-Forwarded-For |
 | [docs/tomcat/](docs/tomcat/README.md) | 2편 | Servlet AsyncContext·비동기 디스패치·SseEmitter 플러시, Spring Boot BOM 내장 Tomcat 상향·보안 하드닝 호환성 |
+| [books/cloud-native-spring-in-action/](books/cloud-native-spring-in-action/README.md) | 3편 | *Cloud Native Spring in Action* 요약 — 외부화 설정·데이터 영속화·컨테이너화 (4~6장) |
+| [books/spring-start-here/](books/spring-start-here/README.md) | 15편 | *Spring Start Here* 요약 — Spring Context·DI·AOP·MVC·REST·트랜잭션·테스트 (1~15장) |
+| [project/thread-per-request/](project/thread-per-request/README.md) | 0편 | 요청당 스레드(플랫폼·가상 스레드)와 Go goroutine 부하 비교 랩 인덱스(본문은 외부 랩 저장소) |
 
 
 
@@ -104,7 +110,7 @@ updated: 2026-12-18
 5. **`06_events/`**: 스프링 이벤트를 다룹니다. `@TransactionalEventListener`의 Phase와 전파 조합 및 내부 동작을 다룹니다. 트랜잭션 경계와 외부 연동 분리를 다룹니다.
 6. **`03_network/`**: 외부 통신과 실시간 통신을 다룹니다. 클라이언트 두 갈래(`webflux/` WebClient, `feign/` OpenFeign)와 전송 엔진(`reactive-net/`), 실시간 통신(`realtime/` SSE·WebSocket·STOMP), 회복탄력성(`resilience/`)을 포함합니다. RestTemplate 경험자는 `webflux/01-01`부터, 신규 MSA 설계자는 `feign/01-01`부터 진입합니다.
 7. **`04_testing/`**: 단위 테스트부터 통합·E2E 테스트까지 전 범위를 다룹니다. Spring Boot 3.x 기준입니다.
-8. **운영·모니터링**: `06_observability/05_SpringActuator/` 액츄에이터, 마이크로미터, 프로메테우스로 스프링 앱 메트릭을 노출하고 시각화합니다.
+8. **운영·모니터링**: [docs/actuator/](docs/actuator/README.md)에서 Actuator 엔드포인트 보안 격리와 Micrometer·Prometheus 메트릭 계측·카디널리티 설계를 다룹니다. 수집·저장·대시보드·알림 설계는 [`06_observability/`](../06_observability/README.md)가 맡습니다.
 9. **도메인별**: 특정 도메인은 해당 카테고리로 진입합니다. 메시징은 [`04_messaging/`](../04_messaging/), 데이터와 ORM은 [`05_data/03_persistence/querydsl/`](../05_data/03_persistence/querydsl/)입니다.
 
 

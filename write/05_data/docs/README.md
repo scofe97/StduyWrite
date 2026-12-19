@@ -7,10 +7,11 @@ related:
   - caching/README.md
   - connection-pool/README.md
   - datastores/README.md
+  - distributed/README.md
   - operations/README.md
   - rdbms/README.md
   - ../../08_cloud/docs/README.md
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 # 공식 문서·제품 사이트 정독
@@ -28,6 +29,7 @@ updated: 2026-12-13
 | [caching/](caching/README.md) | Redis 공식 문서·AWS 캐싱 가이드 등 여러 캐시 제품과 계층의 전략 비교 | 주제 |
 | [connection-pool/](connection-pool/README.md) | HikariCP·DBCP2·Go `database/sql`·PgBouncer 등의 공식 문서와 소스, DB 서버 매뉴얼 | 주제 |
 | [datastores/](datastores/README.md) | MongoDB·Redis·Cassandra·Neo4j 등 비관계형 저장소(문서·키-값·시계열·벡터) 공식 문서 비교 | 주제 |
+| [distributed/](distributed/README.md) | Raft·Paxos 원 논문과 etcd 문서·소스 기반 합의 알고리즘·리더 선출·쿼럼 | 주제 |
 | [galera/](galera/README.md) | Galera Cluster 공식 문서(복제·쿼럼·상태 전송·상태 변수)와 MariaDB Galera 문서 | 제품 |
 | [mariadb-operator/](mariadb-operator/README.md) | MariaDB Operator 공식 문서(Logical·Physical Backup, PITR, API Reference)와 MariaDB Galera 백업 문서 | 제품 |
 | [operations/](operations/README.md) | MariaDB·PostgreSQL·Docker·H2 공식 문서와 로컬 운영·테스트·데이터 수명 가이드 | 주제 |
@@ -44,12 +46,13 @@ updated: 2026-12-13
 | 폴더 | 상태 | 예정 편 |
 |------|------|--------|
 | [caching/](caching/README.md) | 완료 | 1편 (01-01 캐싱 전략) + 후보 3편 |
-| [connection-pool/](connection-pool/README.md) | 초안 | 8편 중 2편 (01-02·01-03). 앱 안의 풀 5편, 서버 쪽 풀러·과부하·다른 런타임 3편 |
+| [connection-pool/](connection-pool/README.md) | 초안 | 8편 중 3편 (01-02~01-04). 앱 안의 풀 5편, 서버 쪽 풀러·과부하·다른 런타임 3편 |
 | [datastores/](datastores/README.md) | 완료 | 1편 (01-01 NoSQL 비교) + 후보 2편 |
+| [distributed/](distributed/README.md) | 초안 | 1편 (01-01 합의 알고리즘 — Raft·Paxos·리더 선출과 쿼럼) |
 | [galera/](galera/README.md) | 초안 | 3편 (01-01~01-03) |
 | [mariadb-operator/](mariadb-operator/README.md) | 초안 | 1편 ([Backup·Restore](mariadb-operator/Backup·Restore.md)) |
 | [operations/](operations/README.md) | 완료 | 5편 (01-01~01-03 덤프·로컬 운영, 02-01~02-02 테스트 DB) + 후보 5편 (03 데이터 수명 4편·04-01 pgbench) |
-| [rdbms/](rdbms/README.md) | 완료 | 3편 (01-01 트랜잭션·02-01 인덱스·03-01 WAL) + 후보 7편 (03-02 체크포인트 외 6편) |
+| [rdbms/](rdbms/README.md) | 완료 | 5편 (01-01~01-02 동시성·02-01~02-02 인덱스·실행 계획·03-01 WAL) + 후보 5편 (03-02 체크포인트 외 4편) |
 
 
 
@@ -59,8 +62,6 @@ updated: 2026-12-13
 
 | 폴더 | 묶음 | 예정 제목(가제) | 키워드 행 | 1차 자료 후보 |
 |---|---|---|---|---|
-| [rdbms](rdbms/README.md) | 01 동시성 | 비관적 락과 작업 큐 — FOR UPDATE·SKIP LOCKED·NOWAIT | 6단계 「비관적 락 · FOR UPDATE · SKIP LOCKED · NOWAIT」 | PostgreSQL·MySQL 매뉴얼 잠금 절 |
-| [rdbms](rdbms/README.md) | 01 동시성 | 데드락 탐지 | 6단계 「데드락 탐지」 (「갱신 손실」은 `rdbms/01-01` 이 이미 다룸) | PostgreSQL `deadlock_timeout`, InnoDB 데드락 문서 |
 | [rdbms](rdbms/README.md) | 02 인덱스 | 페이지 스플릿과 인덱스 재구성 | 3단계 「페이지 스플릿 · 인덱스 프래그먼테이션 · 리빌드 · 리오가나이즈」 | PostgreSQL `REINDEX`, InnoDB 페이지 병합 문서 |
 | [rdbms](rdbms/README.md) | 03 저장 | 버퍼 풀과 오토 배큠 | 3단계 「트랜잭션 로그 · 체크포인트 · 버퍼 풀 · 오토 배큠」 (체크포인트는 `03-02` 후보가 맡음) | PostgreSQL 매뉴얼 Routine Vacuuming |
 | [rdbms](rdbms/README.md) | 04 복제 로그 | 바이너리 로그·GTID 와 복제 위치 | 5단계 「아카이브 로그 · 바이너리 로그 · 릴레이 로그 · GTID · 포지션 기반 복제」 | MySQL 8.4·MariaDB binlog·GTID 문서 |
@@ -75,7 +76,7 @@ updated: 2026-12-13
 | [operations](operations/README.md) | 03 데이터 수명 | 저장 시 암호화 — DEK·KEK·envelope | 1단계 「저장 시 암호화 · DEK · KEK · envelope encryption」 | AWS KMS envelope encryption 문서 |
 | [operations](operations/README.md) | 03 데이터 수명 | 데이터 검증과 엔드투엔드 체크섬 | 1단계 「데이터 검증 · 엔드투엔드 체크섬」 | PostgreSQL data checksums 문서 |
 
-> 「쿼리 타임아웃」은 `connection-pool` 01-05 계획이 맡습니다.
+> 「쿼리 타임아웃」은 [connection-pool/01-04](connection-pool/01-04.커넥션%20풀%20고갈%20진단과%20타임아웃·풀러%20경계.md)가 다룹니다.
 
 
 

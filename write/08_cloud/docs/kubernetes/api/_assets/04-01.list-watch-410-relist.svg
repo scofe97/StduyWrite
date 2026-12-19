@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 772" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">List-Watch 프로토콜과 410 Gone Relist 복구</title><desc id="dd">Reflector 가 API Server 에서 LIST 로 rv=1050 스냅샷을 받은 뒤 allowWatchBookmarks=true 로 WATCH 를 엽니다. 유휴 상태에서 etcd revision 이 1200 으로 올라가고 rv&lt;1150 이 compaction 으로 폐기되면, BOOKMARK(rv=1200)를 받은 경로는 재연결에 성공하고 rv=1050 에 머문 경로는 410 Gone 후 전체 Relist 로 rv=1300 을 복구합니다.</desc>
+<rect width="960" height="772" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · LIST-WATCH · BOOKMARK · 410 RELIST</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">List-Watch 프로토콜과 410 Gone Relist 복구</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Bookmark 로 유휴 rv 를 갱신하면 바로 재개되고, compaction 으로 밀린 rv=1050 은 410 Gone 후 Relist 로 복구합니다</text>
+<rect x="64" y="96" width="200" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="164" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Reflector</text>
+<text x="164" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">client-go</text>
+<rect x="384" y="96" width="200" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="484" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">API Server</text>
+<text x="484" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Watch Cache</text>
+<rect x="704" y="96" width="200" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="804" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">etcd</text>
+<text x="804" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">MVCC Store</text>
+<line x1="164" y1="150" x2="164" y2="704" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="484" y1="150" x2="484" y2="704" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="804" y1="150" x2="804" y2="704" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="160" y="172" width="8" height="120" rx="2" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="480" y="176" width="8" height="72" rx="2" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="800" y="204" width="8" height="20" rx="2" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="480" y="272" width="8" height="52" rx="2" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="800" y="304" width="8" height="20" rx="2" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 170 180 L 476 180" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="324" y="170" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">LIST /pods</text>
+<path d="M 490 212 L 796 212" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="644" y="202" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">동기화 (rev=1050)</text>
+<path d="M 478 240 L 172 240" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="5 3"/>
+<text x="324" y="230" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">200 (rv=1050)</text>
+<path d="M 170 280 L 476 280" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="324" y="270" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">WATCH rv=1050 · bookmarks</text>
+<path d="M 798 312 L 492 312" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="644" y="302" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">타 리소스 (rev=1200)</text>
+<rect x="64" y="344" width="520" height="344" rx="4" fill="#F5F5F308" stroke="#F5F5F338" stroke-width="1"/>
+<rect x="64" y="344" width="44" height="20" rx="2" fill="#0D1117" stroke="#F5F5F338" stroke-width="1"/>
+<text x="86" y="358" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">ALT</text>
+<rect x="120" y="348" width="156" height="22" rx="3" fill="#0D1117" stroke="#3FB98C66" stroke-width="0.8"/>
+<text x="130" y="364" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">Bookmark · rv=1200</text>
+<rect x="160" y="392" width="8" height="92" rx="2" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="480" y="392" width="8" height="92" rx="2" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 478 400 L 172 400" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 3"/>
+<text x="324" y="390" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">BOOKMARK rv=1200</text>
+<path d="M 170 440 L 476 440" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="324" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">재연결 WATCH rv=1200</text>
+<path d="M 478 476 L 172 476" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 3"/>
+<text x="324" y="466" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">200 · MODIFIED</text>
+<rect x="732" y="427" width="144" height="26" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="1.1"/>
+<rect x="732" y="427" width="144" height="26" rx="4" fill="#F0616D18" stroke="none"/>
+<text x="804" y="445" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">compaction rv&lt;1150</text>
+<line x1="72" y1="500" x2="576" y2="500" stroke="#F5F5F338" stroke-width="1.0" stroke-dasharray="5 4"/>
+<rect x="80" y="508" width="128" height="22" rx="3" fill="#0D1117" stroke="#F0616D66" stroke-width="0.8"/>
+<text x="90" y="524" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">미수신 · rv=1050</text>
+<rect x="160" y="544" width="8" height="128" rx="2" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="480" y="544" width="8" height="128" rx="2" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 170 556 L 476 556" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="324" y="546" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">재연결 WATCH rv=1050</text>
+<path d="M 478 592 L 172 592" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="5 3"/>
+<text x="324" y="582" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">410 Gone</text>
+<path d="M 170 628 L 476 628" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="324" y="618" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">Relist (LIST)</text>
+<path d="M 478 664 L 172 664" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)" stroke-dasharray="5 3"/>
+<text x="324" y="654" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">200 (rv=1300)</text>
+<rect x="766" y="651" width="76" height="26" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="766" y="651" width="76" height="26" rx="4" fill="#6A95D818" stroke="none"/>
+<text x="804" y="669" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">rev=1300</text>
+<line x1="12" y1="724" x2="912" y2="724" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="746" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="736" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">List-Watch</text>
+<rect x="274" y="736" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="296" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Bookmark 재개</text>
+<rect x="461" y="736" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="483" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Compaction·410</text>
+<rect x="687" y="736" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="709" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Relist 복구</text>
+</svg>

@@ -10,7 +10,7 @@ related:
   - ./sources.md
   - ./log.md
   - ../README.md
-updated: 2026-12-07
+updated: 2026-12-19
 ---
 
 # write 트러블슈팅 드릴
@@ -207,7 +207,7 @@ conntrack 포화와 MTU mismatch 는 [network-fundamentals-lab](../../02_os/proj
 
 자세한 근거는 sources.md 첫 절에 적었습니다.
 
-계층은 넷입니다.
+계층은 다섯입니다.
 
 - **A**: 리눅스 호스트 계층
 - **B**: 쿠버네티스 클러스터 내부
@@ -217,15 +217,15 @@ conntrack 포화와 MTU mismatch 는 [network-fundamentals-lab](../../02_os/proj
 
 A 부터 D 까지가 "패킷이 어디서 사라지나"를 묻는 네트워크 축이라면, E 는 "프로세스가 왜 멈추거나 느려지나"를 묻습니다. 축이 다르므로 같은 회차에 섞으면 시야가 넓어집니다.
 
-뽑는 순서는 내 노트, 사례집 예비 풀 79건, 외부 사이트입니다.
+뽑는 순서는 내 노트, 후보 풀 103건(A·B 79 · C·D·E 24), 외부 사이트입니다.
 
 
 
 ## 관련 문서
 
 - [복습 시스템](../../_review/README.md) — 학습 문서를 간격 반복으로 회상하는 트랙. 이 드릴과 점수 척도를 공유합니다
-- [출제 후보 풀](./candidates.md) — 아직 안 푼 증상 79건
-- [Infratice](https://github.com/kiku99/Infratice) — 그 79건의 원문. 해설이 필요하면 여기서 봅니다
+- [출제 후보 풀](./candidates.md) — 후보 총 103건(A 41 · B 38 · C 8 · D 6 · E 10, 미승격 102건 · B `04-01-1` 1건 승격)
+- [Infratice](https://github.com/kiku99/Infratice) — 그중 A·B 79건의 원문. 해설이 필요하면 여기서 봅니다(C·D·E 24건은 이 저장소의 학습 문서가 출처)
 - [출제 소스](./sources.md) — 커버리지 맵, 출제 순서, 출제 이력
 - [회차 로그](./log.md) — 날짜별 문항·점수·막힌 지점
 - [오답 노트](./_mistakes.md) — 막힌 지점의 누적 기록

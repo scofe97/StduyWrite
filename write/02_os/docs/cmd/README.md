@@ -5,7 +5,7 @@ status: draft
 related:
   - ../../README.md
   - ../../book/learning-modern-linux/README.md
-updated: 2026-12-14
+updated: 2026-12-19
 ---
 
 # 리눅스 명령어 시트
@@ -32,7 +32,7 @@ updated: 2026-12-14
 - [storage: 디스크와 파일시스템](#storage--디스크와-파일시스템)
 - [kernel: 커널 설정과 부팅](#kernel--커널-설정과-부팅)
 - [sysinfo: 시스템 정보](#sysinfo--시스템-정보)
-- [security: SELinux·감사·인증서](#security--selinux감사인증서)
+- [security: 접근 제어·감사](#security--접근-제어감사)
 - [pkg: 패키지](#pkg--패키지)
 - [shell: 세션과 스크립트](#shell--세션과-스크립트)
 - [time: 날짜와 시간](#time--날짜와-시간)
@@ -214,23 +214,17 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 |------|------------|----------------|
 | [df·du](./storage/df%C2%B7du.md) | `df` · `du` | 파일시스템 사용량과 inode 고갈을 보고, 큰 디렉터리를 찾고, `df` 와 `du` 가 어긋나는 까닭을 찾을 때 |
 | [dd](./storage/dd.md) | `dd` | 블록 단위로 복사하고, `USR1` 로 진행 통계를 받고, partial read 와 `iflag=fullblock`·쓰기 처리량을 볼 때 |
-
-### 작성 후보
-
-> 2026-11-29 Postgres 스토리지 점검에서 찾은 공백이며, 시트를 아직 쓰지 않아 파일이 없습니다. 쓰면 위 표로 옮깁니다.
-
-| 예정 파일 | 다룰 범위 | 근거가 될 기존 노트 | 점검 |
-|---|---|---|---|
-| `storage/fio.md` | fio 로 8KB 랜덤 I/O 와 `--fsync` 기준선을 재고 clat 의 99번째 백분위를 읽는 법, `iostat -xz` 와 나란히 보는 실습. `--iodepth=32` 가 효과를 내는지는 I/O 엔진에 달려 있을 수 있어 fio 문서로 확인한 뒤 적습니다 | [dd 시트](./storage/dd.md)(`fdatasync` 쓰기 처리량)·[iostat 시트](./resource/iostat.md)·[디스크 방법론·실험](../../book/systems-performance/09-03.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EB%B0%A9%EB%B2%95%EB%A1%A0%C2%B7%EC%8B%9C%EA%B0%81%ED%99%94%C2%B7%EC%8B%A4%ED%97%98%C2%B7%ED%8A%9C%EB%8B%9D.md)·[디스크 관측 도구](../../book/systems-performance/09-04.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EA%B4%80%EC%B8%A1%20%EB%8F%84%EA%B5%AC.md) | [점검 §5](../../../99_ETC/2026-11-29_Postgres%20%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80%20%EB%B3%91%EB%AA%A9%20%EB%8C%80%EB%B9%84%20write%20%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80%20%EC%A0%90%EA%B2%80.md) |
+| [fio](./storage/fio.md) | `fio` | 8KB 랜덤 I/O·`--fsync` WAL 동기 쓰기와 `clat p99` 기준선을 재거나, JSON·terse 출력과 `io_submit_mode=offload` 로 지연 왜곡을 점검할 때 |
 
 
 
 ## kernel — 커널 설정과 부팅
 
-> 커널 매개변수와 모듈, 커널 메시지, 부팅 설정과 부팅 시간을 다루는 도구입니다. 후보는 `sysctl`·`modprobe`·`lsmod`·`modinfo`·`dmesg`·`grubby`·`dracut`·`systemd-analyze` 입니다.
+> 커널 매개변수와 모듈, 커널 메시지, 부팅 설정·시간, 커널 트레이싱을 다루는 도구입니다. 후보는 `sysctl`·`modprobe`·`lsmod`·`modinfo`·`dmesg`·`grubby`·`dracut`·`systemd-analyze`·`strace`·`perf`·`bpftrace` 입니다.
 
 | 시트 | 다루는 명령 | 이런 때 찾습니다 |
 |------|------------|----------------|
+| [strace·perf·bpftrace](./kernel/strace%C2%B7perf%C2%B7bpftrace.md) | `strace` · `perf` · `bpftrace` | 실패한 시스템 콜을 추적하거나, CPU 핫스팟 샘플링과 커널 지연 히스토그램을 잴 때 |
 
 
 
@@ -248,7 +242,7 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 
 
 
-## security — SELinux·감사·인증서
+## security — 접근 제어·감사
 
 > 접근 제어 정책과 감사 기록을 보고, 인증서와 체크섬을 확인하는 도구입니다. 후보는 `getenforce`·`setenforce`·`sestatus`·`semanage`·`restorecon`·`setsebool`·`ausearch`·`aureport`·`audit2allow`·`openssl`·`sha256sum`·`update-ca-trust` 입니다.
 

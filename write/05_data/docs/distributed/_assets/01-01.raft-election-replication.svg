@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Raft 로그 복제와 과반수 커밋 시퀀스</title><desc id="dd">Client 가 SET x=1 을 보내면 Leader(Term 5) 가 로컬 로그 (T5, idx=7) 를 기록하고 Follower 1·2 에 AppendEntries(prev=6) 를 병렬 전송한다. Follower 1 의 OK 로 과반수(2/3)가 달성되면 리더가 Commit 후 Client 에 응답하고, 다음 AppendEntries(leaderCommit=7) 로 팔로워 상태 머신에 적용한다.</desc>
+<rect width="920" height="640" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · RAFT LOG REPLICATION (3-NODE)</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Raft 로그 복제와 과반수 커밋 시퀀스</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">리더가 로그 (T5, idx=7) 기록 후 과반수(2/3) 응답으로 커밋·응답하고, 다음 RPC 로 팔로워 적용을 전파합니다</text>
+<rect x="28" y="96" width="168" height="48" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="112" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Client</text>
+<text x="112" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">요청 주체</text>
+<rect x="260" y="96" width="168" height="48" rx="6" fill="#161B22" stroke="#F08A59" stroke-width="1.1"/>
+<text x="344" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">Leader</text>
+<text x="344" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Term 5 · idx=6</text>
+<rect x="492" y="96" width="168" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1"/>
+<text x="576" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Follower 1</text>
+<text x="576" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Term 5 · idx=6</text>
+<rect x="724" y="96" width="168" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1"/>
+<text x="808" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Follower 2</text>
+<text x="808" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Term 5 · idx=6</text>
+<line x1="112" y1="150" x2="112" y2="576" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="344" y1="150" x2="344" y2="576" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="576" y1="150" x2="576" y2="576" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="808" y1="150" x2="808" y2="576" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="340" y="176" width="8" height="28" fill="#161B22" stroke="#8B98A9" stroke-width="0.9"/>
+<rect x="340" y="236" width="8" height="128" fill="#161B22" stroke="#8B98A9" stroke-width="0.9"/>
+<rect x="340" y="396" width="8" height="136" fill="#161B22" stroke="#8B98A9" stroke-width="0.9"/>
+<rect x="572" y="264" width="8" height="76" fill="#161B22" stroke="#8B98A9" stroke-width="0.9"/>
+<rect x="804" y="296" width="8" height="156" fill="#161B22" stroke="#8B98A9" stroke-width="0.9"/>
+<path d="M 122 180 L 332 180" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="228" y="170" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1. SET x=1</text>
+<rect x="260" y="208" width="168" height="24" rx="4" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="344" y="224" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">로그 기록 (T5, idx=7)</text>
+<path d="M 354 268 L 564 268" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="460" y="258" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">2. AppendEntries(prev=6)</text>
+<path d="M 354 300 L 796 300" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="692" y="290" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">2'. AppendEntries(prev=6)</text>
+<path d="M 566 340 L 356 340" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 4"/>
+<text x="460" y="330" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">3. OK (idx=7)</text>
+<rect x="270" y="368" width="148" height="24" rx="4" fill="#F08A5924" stroke="#F08A59" stroke-width="1.5"/>
+<text x="344" y="384" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">Commit idx=7 (2/3)</text>
+<path d="M 334 424 L 124 424" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="228" y="414" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">4. OK (커밋 완료)</text>
+<path d="M 798 452 L 356 452" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 4"/>
+<text x="692" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">OK (지연)</text>
+<path d="M 354 492 L 564 492" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="460" y="482" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">5. Append(leaderCommit=7)</text>
+<path d="M 354 524 L 796 524" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="692" y="514" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">5'. Append(leaderCommit=7)</text>
+<rect x="526" y="544" width="100" height="24" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="576" y="560" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">Apply idx=7</text>
+<rect x="758" y="544" width="100" height="24" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="808" y="560" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">Apply idx=7</text>
+<line x1="12" y1="592" x2="872" y2="592" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="614" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="604" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">쓰기·복제 요청</text>
+<rect x="248" y="604" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="270" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">과반수 커밋·응답 (Focal)</text>
+<rect x="513" y="604" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="535" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">ACK·커밋 전파</text>
+<rect x="674" y="604" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="696" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">지연 팔로워 응답</text>
+</svg>

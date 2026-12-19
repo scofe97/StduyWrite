@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 572" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">InnoDB 인덱스 잠금 구간과 행 잠금 선택자</title><desc id="dd">인덱스 리프 키 축 (-∞), [10], (10,20), [20], (20,30), [30], (+∞) 위에 Record Lock [20], Gap Lock (10,20), Next-Key Lock (10,20] 범위를 대비하고, T1 이 [20] 에 X-Lock 을 보유한 상태에서 T2 가 FOR UPDATE(대기), NOWAIT(즉시 오류), SKIP LOCKED([30] 획득)로 분기하는 구조.</desc>
+<rect width="920" height="572" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · INNODB INDEX LOCKS &amp; ROW SELECTORS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">InnoDB 인덱스 잠금 구간과 행 잠금 선택자</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">인덱스 키 10·20·30 위 잠금 범위와 행 [20] 점유 시 후속 트랜잭션 선택자 3종 분기</text>
+<rect x="24" y="104" width="872" height="224" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="36" y="95.0" width="172.0" height="18.0" fill="#0D1117"/>
+<text x="44" y="108.2" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">B+TREE 리프 키 축</text>
+<rect x="24" y="356" width="872" height="148" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="36" y="347.0" width="292.0" height="18.0" fill="#0D1117"/>
+<text x="44" y="360.2" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">[20] X-LOCK 점유 · T2 선택자</text>
+<line x1="184" y1="152" x2="196" y2="152" stroke="#8B98A9" stroke-width="1.2"/>
+<line x1="268" y1="152" x2="280" y2="152" stroke="#8B98A9" stroke-width="1.2"/>
+<line x1="412" y1="152" x2="424" y2="152" stroke="#8B98A9" stroke-width="1.2"/>
+<line x1="496" y1="152" x2="508" y2="152" stroke="#8B98A9" stroke-width="1.2"/>
+<line x1="640" y1="152" x2="652" y2="152" stroke="#8B98A9" stroke-width="1.2"/>
+<line x1="724" y1="152" x2="736" y2="152" stroke="#8B98A9" stroke-width="1.2"/>
+<line x1="460" y1="328" x2="460" y2="384" stroke="#8B98A9" stroke-width="1.4"/>
+<path d="M 460 384 L 172 384 L 172 410" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 460 384 L 460 410" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<path d="M 460 384 L 748 384 L 748 410" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<rect x="44" y="140" width="140" height="24" rx="4" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="114" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">(-∞, 10)</text>
+<rect x="196" y="136" width="72" height="32" rx="5" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="232" y="157" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">[10]</text>
+<rect x="280" y="140" width="132" height="24" rx="4" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="346" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">(10, 20)</text>
+<rect x="424" y="136" width="72" height="32" rx="5" fill="#161B22" stroke="#F5F5F3" stroke-width="1.3"/>
+<text x="460" y="157" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">[20]</text>
+<rect x="508" y="140" width="132" height="24" rx="4" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="574" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">(20, 30)</text>
+<rect x="652" y="136" width="72" height="32" rx="5" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="688" y="157" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">[30]</text>
+<rect x="736" y="140" width="140" height="24" rx="4" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="806" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">(30, +∞)</text>
+<text x="44" y="213" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">Record Lock</text>
+<rect x="424" y="192" width="72" height="32" rx="5" fill="#6A95D820" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="460" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">[20]</text>
+<text x="516" y="213" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">WHERE id = 20 (PK)</text>
+<text x="44" y="257" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#E3B341">Gap Lock</text>
+<rect x="280" y="236" width="132" height="32" rx="5" fill="#E3B34118" stroke="#E3B341" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="346" y="256" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">(10, 20)</text>
+<text x="516" y="257" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">INSERT id=15 차단 (RR)</text>
+<text x="44" y="301" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">Next-Key Lock</text>
+<rect x="280" y="280" width="216" height="32" rx="5" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="388" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">(10, 20]</text>
+<text x="516" y="301" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">범위 · 비유니크 기본</text>
+<rect x="44" y="412" width="256" height="76" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="172" y="434" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#E3B341">FOR UPDATE</text>
+<text x="172" y="456" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">[20] 해제 대기</text>
+<text x="172" y="476" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">초과 시 1205</text>
+<rect x="332" y="412" width="256" height="76" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="460" y="434" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F0616D">NOWAIT</text>
+<text x="460" y="456" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">즉시 오류 반환</text>
+<text x="460" y="476" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">3572 · 55P03</text>
+<rect x="620" y="412" width="256" height="76" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="748" y="434" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#3FB98C">SKIP LOCKED</text>
+<text x="748" y="456" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">[30] 즉시 획득</text>
+<text x="748" y="476" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">작업 큐 · Outbox</text>
+<line x1="12" y1="528" x2="872" y2="528" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="550" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="540" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Record</text>
+<rect x="222" y="540" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="244" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Gap·대기</text>
+<rect x="344" y="540" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="366" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Next-Key(Focal)</text>
+<rect x="583" y="540" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="605" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">즉시 오류</text>
+<rect x="692" y="540" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="714" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">SKIP 획득</text>
+</svg>

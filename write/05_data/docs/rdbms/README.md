@@ -6,7 +6,7 @@ related:
   - ../README.md
   - ../../README.md
   - ../../book/designing-data-intensive-applications/README.md
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 # 관계형 DB 구현과 내부 원리
@@ -22,7 +22,9 @@ updated: 2026-12-13
 | 번호 | 문서 | 다루는 내용 |
 |---|---|---|
 | 01-01 | [트랜잭션과 격리 수준](./01-01.%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md) | ACID, 격리 수준, PostgreSQL MVCC(`xmin`·`VACUUM`)와 선택 가이드 |
+| 01-02 | [행 잠금·데드락 탐지와 동시성 경합 진단](./01-02.%ED%96%89%20%EC%9E%A0%EA%B8%88%C2%B7%EB%8D%B0%EB%93%9C%EB%9D%BD%20%ED%83%90%EC%A7%80%EC%99%80%20%EB%8F%99%EC%8B%9C%EC%84%B1%20%EA%B2%BD%ED%95%A9%20%EC%A7%84%EB%8B%A8.md) | InnoDB 4종 잠금·PG 튜플 락, `NOWAIT`·`SKIP LOCKED`, 데드락 탐지·차단 체인, MDL 연쇄 정체 예방 |
 | 02-01 | [인덱스 이론](./02-01.%EC%9D%B8%EB%8D%B1%EC%8A%A4%20%EC%9D%B4%EB%A1%A0.md) | 복합·커버링·부분·표현식 인덱스와 GIN·GiST·BRIN, EXPLAIN 읽기 |
+| 02-02 | [슬로우쿼리 진단 — slow_query_log·EXPLAIN ANALYZE·실행 계획](./02-02.%EC%8A%AC%EB%A1%9C%EC%9A%B0%EC%BF%BC%EB%A6%AC%20%EC%A7%84%EB%8B%A8%20%E2%80%94%20slow_query_log%C2%B7EXPLAIN%20ANALYZE%C2%B7%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D.md) | 로그·정규화 집계 수집, `EXPLAIN (ANALYZE, BUFFERS)` 판독, 인덱스 미사용 5패턴, 무중단 인덱스 적용 |
 | 03-01 | [WAL 패턴](./03-01.WAL%20%ED%8C%A8%ED%84%B4.md) | Write-Ahead Log 내구성·순차 쓰기·장애 복구 패턴 구현 노트 |
 
 
@@ -47,8 +49,6 @@ updated: 2026-12-13
 
 | 묶음 | 예정 제목(가제) | 키워드 행 | 1차 자료 후보 |
 |---|---|---|---|
-| 01 동시성 | 비관적 락과 작업 큐 — FOR UPDATE·SKIP LOCKED·NOWAIT | 6단계 「비관적 락 · FOR UPDATE · SKIP LOCKED · NOWAIT」 | PostgreSQL·MySQL 매뉴얼 잠금 절 |
-| 01 동시성 | 데드락 탐지 | 6단계 「데드락 탐지」 (「갱신 손실」은 `01-01` 이 이미 다룸) | PostgreSQL `deadlock_timeout`, InnoDB 데드락 문서 |
 | 02 인덱스 | 페이지 스플릿과 인덱스 재구성 | 3단계 「페이지 스플릿 · 인덱스 프래그먼테이션 · 리빌드 · 리오가나이즈」 | PostgreSQL `REINDEX`, InnoDB 페이지 병합 문서 |
 | 03 저장 | 버퍼 풀과 오토 배큠 | 3단계 「트랜잭션 로그 · 체크포인트 · 버퍼 풀 · 오토 배큠」 (체크포인트는 `03-02` 후보가 맡음) | PostgreSQL 매뉴얼 Routine Vacuuming |
 | 04 복제 로그 | 바이너리 로그·GTID 와 복제 위치 | 5단계 「아카이브 로그 · 바이너리 로그 · 릴레이 로그 · GTID · 포지션 기반 복제」 | MySQL 8.4·MariaDB binlog·GTID 문서 |

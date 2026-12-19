@@ -9,6 +9,9 @@ related:
   - cncf-certification/README.md
   - istio/README.md
   - public-cloud/README.md
+  - karpenter/README.md
+  - keda/README.md
+  - chaos-mesh/README.md
   - cmd/README.md
 updated: 2026-12-19
 ---
@@ -30,6 +33,9 @@ updated: 2026-12-19
 | [cncf-certification/](cncf-certification/README.md) | CNCF·Linux Foundation 자격증 커리큘럼·시험 안내 |
 | [istio/](istio/README.md) | istio.io 공식 문서 |
 | [public-cloud/](public-cloud/README.md) | AWS·GCP·Azure 등 클라우드 공급자·FinOps 공식 문서 |
+| [karpenter/](karpenter/README.md) | Karpenter 공식 문서 (`karpenter.sh`) |
+| [keda/](keda/README.md) | KEDA 공식 문서 (`keda.sh`) |
+| [chaos-mesh/](chaos-mesh/README.md) | Chaos Mesh 공식 문서 (`chaos-mesh.org`) |
 
 Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫폼보다 전달 절차에 속해서 [07_devops](../../07_devops/README.md) 로 옮겼습니다. 각각 [`helm/`](../../07_devops/docs/helm/README.md)·[`kustomize/`](../../07_devops/docs/kustomize/README.md) 개념 폴더와 [Blue/Green 무중단 전환과 아키텍처 결정 기록](../../07_devops/book/aic_ai-infra-claude/05-02.Blue-Green%20%EB%AC%B4%EC%A4%91%EB%8B%A8%20%EC%A0%84%ED%99%98%EA%B3%BC%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%EA%B2%B0%EC%A0%95%20%EA%B8%B0%EB%A1%9D.md)·[점진적 배포 Canary와 claude-context](../../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) 정독 노트에 있습니다.
 
@@ -41,16 +47,16 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 ## 문서 목록
 
-> 제품별 현재 문서입니다. 각 제품 README 에 그 제품의 읽기 순서가 있습니다.
+> 제품별 현재 본문 59편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
 
 ### kubernetes
 
 묶음마다 장 번호와 다루는 주제만 적습니다. 편 이름과 아직 쓰지 않은 후보는 [kubernetes/README.md](kubernetes/README.md) 에 있습니다.
 
-- 아키텍처 — 01 노드(kubelet, 클러스터 소속) · 02 파드 실행 바닥(런타임 인터페이스·crictl, 파드 샌드박스, 이미지 pull·폐쇄망 반입)
+- 아키텍처 — 01 노드(kubelet·클러스터 소속) · 02 파드 실행 바닥(CRI·crictl·샌드박스·이미지 pull) · 03 컨트롤 루프·SSA·Operator 패턴
 - 스케줄링·축출 — 01 노드 압박 축출과 디스크 관리 · 02 GPU 노드(Device Plugin·Container Toolkit·DRA·GPU 공유)
-- 클러스터 운영 — 01 설치와 노드 수명 · 02 etcd 와 업그레이드 · 03 관측과 진단
-- API — 01 접속과 인증 · 02 조회와 출력 · 03 API 서버 상태
+- 클러스터 운영 — 01 설치와 노드 수명 · 02 etcd 와 업그레이드 · 03 관측과 진단(모니터링·자원 지표·kubectl debug·볼륨 attach 진단)
+- API — 01 접속과 인증 · 02 조회와 출력 · 03 API 서버 상태 · 04 List-Watch·Informer·resourceVersion·410 Gone
 - 워크로드 — 01 파드 수명과 갱신(파드 템플릿 변경·재기동) · 02 자원 한도와 장애 사례
 - 네트워킹 — 01 Service·Ingress 운영과 진단 · 02 CNI 와 가상화 네트워크(포트 보안·CNI 오버레이 선택) · 03 Ingress 이전과 외부 연결(Ingress·Istio·Gateway API 전환)
 - 스토리지 — 01 PVC 수명과 장애
@@ -75,6 +81,10 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 | public-cloud | (바로 아래) | 비용 | [AWS 비용 최적화·태깅](public-cloud/AWS%20비용%20최적화·태깅.md) |
 | public-cloud | (바로 아래) | 비용 | [K8s FinOps·OpenCost·Right-sizing](public-cloud/K8s%20FinOps·OpenCost·Right-sizing.md) |
 | public-cloud | (바로 아래) | 관리형 DB·재해 복구 | [AWS DR·Multi-Region·RDS PITR](public-cloud/AWS%20DR·Multi-Region·RDS%20PITR.md) |
+| karpenter | (바로 아래) | 01-01 | [Karpenter 아키텍처·NodePool·EC2NodeClass](karpenter/01-01.Karpenter%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7NodePool%C2%B7EC2NodeClass.md) |
+| karpenter | (바로 아래) | 01-02 | [Karpenter Consolidation·Disruption·PDB 운영](karpenter/01-02.Karpenter%20Consolidation%C2%B7Disruption%C2%B7PDB%20%EC%9A%B4%EC%98%81.md) |
+| keda | (바로 아래) | 01-01 | [KEDA 아키텍처·ScaledObject·Scale-to-Zero](keda/01-01.KEDA%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7ScaledObject%C2%B7Scale-to-Zero.md) |
+| chaos-mesh | (바로 아래) | 01-01 | [Chaos Mesh 아키텍처·장애 주입·가드레일](chaos-mesh/01-01.Chaos%20Mesh%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7%EC%9E%A5%EC%95%A0%20%EC%A3%BC%EC%9E%85%C2%B7%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC.md) |
 
 ### public-cloud — 공통 개념 축
 
@@ -95,12 +105,9 @@ AWS 를 먼저 쓰되 GCP(BigQuery·Cloud Composer 등)와 Azure 도 같은 폴�
 | 자리 | 범위 | 첫 편 후보 | 1차 자료 |
 |---|---|---|---|
 | `istio/` (있음) | delay·abort 장애 주입 | `Fault Injection.md` | istio.io 공식 문서 |
-| `chaos-mesh/` | 가설·주입·중단 조건·관측으로 짜는 장애 실험 | `Chaos Mesh 실험.md` | Chaos Mesh 공식 문서 |
-| `keda/` | 이벤트 기반 워크로드 확장 | `ScaledObject·trigger.md` | KEDA 공식 문서 |
-| `karpenter/` | 노드 공급과 회수 | `NodePool·EC2NodeClass·consolidation.md` | Karpenter 공식 문서 |
 | `knative/` | 서버리스 실행 모델. 오토스케일 세 폴더 중 가장 뒤에 씁니다 | `Serving·Eventing.md` | Knative 공식 문서 |
 
-오토스케일은 `autoscaling/` 주제 폴더로 묶지 않고 제품 폴더를 따릅니다. HPA 는 쿠버네티스 기본 기능이라 [kubernetes/](kubernetes/README.md) 쪽에 둡니다. 부하 테스트와 자동 롤백 실습은 [07_devops](../../07_devops/README.md) 가 맡습니다.
+`chaos-mesh/`·`keda/`·`karpenter/` 는 첫 편 작성을 마쳐 위 「폴더 규칙」 과 「문서 목록」 으로 옮겼습니다. 오토스케일은 `autoscaling/` 주제 폴더로 묶지 않고 제품 폴더를 따릅니다. HPA 는 쿠버네티스 기본 기능이라 [kubernetes/](kubernetes/README.md) 쪽에 둡니다. 부하 테스트와 자동 롤백 실습은 [07_devops](../../07_devops/README.md) 가 맡습니다.
 
 
 

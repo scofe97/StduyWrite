@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 780" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">앞단 인증 위임 — 미인증 401→302 와 인증 헤더 주입</title><desc id="dd">Client, Reverse Proxy(Nginx/Envoy), Auth Service(OAuth2 Proxy/ext_authz), Backend 사이의 미인증 401→302 로그인 분기와 인증 후 외부 X-Auth-* 제거, 202/200 및 X-Auth-Request-User: alice 주입, Backend 도메인 인가 후 200 OK 응답 순서를 보여 준다.</desc>
+<rect width="984" height="780" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROXY · 01-10 · AUTH DELEGATION</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">앞단 인증 위임 — 미인증 401→302 와 인증 헤더 주입</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">미인증 요청은 401→302 로 로그인에 넘기고, 인증 요청은 외부 헤더 제거·사용자 주입 뒤 백엔드에 전달합니다.</text>
+<rect x="36" y="160" width="912" height="544" rx="4" fill="#F5F5F308" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>
+<rect x="36" y="160" width="44" height="18" rx="2" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>
+<text x="58" y="172" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">ALT</text>
+<line x1="44" y1="364" x2="940" y2="364" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="124" y1="148" x2="124" y2="716" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="372" y1="148" x2="372" y2="716" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="620" y1="148" x2="620" y2="716" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="864" y1="148" x2="864" y2="716" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<rect x="88" y="163" width="85" height="16" rx="2" fill="#0D1117"/>
+<text x="92" y="174" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">[no Cookie]</text>
+<rect x="44" y="371" width="105" height="16" rx="2" fill="#0D1117"/>
+<text x="48" y="382" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">[valid Cookie]</text>
+<rect x="26" y="96" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="124" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Client</text>
+<text x="124" y="135" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Browser / API</text>
+<rect x="274" y="96" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="372" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Reverse Proxy</text>
+<text x="372" y="135" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Nginx / Envoy</text>
+<rect x="522" y="96" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="620" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Auth Service</text>
+<text x="620" y="135" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">OAuth2 / ext_authz</text>
+<rect x="766" y="96" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="864" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Backend</text>
+<text x="864" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">도메인 인가</text>
+<rect x="368" y="212" width="8" height="128" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="616" y="252" width="8" height="44" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="368" y="412" width="8" height="20" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="368" y="480" width="8" height="108" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="616" y="500" width="8" height="40" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="860" y="580" width="8" height="28" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="860" y="656" width="8" height="28" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 126 216 L 364 216" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<rect x="215.5" y="195" width="65" height="16" rx="2" fill="#0D1117"/>
+<text x="248.0" y="207" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">GET /app</text>
+<path d="M 378 256 L 612 256" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<rect x="450.0" y="235" width="92" height="16" rx="2" fill="#0D1117"/>
+<text x="496.0" y="247" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">/oauth2/auth</text>
+<path d="M 614 296 L 380 296" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<rect x="481.0" y="275" width="30" height="16" rx="2" fill="#0D1117"/>
+<text x="496.0" y="287" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">401</text>
+<path d="M 366 336 L 126 336" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<rect x="185.0" y="315" width="126" height="16" rx="2" fill="#0D1117"/>
+<text x="248.0" y="327" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">302 /oauth2/start</text>
+<path d="M 126 416 L 364 416" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<rect x="185.0" y="395" width="126" height="16" rx="2" fill="#0D1117"/>
+<text x="248.0" y="407" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">GET /app + Cookie</text>
+<rect x="286" y="443" width="172" height="26" rx="4" fill="#0D1117"/>
+<rect x="286" y="443" width="172" height="26" rx="4" fill="#F0616D18" stroke="#F0616D" stroke-width="1.1"/>
+<text x="372" y="460" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">외부 X-Auth-* 제거</text>
+<path d="M 378 500 L 612 500" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<rect x="450.0" y="479" width="92" height="16" rx="2" fill="#0D1117"/>
+<text x="496.0" y="491" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">/oauth2/auth</text>
+<path d="M 614 540 L 380 540" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<rect x="460.5" y="519" width="71" height="16" rx="2" fill="#0D1117"/>
+<text x="496.0" y="531" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">202 / 200</text>
+<rect x="402.5" y="545" width="187" height="16" rx="2" fill="#0D1117"/>
+<text x="496.0" y="557" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">X-Auth-Request-User: alice</text>
+<path d="M 378 584 L 856 584" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<rect x="709.5" y="563" width="65" height="16" rx="2" fill="#0D1117"/>
+<text x="742" y="575" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">GET /app</text>
+<rect x="648.5" y="589" width="187" height="16" rx="2" fill="#0D1117"/>
+<text x="742" y="601" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">X-Auth-Request-User: alice</text>
+<rect x="786" y="619" width="156" height="26" rx="4" fill="#0D1117"/>
+<rect x="786" y="619" width="156" height="26" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="864" y="636" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">도메인 RBAC 검사</text>
+<path d="M 858 680 L 126 680" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<rect x="222.5" y="659" width="51" height="16" rx="2" fill="#0D1117"/>
+<text x="248" y="671" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">200 OK</text>
+<line x1="12" y1="732" x2="936" y2="732" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="754" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="744" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="754" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">요청·서브리퀘스트</text>
+<rect x="261" y="744" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="283" y="754" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">헤더 주입 (focal)</text>
+<rect x="474" y="744" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="496" y="754" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">통과·200</text>
+<rect x="596" y="744" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="618" y="754" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">401·헤더 제거</text>
+<rect x="757" y="744" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="779" y="754" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">302 로그인</text>
+</svg>

@@ -8,7 +8,7 @@ related:
   - ../virtualization/README.md
   - ../../../08_cloud/book/networking-and-kubernetes/README.md
   - ../../../08_cloud/docs/kubernetes/README.md
-updated: 2026-12-14
+updated: 2026-12-19
 ---
 
 # 02_os/docs/kernel
@@ -34,10 +34,9 @@ updated: 2026-12-14
   - 확장 후보: `경로 순회·심볼릭 링크 탈출(openat2)·파일 접근 제한과 프로세스 격리의 갈림`
 - `04` 프로세스 격리 (`namespace`) *(예정)*
   - 예정 주제: `namespace` 8종·`clone3`/`unshare`/`setns`/`nsproxy`, `user namespace`·UID 매핑·rootless 격리
-- 후보 — 커널 관측 인터페이스 (`/proc`·PSI·eBPF 운영·크래시)
-  - `/proc`: `/proc/stat·meminfo`, `/proc/PID/stat·status·statm`, `/proc/diskstats·net/snmp·net/tcp·socket inode`
-  - PSI·크래시: `/proc/pressure`(PSI, 활용률 대 압력), `kdump`·`core_pattern`
-  - eBPF 운영: BPF map 용량·오버헤드(`kernel.bpf_stats_enabled`)·스택 심볼 해석(`/proc/PID/maps`·ELF)
+- `05` 커널 관측 인터페이스 (`/proc`·PSI)
+  - [05-01.Linux PSI와 procfs 커널 관측 인터페이스](./05-01.Linux%20PSI%EC%99%80%20procfs%20%EC%BB%A4%EB%84%90%20%EA%B4%80%EC%B8%A1%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4.md) — PSI `some`·`full`과 `/proc`·소켓 역추적
+  - 확장 후보: `kdump`·`core_pattern`, BPF map·`kernel.bpf_stats_enabled`·`/proc/PID/maps`
 - 후보 — 실행 모델·메모리·I/O 심화
   - 메모리: `mmap`·공유 메모리·CoW·zero-fill, `hugetlbfs`·THP, TLB shootdown·page table
   - 실행·I/O: I/O 스케줄러(`mq-deadline`·BFQ·kyber), `io_uring`·VFS 구현·LSM 훅, `prctl`·`vfork`/`clone3`·IRQ affinity·`futex`

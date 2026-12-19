@@ -1,19 +1,19 @@
 ---
-title: 05_data/docs/connection-pool — DB 커넥션 풀 공식 문서 정독 계획
+title: 05_data/docs/connection-pool — DB 커넥션 풀 공식 문서 정독
 tags: [moc, connection-pool, hikaricp, pgbouncer, official-docs]
 status: draft
 related:
   - ../README.md
   - ../../03_persistence/jdbc/01-01.커넥션 풀과 DataSource.md
   - ../../../01_language/book/jpf_java-performance/11-01.JDBC 기초 — 드라이버·connection pool·prepared statement.md
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
-# DB 커넥션 풀 공식 문서 정독 계획
+# DB 커넥션 풀 공식 문서 정독
 
 ---
 
-> 커넥션 풀만 전문으로 다루는 책이 소장본에 없어서, 풀 라이브러리·DB 서버·풀러의 공식 문서와 소스를 1차 자료로 삼아 따로 씁니다. 지금은 노트가 없고, 이 README 가 어떤 편을 어떤 자료로 어떻게 쓸지 정해 둔 계획입니다.
+> 커넥션 풀만 전문으로 다루는 책이 소장본에 없어서, 풀 라이브러리·DB 서버·풀러의 공식 문서와 소스를 1차 자료로 삼아 따로 씁니다. 현재 3편(`01-02`·`01-03`·`01-04`)을 작성했고, 나머지 5편(`01-01`·`01-05`·`02-01`~`02-03`)은 예정입니다.
 
 ## 왜 공식 문서로 쓰는가
 
@@ -25,20 +25,20 @@ updated: 2026-12-13
 
 
 
-## 문서 목록 (예정)
+## 문서 목록
 
-> 01 번대는 애플리케이션 안의 풀, 02 번대는 풀 바깥(서버 쪽 풀러·과부하·다른 런타임)입니다. 번호가 읽기 순서입니다.
+> 01 번대는 애플리케이션 안의 풀, 02 번대는 풀 바깥(서버 쪽 풀러·과부하·다른 런타임)입니다. 번호가 읽기 순서이며, 현재 `01-02`·`01-03`·`01-04` 3편이 작성되어 있고 나머지는 예정입니다.
 
-| 번호 | 제목(가제) | 다룰 것 | 주 1차 자료 |
-|------|-----------|---------|------------|
-| 01-01 | 풀이 하는 일과 크기 결정 | 연결 하나를 여는 비용, PostgreSQL 의 연결당 OS 프로세스 구조, DB 쪽 연결 상한(PostgreSQL `max_connections` 100·`superuser_reserved_connections`·PG16 `reserved_connections`, MySQL 151), DB 관점 공식 `(코어 × 2) + 디스크` 와 앱 관점 리틀의 법칙 `RPS × 평균 점유 시간` 비교, 처리량이 꺾이는 지점(knee), 한 작업이 연결 둘을 쥘 때의 교착과 `Tn × (Cm − 1) + 1` | HikariCP wiki About-Pool-Sizing, PostgreSQL 매뉴얼 연결 설정 절 |
+| 번호 | 제목 | 다룰 것 | 주 1차 자료 |
+|------|------|---------|------------|
+| 01-01 (예정) | 풀이 하는 일과 크기 결정 | 연결 하나를 여는 비용, PostgreSQL 의 연결당 OS 프로세스 구조, DB 쪽 연결 상한(PostgreSQL `max_connections` 100·`superuser_reserved_connections`·PG16 `reserved_connections`, MySQL 151), DB 관점 공식 `(코어 × 2) + 디스크` 와 앱 관점 리틀의 법칙 `RPS × 평균 점유 시간` 비교, 처리량이 꺾이는 지점(knee), 한 작업이 연결 둘을 쥘 때의 교착과 `Tn × (Cm − 1) + 1` | HikariCP wiki About-Pool-Sizing, PostgreSQL 매뉴얼 연결 설정 절 |
 | [01-02](./01-02.getConnection·HouseKeeper·maxLifetime.md) | [getConnection·HouseKeeper·maxLifetime](./01-02.getConnection·HouseKeeper·maxLifetime.md) | 대여 경로, 연결 검증과 그 생략 구간, 하우스키퍼 주기, 수명 끝 연결 교체 | HikariCP 소스(`HikariPool`·`HikariConfig`, 태그 고정), DBCP2 설정 문서 |
 | [01-03](./01-03.wait_timeout·idle%20timeout·TCP%20keepalive.md) | [wait_timeout·idle timeout·TCP keepalive](./01-03.wait_timeout·idle%20timeout·TCP%20keepalive.md) | DB 서버 유휴 종료(`wait_timeout`·`idle_session_timeout`), LB·NAT 유휴 타임아웃, TCP keepalive, `maxLifetime` 을 어디에 맞추나 | MySQL 8.4·MariaDB·PostgreSQL 16 매뉴얼, AWS NLB 문서, 리눅스 tcp(7), RFC 9293 |
-| 01-04 | 풀 고갈 진단 | 대기 타임아웃 로그 읽기, DB CPU 보다 앞서는 선행 지표로서 풀 대기 시간·대기 스레드 수(`hikaricp_connections_pending`·`hikaricp_connections_acquire_seconds`), "DB 는 한가한데 대기만 늘면 점유 시간(코드) 문제"라는 진단 분기, 스레드 덤프에서 "연결을 쥔 채 기다리는" 스레드 찾기 | HikariCP 소스·README, Spring Boot 문서 |
-| 01-05 | 증상 완화와 근본 해결 | 풀을 늘리는 것과 쿼리·트랜잭션 범위를 줄이는 것의 차이, 트랜잭션 안에서 외부 API 를 부르는 안티패턴(리틀의 법칙 계산으로 01-01 과 연결), 쿼리 타임아웃, 관리용 연결 남겨 두기 | HikariCP README, 사례 글 |
-| 02-01 | 서버 쪽 풀러 | 앱 풀만으로는 합계를 막지 못하는 환경(수평 확장·멀티 프로세스 웹 서버·서버리스·샤딩), PgBouncer session/transaction 모드와 transaction 모드에서 깨지는 세션 상태(`SET`·`LISTEN`·세션 advisory lock·SQL 레벨 `PREPARE`), AWS RDS Proxy 와 Connection Pinning, ProxySQL 다중화, 앱 풀과 서버 풀을 겹칠 때의 크기 계산, DB 스케일업 대신 풀러를 두는 비용 근거 | PgBouncer·ProxySQL 공식 문서, AWS RDS Proxy 문서(Connection Pinning) |
-| 02-02 | 과부하와 연결 폭주 | 재시작·장애 복구 때 연결을 한꺼번에 다시 여는 문제, 정상 확장(HPA 스케일아웃)이 부르는 폭주(`파드 × 워커 × 풀`), 연결 생성 속도 제한, 우선순위 입장 제어 | Figma PGKeeper 글, PgBouncer 문서 |
-| 02-03 | 다른 런타임의 풀 | Go `database/sql` 의 MaxOpen/MaxIdle/ConnMaxLifetime, R2DBC Pool, Oracle UCP 가 같은 문제를 어떻게 푸나 | pkg.go.dev, r2dbc-pool 저장소, Oracle UCP 문서 |
+| [01-04](./01-04.커넥션%20풀%20고갈%20진단과%20타임아웃·풀러%20경계.md) | [커넥션 풀 고갈 진단과 타임아웃·풀러 경계](./01-04.커넥션%20풀%20고갈%20진단과%20타임아웃·풀러%20경계.md) | 풀 고갈 4대 원인(슬로우쿼리·외부 I/O/OSIV·`REQUIRES_NEW` 풀 데드락·누수), 4대 지표(`active`·`pending`·`acquire`·`usage`)와 스레드 덤프 진단, 바깥에서 안쪽으로 줄어드는 계층별 타임아웃 정렬(`connectionTimeout`·`socketTimeout`·`statement_timeout`·`max_execution_time`), 서버 측 풀러 Session/Transaction 모드와 Pinning 경계 | HikariCP 6.2.1 소스·Wiki, Spring Boot 3.5, PG 16·MySQL 8.4, PgBouncer·RDS Proxy·ProxySQL 문서 |
+| 01-05 (예정) | 증상 완화와 근본 해결 | 풀을 늘리는 것과 쿼리·트랜잭션 범위를 줄이는 것의 차이, 트랜잭션 안에서 외부 API 를 부르는 안티패턴(리틀의 법칙 계산으로 01-01 과 연결), 관리용 연결 남겨 두기 (쿼리 타임아웃 계층 정렬은 `01-04` 가 다룸) | HikariCP README, 사례 글 |
+| 02-01 (예정) | 서버 쪽 풀러 | 앱 풀만으로는 합계를 막지 못하는 환경(수평 확장·멀티 프로세스 웹 서버·서버리스·샤딩), PgBouncer·AWS RDS Proxy·ProxySQL 심화 운영, 앱 풀과 서버 풀을 겹칠 때의 크기 계산, DB 스케일업 대신 풀러를 두는 비용 근거 (모드·Pinning 경계는 `01-04` 가 다룸) | PgBouncer·ProxySQL 공식 문서, AWS RDS Proxy 문서(Connection Pinning) |
+| 02-02 (예정) | 과부하와 연결 폭주 | 재시작·장애 복구 때 연결을 한꺼번에 다시 여는 문제, 정상 확장(HPA 스케일아웃)이 부르는 폭주(`파드 × 워커 × 풀`), 연결 생성 속도 제한, 우선순위 입장 제어 | Figma PGKeeper 글, PgBouncer 문서 |
+| 02-03 (예정) | 다른 런타임의 풀 | Go `database/sql` 의 MaxOpen/MaxIdle/ConnMaxLifetime, R2DBC Pool, Oracle UCP 가 같은 문제를 어떻게 푸나 | pkg.go.dev, r2dbc-pool 저장소, Oracle UCP 문서 |
 
 편마다 같은 순서로 씁니다. 먼저 증상을 보이고 그 증상이 어느 층에서 생기는지 짚습니다. 그다음 제품별 해결을 나란히 놓습니다. 설정값을 적을 때는 그 값이 정해진 소스 줄이나 매뉴얼 절을 각주로 달고, 확인한 버전과 날짜를 함께 적습니다.
 

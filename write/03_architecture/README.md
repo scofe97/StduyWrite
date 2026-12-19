@@ -3,8 +3,11 @@ title: 03_architecture — Spring Boot 아키텍처 시리즈
 tags: [moc, architecture, spring-boot]
 status: final
 related:
+  - ./architecture-keywords.md
+  - ./docs/tradeoff/README.md
+  - ./docs/system-design-course/README.md
   - ../09_spring/README.md
-updated: 2026-11-14
+updated: 2026-12-19
 ---
 
 # 아키텍처 시리즈
@@ -17,22 +20,46 @@ updated: 2026-11-14
 
 01번대 설계 언어와 품질 속성, 02번대 애플리케이션 내부 구조, 03번대 서비스 경계와 이벤트 일관성으로 책임을 나눕니다.
 
-- 도메인 주도 설계(DDD)는 `04_ddd/`, 이벤트 기반 아키텍처(EDA)는 `05_edd/`에 둡니다.
-- 이벤트 기반 아키텍처의 구체적 구현 디테일과 브로커 운영은 [`04_messaging/`](../04_messaging/)에 위임합니다.
-- Spring Framework의 구현 디테일은 [`09_spring/`](../09_spring/)에 속하며 본 카테고리는 아키텍처 원칙과의 연결만 다룹니다.
+- 도메인 주도 설계(DDD)는 [`04_ddd/`](04_ddd/README.md), 이벤트 기반 아키텍처(EDA)는 [`05_edd/`](05_edd/README.md)에 둡니다.
+- 주제별 정본·강의 보강 노트는 `docs/`에, 단행본 정독 노트는 `book/` 5개 폴더에 둡니다.
+- 이벤트 기반 아키텍처의 구체적 구현 디테일과 브로커 운영은 [`04_messaging/`](../04_messaging/README.md)에 위임합니다.
+- Spring Framework의 구현 디테일은 [`09_spring/`](../09_spring/README.md)에 속하며 본 카테고리는 아키텍처 원칙과의 연결만 다룹니다.
 - 마이크로 프론트엔드는 프론트엔드를 소재로 삼지만 경계 설정과 소유권을 다루므로 본 카테고리에 둡니다.
 
 
 
 ## 키워드
 
-키워드 파일 없음
+### 아키텍처 키워드 표
+
+키워드 파일: [architecture-keywords.md](./architecture-keywords.md)
+
+| 묶음 | 다룬 문서 | 빈 필수 키워드 |
+|---|---|---|
+| 1단계 · 설계 원칙과 트레이드오프 | 13편 | — |
+| 2단계 · 애플리케이션 내부 구조 | 11편 | — |
+| 3단계 · 도메인 주도 설계(DDD) | 18편 | — |
+| 4단계 · 서비스 경계와 EDA | 33편 | — |
+| 5단계 · 시스템 설계 핵심 부품 | 25편 | — |
+| 6단계 · 대규모 시스템 설계 사례 | 19편 | — |
+| 7단계 · 마이크로 프론트엔드 | 30편 | — |
+
+총 78개 키워드 행(필수 43 · 추천 29 · 선택 6)과 고유 연결 노트 148편을 관리합니다. `roadmap-coverage.mjs` 가 이 파일을 자동 집계합니다.
 
 
 
 ## 하위 폴더·문서 목록
 
-### 01번대 — 아키텍처 기초와 아키텍트 관점 (`01_foundation/`)
+### 주제·강의 정본
+
+`docs/` 아래 2개 폴더에 본문 3편을 둡니다.
+
+- [`docs/tradeoff/`](docs/tradeoff/README.md) — 가용성·확장성·성능·비용 4축 트레이드오프 정본 1편입니다.
+- [`docs/system-design-course/`](docs/system-design-course/README.md) — 시니어 시스템 설계 강의 지도와 빈 주제 보강 2편입니다. 호텔 예약 이중 예약 방지와 메시징 서버 장애 복원을 다룹니다.
+
+### 01번대 — 아키텍처 기초
+
+`01_foundation/` 아래 4편입니다.
 
 | # | 문서 | 다루는 질문 |
 |---|------|------------|
@@ -41,9 +68,11 @@ updated: 2026-11-14
 | 01-03 | [아키텍트의 관점과 품질 속성 트레이드오프](01_foundation/01-03.%EC%95%84%ED%82%A4%ED%85%8D%ED%8A%B8%EC%9D%98%20%EA%B4%80%EC%A0%90%EA%B3%BC%20%ED%92%88%EC%A7%88%20%EC%86%8D%EC%84%B1%20%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%93%9C%EC%98%A4%ED%94%84.md) | 어떤 결정이 무엇을 희생하는가 |
 | 01-04 | [ADR과 Spring Boot 아키텍처 의사결정](01_foundation/01-04.ADR%EA%B3%BC%20Spring%20Boot%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95.md) | 결정을 어떻게 남길 것인가 |
 
-> 유비쿼터스 언어와 도메인 모델은 [`04_ddd/`](04_ddd/) 서브폴더로 이동했습니다. (01_foundation은 빈칸을 메워 01-01~01-04로 연속 재번호)
+> 유비쿼터스 언어와 도메인 모델은 [`04_ddd/`](04_ddd/README.md) 서브폴더로 이동했습니다. (01_foundation은 빈칸을 메워 01-01~01-04로 연속 재번호)
 
-### 02번대 — 애플리케이션 내부 구조 (`02_application/`)
+### 02번대 — 애플리케이션 구조
+
+`02_application/` 아래 8편입니다.
 
 | # | 문서 | 다루는 질문 |
 |---|------|------------|
@@ -56,9 +85,11 @@ updated: 2026-11-14
 | 01-07 | [다중 엔티티 조회 API 설계](02_application/01-07.%EB%8B%A4%EC%A4%91%20%EC%97%94%ED%8B%B0%ED%8B%B0%20%EC%A1%B0%ED%9A%8C%20API%20%EC%84%A4%EA%B3%84.md) | API Composition·BFF·GraphQL 중 어느 것 |
 | 01-08 | [실용적 아키텍처 패턴 — 5계층 절충형](02_application/01-08.%EC%8B%A4%EC%9A%A9%EC%A0%81%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%ED%8C%A8%ED%84%B4%20%E2%80%94%205%EA%B3%84%EC%B8%B5%20%EC%A0%88%EC%B6%A9%ED%98%95.md) | 유스케이스를 1급 계층으로, 나머지는 필요할 때만 |
 
-> DDD 전략적·전술적 패턴, 헥사고날 변형 TPS 사례, 도메인 책임 분리는 [`04_ddd/`](04_ddd/) 서브폴더로 이동했습니다. (02_application은 빈칸을 메워 01-01~01-08로 연속 재번호)
+> DDD 전략적·전술적 패턴, 헥사고날 변형 적용 사례, 도메인 책임 분리는 [`04_ddd/`](04_ddd/README.md) 서브폴더로 이동했습니다. (02_application은 빈칸을 메워 01-01~01-08로 연속 재번호)
 
-### 03번대 — 서비스 경계와 이벤트 기반 확장 (`03_distributed/`)
+### 03번대 — 서비스 경계와 분산
+
+`03_distributed/` 아래 5편입니다.
 
 | # | 문서 | 다루는 질문 |
 |---|------|------------|
@@ -68,33 +99,37 @@ updated: 2026-11-14
 | 01-04 | [트랜잭션 경계와 데이터 일관성](03_distributed/01-04.%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%20%EA%B2%BD%EA%B3%84%EC%99%80%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%9D%BC%EA%B4%80%EC%84%B1.md) | 강한 일관성 vs 결과적 일관성 |
 | 01-05 | [프론트엔드와 백엔드의 책임 경계](03_distributed/01-05.%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C%EC%99%80%20%EB%B0%B1%EC%97%94%EB%93%9C%EC%9D%98%20%EC%B1%85%EC%9E%84%20%EA%B2%BD%EA%B3%84.md) | 진실 공급원은 어디에 두는가, 02_application 01-07과 자매 관계 |
 
-### 04번대 — 도메인 주도 설계 시리즈
+### 04번대 — 도메인 주도 설계
 
-DDD 4개 절(전략·전술·진화·사례)을 독립 시리즈로 묶었습니다. SSOT: `docs/02_Architecture/02_DDD/` 13편.
+`04_ddd/` 아래 전략·전술·진화·사례 본편 15편이 있습니다. 외부 발표와 영상 정리는 [`99_youtube/`](04_ddd/99_youtube/README.md)에 5편으로 분리했습니다.
 
-→ [`04_ddd/`](04_ddd/) — 절 체계와 문서 목록은 서브폴더 README 참조. 갭은 [`04_ddd/GAP.md`](04_ddd/GAP.md)입니다.
+→ [`04_ddd/`](04_ddd/README.md) — 절 체계와 문서 목록은 서브폴더 README 참조. 갭은 [`04_ddd/GAP.md`](04_ddd/GAP.md)입니다.
 
-### 05번대 — 이벤트 기반 아키텍처 시리즈
+### 05번대 — 이벤트 기반 아키텍처
 
-EDA 4개 절(기초·처리 모델·워크플로우·운영)을 독립 시리즈로 묶었습니다. SSOT: `docs/02_Architecture/03_EventDriven/` 17편. 구현 디테일은 [`../04_messaging/`](../04_messaging/)에 위임합니다.
+`05_edd/` 아래 이론 15편과 Kafka 적용 3편, 총 18편을 묶었습니다. 구현 디테일은 [`../04_messaging/`](../04_messaging/README.md)에 위임합니다.
 
-→ [`05_edd/`](05_edd/) — 절 체계와 문서 목록은 서브폴더 README 참조. 갭은 [`05_edd/GAP.md`](05_edd/GAP.md)입니다.
+→ [`05_edd/`](05_edd/README.md) — 절 체계와 문서 목록은 서브폴더 README 참조. 갭은 [`05_edd/GAP.md`](05_edd/GAP.md)입니다.
 
-### 06번대 — 『클린 아키텍처 핵심 가이드』 학습 + TPS approval 실습 (`06_clean-arch-book/`)
+### 06번대 — 클린 아키텍처 책 학습
 
-한승희 저 『클린 아키텍처 핵심 가이드』(위키북스 2026)를 1장씩 읽고 운영 중인 모듈을 진단하는 시리즈입니다. 챕터마다 요약 노트와 진단 두 파일이 짝을 이룹니다.
+`06_clean-arch-book/` 아래 한승희 저 『클린 아키텍처 핵심 가이드』 1장 요약·진단 3편, `책 감상/` 4편, 오답 메모 1편이 있습니다. `책 감상/` 의 03·04 는 아직 빈 파일입니다.
 
-→ [`06_clean-arch-book/`](06_clean-arch-book/) — 책 정보·진행 절차·10개 장 인덱스는 서브폴더 README를 참조합니다.
+→ [`06_clean-arch-book/`](06_clean-arch-book/README.md) — 책 정보·진행 절차·10개 장 인덱스는 서브폴더 README를 참조합니다.
 
-### 단행본 정독 (`book/`)
+### 단행본 정독
 
-→ [`book/system-design/`](book/system-design/) — Alex Xu 『System Design Interview』(2판 Volume 1) 정독 노트 19편입니다. 1~15장을 장 단위로 쓰고 긴 장 넷은 두 편으로 나눴으며 16장은 인덱스에서만 다룹니다.
+`book/` 아래 5개 폴더에 정독·요약 68편과 인덱스 1편이 있습니다.
 
-→ [`book/bytebytego-system-design/`](book/bytebytego-system-design/) — ByteByteGo 「System Design」 그림 해설 모음을 주제별로 묶은 정독 노트입니다. DB·캐시·네트워크·보안·저장소·메시징 등을 주제별로 묶었습니다.
+→ [`book/system-design/`](book/system-design/README.md) — Alex Xu 『System Design Interview』(2판 Volume 1) 정독 노트 19편입니다. 1~15장을 장 단위로 쓰고 긴 장 넷은 두 편으로 나눴습니다.
 
-→ [`book/sdp_system-design-primer/`](book/sdp_system-design-primer/) — The System Design Primer 정독 인덱스입니다. 로드 밸런서·캐시·복제 부품 개념을 Primer 순서로 따라가며 기존 문서 매핑 표와 공백 목록을 둡니다.
+→ [`book/bytebytego-system-design/`](book/bytebytego-system-design/README.md) — ByteByteGo 「System Design」 그림 해설을 주제별로 묶은 정독 노트 18편입니다. DB·캐시·네트워크·저장소·메시징·결제 사례를 다룹니다.
 
-→ [`book/bmf_building-micro-frontends/`](book/bmf_building-micro-frontends/) — Luca Mezzalira 『Building Micro-Frontends』(2판) 정독 노트입니다. 경계를 어디에 긋고 누가 소유하는지를 다룹니다.
+→ [`book/sdp_system-design-primer/`](book/sdp_system-design-primer/README.md) — The System Design Primer 정독 인덱스 1편입니다. 부품 개념을 Primer 순서로 매핑하고 공백 목록을 둡니다.
+
+→ [`book/bmf_building-micro-frontends/`](book/bmf_building-micro-frontends/README.md) — Luca Mezzalira 『Building Micro-Frontends』(2판) 1~6장 정독 노트 30편입니다. 경계 설정과 팀 소유권을 다룹니다.
+
+→ [`book/the-c4-model/`](book/the-c4-model/00.영상%20요약%20—%20그림은%20C4%2C%20근거는%20ADR%2C%20구조는%20arc42.md) — 『The C4 Model』 정독 전 사전 영상 요약 1편입니다. C4·ADR·arc42 문서화 3축을 정리합니다.
 
 
 
@@ -209,7 +244,7 @@ flowchart TD
 
 ## 후속 주제 (예정)
 
-Spring의 **설계 철학** 관점은 별도 추가가 예정되어 있습니다. Spring Framework의 구현 디테일은 [`09_spring/`](../09_spring/)에 속하며 본 시리즈는 아키텍처 원칙과의 연결만 다룹니다.
+Spring의 **설계 철학** 관점은 별도 추가가 예정되어 있습니다. Spring Framework의 구현 디테일은 [`09_spring/`](../09_spring/README.md)에 속하며 본 시리즈는 아키텍처 원칙과의 연결만 다룹니다.
 
 - `IoC를 GoF·DIP 관점으로 해석` — IoC가 풀고자 했던 설계 문제
 - `AOP가 해결하는 횡단 관심사` — Decorator 패턴의 프레임워크화

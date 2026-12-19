@@ -1,5 +1,5 @@
 ---
-title: 출제 후보 풀 — Infratice 79건
+title: 출제 후보 풀 — 103건 (Infratice A·B 79건 · 내부 학습 문서 C·D·E 24건)
 tags: [drill, troubleshooting, sources, backlog]
 status: draft
 source:
@@ -7,14 +7,14 @@ source:
 related:
   - ./sources.md
   - ./README.md
-updated: 2026-09-08
+updated: 2026-12-19
 ---
 
 # 출제 후보 풀
 
 ---
 
-> 아직 풀지 않은 증상 79건입니다. 해설은 두지 않습니다. 그날 문항으로 뽑아 풀면 계층 폴더에 사례 한 편으로 승격되고, 여기서는 승격 표시만 남습니다.
+> 후보 총 103건(미승격 102건 · B `04-01-1` 1건 승격)입니다. A·B 79건은 Infratice 원문, C·D·E 24건은 `write/` 내부 학습 문서가 출처이며 해설은 두지 않습니다. 그날 문항으로 뽑아 풀면 계층 폴더에 사례 한 편으로 승격되고, 여기서는 승격 표시만 남습니다.
 
 ## 이 파일이 있는 이유
 
@@ -130,6 +130,57 @@ updated: 2026-09-08
 | 06-02-4 | Prometheus 가 메모리를 늘려도 계속 죽습니다 | |
 
 
+
+## C 계층 — 서비스 메시 (8건)
+
+> Istio/Envoy 사이드카·게이트웨이·트래픽 제어 문서에서 뽑은 후보 6건과, 분산 호출 경계에서 드러나는 관측 파이프라인(`06_observability/`) 후보 2건입니다. H(관측) 계층은 아직 열기 전이라 여기에 함께 둡니다.
+
+| 번호 | 증상 | 출처 | 승격 |
+|------|------|------|------|
+| C-01 | 파드에 프록시를 주입한 뒤 일부 내부 호출만 연결되지 않습니다 | [사이드카 가로채기·iptables](../../08_cloud/docs/istio/01-01.%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4%20%ED%8A%B8%EB%9E%98%ED%94%BD%20%EA%B0%80%EB%A1%9C%EC%B1%84%EA%B8%B0%C2%B7iptables%20%EC%B2%B4%EC%9D%B8.md) | |
+| C-02 | 파드 시작 직후 몇 초와 종료 직전에 요청이 간헐적으로 실패합니다 | [사이드카 시동·종료 순서](../../08_cloud/docs/istio/01-02.%EC%82%AC%EC%9D%B4%EB%93%9C%EC%B9%B4%20%EC%8B%9C%EB%8F%99%C2%B7%EC%A2%85%EB%A3%8C%20%EC%88%9C%EC%84%9C.md) | |
+| C-03 | 라우팅 리소스를 바꿨는데 일부 프록시에만 새 설정이 반영됩니다 | [xDS 동기화 프로토콜](../../08_cloud/docs/istio/02-01.xDS%20%EB%8F%99%EA%B8%B0%ED%99%94%20%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C.md) | |
+| C-04 | 위임된 라우트를 추가했는데 특정 경로가 계속 다른 서비스로 갑니다 | [VirtualService 라우팅](../../08_cloud/docs/istio/03-01.VirtualService%20%EB%9D%BC%EC%9A%B0%ED%8C%85.md) | |
+| C-05 | 메시 전체에 사이드카와 mTLS 를 켠 뒤 외부 호스트나 비표준 프로토콜을 쓰는 워크로드의 아웃바운드 연결만 실패합니다 | [Gateway·TLS 종료·ext-authz](../../08_cloud/docs/istio/03-02.Gateway%C2%B7TLS%20%EC%A2%85%EB%A3%8C%C2%B7ext-authz.md) | |
+| C-06 | 하위 서비스가 느려질 때 재시도를 켰는데 전체 지연과 오류율이 함께 치솟습니다 | [실패를 견디는 일을 프록시로 옮겼을 때](../../08_cloud/book/istio-in-action/06-01.%EC%8B%A4%ED%8C%A8%EB%A5%BC%20%EA%B2%AC%EB%94%94%EB%8A%94%20%EC%9D%BC%EC%9D%84%20%ED%94%84%EB%A1%9D%EC%8B%9C%EB%A1%9C%20%EC%98%AE%EA%B2%BC%EC%9D%84%20%EB%95%8C.md) | |
+| C-07 | 자동계측을 켠 뒤 오류가 난 요청의 분산 추적 절반이 조회되지 않습니다 | [OTel Operator 자동계측·Collector 샘플링](../../06_observability/docs/opentelemetry/01-01.OTel%20Operator%20%EC%9E%90%EB%8F%99%EA%B3%84%EC%B8%A1%C2%B7Collector%20%EC%83%98%ED%94%8C%EB%A7%81.md) | |
+| C-08 | 로그 양은 비슷한데 로그 저장소의 쿼리가 느려지고 메모리 사용량이 급증합니다 | [Grafana Loki](../../06_observability/02_LGTMStack/02-03.Grafana%20Loki.md) | |
+
+
+
+## D 계층 — 클라우드망 (6건)
+
+> 멀티 VPC 연결·클라우드별 기본값·리전 전환·외부 경로 광고·이그레스 제어 문서에서 뽑은 후보 6건입니다.
+
+| 번호 | 증상 | 출처 | 승격 |
+|------|------|------|------|
+| D-01 | VPC 셋을 연결했는데 A 를 거친 C 통신만 응답이 돌아오지 않습니다 | [AWS VPC·Transit Gateway·PrivateLink](../../08_cloud/docs/public-cloud/AWS%20VPC%C2%B7Transit%20Gateway%C2%B7PrivateLink.md) | |
+| D-02 | 리전 전환을 마쳤는데 복구된 DB 데이터가 목표 시점보다 오래됐습니다 | [AWS DR·Multi-Region·RDS PITR](../../08_cloud/docs/public-cloud/AWS%20DR%C2%B7Multi-Region%C2%B7RDS%20PITR.md) | |
+| D-03 | 노드 CPU 와 메모리는 여유로운데 새 Pod 가 Pending 에서 멈춥니다 | [AWS 네트워킹과 EKS](../../08_cloud/book/networking-and-kubernetes/06-01.AWS%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%82%B9%EA%B3%BC%20EKS%20%E2%80%94%20VPC%20%EB%B6%80%ED%92%88%EC%9C%BC%EB%A1%9C%20%EC%A1%B0%EB%A6%BD%ED%95%98%EB%8A%94%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md) | |
+| D-04 | 같은 매니페스트를 다른 클라우드에 배포했는데 외부 로드밸런서 동작이 달라집니다 | [GCP·Azure와 3사 비교](../../08_cloud/book/networking-and-kubernetes/06-02.GCP%C2%B7Azure%EC%99%80%203%EC%82%AC%20%EB%B9%84%EA%B5%90%20%E2%80%94%20%EA%B0%99%EC%9D%80%20%EB%AC%B8%EC%A0%9C%2C%20%EB%8B%A4%EB%A5%B8%20%EA%B8%B0%EB%B3%B8%EA%B0%92.md) | |
+| D-05 | 외부 라우터에서 클러스터 서비스 VIP 경로가 일부 노드에서만 보입니다 | [BGP 피어 라우터 경로 광고](../../08_cloud/book/cilium-up-and-running/10-02.BGP%20%EB%8A%94%20%ED%94%BC%EC%96%B4%20%EB%9D%BC%EC%9A%B0%ED%84%B0%EC%97%90%20Pod%20%EC%99%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%8C%80%EC%97%AD%20%EA%B2%BD%EB%A1%9C%EB%A5%BC%20%EA%B4%91%EA%B3%A0%ED%95%9C%EB%8B%A4.md) | |
+| D-06 | 허용 목록에 등록한 외부 연동 API 에서 간헐적으로 출발지 차단 응답이 옵니다 | [Egress 마스커레이딩·Egress Gateway](../../08_cloud/book/cilium-up-and-running/11-01.Egress%20%EB%8A%94%20%EB%A7%88%EC%8A%A4%EC%BB%A4%EB%A0%88%EC%9D%B4%EB%94%A9%EA%B3%BC%20Egress%20Gateway%20%EB%A1%9C%20%EB%82%98%EA%B0%80%EB%8A%94%20%EC%B6%9C%EB%B0%9C%EC%A7%80%EB%A5%BC%20%EC%A0%95%ED%95%98%EA%B3%A0%20Bandwidth%20Manager%20%EB%A1%9C%20%EC%86%8D%EB%8F%84%EB%A5%BC%20%EB%AC%B6%EB%8A%94%EB%8B%A4.md) | |
+
+
+
+## E 계층 — 런타임·연동 (10건)
+
+> Spring·Tomcat·Security·Micrometer 문서 3건과, F(데이터·메시징) 계층을 따로 열기 전까지 앱 연동 장애로 함께 묶어 둔 `05_data/` 4건·`04_messaging/` 3건입니다.
+
+| 번호 | 증상 | 출처 | 승격 |
+|------|------|------|------|
+| E-01 | DB CPU 는 한가한데 API 요청이 30초 대기 끝에 타임아웃으로 실패합니다 | [커넥션 풀 고갈 진단과 타임아웃·풀러 경계](../../05_data/docs/connection-pool/01-04.%EC%BB%A4%EB%84%A5%EC%85%98%20%ED%92%80%20%EA%B3%A0%EA%B0%88%20%EC%A7%84%EB%8B%A8%EA%B3%BC%20%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83%C2%B7%ED%92%80%EB%9F%AC%20%EA%B2%BD%EA%B3%84.md) | |
+| E-02 | 같은 주문 테이블의 수정 요청이 번갈아 실패하며 간헐적 롤백 오류가 기록됩니다 | [행 잠금·데드락 탐지와 동시성 경합 진단](../../05_data/docs/rdbms/01-02.%ED%96%89%20%EC%9E%A0%EA%B8%88%C2%B7%EB%8D%B0%EB%93%9C%EB%9D%BD%20%ED%83%90%EC%A7%80%EC%99%80%20%EB%8F%99%EC%8B%9C%EC%84%B1%20%EA%B2%BD%ED%95%A9%20%EC%A7%84%EB%8B%A8.md) | |
+| E-03 | 긴 단발성 쿼리는 없는데 피크 시간마다 DB 전체 응답 시간이 무너집니다 | [슬로우쿼리 진단 — slow_query_log·EXPLAIN ANALYZE](../../05_data/docs/rdbms/02-02.%EC%8A%AC%EB%A1%9C%EC%9A%B0%EC%BF%BC%EB%A6%AC%20%EC%A7%84%EB%8B%A8%20%E2%80%94%20slow_query_log%C2%B7EXPLAIN%20ANALYZE%C2%B7%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D.md) | |
+| E-04 | 노드 셋 중 둘이 살아 있는데 쓰기 요청이 모두 멈추고 리더가 계속 바뀝니다 | [합의 알고리즘 — Raft·Paxos·리더 선출과 쿼럼](../../05_data/docs/distributed/01-01.%ED%95%A9%EC%9D%98%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98%20%E2%80%94%20Raft%C2%B7Paxos%C2%B7%EB%A6%AC%EB%8D%94%20%EC%84%A0%EC%B6%9C%EA%B3%BC%20%EC%BF%BC%EB%9F%BC.md) | |
+| E-05 | 컨슈머 파드 하나를 배포할 때마다 그룹 전체의 메시지 처리가 수십 초 멈춥니다 | [Kafka 리밸런스 프로토콜](../../04_messaging/docs/kafka/03-02.%EB%A6%AC%EB%B0%B8%EB%9F%B0%EC%8A%A4%20%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C.md) | |
+| E-06 | 오류 토픽으로 넘긴 메시지가 반복 재발행되며 레코드 크기가 계속 불어납니다 | [KafkaErrorConfig DLT 헤더 폭증 사고](../../04_messaging/docs/error-handling/01-03.KafkaErrorConfig%20DLT%20%ED%97%A4%EB%8D%94%20%ED%8F%AD%EC%A6%9D%20%EC%82%AC%EA%B3%A0.md) | |
+| E-07 | 다운스트림이 막 복구됐는데 컨슈머 지연이 줄지 않고 외부 서비스가 다시 쓰러집니다 | [Retry Storm 방지 — 백오프 jitter·동시성 제한·서킷](../../04_messaging/docs/error-handling/02-02.Retry%20Storm%20%EB%B0%A9%EC%A7%80%20%E2%80%94%20%EB%B0%B1%EC%98%A4%ED%94%84%20jitter%C2%B7%EB%8F%99%EC%8B%9C%EC%84%B1%20%EC%A0%9C%ED%95%9C%C2%B7%EC%84%9C%ED%82%B7.md) | |
+| E-08 | 실시간 스트림을 연 클라이언트가 먼저 끊었는데도 서버에 전송 오류가 뒤늦게 쌓입니다 | [Servlet AsyncContext·비동기 디스패치·SseEmitter](../../09_spring/docs/tomcat/01-01.Servlet%20AsyncContext%C2%B7%EB%B9%84%EB%8F%99%EA%B8%B0%20%EB%94%94%EC%8A%A4%ED%8C%A8%EC%B9%98%C2%B7SseEmitter%20%ED%94%8C%EB%9F%AC%EC%8B%9C.md) | |
+| E-09 | 중복 로그인을 차단했는데 먼저 로그인한 세션이 바로 끊기지 않습니다 | [SessionInformation·ConcurrentSessionFilter·LogoutFilter](../../09_spring/docs/spring-security/02-02.SessionInformation%C2%B7ConcurrentSessionFilter%C2%B7LogoutFilter.md) | |
+| E-10 | 모니터링 수집 대상을 추가하지 않았는데 앱 메모리와 TSDB 시계열 수가 급증합니다 | [Micrometer·Prometheus 메트릭 계측과 카디널리티 설계](../../09_spring/docs/actuator/01-02.Micrometer%C2%B7Prometheus%20%EB%A9%94%ED%8A%B8%EB%A6%AD%20%EA%B3%84%EC%B8%A1%EA%B3%BC%20%EC%B9%B4%EB%94%94%EB%84%90%EB%A6%AC%ED%8B%B0%20%EC%84%A4%EA%B3%84.md) | |
+
+
 ## 승격 표시
 
 > 푼 사례만 표의 승격 칸을 채웁니다. 원본 편 번호는 그 사례 파일의 `## 나온 개념` 에서 교차참조합니다.
@@ -144,4 +195,4 @@ updated: 2026-09-08
 
 - [출제 소스](./sources.md) — 커버리지 맵, 출제 이력, 개수 세는 법
 - [드릴 진입점](./README.md) — 루틴과 채점 규약
-- [Infratice](https://github.com/kiku99/Infratice) — 이 79건의 원문
+- [Infratice](https://github.com/kiku99/Infratice) — 이 중 A·B 79건의 원문(C·D·E 24건은 각 행의 `write/` 내부 학습 문서가 출처)
