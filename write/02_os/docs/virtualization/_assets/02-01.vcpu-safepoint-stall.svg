@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">vCPU 선점이 JVM GC Safepoint 전체 정지로 번지는 흐름</title><desc id="dd">호스트 16코어·32 vCPU 오버커밋 환경에서 JVM GC Safepoint 요청(1) 후 vCPU 0~2는 즉시 도달(2)하지만, 이웃 VM(Noisy Neighbor) 선점(3a)으로 vCPU 3이 호스트 실행 큐에서 대기(3b, %st 상승)해 JVM 전체가 수백 ms 정지(4)했다가 코어 재할당·도달(5a→5b) 뒤에야 GC를 시작(5c)하는 스윔레인 도식.</desc>
+<rect width="980" height="520" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VCPU OVERCOMMIT · SAFEPOINT STALL</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">vCPU 선점이 JVM GC Safepoint 전체 정지로 번지는 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">16코어·32 vCPU 오버커밋에서 vCPU 1개 선점이 %st 상승과 JVM 전체 정지(Reaching safepoint)로 확산</text>
+<line x1="16" y1="104" x2="964" y2="104" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="16" y1="192" x2="964" y2="192" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="280" x2="964" y2="280" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="368" x2="964" y2="368" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="456" x2="964" y2="456" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="188" y1="104" x2="188" y2="456" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="26" y="142" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">호스트 스케줄러</text>
+<text x="26" y="164" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">16코어 · 32 vCPU</text>
+<text x="26" y="230" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">VM1 vCPU 0~2</text>
+<text x="26" y="252" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#3FB98C">실행 중</text>
+<text x="26" y="318" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">VM1 vCPU 3</text>
+<text x="26" y="340" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F0616D">호스트 큐 대기 · %st</text>
+<text x="26" y="406" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">JVM GC Safepoint</text>
+<text x="26" y="428" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F08A59">STW 동기화</text>
+<path d="M 280 386 L 280 236 L 308 236" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 364 412 L 484 412" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<text x="424" y="432" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">전 스레드 대기</text>
+<path d="M 396 262 L 396 396 L 484 396" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="386" y="328" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">도달 완료</text>
+<path d="M 528 174 L 528 298" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="538" y="240" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">코어 선점</text>
+<path d="M 584 350 L 584 386" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<path d="M 596 148 L 720 148" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<text x="658" y="136" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">코어 반환</text>
+<path d="M 656 324 L 720 324" fill="none" stroke="#F0616D" stroke-width="1.3" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<path d="M 804 174 L 804 298" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="814" y="240" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">실행 재개</text>
+<path d="M 840 350 L 840 386" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 696 412 L 776 412" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<rect x="432" y="122" width="164" height="52" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<rect x="442" y="138" width="26" height="20" rx="10" fill="#E3B34128" stroke="#E3B341" stroke-width="1.1"/>
+<text x="455.0" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">3a</text>
+<text x="478" y="145" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">이웃 VM 선점</text>
+<text x="478" y="164" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Noisy Neighbor</text>
+<rect x="720" y="122" width="168" height="52" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<rect x="730" y="138" width="26" height="20" rx="10" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="743.0" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">5a</text>
+<text x="766" y="145" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">코어 재할당</text>
+<text x="766" y="164" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">vCPU 3 스케줄</text>
+<rect x="308" y="210" width="168" height="52" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<rect x="318" y="226" width="22" height="20" rx="10" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="329.0" y="240" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">2</text>
+<text x="350" y="233" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">즉시 도달 · 대기</text>
+<text x="350" y="252" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Safepoint 정지</text>
+<rect x="448" y="298" width="208" height="52" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<rect x="458" y="314" width="26" height="20" rx="10" fill="#F0616D28" stroke="#F0616D" stroke-width="1.1"/>
+<text x="471.0" y="328" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">3b</text>
+<text x="494" y="321" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">실행 큐 대기</text>
+<text x="494" y="340" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">%st 상승 · HLT 아님</text>
+<rect x="720" y="298" width="168" height="52" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<rect x="730" y="314" width="26" height="20" rx="10" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="743.0" y="328" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">5b</text>
+<text x="766" y="321" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Safepoint 도달</text>
+<text x="766" y="340" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">vCPU 3 재개</text>
+<rect x="200" y="386" width="164" height="52" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<rect x="210" y="402" width="22" height="20" rx="10" fill="#6A95D828" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="221.0" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">1</text>
+<text x="242" y="409" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Safepoint 요청</text>
+<text x="242" y="428" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">JVM GC 트리거</text>
+<rect x="484" y="386" width="212" height="52" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<rect x="494" y="402" width="22" height="20" rx="10" fill="#F08A5928" stroke="#F08A59" stroke-width="1.1"/>
+<text x="505.0" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">4</text>
+<text x="526" y="409" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">JVM 전체 정지</text>
+<text x="526" y="428" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F08A59">미도달 · 수백 ms 대기</text>
+<rect x="776" y="386" width="180" height="52" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<rect x="786" y="402" width="26" height="20" rx="10" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="799.0" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">5c</text>
+<text x="822" y="409" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">GC 작업 시작</text>
+<text x="822" y="428" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">전체 도달 완료</text>
+<line x1="12" y1="476" x2="932" y2="476" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="498" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="488" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="498" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">요청 시작</text>
+<rect x="209" y="488" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="231" y="498" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">도달 · 재개</text>
+<rect x="344" y="488" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="366" y="498" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">코어 선점</text>
+<rect x="453" y="488" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="475" y="498" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">큐 대기 · %st</text>
+<rect x="627" y="488" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="649" y="498" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">전체 정지 (핵심)</text>
+</svg>
