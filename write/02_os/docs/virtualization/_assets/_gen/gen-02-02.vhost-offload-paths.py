@@ -1,198 +1,207 @@
 #!/usr/bin/env python3
 # 타입 스펙: type-architecture
-"""02-02 vhost 제어 평면(QEMU)과 데이터 평면(vhost-net 커널 vs vhost-user 유저공간) 경로 분리."""
+"""02-02 기존 QEMU virtio(A) vs vhost-net 커널(B) vs vhost-user 커널 우회(C) 3경로 비교."""
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from dd import D, PAPER2, INK, MUTED, RULE, ACC, OK, WARN, INFO, KR, MONO
 
-W, H = 960, 548
+W, H = 1000, 632
 d = D(
     W,
     H,
     "VIRTUALIZATION · 02-02 · ARCHITECTURE",
-    "vhost 제어 평면과 데이터 평면 분리",
-    "QEMU는 제어 평면에서 ioctl과 AF_UNIX SCM_RIGHTS로 링·메모리 테이블만 넘기고, 데이터 평면은 공유 Virtqueue에서 vhost-net 커널 스레드(TAP) 또는 vhost-user(DPDK·SPDK PMD)로 직접 흐르며, KVM ioeventfd·irqfd가 게스트와 백엔드 알림을 잇는 구조를 보인다.",
-    "QEMU는 초기화와 마이그레이션만 맡고, vhost-net은 커널 TAP으로, vhost-user는 유저공간 데몬(DPDK·SPDK)으로 데이터 평면을 분리합니다.",
+    "기존 QEMU virtio vs vhost-net vs vhost-user 3경로 비교",
+    "게스트 VM의 동일 시작 요청(공유 Virtqueue kick)이 호스트 커널(Ring 0), 호스트 유저공간(Ring 3), 물리 NIC/NVMe를 거치는 세 경로를 대조한다: 경로 A(기존 QEMU virtio: A1 kick → A2 KVM ioeventfd → A3 QEMU BQL 경합 → A4 TAP·물리 NIC), 경로 B(vhost-net: B1 kick → B2 KVM ioeventfd → B3 커널 vhost-<pid> 스레드·QEMU 미경유 → B4 TAP·커널 스택·물리 NIC·irqfd 완료), 경로 C(vhost-user: C1 kick → C2 ioeventfd → C3 전용 코어 PMD·memfd/hugetlbfs 공유 RAM 직접 읽기 → C4 vfio-pci/uio 직결 물리 NIC/NVMe). QEMU 제어 평면은 점선(ioctl, AF_UNIX·SCM_RIGHTS)으로 초기화만 맡는다.",
+    "같은 Virtqueue kick에서 QEMU 경유(A), 커널 오프로드(B), 유저공간 PMD 커널 우회(C)가 데이터 경로를 줄입니다.",
 )
 
+# 1. 좌→우 3개 실행 계층 구획 (D.zone, 4의 배수 좌표, 마스크 완전 내포) + 우측 물리 HW 열
+Z_TOP, Z_H = 104, 428  # y = 104..532
+d.zone(12, Z_TOP, 148, Z_H, "게스트 VM", 12, MUTED)
+d.zone(232, Z_TOP, 240, Z_H, "호스트 커널 (Ring 0)", 12, MUTED)
+d.zone(560, Z_TOP, 236, Z_H, "호스트 유저공간 (Ring 3)", 12, MUTED)
 
-def fam_of(txt):
-    return KR if any("가" <= ch <= "힣" for ch in txt) else MONO
+# 우측 물리 HW 열 제목 (4번째 zone 없이 중립 열 헤더, D.zone 기준선 y=108 정렬)
+d.t(932, 108, "물리 NIC / NVMe", 12, MUTED, KR, "middle", 600)
 
+# 트랙 A / 트랙 B 구분 점선 (Zone 2~Col 4)
+d.line(240, 264, 988, 264, RULE, 0.9, "4 4")
 
-# Coordinates (all multiples of 4)
-# Left column (Guest + Shared Mem + KVM notify), leaving x=20 channel for Guest <-> KVM notify
-LX, LW = 48, 176
-LCX = LX + LW // 2  # 136
-LEFT_BUS_X = 20
+# 2. 연결선 (노드 뒤에 배치, 전부 직각 · 무교차)
+# 게스트 드라이버 → 시작 요청(공유 Virtqueue)
+d.arrow([(86, 232), (86, 268)], ACC, "acc", 1.5)
 
-G_Y, G_H = 132, 64         # Guest Driver (mid = 164)
-S_Y, S_H = 260, 72         # Shared Virtqueue (focal ACC, mid = 296)
-K_Y, K_H = 396, 64         # KVM notify (ioeventfd / irqfd, mid = 428)
-
-# Right side zones (vhost-net top, QEMU control middle, vhost-user bottom)
-ZX, ZW = 296, 640
-Z1_Y, Z1_H = 104, 116      # vhost-net zone (y=104..220)
-Z2_Y, Z2_H = 368, 116      # vhost-user zone (y=368..484)
-
-# 3 nodes in each horizontal data track
-BW, BH = 172, 64
-BX = [320, 532, 744]       # gap = 40, right edge = 916
-BCX = [x + BW // 2 for x in BX]  # [406, 618, 830]
-
-T1_Y = 136                 # vhost-net row (mid = 168)
-T2_Y = 400                 # vhost-user row (mid = 432)
-
-# Control plane (QEMU) in middle corridor between Z1 and Z2
-Q_X, Q_Y, Q_W, Q_H = 320, 268, 256, 56  # mid y = 296
-
-# Vertical buses in corridor between Left col (224) and Right zones (296)
-BUS_X = 252                # Shared Virtqueue -> backends (data)
-BUS_K = 276                # KVM notify <-> backends (kick / irq)
-
-# 1) Zones first (z-order: zones -> arrows -> nodes)
-d.zone(ZX, Z1_Y, ZW, Z1_H, "vhost-net (커널 · 네트워크)", 12, INFO)
-d.zone(ZX, Z2_Y, ZW, Z2_H, "vhost-user (유저공간)", 12, OK)
-
-# 2) Connectors (z-order: before nodes)
-G_MID = G_Y + G_H // 2     # 164
-S_MID = S_Y + S_H // 2     # 296
-K_MID = K_Y + K_H // 2     # 428
-T1_MID = T1_Y + BH // 2    # 168
-T2_MID = T2_Y + BH // 2    # 432
-
-# Left col: Guest Driver -> Shared Virtqueue (down)
-d.arrow([(LCX, G_Y + G_H), (LCX, S_Y - 2)], INFO, "info", 1.3)
-
-# Left channel: Guest Driver <-> KVM notify (kick · irq bidirectional, solid MUTED)
+# ── 경로 A: 기존 QEMU virtio 백엔드 (WARN) ──
+# A1: 공유 Virtqueue → KVM ioeventfd (bus x=176)
 d.path(
-    f"M {LX},{G_MID} H {LEFT_BUS_X + 8} Q {LEFT_BUS_X},{G_MID} {LEFT_BUS_X},{G_MID + 8} V {K_MID - 8} Q {LEFT_BUS_X},{K_MID} {LEFT_BUS_X + 8},{K_MID} H {LX - 2}",
-    MUTED,
-    1.3,
-    m="ar",
-)
-d.path(
-    f"M {LX},{K_MID} H {LEFT_BUS_X + 8} Q {LEFT_BUS_X},{K_MID} {LEFT_BUS_X},{K_MID - 8} V {G_MID + 8} Q {LEFT_BUS_X},{G_MID} {LEFT_BUS_X + 8},{G_MID} H {LX - 2}",
-    MUTED,
-    1.3,
-    m="ar",
-)
-
-# Data Plane split from Shared Virtqueue (focal ACC) to top (vhost-net) and bottom (vhost-user)
-# Shared Virtqueue -> vhost-<pid> (top track, INFO solid, enters upper half at T1_MID - 12 = 156)
-d.path(
-    f"M {LX + LW},{S_MID - 8} H {BUS_X - 8} Q {BUS_X},{S_MID - 8} {BUS_X},{S_MID - 16} V {T1_MID - 4} Q {BUS_X},{T1_MID - 12} {BUS_X + 8},{T1_MID - 12} H {BX[0] - 2}",
-    INFO,
+    "M 148,284 H 168 Q 176,284 176,276 V 164 Q 176,156 184,156 H 242",
+    WARN,
     1.5,
-    m="info",
+    m="warn",
 )
-# Shared Virtqueue -> DPDK·SPDK (bottom track, OK solid, enters upper half at T2_MID - 12 = 420)
+d.t(204, 144, "A1 kick", 11, WARN, MONO, "middle", 600)
+
+# A2: KVM ioeventfd → QEMU virtio 백엔드
+d.arrow([(460, 156), (572, 156)], WARN, "warn", 1.5)
+d.t(516, 144, "A2 ioeventfd", 11, WARN, MONO, "middle", 600)
+
+# A3: QEMU virtio 백엔드(BQL) → TAP·호스트 커널 스택
 d.path(
-    f"M {LX + LW},{S_MID + 8} H {BUS_X - 8} Q {BUS_X},{S_MID + 8} {BUS_X},{S_MID + 16} V {T2_MID - 20} Q {BUS_X},{T2_MID - 12} {BUS_X + 8},{T2_MID - 12} H {BX[0] - 2}",
+    "M 604,188 V 204 Q 604,212 596,212 H 462",
+    WARN,
+    1.5,
+    m="warn",
+)
+d.t(516, 200, "A3 BQL", 11, WARN, MONO, "middle", 600)
+
+# A4: TAP·호스트 커널 스택 → 물리 NIC (QEMU 상자 아래 직행)
+d.arrow([(460, 236), (876, 236)], WARN, "warn", 1.5)
+d.t(678, 224, "A4 TAP·물리 NIC", 13, WARN, KR, "middle", 600)
+
+# ── 경로 B: vhost-net 커널 오프로드 (INFO) ──
+# B1: 공유 Virtqueue → KVM ioeventfd
+d.arrow([(148, 304), (244, 304)], INFO, "info", 1.5)
+d.t(196, 292, "B1 kick", 11, INFO, MONO, "middle", 600)
+
+# B2: KVM ioeventfd → vhost-<pid>
+d.arrow([(332, 304), (360, 304)], INFO, "info", 1.5)
+d.t(346, 292, "B2", 11, INFO, MONO, "middle", 700)
+
+# 완료 irqfd (vhost-<pid> → KVM → 게스트, 점선)
+d.arrow([(360, 328), (332, 328)], INFO, "info", 1.3, dash="4 3")
+d.arrow([(244, 328), (148, 328)], INFO, "info", 1.3, dash="4 3")
+d.t(196, 344, "irqfd", 11, INFO, MONO, "middle", 600)
+
+# B4: vhost-<pid>·TAP → 물리 NIC (유저공간 QEMU 미경유)
+d.arrow([(460, 312), (876, 312)], INFO, "info", 1.5)
+d.t(678, 300, "B4 TAP·커널 (QEMU 미경유)", 13, INFO, KR, "middle", 600)
+
+# ── 제어 평면: QEMU 초기화 점선 (MUTED) ──
+# QEMU 제어 평면 → vhost-net (/dev/vhost-net ioctl)
+d.path(
+    "M 572,390 H 418 Q 410,390 410,382 V 346",
+    MUTED,
+    1.4,
+    m="ar",
+    dash="4 3",
+)
+d.t(400, 376, "/dev/vhost-net ioctl", 11, MUTED, MONO, "end", 600)
+
+# QEMU 제어 평면 → vhost-user PMD (AF_UNIX · SCM_RIGHTS)
+d.arrow([(620, 416), (620, 452)], MUTED, "ar", 1.4, dash="4 3")
+d.t(630, 438, "AF_UNIX · SCM_RIGHTS", 11, MUTED, MONO, "start", 600)
+
+# ── 경로 C: vhost-user 커널 우회 (OK) ──
+# C1: 공유 Virtqueue → KVM ioeventfd (bus x=176)
+d.path(
+    "M 148,344 H 168 Q 176,344 176,352 V 480 Q 176,488 184,488 H 242",
     OK,
     1.5,
     m="ok",
 )
-d.t(BUS_X - 8, 368, "memfd · hugetlbfs", 11, OK, MONO, "end", 600)
+d.t(204, 476, "C1 kick", 11, OK, MONO, "middle", 600)
 
-# KVM notify <-> backends (kick · irq bidirectional, solid MUTED)
-# KVM notify <-> DPDK·SPDK (straight horizontal at T2_MID + 12 = 444)
-d.arrow([(LX + LW, T2_MID + 12), (BX[0] - 2, T2_MID + 12)], MUTED, "ar", 1.3)
-d.arrow([(BX[0], T2_MID + 12), (LX + LW + 2, T2_MID + 12)], MUTED, "ar", 1.3)
-# KVM notify <-> vhost-<pid> (up at BUS_K to T1_MID + 12 = 180)
+# C2: KVM ioeventfd → vhost-user PMD (커널 스택 우회)
+d.arrow([(356, 488), (572, 488)], OK, "ok", 1.5)
+d.t(516, 476, "C2 ioeventfd", 11, OK, MONO, "middle", 600)
+d.t(414, 508, "커널 스택 우회", 13, OK, KR, "middle", 600)
+
+# C4: vhost-user PMD → 물리 NIC·NVMe (vfio-pci/uio 직결)
+d.arrow([(784, 488), (876, 488)], OK, "ok", 1.5)
+d.t(830, 476, "C4 직결", 13, OK, KR, "middle", 600)
+d.t(830, 506, "커널 우회", 13, OK, KR, "middle")
+
+# 공유 RAM 직접 읽기: 공유 Virtqueue → vhost-user PMD (하단 전용 통로 y=568)
 d.path(
-    f"M {LX + LW},{T2_MID + 12} H {BUS_K - 8} Q {BUS_K},{T2_MID + 12} {BUS_K},{T2_MID + 4} V {T1_MID + 20} Q {BUS_K},{T1_MID + 12} {BUS_K + 8},{T1_MID + 12} H {BX[0] - 2}",
-    MUTED,
-    1.3,
-    m="ar",
+    "M 86,360 V 560 Q 86,568 94,568 H 670 Q 678,568 678,560 V 522",
+    OK,
+    1.4,
+    m="ok",
+    dash="4 3",
 )
-d.path(
-    f"M {BX[0]},{T1_MID + 12} H {BUS_K + 8} Q {BUS_K},{T1_MID + 12} {BUS_K},{T1_MID + 20} V {T2_MID + 4} Q {BUS_K},{T2_MID + 12} {BUS_K - 8},{T2_MID + 12} H {LX + LW + 2}",
-    MUTED,
-    1.3,
-    m="ar",
+d.t(396, 556, "memfd · hugetlbfs 공유 RAM 직접 읽기", 13, OK, KR, "middle", 600)
+
+# 3. 노드 상자
+# ── Zone 1: 게스트 VM ──
+d.tone(24, 176, 124, 56, INFO, 6, "14", 1.2)
+d.t(86, 200, "Guest Driver", 12, INK, MONO, "middle", 600)
+d.t(86, 220, "virtio 드라이버", 13, MUTED, KR)
+
+# Focal 1곳: 동일 시작 요청 (공유 Virtqueue kick)
+d.tone(24, 268, 124, 92, ACC, 6, "14", 1.4)
+d.t(86, 294, "시작: Virtqueue", 13, INK, KR, "middle", 600)
+d.t(86, 318, "kick 요청", 13, ACC, KR, "middle", 600)
+d.t(86, 342, "공유 RAM 링", 13, MUTED, KR)
+
+# ── 경로 A 노드 (WARN) ──
+d.tone(244, 132, 216, 48, WARN, 6, "14", 1.2)
+d.t(352, 154, "KVM · ioeventfd", 12, INK, MONO, "middle", 600)
+d.t(352, 172, "Doorbell 신호", 13, MUTED, KR)
+
+d.tone(244, 200, 216, 48, WARN, 6, "14", 1.2)
+d.t(352, 222, "TAP · 커널 스택", 13, INK, KR, "middle", 600)
+d.t(352, 240, "가상 L2 인터페이스", 13, MUTED, KR)
+
+d.tone(572, 132, 212, 56, WARN, 6, "14", 1.2)
+d.t(678, 156, "QEMU virtio 백엔드", 13, INK, KR, "middle", 600)
+d.t(678, 176, "A3 BQL 경합", 13, WARN, KR)
+
+d.tone(876, 200, 112, 48, WARN, 6, "14", 1.2)
+d.t(932, 222, "물리 NIC", 13, INK, KR, "middle", 600)
+d.t(932, 240, "커널 드라이버", 13, MUTED, KR)
+
+# ── 경로 B 노드 (INFO) ──
+d.tone(244, 280, 88, 64, INFO, 6, "14", 1.2)
+d.t(288, 304, "KVM", 12, INK, MONO, "middle", 600)
+d.t(288, 322, "ioeventfd", 11, MUTED, MONO)
+d.t(288, 336, "irqfd", 11, MUTED, MONO)
+
+d.tone(360, 280, 100, 64, INFO, 6, "14", 1.2)
+d.t(410, 302, "B3 vhost-net", 11, INK, MONO, "middle", 600)
+d.t(410, 320, "vhost-<pid>", 11, INFO, MONO)
+d.t(410, 336, "TAP · 스택", 13, MUTED, KR)
+
+d.tone(876, 280, 112, 64, INFO, 6, "14", 1.2)
+d.t(932, 308, "물리 NIC", 13, INK, KR, "middle", 600)
+d.t(932, 328, "커널 드라이버", 13, MUTED, KR)
+
+# ── 제어 평면 노드 (QEMU 초기화) ──
+d.box(572, 364, 212, 52, PAPER2, MUTED, 1.1, 6)
+d.t(678, 386, "QEMU 제어 평면", 13, INK, KR, "middle", 600)
+d.t(678, 406, "초기화 · 마이그레이션", 13, MUTED, KR)
+
+# ── 경로 C 노드 (OK) ──
+d.tone(244, 460, 112, 56, OK, 6, "14", 1.2)
+d.t(300, 484, "KVM ioeventfd", 11, INK, MONO, "middle", 600)
+d.t(300, 504, "알림만 전달", 13, MUTED, KR)
+
+d.tone(572, 452, 212, 68, OK, 6, "14", 1.2)
+d.t(678, 474, "C3 vhost-user PMD", 12, INK, MONO, "middle", 600)
+d.t(678, 494, "전용 코어 폴링", 13, OK, KR)
+d.t(678, 512, "DPDK · SPDK", 11, MUTED, MONO)
+
+d.tone(876, 456, 112, 64, OK, 6, "14", 1.2)
+d.t(932, 482, "물리 NIC·NVMe", 13, INK, KR, "middle", 600)
+d.t(932, 504, "vfio-pci·uio", 11, OK, MONO)
+
+# 4. 범례
+LEG_Y = 584
+d.legend(
+    LEG_Y,
+    [
+        ("A QEMU", WARN),
+        ("B vhost-net", INFO),
+        ("C vhost-user", OK),
+        ("시작·링", ACC),
+    ],
 )
+d.line(716, LEG_Y + 18, 738, LEG_Y + 18, MUTED, 1.5)
+d.t(744, LEG_Y + 22, "실선 데이터", 11, MUTED, KR, "start")
+d.line(820, LEG_Y + 18, 842, LEG_Y + 18, MUTED, 1.5, "4 3")
+d.t(848, LEG_Y + 22, "점선 제어·완료·RAM", 11, MUTED, KR, "start")
 
-# Horizontal data flow inside vhost-net (top)
-d.arrow([(BX[0] + BW, T1_MID), (BX[1] - 2, T1_MID)], INFO, "info", 1.4)
-d.arrow([(BX[1] + BW, T1_MID), (BX[2] - 2, T1_MID)], INFO, "info", 1.4)
-
-# Horizontal data flow inside vhost-user (bottom)
-d.arrow([(BX[0] + BW, T2_MID), (BX[1] - 2, T2_MID)], OK, "ok", 1.4)
-d.arrow([(BX[1] + BW, T2_MID), (BX[2] - 2, T2_MID)], OK, "ok", 1.4)
-
-# Control Plane dashed arrows from QEMU (WARN)
-# Placed at x = 472 so downward arrow clears the vhost-user zone title cleanly
-CTRL_X = 472
-d.arrow([(CTRL_X, Q_Y), (CTRL_X, T1_Y + BH + 2)], WARN, "warn", 1.3, dash="4 3")
-d.t(CTRL_X + 16, 248, "/dev/vhost-net ioctl", 12, WARN, MONO, "start", 600)
-
-d.arrow([(CTRL_X, Q_Y + Q_H), (CTRL_X, T2_Y - 2)], WARN, "warn", 1.3, dash="4 3")
-d.t(CTRL_X + 16, 352, "AF_UNIX · SCM_RIGHTS", 12, WARN, MONO, "start", 600)
-
-# 3) Node boxes
-# Left column nodes
-d.tone(LX, G_Y, LW, G_H, INFO, r=6, op="0E", sw=1.1)
-d.t(LCX, G_Y + 26, "Guest Driver", 12, INK, MONO, "middle", 600)
-d.t(LCX, G_Y + 48, "virtio 프론트엔드", 13, MUTED, KR, "middle")
-
-# Focal node: Shared Virtqueue
-d.tone(LX, S_Y, LW, S_H, ACC, r=6, op="14", sw=1.4)
-d.t(LCX, S_Y + 30, "공유 Virtqueue", 13, INK, KR, "middle", 600)
-d.t(LCX, S_Y + 52, "Available · Used 링", 13, ACC, KR, "middle", 600)
-
-# KVM notify
-d.tone(LX, K_Y, LW, K_H, MUTED, r=6, op="10", sw=1.1)
-d.t(LCX, K_Y + 26, "KVM 알림 채널", 13, INK, KR, "middle", 600)
-d.t(LCX, K_Y + 48, "ioeventfd · irqfd", 12, MUTED, MONO, "middle")
-
-# QEMU Control Plane box (middle)
-d.tone(Q_X, Q_Y, Q_W, Q_H, WARN, r=6, op="10", sw=1.1)
-d.t(Q_X + Q_W // 2, Q_Y + 24, "QEMU 제어 평면", 13, WARN, KR, "middle", 600)
-d.t(Q_X + Q_W // 2, Q_Y + 44, "초기화 · 마이그레이션", 13, MUTED, KR, "middle")
-
-# vhost-net nodes (top track)
-VNET_NODES = [
-    ("vhost-<pid>", "장치별 워커 스레드"),
-    ("TAP · 커널 스택", "Linux Bridge"),
-    ("물리 NIC", "커널 드라이버"),
-]
-for j, (title, sub) in enumerate(VNET_NODES):
-    x, cx = BX[j], BCX[j]
-    d.tone(x, T1_Y, BW, BH, INFO, r=6, op="0E", sw=1.1)
-    d.t(cx, T1_Y + 26, title, 12 if fam_of(title) == MONO else 13, INK, fam_of(title), "middle", 600)
-    d.t(cx, T1_Y + 48, sub, 12 if fam_of(sub) == MONO else 13, MUTED, fam_of(sub), "middle")
-
-# vhost-user nodes (bottom track)
-VUSER_NODES = [
-    ("DPDK · SPDK", "전용 코어 PMD"),
-    ("장치 큐", "PMD 폴링"),
-    ("물리 NIC · NVMe", "PMD 직결"),
-]
-for j, (title, sub) in enumerate(VUSER_NODES):
-    x, cx = BX[j], BCX[j]
-    d.tone(x, T2_Y, BW, BH, OK, r=6, op="0E", sw=1.1)
-    d.t(cx, T2_Y + 26, title, 12 if fam_of(title) == MONO else 13, INK, fam_of(title), "middle", 600)
-    d.t(cx, T2_Y + 48, sub, 12 if fam_of(sub) == MONO else 13, MUTED, fam_of(sub), "middle")
-
-# 4) Legend (5개 항목을 원래 라벨 그대로 1행에 배치)
-LEGEND_Y = 500
-d.line(12, LEGEND_Y, W - 48, LEGEND_Y, RULE, 0.8)
-d.t(12, LEGEND_Y + 22, "LEGEND", 8, SOFT, MONO, "start")
-LEGEND_ITEMS = [
-    (88, "게스트 · vhost-net", INFO),
-    (244, "공유 Virtqueue (핵심)", ACC),
-    (424, "QEMU 제어 (점선)", WARN),
-    (580, "vhost-user 우회", OK),
-    (724, "KVM 알림", MUTED),
-]
-for lx, lab, c in LEGEND_ITEMS:
-    d.o.append(
-        f'<rect x="{lx}" y="{LEGEND_Y + 12}" width="14" height="12" rx="2" fill="{c}22" stroke="{c}" stroke-width="1.1"/>'
-    )
-    d.t(lx + 22, LEGEND_Y + 22, lab, 11, MUTED, KR, "start")
-
-out = d.save(os.path.join(os.path.dirname(__file__), "..", "02-02.vhost-offload-paths.svg"))
+out = d.save(os.path.join(HERE, "..", "02-02.vhost-offload-paths.svg"))
 print("wrote:", out)

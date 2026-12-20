@@ -1,151 +1,201 @@
 #!/usr/bin/env python3
-# 타입 스펙: type-data-flow
-"""02-02 Split Virtqueue 요청·완료 링 흐름 및 VIRTIO_F_EVENT_IDX 알림 억제."""
+# 타입 스펙: type-architecture
+"""02-02 e1000 풀 에뮬레이션 vs virtio + Virtqueue 공유 RAM 배치 비교 흐름."""
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from dd import D, PAPER2, INK, MUTED, RULE, ACC, OK, WARN, INFO, KR, MONO
 
-W, H = 960, 548
+W, H = 1000, 712
 d = D(
     W,
     H,
-    "VIRTUALIZATION · 02-02 · DATA-FLOW",
-    "Split Virtqueue 요청·완료 흐름과 EVENT_IDX",
-    "Guest Driver가 Descriptor Table 체이닝과 Available Ring avail.idx 갱신 후 ioeventfd kick으로 Host Backend를 깨우고, Used Ring used.idx 갱신과 irqfd 인터럽트로 완료 회수하며 VIRTIO_F_EVENT_IDX로 알림을 억제하는 흐름.",
-    "게스트와 호스트가 공유 링 3영역을 단방향으로 쓰고, ioeventfd·irqfd 알림은 EVENT_IDX 임계값으로 억제합니다.",
+    "VIRTUALIZATION · 02-02 · ARCHITECTURE",
+    "e1000 풀 에뮬레이션 vs virtio Virtqueue 배치 흐름",
+    "게스트 VM(Ring 3/0), 호스트 커널(Ring 0·KVM), 호스트 유저공간(Ring 3·QEMU)과 공유 RAM(Virtqueue) 위에서 상단 트랙 A(e1000 풀 에뮬레이션: A1 MMIO 쓰기 → A2 매 접근 VM Exit → A3 KVM·QEMU 왕복과 BQL → A4 호스트 커널 전송)와 하단 트랙 B(virtio 배치: B1 Descriptor·Available Ring N개 적재와 VM Exit 0회 → B2 Doorbell 1회 kick과 VM Exit 1회 → B3 KVM ioeventfd → B4 QEMU 공유 RAM 배치 읽기·호스트 커널 전송 → B5 Used Ring 기록과 irqfd 완료 주입 → B6 게스트 버퍼 회수)를 비교한다.",
+    "e1000은 MMIO마다 VM Exit과 QEMU(BQL) 왕복이 겹치고, virtio는 공유 RAM(EPT 직행) 배치 뒤 kick 1회로 줄입니다.",
 )
 
 
-def fam_of(txt):
-    return KR if any("가" <= ch <= "힣" for ch in txt) else MONO
+def trigger_card(x, y, w, h, badge, label, color):
+    """시작 요청 카드 (배지 rx=10, 상자 변·텍스트와 >8px 여백)."""
+    d.tone(x, y, w, h, color, 6, "14", 1.1)
+    d.o.append(
+        f'<rect x="{x + 10}" y="{y + 6}" width="24" height="20" rx="10" '
+        f'fill="{color}28" stroke="{color}" stroke-width="1.1"/>'
+    )
+    d.t(x + 22, y + 20, badge, 11, color, MONO, "middle", 700)
+    d.t(x + 44, y + 21, label, 13, INK, KR, "start", 600)
 
 
-# Deterministic parametric grid (all multiples of 4)
-DIV_X = 128
-LABEL_CX = 64
-N_STEPS = 5
-NODE_W = 144
-NODE_H = 68
-GAP = 20
-STRIDE = NODE_W + GAP  # 164
-X0 = 140
-NX = [X0 + j * STRIDE for j in range(N_STEPS)]          # [140, 304, 468, 632, 796]
-CX = [x + NODE_W // 2 for x in NX]                      # [212, 376, 540, 704, 868]
+# 1. 좌→우 3개 실행 계층 구획 (D.zone, 4의 배수 좌표, 마스크 완전 내포)
+Z_TOP, Z_H = 104, 360  # y = 104..464
+d.zone(12, Z_TOP, 248, Z_H, "게스트 VM (Ring 3/0)", 12, MUTED)
+d.zone(352, Z_TOP, 260, Z_H, "호스트 커널 (Ring 0·KVM)", 12, MUTED)
+d.zone(692, Z_TOP, 296, Z_H, "호스트 유저공간 (Ring 3·QEMU)", 12, MUTED)
 
-CHIP_Y = 92
-LANE_H = 104
-LANE_TOP = [128, 232, 336]
-NODE_Y = [t + 20 for t in LANE_TOP]                     # [148, 252, 356]
-NODE_MID = [y + NODE_H // 2 for y in NODE_Y]            # [182, 286, 390]
+# 트랙 A / 트랙 B 구분선 (점선)
+d.line(20, 272, 980, 272, RULE, 0.9, "4 4")
 
-EV_Y = 448
-EV_H = 36
+# 공유 RAM 컨테이너 (게스트와 호스트를 잇는 핵심 전환 1곳: focal ACC)
+SR_X, SR_Y, SR_W, SR_H = 12, 512, 976, 136  # y = 512..648
+d.tone(SR_X, SR_Y, SR_W, SR_H, ACC, 8, "10", 1.4)
+d.t(500, SR_Y + 22, "공유 RAM · Virtqueue (GPA↔HVA · EPT 직행)", 13, ACC, KR, "middle", 600)
 
-# 1) Background lane dividers & label column separator
-d.line(DIV_X, LANE_TOP[0], DIV_X, LANE_TOP[2] + LANE_H, RULE, 0.9)
-for y_div in (LANE_TOP[0], LANE_TOP[1], LANE_TOP[2], LANE_TOP[2] + LANE_H):
-    d.line(16, y_div, W - 20, y_div, RULE, 0.8)
+# 2. 연결선 (노드 뒤에 배치, 전부 직각 · 무교차)
+# ── 트랙 A: 기존 e1000 풀 에뮬레이션 (WARN) ──
+# A1: 시작 요청 → e1000 드라이버 (길이 36px)
+d.arrow([(136, 160), (136, 196)], WARN, "warn", 1.5)
+d.t(146, 182, "A1 MMIO 쓰기", 13, WARN, KR, "start", 600)
 
-# Lane labels
-LANES = [
-    ("GUEST", "게스트", INFO),
-    ("SHARED MEM", "공유 링", WARN),
-    ("HOST", "호스트", OK),
-]
-for k, (code, name, c) in enumerate(LANES):
-    mid = LANE_TOP[k] + LANE_H // 2
-    d.t(LABEL_CX, mid - 6, code, 12, c, MONO, "middle", 600)
-    d.t(LABEL_CX, mid + 14, name, 13, MUTED, KR, "middle")
+# A2: e1000 드라이버 → kvm.ko (길이 116px)
+d.arrow([(248, 224), (364, 224)], WARN, "warn", 1.5)
+d.t(306, 212, "A2 VM Exit", 12, WARN, MONO, "middle", 600)
+d.t(306, 242, "매 접근", 13, WARN, KR, "middle")
 
-# Step header chips
-STEPS = [
-    ("01 버퍼", False),
-    ("02 가용 링", False),
-    ("03 kick·소비", True),
-    ("04 완료 링", False),
-    ("05 회수", False),
-]
-for j, (label, is_focal) in enumerate(STEPS):
-    c = ACC if is_focal else MUTED
-    d.tone(CX[j] - 52, CHIP_Y, 104, 24, c, r=12, op="22" if is_focal else "12", sw=1.2 if is_focal else 0.8)
-    d.t(CX[j], CHIP_Y + 17, label, 13, ACC if is_focal else INK, KR, "middle", 600 if is_focal else 400)
+# A3: kvm.ko → QEMU e1000 (길이 104px)
+d.arrow([(600, 224), (704, 224)], WARN, "warn", 1.5)
+d.t(652, 212, "A3 왕복·BQL", 13, WARN, KR, "middle", 600)
 
-# 2) Connectors (z-order: drawn before all node rects)
-# (Guest, 0) -> (Shared, 0): vertical down
-d.arrow([(CX[0], NODE_Y[0] + NODE_H), (CX[0], NODE_Y[1] - 2)], INFO, "info", 1.3)
+# A4: QEMU e1000 → 호스트 커널 전송 (길이 104px)
+d.arrow([(704, 156), (600, 156)], WARN, "warn", 1.5)
+d.t(652, 144, "A4 커널 전송", 13, WARN, KR, "middle", 600)
 
-# (Shared, 0) -> (Shared, 1): horizontal right
-d.arrow([(NX[0] + NODE_W, NODE_MID[1]), (NX[1] - 2, NODE_MID[1])], WARN, "warn", 1.3)
+# ── 트랙 B: 개선 virtio + Virtqueue 배치 (OK) ──
+# 시작 요청 → virtio 프론트엔드 (길이 36px >= 116/4)
+d.arrow([(136, 320), (136, 356)], OK, "ok", 1.5)
 
-# (Shared, 1) -> (Host, 2): focal single-bend right-angle (ACC)
-# Exit right of (Shared, 1), go to CX[2], drop to top of (Host, 2)
+# B1: virtio 프론트엔드 → 공유 RAM Descriptor Table (N개 적재 · Exit 0회)
+d.arrow([(184, 448), (184, 544)], OK, "ok", 1.5)
+d.t(194, 482, "B1 N개 적재", 13, OK, KR, "start", 600)
+d.t(194, 500, "Exit 0 · EPT", 12, OK, MONO, "start")
+
+# Descriptor Table → Available Ring (길이 60px)
+d.arrow([(320, 564), (380, 564)], OK, "ok", 1.4)
+
+# B2: virtio 프론트엔드 → kvm.ko ioeventfd (Doorbell 1회 kick · VM Exit 1회)
+d.arrow([(248, 380), (364, 380)], OK, "ok", 1.5)
+d.t(306, 368, "B2 kick 1회", 13, OK, KR, "middle", 600)
+d.t(306, 398, "VM Exit 1회", 13, OK, KR, "middle")
+
+# B3: kvm.ko ioeventfd → QEMU virtio 백엔드 (길이 104px)
+d.arrow([(600, 380), (704, 380)], OK, "ok", 1.5)
+d.t(652, 368, "B3 ioeventfd", 11, OK, MONO, "middle", 600)
+
+# B4 (1): Available Ring → QEMU virtio 백엔드 (배치 읽기)
 d.path(
-    f"M {NX[1] + NODE_W},{NODE_MID[1]} H {CX[2] - 8} Q {CX[2]},{NODE_MID[1]} {CX[2]},{NODE_MID[1] + 8} V {NODE_Y[2] - 2}",
-    ACC,
-    1.6,
-    m="acc",
-)
-# Paper-masked label on focal arrow (placed cleanly in empty Shared-col-2 space above bend)
-d.box(CX[2] - 64, NODE_MID[1] - 28, 128, 20, PAPER, PAPER, 0.5, r=4)
-d.t(CX[2], NODE_MID[1] - 14, "kick · ioeventfd", 12, ACC, MONO, "middle", 600)
-
-# (Host, 2) -> (Shared, 3): single-bend right-angle up (OK)
-d.path(
-    f"M {NX[2] + NODE_W},{NODE_MID[2]} H {CX[3] - 8} Q {CX[3]},{NODE_MID[2]} {CX[3]},{NODE_MID[2] - 8} V {NODE_Y[1] + NODE_H + 2}",
+    "M 640,564 H 776 Q 784,564 784,556 V 458",
     OK,
-    1.4,
+    1.5,
     m="ok",
 )
+d.t(774, 490, "B4 배치 읽기", 13, OK, KR, "end", 600)
 
-# (Shared, 3) -> (Guest, 4): single-bend right-angle up (OK)
+# B4 (2): QEMU virtio 백엔드 → 호스트 커널 전송 (길이 104px)
+d.arrow([(704, 312), (600, 312)], OK, "ok", 1.5)
+d.t(652, 300, "B4 커널 전송", 13, OK, KR, "middle", 600)
+
+# B5 (1): QEMU virtio 백엔드 → Used Ring (완료 기록)
 d.path(
-    f"M {NX[3] + NODE_W},{NODE_MID[1]} H {CX[4] - 8} Q {CX[4]},{NODE_MID[1]} {CX[4]},{NODE_MID[1] - 8} V {NODE_Y[0] + NODE_H + 2}",
-    OK,
-    1.4,
-    m="ok",
+    "M 916,456 V 608 Q 916,616 908,616 H 642",
+    INFO,
+    1.5,
+    m="info",
+    dash="4 3",
 )
+d.t(906, 490, "B5 Used 기록", 13, INFO, KR, "end", 600)
 
-# 3) Node boxes
-NODES = [
-    # (lane, step, title, sub, color, focal)
-    (0, 0, "Guest Driver", "GPA 버퍼 준비", INFO, False),
-    (1, 0, "Descriptor Table", "addr·len·flags·next", WARN, False),
-    (1, 1, "Available Ring", "avail.idx++", WARN, False),
-    (2, 2, "Host Backend", "링 소비·I/O 처리", ACC, True),
-    (1, 3, "Used Ring", "used.idx++ · len", OK, False),
-    (0, 4, "완료 인터럽트", "irqfd · 버퍼 반환", OK, False),
-]
+# B5 (2): QEMU virtio 백엔드 → kvm.ko irqfd → virtio 프론트엔드 (완료 인터럽트 주입)
+d.arrow([(704, 434), (600, 434)], INFO, "info", 1.4, dash="4 3")
+d.t(652, 422, "B5 irqfd", 11, INFO, MONO, "middle", 600)
 
-for lane, step, title, sub, c, is_focal in NODES:
-    x, y, cx = NX[step], NODE_Y[lane], CX[step]
-    if is_focal:
-        d.tone(x, y, NODE_W, NODE_H, ACC, r=6, op="14", sw=1.4)
-    else:
-        d.tone(x, y, NODE_W, NODE_H, c, r=6, op="0E", sw=1.1)
-    d.t(cx, y + 28, title, 12 if fam_of(title) == MONO else 13, INK, fam_of(title), "middle", 600)
-    sub_sz = 11 if (fam_of(sub) == MONO and len(sub) >= 16) else (12 if fam_of(sub) == MONO else 13)
-    d.t(cx, y + 50, sub, sub_sz, c if is_focal else MUTED, fam_of(sub), "middle")
+d.arrow([(364, 434), (248, 434)], INFO, "info", 1.4, dash="4 3")
+d.t(306, 422, "B5 irqfd 주입", 13, INFO, KR, "middle", 600)
 
-# 4) Bottom strip: VIRTIO_F_EVENT_IDX suppression
-d.tone(140, EV_Y, 800, EV_H, WARN, r=6, op="0A", sw=0.9)
-d.t(232, EV_Y + 23, "VIRTIO_F_EVENT_IDX", 12, WARN, MONO, "middle", 600)
-d.line(332, EV_Y + 8, 332, EV_Y + EV_H - 8, RULE, 0.8)
-d.t(488, EV_Y + 23, "avail_event → kick 억제", 13, INK, KR, "middle")
-d.line(640, EV_Y + 8, 640, EV_Y + EV_H - 8, RULE, 0.8)
-d.t(788, EV_Y + 23, "used_event → irqfd 억제", 13, INK, KR, "middle")
+# B6: Used Ring → virtio 프론트엔드 (게스트 버퍼 회수)
+d.path(
+    "M 380,616 H 64 Q 56,616 56,608 V 450",
+    INFO,
+    1.5,
+    m="info",
+    dash="4 3",
+)
+d.t(66, 490, "B6 버퍼 회수", 13, INFO, KR, "start", 600)
 
-# 5) Legend
+# 3. 노드 상자
+# ── 트랙 A 노드 (WARN) ──
+trigger_card(24, 128, 224, 32, "A", "시작: 게스트 패킷 송신", WARN)
+
+d.tone(24, 196, 224, 56, WARN, 6, "14", 1.2)
+d.t(136, 220, "e1000 드라이버", 13, INK, KR, "middle", 600)
+d.t(136, 240, "MMIO 레지스터", 13, MUTED, KR)
+
+d.tone(364, 128, 236, 56, WARN, 6, "14", 1.2)
+d.t(482, 152, "호스트 커널", 13, INK, KR, "middle", 600)
+d.t(482, 172, "물리 NIC 전송", 13, MUTED, KR)
+
+d.tone(364, 196, 236, 56, WARN, 6, "14", 1.2)
+d.t(482, 220, "kvm.ko · /dev/kvm", 12, INK, MONO, "middle", 600)
+d.t(482, 240, "Exit 판별", 13, MUTED, KR)
+
+d.tone(704, 128, 272, 124, WARN, 6, "14", 1.2)
+d.t(840, 182, "QEMU e1000 모델", 13, INK, KR, "middle", 600)
+d.t(840, 206, "BQL · 시스템 콜", 13, WARN, KR)
+
+# ── 트랙 B 노드 (OK / INFO) ──
+trigger_card(24, 288, 224, 32, "B", "시작: 게스트 배치 송신", OK)
+
+d.tone(24, 356, 224, 92, OK, 6, "14", 1.2)
+d.t(136, 394, "virtio 프론트엔드", 13, INK, KR, "middle", 600)
+d.t(136, 418, "배치 적재 · 버퍼 회수", 13, MUTED, KR)
+
+d.tone(364, 288, 236, 48, OK, 6, "14", 1.2)
+d.t(482, 310, "호스트 커널", 13, INK, KR, "middle", 600)
+d.t(482, 328, "NIC · 디스크", 13, MUTED, KR)
+
+d.tone(364, 356, 236, 44, OK, 6, "14", 1.2)
+d.t(482, 376, "kvm.ko · ioeventfd", 12, INK, MONO, "middle", 600)
+d.t(482, 392, "Doorbell 신호", 13, MUTED, KR)
+
+d.tone(364, 412, 236, 44, INFO, 6, "14", 1.2)
+d.t(482, 432, "kvm.ko · irqfd", 12, INK, MONO, "middle", 600)
+d.t(482, 448, "완료 IRQ 주입", 13, MUTED, KR)
+
+d.tone(704, 288, 272, 168, OK, 6, "14", 1.2)
+d.t(840, 354, "QEMU virtio 백엔드", 13, INK, KR, "middle", 600)
+d.t(840, 380, "배치 읽기 · 커널 전송", 13, OK, KR)
+d.t(840, 404, "Used · irqfd 통지", 13, INFO, KR)
+
+# ── 공유 RAM 내부 3링 ──
+d.box(112, 544, 208, 40, PAPER2, OK, 1.1, 6)
+d.t(216, 562, "Descriptor Table", 12, INK, MONO, "middle", 600)
+d.t(216, 578, "GPA · len · next", 11, MUTED, MONO)
+
+d.box(380, 544, 260, 40, PAPER2, OK, 1.1, 6)
+d.t(510, 562, "Available Ring", 12, INK, MONO, "middle", 600)
+d.t(510, 578, "avail.idx++", 11, MUTED, MONO)
+
+d.box(380, 596, 260, 40, PAPER2, INFO, 1.1, 6)
+d.t(510, 614, "Used Ring", 12, INK, MONO, "middle", 600)
+d.t(510, 630, "used.idx++", 11, MUTED, MONO)
+
+# 4. 범례
+LEG_Y = 664
 d.legend(
-    500,
+    LEG_Y,
     [
-        ("게스트 요청", INFO),
-        ("공유 링·억제", WARN),
-        ("kick·소비 (핵심)", ACC),
-        ("완료·irqfd", OK),
+        ("A e1000", WARN),
+        ("B virtio", OK),
+        ("완료·irqfd", INFO),
+        ("공유 RAM", ACC),
     ],
 )
+d.line(688, LEG_Y + 18, 712, LEG_Y + 18, MUTED, 1.5)
+d.t(720, LEG_Y + 22, "실선 요청·전송", 11, MUTED, KR, "start")
+d.line(820, LEG_Y + 18, 844, LEG_Y + 18, MUTED, 1.5, "4 3")
+d.t(852, LEG_Y + 22, "점선 완료·회수", 11, MUTED, KR, "start")
 
-out = d.save(os.path.join(os.path.dirname(__file__), "..", "02-02.virtqueue-ring-flow.svg"))
+out = d.save(os.path.join(HERE, "..", "02-02.virtqueue-ring-flow.svg"))
 print("wrote:", out)
