@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">QEMU 범용 VMM에서 미니멀 VMM으로의 경계 축소</title><desc id="dd">커널 KVM(/dev/kvm)과 게스트 리눅스는 유지하고, 아래 유저공간 VMM에서 레거시 40여 종 장치와 넓은 호스트 syscall 표면을 걷어낸 전후 경계 비교.</desc>
+<rect width="920" height="540" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VIRTUALIZATION · 03-01 · ARCHITECTURE DELTA</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">QEMU 범용 VMM에서 미니멀 VMM으로의 경계 축소</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">게스트와 VMM은 /dev/kvm을 사이에 두고 주고받으며, 유저공간 VMM의 레거시 장치·코드·syscall만 축소합니다.</text>
+<rect x="16" y="96" width="284" height="376" rx="8" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="28" y="108" width="260" height="28" rx="4" fill="#F0616D18" stroke="#F0616D" stroke-width="1.0"/>
+<text x="40" y="127" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">BEFORE</text>
+<text x="280" y="127" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">QEMU</text>
+<rect x="316" y="96" width="284" height="376" rx="8" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="328" y="108" width="260" height="28" rx="4" fill="#E3B34118" stroke="#E3B341" stroke-width="1.0"/>
+<text x="340" y="127" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">CHANGES</text>
+<text x="580" y="127" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">축소 요약</text>
+<rect x="616" y="96" width="284" height="376" rx="8" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="628" y="108" width="260" height="28" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="640" y="127" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">AFTER</text>
+<text x="880" y="127" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">microVM</text>
+<path d="M 122 196 L 122 226" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 194 228 L 194 198" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="114" y="216" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">VM Exit</text>
+<text x="202" y="216" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">VM Entry</text>
+<path d="M 122 272 L 122 302" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 194 304 L 194 274" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="114" y="292" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">I/O Exit</text>
+<text x="202" y="292" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">KVM_RUN</text>
+<path d="M 722 196 L 722 226" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 794 228 L 794 198" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="714" y="216" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">VM Exit</text>
+<text x="802" y="216" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">VM Entry</text>
+<path d="M 722 272 L 722 302" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
+<path d="M 794 304 L 794 274" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
+<text x="714" y="292" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">I/O Exit</text>
+<text x="802" y="292" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">KVM_RUN</text>
+<rect x="32" y="148" width="252" height="48" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="158" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Guest Linux</text>
+<text x="158" y="187" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">BIOS · PCI 열거</text>
+<rect x="32" y="228" width="252" height="44" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="158" y="247" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">/dev/kvm</text>
+<text x="158" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">커널 KVM</text>
+<rect x="32" y="304" width="252" height="104" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.2"/>
+<text x="158" y="323" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">Δ QEMU (NSDI '20)</text>
+<text x="158" y="341" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">140만 LOC · 270 syscall</text>
+<rect x="44" y="352" width="228" height="46" rx="5" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="158" y="371" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">− 레거시 40+ 장치</text>
+<text x="158" y="389" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">BIOS, USB, VGA</text>
+<rect x="32" y="416" width="252" height="44" rx="4" fill="#F0616D12" stroke="#F0616D" stroke-width="0.9"/>
+<text x="158" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">NSDI '20: VMM ~131 MB</text>
+<text x="158" y="452" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">qboot 부팅도 FC ~2배</text>
+<rect x="328" y="148" width="260" height="52" rx="6" fill="#F0616D0D" stroke="#F0616D" stroke-width="1.0"/>
+<rect x="336" y="156" width="66" height="18" rx="3" fill="#F0616D22" stroke="#F0616D" stroke-width="0.9"/>
+<text x="369" y="169" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F0616D">REMOVED</text>
+<text x="410" y="170" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">레거시 40+ 제거</text>
+<text x="336" y="191" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">BIOS, USB, VGA</text>
+<rect x="328" y="208" width="260" height="52" rx="6" fill="#E3B3410D" stroke="#E3B341" stroke-width="1.0"/>
+<rect x="336" y="216" width="66" height="18" rx="3" fill="#E3B34122" stroke="#E3B341" stroke-width="0.9"/>
+<text x="369" y="229" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#E3B341">CHANGED</text>
+<text x="410" y="230" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">VMM 96% 축소</text>
+<text x="336" y="251" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">140만→5만 LOC (초기)</text>
+<rect x="328" y="268" width="260" height="52" rx="6" fill="#E3B3410D" stroke="#E3B341" stroke-width="1.0"/>
+<rect x="336" y="276" width="66" height="18" rx="3" fill="#E3B34122" stroke="#E3B341" stroke-width="0.9"/>
+<text x="369" y="289" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#E3B341">CHANGED</text>
+<text x="410" y="290" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">syscall 표면 축소</text>
+<text x="336" y="311" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">270→24(초기), v1.19 60종</text>
+<rect x="328" y="328" width="260" height="52" rx="6" fill="#3FB98C0D" stroke="#3FB98C" stroke-width="1.0"/>
+<rect x="336" y="336" width="66" height="18" rx="3" fill="#3FB98C22" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="369" y="349" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#3FB98C">ADDED</text>
+<text x="410" y="350" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">직접 커널 부트</text>
+<text x="336" y="371" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">BIOS 생략, vmlinux 적재</text>
+<rect x="328" y="388" width="260" height="52" rx="6" fill="#3FB98C0D" stroke="#3FB98C" stroke-width="1.0"/>
+<rect x="336" y="396" width="66" height="18" rx="3" fill="#3FB98C22" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="369" y="409" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#3FB98C">ADDED</text>
+<text x="410" y="410" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">jailer 사전 격리</text>
+<text x="336" y="431" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">pivot_root·uid 강등 후 exec</text>
+<rect x="632" y="148" width="252" height="48" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="758" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Guest Linux</text>
+<text x="758" y="187" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">직접 커널 부트</text>
+<rect x="632" y="228" width="252" height="44" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="758" y="247" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">/dev/kvm</text>
+<text x="758" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">커널 KVM</text>
+<rect x="632" y="304" width="252" height="104" rx="6" fill="#3FB98C0C" stroke="#3FB98C" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="758" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">+ jailer 격리 (사전 exec)</text>
+<rect x="644" y="332" width="228" height="68" rx="5" fill="#F08A5916" stroke="#F08A59" stroke-width="1.4"/>
+<text x="758" y="351" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">Δ 미니멀 VMM (Rust)</text>
+<text x="758" y="371" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">초기 5만 LOC · 24 syscall</text>
+<text x="758" y="390" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Unix REST API, seccomp</text>
+<rect x="632" y="416" width="252" height="44" rx="4" fill="#3FB98C12" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="758" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">NSDI '20: VMM ~3 MB</text>
+<text x="758" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">v1.19.0: ≤125ms, ≤5MiB</text>
+<line x1="12" y1="492" x2="872" y2="492" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="514" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="504" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="118" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">유지 계층</text>
+<rect x="206" y="504" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="228" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">제거 (−)</text>
+<rect x="330" y="504" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="352" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">축소·변경 (Δ)</text>
+<rect x="496" y="504" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="518" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">추가 (+)</text>
+<rect x="620" y="504" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="642" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">핵심 VMM</text>
+</svg>

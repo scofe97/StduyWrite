@@ -7,13 +7,13 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-W, H = 960, 524
+W, H = 960, 556
 d = D(
     W,
     H,
     "VIRTUALIZATION · 00-01 · TAXONOMY TREE",
     "가상화 4분류와 시리즈 연결 지도",
-    "추상화 대상 기준으로 가상화를 하드웨어(서버) 가상화, OS 수준 가상화(컨테이너), 네트워크 기능 가상화(NFV), 데스크톱 가상화(VDI)로 나누고 각 갈래의 핵심 경계와 시리즈 연결 경로를 잇는다.",
+    "추상화 대상 기준으로 가상화를 하드웨어(서버) 가상화, OS 수준 가상화(컨테이너), 네트워크 기능 가상화(NFV), 데스크톱 가상화(VDI)로 나누고 각 갈래의 핵심 경계와 시리즈 연결 경로(작성 완료·예정·범위 밖)를 잇는다.",
     "무엇을 추상화하는지에 따라 4분류로 나뉘며, 이 시리즈는 서버·커널·클라우드 원리 중심으로 범위를 잡습니다.",
 )
 
@@ -38,7 +38,6 @@ T2_Y, T2_H = 300, 64  # 300..364
 T3_Y, T3_H = 396, 56  # 396..452
 
 # 1) 직교 트리 연결선 (노드보다 먼저 그림)
-# Root → Bus
 d.line(480, ROOT_Y + ROOT_H, 480, BUS_Y, MUTED, 1.2)
 d.line(CX[0], BUS_Y, CX[3], BUS_Y, MUTED, 1.2)
 
@@ -51,11 +50,8 @@ branch_colors = [
 for i, cx in enumerate(CX):
     c, m = branch_colors[i]
     dash = "4 3" if i == 3 else None
-    # Bus → Tier 1
     d.arrow([(cx, BUS_Y), (cx, T1_Y - 2)], c=c, m=m, sw=1.3, dash=dash)
-    # Tier 1 → Tier 2
     d.arrow([(cx, T1_Y + T1_H), (cx, T2_Y - 2)], c=c, m=m, sw=1.3, dash=dash)
-    # Tier 2 → Tier 3 (Leaf)
     d.arrow([(cx, T2_Y + T2_H), (cx, T3_Y - 2)], c=c, m=m, sw=1.3, dash=dash)
 
 # 2) Root 노드
@@ -94,11 +90,11 @@ for i, (title, sub) in enumerate(t2_nodes):
     d.t(cx, T2_Y + 26, title, 13, INK, fam_of(title), "middle", 600)
     d.t(cx, T2_Y + 48, sub, 13, MUTED, fam_of(sub), "middle", 400)
 
-# 5) Tier 3: 말단 노드 — 저장소 · 시리즈 연결 경로 (얇은 테두리 sw=0.8)
+# 5) Tier 3: 말단 노드 — 저장소 · 시리즈 연결 경로 (미작성 장 (예정) 명시)
 t3_nodes = [
-    ("시리즈 정본", "01~03 · 05장", ACC),
-    ("04장 + 커널 연계", "02_os/docs/kernel/", OK),
-    ("05장 가상 스위치 구분", "cntd/04-04 연계", INFO),
+    ("시리즈 정본", "01~03장 · 05장(예정)", ACC),
+    ("04장(예정) + 커널 연계", "02_os/docs/kernel/", OK),
+    ("05장(예정) 층위 구분", "네트워크 책 04-04 연계", INFO),
     ("시리즈 범위 밖", "개념 경계만 명시", WARN),
 ]
 for i, (title, sub, tc) in enumerate(t3_nodes):
@@ -108,14 +104,26 @@ for i, (title, sub, tc) in enumerate(t3_nodes):
     d.t(cx, T3_Y + 24, title, 13, INK, fam_of(title), "middle", 600)
     d.t(cx, T3_Y + 44, sub, 13, tc, fam_of(sub), "middle", 500)
 
-# 범례 (y=476, 바닥 여백 24px >= 16px)
+# 03장 경계 기술 보조 주석 (하드웨어 가상화 ↔ 컨테이너 사이 샌드박스·경량 VM 뉘앙스)
+d.t(
+    480,
+    480,
+    "※ 03장 경계 기술: microVM(03-01) · Kata/gVisor 샌드박스(03-02) · HVF/WSL2(03-03)",
+    13,
+    MUTED,
+    KR,
+    "middle",
+    400,
+)
+
+# 범례 (y=508, 바닥 여백 24px >= 16px)
 d.legend(
-    476,
+    508,
     [
         ("시리즈 핵심 (정본)", ACC),
         ("시리즈 포함·연계", OK),
         ("층위 구분 연계", INFO),
-        ("시리즈 범위 밖", WARN),
+        ("범위 밖 (점선)", WARN),
     ],
 )
 

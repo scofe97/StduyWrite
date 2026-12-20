@@ -7,14 +7,14 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-W, H = 960, 444
+W, H = 960, 512
 d = D(
     W,
     H,
     "VIRTUALIZATION · 02-02 · PROCESS",
     "I/O 가상화 4단계 스펙트럼과 병목 해소",
-    "풀 에뮬레이션에서 반가상화 virtio, vhost 데이터 평면 오프로드, VFIO·SR-IOV 하드웨어 패스스루로 갈수록 제거되는 병목과 남는 경계·트레이드오프를 4단계로 대비한다.",
-    "오른쪽으로 갈수록 소프트웨어 경유 단계와 지연이 줄고, 대신 호환성·오버커밋·라이브 마이그레이션 유연성이 줄어듭니다.",
+    "풀 에뮬레이션에서 반가상화 virtio, vhost 데이터 평면 오프로드(vhost-net QEMU 우회·vhost-user 커널 우회), VFIO·SR-IOV 하드웨어 패스스루로 갈수록 제거되는 병목과 남는 경계·유연성(메모리 고정·라이브 마이그레이션 제약)을 4단계로 대비한다.",
+    "오른쪽으로 갈수록 소프트웨어 경유 계층과 지연이 줄고, 대신 호환성·오버커밋·라이브 마이그레이션 유연성이 줄어듭니다.",
 )
 
 # Deterministic grid geometry (all multiples of 4)
@@ -29,10 +29,11 @@ STRIDE = CARD_W + GAP  # 208
 CHIP_Y = 96
 CHIP_H = 24
 CARD_Y = 136
-CARD_H = 232
-ARROW_Y = CARD_Y + CARD_H // 2  # 252
+CARD_H = 272
+ARROW_Y = CARD_Y + CARD_H // 2  # 272
 
-SLOT_YS = [CARD_Y + 76, CARD_Y + 120, CARD_Y + 164, CARD_Y + 208]
+# Uniform 56px vertical stride across 4 semantic slots
+SLOT_YS = [CARD_Y + 76, CARD_Y + 132, CARD_Y + 188, CARD_Y + 244]  # 212, 268, 324, 380
 SLOT_LABELS = ["데이터 경로", "제거 병목", "남는 경계", "유연성"]
 
 stages = [
@@ -43,10 +44,10 @@ stages = [
         "color": BAD,
         "focal": False,
         "slots": [
-            ("KVM ↔ QEMU", MONO, INK),
-            ("없음 (기본 호환)", KR, MUTED),
-            ("MMIO Exit·복사", KR, BAD),
-            ("이주 쉬움", KR, MUTED),
+            (["KVM ↔ QEMU"], MONO, INK),
+            (["없음 (기본 호환)"], KR, MUTED),
+            (["MMIO Exit·복사"], KR, BAD),
+            (["이주 쉬움"], KR, MUTED),
         ],
     },
     {
@@ -56,10 +57,10 @@ stages = [
         "color": WARN,
         "focal": False,
         "slots": [
-            ("Virtqueue → QEMU", MONO, INK),
-            ("MMIO Exit 축소", KR, WARN),
-            ("QEMU 전환·BQL", KR, WARN),
-            ("이주 쉬움", KR, MUTED),
+            (["Virtqueue → QEMU"], MONO, INK),
+            (["MMIO Exit 축소"], KR, WARN),
+            (["QEMU 전환·BQL"], KR, WARN),
+            (["이주 쉬움"], KR, MUTED),
         ],
     },
     {
@@ -69,10 +70,10 @@ stages = [
         "color": ACC,
         "focal": True,
         "slots": [
-            ("TAP · user PMD", MONO, INK),
-            ("QEMU·user 커널 우회", KR, ACC),
-            ("호스트 CPU 중계", KR, INK),
-            ("이주 유지", KR, MUTED),
+            (["TAP(net) · PMD(user)"], MONO, INK),
+            (["QEMU 우회(net)", "커널 우회(user)"], KR, ACC),
+            (["커널 스택(net)", "폴링 코어(user)"], KR, INK),
+            (["net 쉬움 · user 조건부"], KR, MUTED),
         ],
     },
     {
@@ -82,10 +83,10 @@ stages = [
         "color": OK,
         "focal": False,
         "slots": [
-            ("직접 DMA (IOMMU)", KR, INK),
-            ("SW 스위치 제거", KR, OK),
-            ("장치 종속·VF 한도", KR, INK),
-            ("pinning·이주 제약", KR, MUTED),
+            (["직접 DMA (IOMMU)"], KR, INK),
+            (["SW 스위치 제거"], KR, OK),
+            (["장치 종속·VF 한도"], KR, INK),
+            (["메모리 고정·이주 제약"], KR, MUTED),
         ],
     },
 ]
@@ -95,7 +96,7 @@ d.line(DIV_X, CARD_Y, DIV_X, CARD_Y + CARD_H, RULE, 0.9)
 for idx, (lab, sy) in enumerate(zip(SLOT_LABELS, SLOT_YS)):
     d.t(LABEL_CX, sy, lab, 13, MUTED, KR, "middle", 600)
     if idx > 0:
-        d.line(16, sy - 24, DIV_X - 8, sy - 24, RULE, 0.6)
+        d.line(16, sy - 28, DIV_X - 8, sy - 28, RULE, 0.6)
 
 # Connectors first (z-order rule: before node rects)
 for i in range(N - 1):
@@ -134,15 +135,26 @@ for i, st in enumerate(stages):
     d.t(cx, CARD_Y + 28, st["title"], 13, INK, st["title_fam"], "middle", 600)
     d.line(x + 12, CARD_Y + 44, x + CARD_W - 12, CARD_Y + 44, RULE, 0.8)
 
-    for (txt, fam, fill), sy in zip(st["slots"], SLOT_YS):
+    for (lines, fam, fill), sy in zip(st["slots"], SLOT_YS):
         sz = 12 if fam == MONO else 13
         w = 600 if fill in (ACC, OK, WARN, BAD) else 400
-        d.t(cx, sy, txt, sz, fill, fam, "middle", w)
+        if len(lines) == 1:
+            d.t(cx, sy, lines[0], sz, fill, fam, "middle", w)
+        else:
+            d.t(cx, sy - 8, lines[0], sz, fill, fam, "middle", w)
+            d.t(cx, sy + 10, lines[1], sz, fill, fam, "middle", w)
+
+# Bottom trade-off direction axis
+AXIS_Y = CARD_Y + CARD_H + 16  # 424
+d.line(X0, AXIS_Y, X0 + 3 * STRIDE + CARD_W, AXIS_Y, RULE, 0.8)
+d.t(X0, AXIS_Y + 20, "높은 호환성 · 높은 지연", 13, BAD, KR, "start", 600)
+d.t(X0 + (3 * STRIDE + CARD_W) // 2, AXIS_Y + 20, "경유 계층·지연 ↓  ·  유연성 ↓ →", 13, MUTED, KR, "middle", 600)
+d.t(X0 + 3 * STRIDE + CARD_W, AXIS_Y + 20, "낮은 지연 · 고정·이주 제약", 13, OK, KR, "end", 600)
 
 d.legend(
-    396,
+    468,
     [
-        ("풀 에뮬 (최고 지연)", BAD),
+        ("풀 에뮬 (가장 높은 지연)", BAD),
         ("반가상화 (QEMU)", WARN),
         ("데이터 평면 오프로드", ACC),
         ("HW 패스스루", OK),

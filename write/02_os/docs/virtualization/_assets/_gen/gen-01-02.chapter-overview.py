@@ -18,7 +18,6 @@ STAGES = [
         "slot2": "게스트 CR3 = GPA",
         "metric": "0x1000_0000 격리",
         "color": INFO,
-        "marker": "info",
         "focal": False,
     },
     {
@@ -29,29 +28,26 @@ STAGES = [
         "slot2": "SPT 동기화 · Exit",
         "metric": "1D 4회 · Exit 폭증",
         "color": BAD,
-        "marker": "bad",
         "focal": False,
     },
     {
         "num": "03",
         "sec": "§3",
         "title": "EPT · NPT",
-        "slot1": "CR3 + EPTP 하드웨어",
+        "slot1": "CR3 + EPTP · nCR3",
         "slot2": "2D Page Walk 24회",
-        "metric": "Exit 제거 · 6배 비용",
+        "metric": "SPT Exit 제거 · 최악 6배",
         "color": ACC,
-        "marker": "acc",
         "focal": True,
     },
     {
         "num": "04",
-        "sec": "§4",
+        "sec": "§4·운영",
         "title": "VPID · Hugepage",
         "slot1": "VPID 태그 · PWC",
         "slot2": "2MB 15회 · 1GB 8회",
         "metric": "JVM · THP 진단",
         "color": OK,
-        "marker": "ok",
         "focal": False,
     },
 ]
@@ -61,14 +57,14 @@ d = D(
     H,
     "VIRTUALIZATION · 01-02 · PROCESS",
     "메모리 가상화·EPT·NPT 학습 지도",
-    "2단계 주소 분리(§1)에서 Shadow PT의 Write-Protect·VM Exit 병목(§2), EPT·NPT 하드웨어 2D Page Walk 24회(§3), VPID·Hugepage 15회·8회 완화와 JVM 운영(§4)으로 이어지는 4단계 지도",
-    "주소 공간 분리에서 Shadow PT 병목, 하드웨어 2D Walk 24회, VPID·Hugepage 완화까지 네 단계로 잇습니다.",
+    "2단계 주소 분리(§1)에서 Shadow PT의 Write-Protect·VM Exit 병목(§2), EPT·NPT 하드웨어 2D Page Walk 최악 24회(§3), VPID·Hugepage 15회·8회 완화(§4)와 JVM·THP 운영 진단으로 이어지는 4단계 지도",
+    "주소 공간 분리(§1)에서 Shadow PT 병목(§2), 2D Walk 최악 24회(§3), 완화·JVM 운영(§4·운영)까지 잇습니다.",
 )
 
 N = len(STAGES)
-CARD_W = 204
-GAP = 24
-START_X = (W - (N * CARD_W + (N - 1) * GAP)) // 2  # 36
+CARD_W = 212
+GAP = 16
+START_X = (W - (N * CARD_W + (N - 1) * GAP)) // 2  # 32
 PILL_Y = 100
 PILL_H = 28
 CARD_Y = 148
@@ -80,14 +76,11 @@ def fam_of(txt):
     return KR if any("가" <= ch <= "힣" for ch in txt) else MONO
 
 
-# 1) Connectors drawn before cards (z-order rule)
+# 1) Connectors drawn before cards (z-order rule) — unified progression color
 for i in range(N - 1):
     x1 = START_X + i * (CARD_W + GAP) + CARD_W
     x2 = START_X + (i + 1) * (CARD_W + GAP) - 2
-    next_st = STAGES[i + 1]
-    c = ACC if next_st["focal"] or STAGES[i]["focal"] else MUTED
-    mk = "acc" if c == ACC else "ar"
-    d.arrow([(x1, ARR_Y), (x2, ARR_Y)], c, mk, 1.4)
+    d.arrow([(x1, ARR_Y), (x2, ARR_Y)], MUTED, "ar", 1.4)
 
 # 2) Stage pills & cards
 for i, st in enumerate(STAGES):
@@ -96,12 +89,14 @@ for i, st in enumerate(STAGES):
     c = st["color"]
 
     # Step header pill
-    pill_w = 88
+    pill_txt = f'{st["num"]} · {st["sec"]}'
+    pill_kr = fam_of(pill_txt) == KR
+    pill_w = 112 if pill_kr else 88
     if st["focal"]:
         d.tone(cx - pill_w // 2, PILL_Y, pill_w, PILL_H, ACC, r=14, op="22", sw=1.4)
     else:
         d.box(cx - pill_w // 2, PILL_Y, pill_w, PILL_H, PAPER2, c, 1.0, r=14)
-    d.t(cx, PILL_Y + 19, f'{st["num"]} · {st["sec"]}', 12, c, MONO, "middle", 600)
+    d.t(cx, PILL_Y + 19, pill_txt, 13 if pill_kr else 12, c, KR if pill_kr else MONO, "middle", 600)
     d.line(cx, PILL_Y + PILL_H, cx, CARD_Y, c if st["focal"] else RULE, 1.0)
 
     # Stage card
@@ -126,7 +121,7 @@ d.legend(
         ("주소 분리 (§1)", INFO),
         ("SPT 병목 (§2)", BAD),
         ("2D Walk (§3)", ACC),
-        ("완화 · 운영 (§4)", OK),
+        ("완화 · 운영 (§4·운영)", OK),
     ],
 )
 

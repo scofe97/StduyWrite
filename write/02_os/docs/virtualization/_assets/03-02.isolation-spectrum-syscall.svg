@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">컨테이너 샌드박싱 3단계 격리 경계</title><desc id="dd">runc 공유 커널, gVisor 유저공간 커널 Sentry와 별도 프로세스 Gofer, Kata 경량 VM 게스트 커널의 포함 계층과 open()·read() 시스템 콜이 닿는 호스트 커널 경계를 대비한다.</desc>
+<rect width="960" height="540" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VIRTUALIZATION · 03-02 · NESTED</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">컨테이너 샌드박싱 3단계 격리 경계</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">오른쪽으로 갈수록 앱과 호스트 커널 사이의 격리 계층이 두꺼워지고, 직접 노출되는 호스트 syscall 표면이 줄어듭니다.</text>
+<rect x="16" y="96" width="296" height="376" rx="8" fill="#F0616D0A" stroke="#F0616D" stroke-width="1.1"/>
+<text x="30" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">runc · 공유 커널</text>
+<rect x="36" y="132" width="256" height="216" rx="8" fill="#8B98A90C" stroke="#8B98A9" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="50" y="154" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">NS, cgroup, seccomp</text>
+<rect x="56" y="168" width="216" height="76" rx="8" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="70" y="190" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">컨테이너 앱</text>
+<text x="164" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">open(), read()</text>
+<path d="M 164 244 L 164 412" fill="none" stroke="#F0616D" stroke-width="1.6" marker-end="url(#bad)"/>
+<rect x="106" y="304" width="116" height="26" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="0.8"/>
+<text x="164" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">직접 syscall</text>
+<rect x="36" y="416" width="256" height="40" rx="6" fill="#F0616D18" stroke="#F0616D" stroke-width="1.1"/>
+<text x="164" y="441" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">호스트 커널 (359개 API)</text>
+<rect x="332" y="96" width="296" height="376" rx="8" fill="#8B98A908" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="346" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">gVisor (runsc) · 제한 API</text>
+<rect x="352" y="132" width="256" height="168" rx="8" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="366" y="154" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">Sentry (Go · 유저공간 커널)</text>
+<rect x="372" y="160" width="216" height="60" rx="8" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="386" y="182" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">컨테이너 앱</text>
+<text x="480" y="204" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">open(), read()</text>
+<path d="M 480 220 L 480 252" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<rect x="372" y="252" width="216" height="36" rx="6" fill="#F08A591A" stroke="#F08A59" stroke-width="1.2"/>
+<text x="480" y="275" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Systrap · 유저 VFS</text>
+<path d="M 408 300 L 408 412" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)" stroke-dasharray="4 3"/>
+<rect x="362" y="344" width="92" height="26" rx="4" fill="#0D1117" stroke="#F08A59" stroke-width="0.8"/>
+<text x="408" y="362" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">최소 API</text>
+<path d="M 542 300 L 542 330" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<rect x="476" y="332" width="132" height="52" rx="8" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="542" y="353" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">Gofer 프록시</text>
+<text x="542" y="373" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">별도 프로세스</text>
+<path d="M 542 384 L 542 412" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<rect x="352" y="416" width="256" height="40" rx="6" fill="#161B22" stroke="#F08A59" stroke-width="1.0"/>
+<text x="480" y="441" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">호스트 커널 (최소 API)</text>
+<rect x="648" y="96" width="296" height="376" rx="8" fill="#3FB98C08" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="662" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Kata · KVM 격리</text>
+<rect x="664" y="132" width="264" height="208" rx="8" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="678" y="154" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">microVM (VMM)</text>
+<rect x="684" y="164" width="224" height="64" rx="8" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="698" y="186" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">컨테이너 앱</text>
+<text x="796" y="210" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">open(), read()</text>
+<path d="M 796 228 L 796 268" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="684" y="268" width="224" height="60" rx="8" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="698" y="290" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">게스트 커널</text>
+<text x="796" y="314" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">게스트 VFS 처리</text>
+<path d="M 796 340 L 796 412" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<rect x="730" y="364" width="132" height="24" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.8"/>
+<text x="796" y="380" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">VM Exit, virtio</text>
+<rect x="664" y="416" width="264" height="40" rx="6" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="796" y="441" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">호스트 커널 (KVM)</text>
+<line x1="12" y1="492" x2="912" y2="492" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="514" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="504" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="122" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">직접 노출</text>
+<rect x="209" y="504" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="231" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Sentry 가로채기</text>
+<rect x="396" y="504" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="418" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Gofer 프록시</text>
+<rect x="557" y="504" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="579" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">KVM VM 격리</text>
+<rect x="718" y="504" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="740" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">앱·게스트</text>
+</svg>

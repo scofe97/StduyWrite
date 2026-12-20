@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Kata Containers 워커 노드 배치와 경로</title><desc id="dd">워커 노드 호스트의 kubelet, containerd(CRI), containerd-shim-kata-v2, virtiofsd가 KVM 하드웨어 경계 안의 microVM(게스트 커널, kata-agent, Pod 컨테이너 2개)과 vsock 제어 경로·virtio-fs 루트파일시스템 공유 경로로 연결되는 배치.</desc>
+<rect width="960" height="580" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VIRTUALIZATION · 03-02 · DEPLOYMENT</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Kata Containers 워커 노드 배치와 경로</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Pod당 shim과 경량 VM 1대가 뜨고, virtio-fs 공유 뒤 OCI 컨테이너를 생성합니다(Dragonball은 내장 inline-virtio-fs).</text>
+<rect x="16" y="104" width="928" height="412" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="28" y="95.0" width="97.83999999999999" height="18.0" fill="#0D1117"/>
+<text x="36" y="108.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">WORKER NODE</text>
+<rect x="468" y="136" width="460" height="368" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="480" y="127.0" width="112.72" height="18.0" fill="#0D1117"/>
+<text x="488" y="140.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">MICROVM (KVM)</text>
+<path d="M 176 184 L 176 228" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="188" y="210" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1 CRI</text>
+<path d="M 176 284 L 176 328" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="188" y="310" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">2 shim v2</text>
+<path d="M 176 392 L 176 436" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="188" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">FS 데몬 기동</text>
+<path d="M 320,356 H 440 V 452 H 486" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<rect x="328" y="328" width="116" height="20" rx="4" fill="#0D1117" stroke="#0D1117" stroke-width="0.5"/>
+<text x="386" y="342" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">3 vsock, ttRPC</text>
+<path d="M 588 436 L 588 392" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="598" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">vsock 전달</text>
+<path d="M 320 476 L 486 476" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<rect x="336" y="448" width="100" height="20" rx="4" fill="#0D1117" stroke="#0D1117" stroke-width="0.5"/>
+<text x="386" y="462" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">4 virtio-fs</text>
+<path d="M 756 436 L 756 392" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="768" y="418" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">kataShared</text>
+<path d="M 696 328 L 696 264" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="708" y="300" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">5 OCI 생성</text>
+<rect x="32" y="128" width="288" height="56" rx="6" fill="#6A95D80E" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="42" y="136" width="40" height="16" rx="2" fill="#6A95D824" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="62.0" y="147" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">NODE</text>
+<text x="92" y="151" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">kubelet</text>
+<text x="46" y="171" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">시작: RunPodSandbox</text>
+<rect x="32" y="228" width="288" height="56" rx="6" fill="#6A95D80E" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="42" y="236" width="33" height="16" rx="2" fill="#6A95D824" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="58.5" y="247" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">CRI</text>
+<text x="85" y="251" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">containerd</text>
+<text x="46" y="271" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">handler: kata</text>
+<rect x="32" y="328" width="288" height="64" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<rect x="42" y="336" width="40" height="16" rx="2" fill="#F08A5924" stroke="#F08A59" stroke-width="0.9"/>
+<text x="62.0" y="347" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">SHIM</text>
+<text x="92" y="351" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">containerd-shim-kata-v2</text>
+<text x="46" y="379" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F08A59">runtime-rs, VMM</text>
+<rect x="32" y="436" width="288" height="56" rx="6" fill="#E3B3410E" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="42" y="444" width="26" height="16" rx="2" fill="#E3B34124" stroke="#E3B341" stroke-width="0.9"/>
+<text x="55.0" y="455" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#E3B341">FS</text>
+<text x="78" y="459" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">virtiofsd</text>
+<text x="46" y="479" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">OCI rootfs 공유</text>
+<rect x="488" y="164" width="420" height="100" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.2"/>
+<rect x="498" y="172" width="40" height="16" rx="2" fill="#6A95D824" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="518" y="183" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">POD</text>
+<text x="548" y="186" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Pod 컨테이너</text>
+<rect x="864" y="172" width="32" height="16" rx="2" fill="#0D1117" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="880" y="183" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">x2</text>
+<rect x="502" y="202" width="188" height="32" rx="4" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="512" y="222" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">app</text>
+<text x="680" y="222" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">OCI</text>
+<rect x="706" y="202" width="188" height="32" rx="4" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="716" y="222" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">sidecar</text>
+<text x="884" y="222" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">OCI</text>
+<text x="698" y="252" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">게스트 NS·cgroup</text>
+<rect x="488" y="328" width="420" height="64" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="498" y="336" width="47" height="16" rx="2" fill="#3FB98C24" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="521.5" y="347" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#3FB98C">AGENT</text>
+<text x="555" y="351" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">kata-agent</text>
+<text x="502" y="379" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Rust · 컨테이너 제어</text>
+<rect x="488" y="436" width="420" height="56" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="498" y="444" width="40" height="16" rx="2" fill="#3FB98C24" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="518.0" y="455" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#3FB98C">KERN</text>
+<text x="548" y="459" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">게스트 커널</text>
+<text x="502" y="479" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">vsock, virtio-fs</text>
+<line x1="12" y1="532" x2="912" y2="532" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="554" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="544" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="554" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">CRI · Pod</text>
+<rect x="261" y="544" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="283" y="554" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">shim · vsock</text>
+<rect x="461" y="544" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="483" y="554" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">microVM · 게스트</text>
+<rect x="674" y="544" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="696" y="554" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">virtio-fs 공유</text>
+</svg>
