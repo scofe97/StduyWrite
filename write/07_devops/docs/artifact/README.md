@@ -6,7 +6,7 @@ related:
   - ../../README.md
   - ../jenkins/01-01.Controller·Agent·Executor 와 JENKINS_HOME.md
   - ../../../02_os/docs/virtualization/README.md
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # 빌드 산출물
@@ -23,7 +23,7 @@ updated: 2026-12-20
 
 | 폴더 | 산출물 | 지금 상태 |
 |------|--------|-----------|
-| `container/` | 컨테이너 이미지 | 개념 편 14편 |
+| `container/` | 컨테이너 이미지 | 개념 편 16편 |
 | `package/` | JAR·바이너리 같은 실행 패키지 | 아직 없음. 정본은 아래 「다른 폴더가 맡는 것」 |
 | `vm/` | VM 이미지 | 폴더를 만들지 않았습니다. 아래 「다른 폴더가 맡는 것」 의 fdsd 두 절이 지금의 자리입니다 |
 | `registry/` | 아티팩트·이미지 레지스트리 운영 | 개념 편 2편(01-01 복제·프록시 캐시, 01-02 같은 digest 로 환경 승격). 뒤이을 세 편은 「레지스트리 운영」 의 계획 표 |
@@ -81,6 +81,8 @@ JDK 를 담은 이미지가 왜 제각각인지, JDK 배포판이 왜 여럿인�
 |------|--------|------|
 | [04-01 rootfs·namespace·pivot_root 로 컨테이너 조립](container/04-01.rootfs%C2%B7namespace%C2%B7pivot_root%20%EB%A1%9C%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%A1%B0%EB%A6%BD.md) | 컨테이너 런타임 | 컨테이너 안에서 `/`·PID·hostname 이 호스트와 다르게 보이는 이유를 조립 단계마다 확인할 때 |
 | [04-02 cgroup v2 로 자원 직접 제한](container/04-02.cgroup%20v2%20%EB%A1%9C%20%EC%9E%90%EC%9B%90%20%EC%A7%81%EC%A0%91%20%EC%A0%9C%ED%95%9C.md) | 컨테이너 런타임 | 메모리·CPU 상한이 어떤 파일 값이고, 상한에 걸리면 어떤 흔적이 남는지 읽어야 할 때 |
+| [04-03 veth·cgroup·OverlayFS 로 컨테이너 두 대 통합 조립](container/04-03.veth%C2%B7cgroup%C2%B7OverlayFS%20%EB%A1%9C%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%91%90%20%EB%8C%80%20%ED%86%B5%ED%95%A9%20%EC%A1%B0%EB%A6%BD.md) | 컨테이너 런타임 | netns·veth 직결·cgroup v2·다중 lowerdir OverlayFS·pivot_root 로 두 컨테이너를 한 번에 조립하고 통신·자원 상한을 검증할 때 |
+| [04-04 Go 미니 런타임 참고 구현 읽기](container/04-04.Go%20%EB%AF%B8%EB%8B%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%B0%B8%EA%B3%A0%20%EA%B5%AC%ED%98%84%20%EC%9D%BD%EA%B8%B0.md) | 컨테이너 런타임 | Liz Rice Go 참고 구현의 `/proc/self/exe` 재실행·`Cloneflags`·`chroot` 한계와 cgroup 경로를 코드로 확인할 때 |
 
 ### 레지스트리 운영
 

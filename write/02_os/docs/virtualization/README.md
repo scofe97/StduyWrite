@@ -8,7 +8,7 @@ related:
   - ../kernel/README.md
   - ../../../07_devops/docs/artifact/README.md
   - ../../../08_cloud/README.md
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # docs/virtualization
@@ -43,7 +43,7 @@ updated: 2026-12-20
   - 컨테이너 = OS 수준 가상화(호스트 커널 공유·격리된 user-space) 정의와 격리 경계·공격 표면·CPU/메모리/I/O 오버헤드 비교
   - 컨테이너 시대 VM 필요성 3축(강한 격리·보안, 이종 OS·특정 커널, 레거시 앱 지원)과 위협 모델별 선택 기준
   - `steal time`·`perf kvm stat`·호스트와 게스트 시야 차이
-  - 컨테이너 내부 원리(`namespace`·`cgroup`·`pivot_root`)는 [02_os/docs/kernel/](../kernel/README.md)과 [07_devops/docs/artifact/container/04-01](../../../07_devops/docs/artifact/container/04-01.rootfs·namespace·pivot_root%20로%20컨테이너%20조립.md)·[04-02](../../../07_devops/docs/artifact/container/04-02.cgroup%20v2%20로%20자원%20직접%20제한.md)가 정본이므로 여기서는 비교·관측만 다루고 링크로 이어받습니다.
+  - 컨테이너 내부 원리(`namespace`·`cgroup`·`pivot_root`)는 [02_os/docs/kernel/](../kernel/README.md)과 [07_devops/docs/artifact/container/04-01](../../../07_devops/docs/artifact/container/04-01.rootfs·namespace·pivot_root%20로%20컨테이너%20조립.md)·[04-02](../../../07_devops/docs/artifact/container/04-02.cgroup%20v2%20로%20자원%20직접%20제한.md)·[04-03](../../../07_devops/docs/artifact/container/04-03.veth%C2%B7cgroup%C2%B7OverlayFS%20%EB%A1%9C%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%91%90%20%EB%8C%80%20%ED%86%B5%ED%95%A9%20%EC%A1%B0%EB%A6%BD.md)·[04-04](../../../07_devops/docs/artifact/container/04-04.Go%20%EB%AF%B8%EB%8B%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%B0%B8%EA%B3%A0%20%EA%B5%AC%ED%98%84%20%EC%9D%BD%EA%B8%B0.md)가 정본이므로 여기서는 비교·관측만 다루고 링크로 이어받습니다.
   - 1차 축: `perf-kvm(1)`, Linux Kernel Docs(`virt/kvm/`)
 - `05` 가상화 관리 계층과 클라우드 가상화 원리
   - 베어메탈 하이퍼바이저와 관리 계층 — ESXi(VMkernel·VMX·멀티 VM/파드 실행 계층, 자체 드라이버 모델·HCL 호환성 제약 vs KVM 커널 드라이버 생태계)·Xen·`libvirt` 아키텍처

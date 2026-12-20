@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 488" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">컨테이너 두 대 E2E 5단계 조립 흐름</title><desc id="dd">호스트에서 netns·veth와 cgroup v2를 준비하고, unshare·nsenter로 NS에 진입한 뒤, pivot_root 전에 cgroup.procs에 PID 1을 써 호스트 PID로 변환 등록하고, 다중 lowerdir OverlayFS와 pivot_root를 거쳐 통신·CPU·OOM을 검증하는 5단계 흐름.</desc>
+<rect width="920" height="488" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DEVOPS · CONTAINER · 04-03</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">컨테이너 두 대 E2E 5단계 조립 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">2026-12-21 실측 · 핵심 전환(3단계): pivot_root 전에 echo 1 &gt; cgroup.procs 실행으로 PID 1 → 호스트 PID 변환</text>
+<rect x="104" y="148" width="800" height="92" fill="#F5F5F306"/>
+<line x1="16" y1="148" x2="904" y2="148" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="16" y="156" width="88" height="76" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="60" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">호스트</text>
+<text x="60" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">HOST</text>
+<line x1="16" y1="240" x2="904" y2="240" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="16" y="248" width="88" height="76" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="60" y="280" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">NS 셸</text>
+<text x="60" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">SHELL</text>
+<rect x="104" y="332" width="800" height="92" fill="#F5F5F306"/>
+<line x1="16" y1="332" x2="904" y2="332" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="16" y="340" width="88" height="76" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="60" y="372" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">커널</text>
+<text x="60" y="392" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">KERNEL</text>
+<line x1="16" y1="424" x2="904" y2="424" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="104" y1="148" x2="104" y2="424" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="138" y="96" width="112" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="194" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">1 · 사전 준비</text>
+<rect x="294" y="96" width="112" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="350" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">2 · NS 진입</text>
+<rect x="450" y="96" width="112" height="28" rx="14" fill="#F08A5922" stroke="#F08A59" stroke-width="1.3"/>
+<text x="506" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">3 · PID 등록</text>
+<rect x="606" y="96" width="112" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="662" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">4 · 루트 전환</text>
+<rect x="762" y="96" width="112" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="818" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">5 · 통합 검증</text>
+<text x="60" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">시작: 조립</text>
+<path d="M 268 194 L 350 194 L 350 252" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 424 286 L 506 286 L 506 344" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<path d="M 580 378 L 662 378 L 662 320" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<path d="M 736 286 L 818 286 L 818 344" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="120" y="160" width="148" height="68" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="194" y="186" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">netns · cgroup</text>
+<text x="194" y="210" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">veth · 40% · 200M</text>
+<rect x="276" y="252" width="148" height="68" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="350" y="278" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">unshare · nsenter</text>
+<text x="350" y="302" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">4종 새 NS · --net=</text>
+<rect x="432" y="344" width="148" height="68" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="506" y="370" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F08A59">cgroup.procs</text>
+<text x="506" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#F5F5F3">PID 1 → 10981</text>
+<rect x="588" y="252" width="148" height="68" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="662" y="278" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">OverlayFS · pivot</text>
+<text x="662" y="302" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">extra:base · /proc</text>
+<rect x="744" y="344" width="148" height="68" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="818" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">통신 · 자원 검증</text>
+<text x="818" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">ping · 40% · 137</text>
+<circle cx="370" cy="194" r="10" fill="#0D1117" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="370" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">2</text>
+<circle cx="526" cy="286" r="10" fill="#0D1117" stroke="#F08A59" stroke-width="1.2"/>
+<text x="526" y="290" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">3</text>
+<circle cx="682" cy="378" r="10" fill="#0D1117" stroke="#F08A59" stroke-width="1.2"/>
+<text x="682" y="382" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">4</text>
+<circle cx="838" cy="286" r="10" fill="#0D1117" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="838" y="290" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">5</text>
+<line x1="12" y1="444" x2="872" y2="444" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="466" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="456" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="466" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">PID 변환</text>
+<rect x="222" y="456" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="244" y="466" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">사전·진입</text>
+<rect x="331" y="456" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="353" y="466" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">루트 전환</text>
+<rect x="440" y="456" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="462" y="466" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">통합 검증</text>
+</svg>

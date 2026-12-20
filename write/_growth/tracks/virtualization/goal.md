@@ -62,10 +62,11 @@
 - **4단계 · 명령으로 조립 (G2)**
   - [artifact/container/04-01](../../../07_devops/docs/artifact/container/04-01.rootfs·namespace·pivot_root%20로%20컨테이너%20조립.md) — `rootfs`·`namespace`·`pivot_root` 로 컨테이너 조립
   - [artifact/container/04-02](../../../07_devops/docs/artifact/container/04-02.cgroup%20v2%20로%20자원%20직접%20제한.md) — cgroup v2 로 자원 직접 제한
+  - [artifact/container/04-03](../../../07_devops/docs/artifact/container/04-03.veth%C2%B7cgroup%C2%B7OverlayFS%20%EB%A1%9C%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%91%90%20%EB%8C%80%20%ED%86%B5%ED%95%A9%20%EC%A1%B0%EB%A6%BD.md) — `veth`·`cgroup`·`OverlayFS` 로 컨테이너 두 대 통합 조립
   - [artifact/container/03-04](../../../07_devops/docs/artifact/container/03-04.번들·컨테이너%20생애%20주기.md) — 번들·컨테이너 생애 주기 (`containerd-shim` 절 보강 예정)
 - **5단계 · Go 미니 런타임 (G3)**
-  - [artifact/container/04-01 §7](../../../07_devops/docs/artifact/container/04-01.rootfs·namespace·pivot_root%20로%20컨테이너%20조립.md#7-참고-구현-코드-읽기) — Liz Rice `/proc/self/exe` re-exec 참고 구현 분석
-  - `07_devops/docs/artifact/container/04-03` (작성 예정) — Go 미니 런타임 원리 해설
+  - [artifact/container/04-04](../../../07_devops/docs/artifact/container/04-04.Go%20%EB%AF%B8%EB%8B%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%B0%B8%EA%B3%A0%20%EA%B5%AC%ED%98%84%20%EC%9D%BD%EA%B8%B0.md) — Liz Rice `/proc/self/exe` re-exec 참고 구현 분석 (`04-01 §7` 분리 정본)
+  - `07_devops/docs/artifact/container/04-06` (작성 예정) — Go 미니 런타임 원리 해설 (`04-05` 권한 축소 뒤 이어짐)
   - `runners-lab/os/minirun` (구현 예정) — Go 미니 컨테이너 런타임 코드·테스트
 - **6단계 · 종합 비교·관측 (G3~G4)**
   - `02_os/docs/virtualization/04-xx` (작성 예정) — 격리 경계·공격 표면·`steal time` 비교·관측
