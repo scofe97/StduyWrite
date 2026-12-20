@@ -10,4 +10,5 @@
 
 - 활성 트랙 목표: `write/_growth/tracks/<트랙>/goal.md`
 - 진행 상태 정본: `write/_growth/tracks/<트랙>/STATE.md`
-- 완료·보관 트랙: `write/_growth/tracks/archive/`
+- 완료 트랙 (후기 포함): `write/_growth/tracks/completed/`
+- 중단·보류 트랙: `write/_growth/tracks/archive/`

@@ -1,6 +1,14 @@
 # 리눅스 네트워크 트러블슈팅
 
-> 2026-12-19 에 정한 병행 트랙 (2026-12-19 ~ 2027-02-27, 착수 대기). 가상화 트랙을 주축으로 두고 병행하며 [상위 방향](../../goal.md)(변하지 않는 근본)을 패킷 진단과 호스트·Kubernetes 네트워크에 적용한다.
+> 가상화 트랙을 주축으로 두고 병행하며 [상위 방향](../../goal.md)(변하지 않는 근본)을 패킷 진단과 호스트·Kubernetes 네트워크에 적용한다.
+
+## 일정
+
+- **예상 기간**: 70d (10주)
+- **실제 진행**: 착수 대기 (-)
+- **보관 위치**: 완료 후 `write/_growth/tracks/completed/linux-net-troubleshooting/` 으로 이동
+
+
 
 ## 최종 목표
 
@@ -13,13 +21,13 @@
 
 ## 단계 목표
 
-| 단계 | 목표일 | 달성 기준 |
-|---|---|---|
-| **G1** | 2027-01-02 | Linux amd64 전용 VM(`containerlab`·`docker`·`tshark`)을 구축한다. `00-onramp` 뒤 신규 서버 ACL 진단(임시 리스너·DROP vs RST·`traceroute -T -p`·`mtr -T -P`·양단 `tcpdump`)을 3노드 토폴로지에서 실측한다. 진단과 드롭 구간 추적을 3분 안에 말로 설명한다. |
-| **G2** | 2027-01-16 | L2·L3·동적 라우팅(OSPF/BGP FRR)과 `tshark` CLI 판독을 완주한다. 블라인드 `CP-1` 단독 해결·사례 승격과 L2/L3 드릴 2건을 마친다. |
-| **G3** | 2027-01-30 | VXLAN·TCP 3-way·`conntrack`·NAT·비대칭 경로와 TCP pcap 판독을 완주한다. 블라인드 `CP-2` 단독 해결·사례 승격과 TCP/NAT 드릴 2건을 마친다. |
-| **G4** | 2027-02-13 | MTU/MSS/PMTUD·터널 MTU·DNS TTL·ICMP 차단·NAT 헤어핀과 DNS/HTTP pcap 판독을 마치고 호스트 드릴 2건을 풀이한다. 18랩과 `CP-1`/`CP-2` 를 완주하고 「증상 → 계층 → 첫 확인 명령」 역색인을 완성한다. |
-| **G5** | 2027-02-27 | `kind` + `Calico`(`iptables` 데이터플레인)에서 `NetworkPolicy`·`kube-proxy`·CoreDNS 장애 깨뜨리기를 실측해 사례 2건으로 승격한다(`Cilium` eBPF 는 노트로 비교). 최종 구두 문답 평가를 통과한다. |
+| 단계 | 목표 기한 | 완료일 | 달성 기준 |
+|---|---|---|---|
+| **G1** | 2주차 (+14d) | - | Linux amd64 전용 VM(`containerlab`·`docker`·`tshark`)을 구축한다. `00-onramp` 뒤 신규 서버 ACL 진단(임시 리스너·DROP vs RST·`traceroute -T -p`·`mtr -T -P`·양단 `tcpdump`)을 3노드 토폴로지에서 실측한다. 진단과 드롭 구간 추적을 3분 안에 말로 설명한다. |
+| **G2** | 4주차 (+28d) | - | L2·L3·동적 라우팅(OSPF/BGP FRR)과 `tshark` CLI 판독을 완주한다. 블라인드 `CP-1` 단독 해결·사례 승격과 L2/L3 드릴 2건을 마친다. |
+| **G3** | 6주차 (+42d) | - | VXLAN·TCP 3-way·`conntrack`·NAT·비대칭 경로와 TCP pcap 판독을 완주한다. 블라인드 `CP-2` 단독 해결·사례 승격과 TCP/NAT 드릴 2건을 마친다. |
+| **G4** | 8주차 (+56d) | - | MTU/MSS/PMTUD·터널 MTU·DNS TTL·ICMP 차단·NAT 헤어핀과 DNS/HTTP pcap 판독을 마치고 호스트 드릴 2건을 풀이한다. 18랩과 `CP-1`/`CP-2` 를 완주하고 「증상 → 계층 → 첫 확인 명령」 역색인을 완성한다. |
+| **G5** | 10주차 (+70d) | - | `kind` + `Calico`(`iptables` 데이터플레인)에서 `NetworkPolicy`·`kube-proxy`·CoreDNS 장애 깨뜨리기를 실측해 사례 2건으로 승격한다(`Cilium` eBPF 는 노트로 비교). 최종 구두 문답 평가를 통과한다. |
 
 
 
@@ -144,3 +152,13 @@
 ## 진행 상태 정본
 
 - `write/_growth/tracks/linux-net-troubleshooting/STATE.md`
+
+
+
+## 완료 후기
+
+> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/linux-net-troubleshooting/` 으로 옮긴다.
+
+- **달라진 점**: 시작 전과 비교해 스스로 설명·구현·진단할 수 있게 된 것
+- **막혔던 지점과 해법**: 가장 오래 걸린 개념·장애와 돌파한 근거
+- **다음 트랙으로 넘길 것**: 남은 과제·재조회 조건·공부 방식 개선점

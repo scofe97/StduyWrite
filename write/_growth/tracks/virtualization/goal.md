@@ -1,6 +1,14 @@
 # 가상화→컨테이너→직접 만든 런타임
 
-> 2026-12-15 에 정한 트랙 (2026-12-15 ~ 2027-02-22). [상위 방향](../../goal.md)(변하지 않는 근본)을 가상화·컨테이너에 적용한다.
+> [상위 방향](../../goal.md)(변하지 않는 근본)을 가상화·컨테이너에 적용한 트랙이다.
+
+## 일정
+
+- **계획 기간**: 2026-12-15 ~ 2027-02-22 (70d)
+- **실제 진행**: 2026-12-15 ~ 진행 중 (-)
+- **보관 위치**: 완료 후 `write/_growth/tracks/completed/virtualization/` 으로 이동
+
+
 
 ## 최종 목표
 
@@ -11,12 +19,12 @@
 
 ## 단계 목표
 
-| 단계 | 목표일 | 달성 기준 |
-|---|---|---|
-| **G1** | 2026-12-28 | 맥·윈도우에서 리눅스 컨테이너가 도는 원리를 3분 안에 말로 설명한다. |
-| **G2** | 2027-01-11 | 도커 없이 셸 명령만으로 격리된 셸을 띄운다. |
-| **G3** | 2027-01-25 | Go 미니 컨테이너 런타임(`runners-lab/os/minirun`)을 직접 짜서 돌린다. |
-| **G4** | 2027-02-22 | 손으로 만든 멀티 아키텍처 OCI 이미지를 맥 VM 실행기(`runners-lab/os/minivm`)·gvx·gVisor 에서 돌려 비교한다. |
+| 단계 | 목표 기한 | 완료일 | 달성 기준 |
+|---|---|---|---|
+| **G1** | 2026-12-28 | - | 맥·윈도우에서 리눅스 컨테이너가 도는 원리를 3분 안에 말로 설명한다. |
+| **G2** | 2027-01-11 | - | 도커 없이 셸 명령만으로 격리된 셸을 띄운다. |
+| **G3** | 2027-01-25 | - | Go 미니 컨테이너 런타임(`runners-lab/os/minirun`)을 직접 짜서 돌린다. |
+| **G4** | 2027-02-22 | - | 손으로 만든 멀티 아키텍처 OCI 이미지를 맥 VM 실행기(`runners-lab/os/minivm`)·gvx·gVisor 에서 돌려 비교한다. |
 
 
 
@@ -39,7 +47,8 @@
   - [virtualization/03-03](../../../02_os/docs/virtualization/03-03.macOS%20HVF·VF와%20Windows%20WSL2%20컨테이너%20구동%20구조.md) — macOS HVF·VF와 Windows WSL2 컨테이너 구동 구조
   - [container-security/08-01](../../../08_cloud/book/container-security/08-01.컨테이너%20격리%20강화%20—%20샌드박싱의%20세%20갈래.md) — 컨테이너 격리 강화·샌드박싱의 세 갈래
 - **3단계 · 컨테이너 커널 재료 (G2)**
-  - `02_os/docs/kernel/04-01~02` (작성 예정) — namespace 8종·`clone`·`unshare`·`setns`·user ns
+  - [kernel/04-01](../../../02_os/docs/kernel/04-01.namespace%208%EC%A2%85%C2%B7%EA%B5%AC%EC%A1%B0%C2%B7%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%BD%9C.md) — namespace 8종·`nsproxy`·`clone`·`unshare`·`setns`·7종 경계
+  - [kernel/04-02](../../../02_os/docs/kernel/04-02.user%20namespace%C2%B7UID%20%EB%A7%A4%ED%95%91%C2%B7rootless.md) — user namespace·UID/GID 매핑·capability 스코핑·rootless
   - [kernel/01-01](../../../02_os/docs/kernel/01-01.cgroup%20v2.md) — cgroup v2 구조와 자원 제어
   - [kernel/01-02](../../../02_os/docs/kernel/01-02.cgroup%20v2%20위임·rootless%20자원%20제한.md) — cgroup v2 위임과 rootless 자원 제한
   - [kernel/02-01](../../../02_os/docs/kernel/02-01.mount%20propagation.md) — mount propagation 전파 규칙
@@ -71,7 +80,7 @@
 | 구분 | 문서 | 언제 보나 |
 |---|---|---|
 | 1단계 보조 | [ostep/04-01](../../../02_os/book/ostep_operating-systems-three-easy-pieces/04-01.CPU%20를%20직접%20쓰게%20하면서%20통제권을%20지키는%20법%20—%20제한된%20직접%20실행·trap·타이머%20인터럽트.md) · [systems-performance/11-02](../../../02_os/book/systems-performance/11-02.클라우드%20컴퓨팅%20—%20하드웨어%20가상화.md) | 제한된 직접 실행·trap 기초나 하드웨어 가상화 성능 비용을 보강할 때 |
-| 2단계 보조 | [kubernetes-in-action/02-01](../../../08_cloud/book/kubernetes-in-action/02-01.컨테이너와%20가상머신.md#macoswindows-구동-원리) · [systems-performance/11-04](../../../02_os/book/systems-performance/11-04.클라우드%20컴퓨팅%20—%20경량%20가상화·기타·비교.md) · [cks-study-guide/05-02 §2](../../../08_cloud/book/cks-study-guide/05-02.데이터와%20실행%20경계%20지키기%20—%20etcd%20암호화·런타임%20샌드박스·mTLS.md#2-런타임-샌드박스로-커널-나누기) | macOS·Windows 구동 요약, 경량 가상화 비교, 런타임 샌드박스를 다시 볼 때 |
+| 2단계 보조 | [kubernetes-in-action/02-01](../../../08_cloud/book/kubernetes-in-action/02-01.컨테이너와%20가상머신.md#macoswindows-구동-원리) · [systems-performance/11-04](../../../02_os/book/systems-performance/11-04.클라우드%20컴퓨팅%20—%20경량%20가상화·기타·비교.md) · [cks-study-guide/05-02](../../../08_cloud/book/cks-study-guide/05-02.데이터와%20실행%20경계%20지키기%20—%20etcd%20암호화·런타임%20샌드박스·mTLS.md#2-런타임-샌드박스로-커널-나누기) | macOS·Windows 구동 요약, 경량 가상화 비교, 런타임 샌드박스를 다시 볼 때 |
 | 2단계 OCI·CRI | [production-kubernetes/03-01](../../../08_cloud/book/production-kubernetes/03-01.OCI·CRI%20명세와%20런타임%20선택.md) · [kubernetes/architecture/02-01](../../../08_cloud/docs/kubernetes/architecture/02-01.컨테이너%20런타임%20인터페이스·crictl.md) | OCI·CRI 명세, `shim` 호출 순서, `crictl` 경계를 깊게 볼 때 |
 | 3단계 네트워크 | [networking-and-kubernetes/02-01](../../../08_cloud/book/networking-and-kubernetes/02-01.커널이%20패킷을%20주고받는%20자리%20—%20소켓·인터페이스·veth·브리지.md) | 소켓·`veth`·브리지 패킷 경로가 헷갈릴 때 |
 | 4단계 심화 실습 | [networking-and-kubernetes/02-05](../../../08_cloud/book/networking-and-kubernetes/02-05.커널%20네트워킹%20실습%20—%20veth·브리지·포워딩을%20손으로%20짓기.md) | `veth`·브리지·포워딩을 손으로 조립해 보고 싶을 때 |
@@ -106,3 +115,13 @@
 ## 진행 상태 정본
 
 - [STATE.md](STATE.md) (`write/_growth/tracks/virtualization/STATE.md`)
+
+
+
+## 완료 후기
+
+> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/virtualization/` 으로 옮긴다.
+
+- **달라진 점**: 시작 전과 비교해 스스로 설명·구현·진단할 수 있게 된 것
+- **막혔던 지점과 해법**: 가장 오래 걸린 개념·장애와 돌파한 근거
+- **다음 트랙으로 넘길 것**: 남은 과제·재조회 조건·공부 방식 개선점

@@ -1,6 +1,14 @@
 # 인증서→폐쇄망 PKI→TLS·mTLS
 
-> 2026-12-17 에 정한 병행 트랙 (2026-12-17 ~ 2027-01-21). 가상화 트랙을 주축으로 두고 병행하며 [상위 방향](../../goal.md)(변하지 않는 근본)을 인증서·폐쇄망 PKI·Ingress TLS·mTLS 에 적용한다.
+> 가상화 트랙을 주축으로 두고 병행하며 [상위 방향](../../goal.md)(변하지 않는 근본)을 인증서·폐쇄망 PKI·Ingress TLS·mTLS 에 적용한다.
+
+## 일정
+
+- **예상 기간**: 35d (5주)
+- **실제 진행**: 착수 대기 (-)
+- **보관 위치**: 완료 후 `write/_growth/tracks/completed/pki-mtls/` 으로 이동
+
+
 
 ## 최종 목표
 
@@ -11,12 +19,12 @@
 
 ## 단계 목표
 
-| 단계 | 목표일 | 달성 기준 |
-|---|---|---|
-| **G1** | 2026-12-24 | `openssl` 2계층 사설 CA·CRL 을 만들고 OS·JVM 에 배포해 깨뜨리기 3종을 재현한다. 사설 CA 신뢰 설계를 3분 안에 말로 설명한다. |
-| **G2** | 2026-12-31 | 외부망을 차단한 2노드 폐쇄망(내부 DNS·사설 HTTPS Registry)을 세워 OS·containerd 에 CA 를 반영한다. Go 앱·HAProxy 수동 mTLS 와 깨뜨리기 3종을 재현한다. |
-| **G3** | 2027-01-14 | 폐쇄망 `k3s` + `HAProxy Ingress` 에서 TLS·무중단 Secret 교체·Ingress mTLS 를 실측한다. `cert-manager` 자동 갱신과 수동 Secret 충돌을 재현한다(`runners-lab/k8s/airgap-pki-mtls`). |
-| **G4** | 2027-01-21 | 폐쇄망 Istio Sidecar `STRICT` mTLS 의 SPIFFE ID 와 인증서 자동 회전을 관측한다. 앱·Ingress·Service Mesh 3계층 mTLS 선택 기준을 정리한다. |
+| 단계 | 목표 기한 | 완료일 | 달성 기준 |
+|---|---|---|---|
+| **G1** | 1주차 (+7d) | - | `openssl` 2계층 사설 CA·CRL 을 만들고 OS·JVM 에 배포해 깨뜨리기 3종을 재현한다. 사설 CA 신뢰 설계를 3분 안에 말로 설명한다. |
+| **G2** | 2주차 (+14d) | - | 외부망을 차단한 2노드 폐쇄망(내부 DNS·사설 HTTPS Registry)을 세워 OS·containerd 에 CA 를 반영한다. Go 앱·HAProxy 수동 mTLS 와 깨뜨리기 3종을 재현한다. |
+| **G3** | 4주차 (+28d) | - | 폐쇄망 `k3s` + `HAProxy Ingress` 에서 TLS·무중단 Secret 교체·Ingress mTLS 를 실측한다. `cert-manager` 자동 갱신과 수동 Secret 충돌을 재현한다(`runners-lab/k8s/airgap-pki-mtls`). |
+| **G4** | 5주차 (+35d) | - | 폐쇄망 Istio Sidecar `STRICT` mTLS 의 SPIFFE ID 와 인증서 자동 회전을 관측한다. 앱·Ingress·Service Mesh 3계층 mTLS 선택 기준을 정리한다. |
 
 
 
@@ -100,3 +108,13 @@
 ## 진행 상태 정본
 
 - `write/_growth/tracks/pki-mtls/STATE.md`
+
+
+
+## 완료 후기
+
+> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/pki-mtls/` 으로 옮긴다.
+
+- **달라진 점**: 시작 전과 비교해 스스로 설명·구현·진단할 수 있게 된 것
+- **막혔던 지점과 해법**: 가장 오래 걸린 개념·장애와 돌파한 근거
+- **다음 트랙으로 넘길 것**: 남은 과제·재조회 조건·공부 방식 개선점
