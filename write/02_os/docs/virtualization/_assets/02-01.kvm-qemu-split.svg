@@ -8,96 +8,100 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">KVM 커널 모듈과 QEMU 유저공간 책임 경계</title><desc id="dd">Guest(VMX Non-Root)의 3가지 시작 요청(A1 HLT·EPT 폴트, B1 가상 디스크 PIO·MMIO, C1 고빈도 virtio I/O)이 호스트 커널 KVM(/dev/kvm, kvm.ko, in-kernel irqchip)과 유저공간 QEMU(vCPU, 디바이스 모델, BQL, IOThread)를 거치는 경로.</desc>
+<title id="dt">KVM 커널 모듈과 QEMU 유저공간 책임 경계</title><desc id="dd">Guest(VMX Non-Root)의 세 시작 요청(A1 HLT*·EPT 폴트, B1 디스크 PIO·MMIO, C1 virtio kick)이 커널 KVM(kvm.ko·io_bus, /dev/kvm, in-kernel irqchip)과 유저공간 QEMU(vCPU, 디바이스 모델, BQL, IOThread)로 갈라지는 경로.</desc>
 <rect width="1000" height="548" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KVM · QEMU ARCHITECTURE</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">KVM 커널 모듈과 QEMU 유저공간 책임 경계</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">A 커널 fast-path, B heavy exit·BQL, C ioeventfd·IOThread 우회 경로로 책임을 분리</text>
-<rect x="16" y="108" width="224" height="360" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
-<rect x="28" y="99.0" width="53.199999999999996" height="18.0" fill="#0D1117"/>
-<text x="36" y="112.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">GUEST</text>
-<rect x="356" y="108" width="200" height="360" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
-<rect x="368" y="99.0" width="105.28" height="18.0" fill="#0D1117"/>
-<text x="376" y="112.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">KERNEL · KVM</text>
-<rect x="664" y="108" width="320" height="360" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
-<rect x="676" y="99.0" width="45.76" height="18.0" fill="#0D1117"/>
-<text x="684" y="112.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">QEMU</text>
-<path d="M 368 152 L 228 152" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
-<text x="298" y="142" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">A3 fast-path</text>
-<path d="M 228 184 L 368 184" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
-<text x="308" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">A2·B2 VM Exit</text>
-<path d="M 228 230 L 248 230 L 248 184" fill="none" stroke="#3FB98C" stroke-width="1.3"/>
-<path d="M 228 274 L 256 274 L 256 184" fill="none" stroke="#E3B341" stroke-width="1.3"/>
-<path d="M 228 318 L 368 318" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
-<text x="298" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">C1 virtio kick</text>
-<path d="M 368 422 L 228 422" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)" stroke-dasharray="4 3"/>
-<text x="298" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">A4 IRQ 주입</text>
-<path d="M 456 196 L 456 252" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
-<text x="468" y="228" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B2</text>
-<path d="M 544 264 L 576 264 L 576 152 L 676 152" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
-<text x="612" y="142" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">B3 heavy exit</text>
-<path d="M 676 184 L 644 184 L 644 280 L 544 280" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
-<text x="610" y="218" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B5</text>
-<text x="610" y="234" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">KVM_RUN</text>
-<path d="M 544 318 L 676 318" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
-<text x="610" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">C2 ioeventfd</text>
-<path d="M 676 336 L 610 336 L 610 422 L 544 422" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)" stroke-dasharray="4 3"/>
-<text x="610" y="442" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">C4 irqfd</text>
-<path d="M 804 166 L 844 166" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
-<text x="824" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B4</text>
-<line x1="908" y1="196" x2="908" y2="288" stroke="#E3B341" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="896" y="246" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">B4 BQL 공유</text>
-<rect x="28" y="136" width="200" height="60" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
-<text x="128" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Guest OS</text>
-<text x="128" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Non-Root</text>
-<rect x="28" y="212" width="200" height="36" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
-<rect x="38" y="220" width="24" height="20" rx="10" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="50" y="234" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">A1</text>
-<text x="72" y="235" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">HLT · EPT 폴트</text>
-<rect x="28" y="256" width="200" height="36" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.1"/>
-<rect x="38" y="264" width="24" height="20" rx="10" fill="#E3B34128" stroke="#E3B341" stroke-width="1.1"/>
-<text x="50" y="278" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B1</text>
-<text x="72" y="279" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">가상 디스크 PIO·MMIO</text>
-<rect x="28" y="300" width="200" height="36" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
-<rect x="38" y="308" width="24" height="20" rx="10" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="50" y="322" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">C1</text>
-<text x="72" y="323" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">고빈도 virtio I/O</text>
-<rect x="28" y="392" width="200" height="60" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="128" y="418" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">PIO · MMIO</text>
-<text x="128" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">HLT · IRQ</text>
-<rect x="368" y="136" width="176" height="60" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
-<text x="456" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">kvm.ko · intel/amd</text>
-<text x="456" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">VT-x · EPT/NPT</text>
-<rect x="368" y="252" width="176" height="80" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
-<text x="456" y="286" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">/dev/kvm</text>
-<text x="456" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F08A59">ioctl · kvm_run</text>
-<rect x="368" y="392" width="176" height="60" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
-<text x="456" y="418" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">in-kernel irqchip</text>
-<text x="456" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">LAPIC · IOAPIC</text>
-<rect x="676" y="136" width="128" height="60" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
-<text x="740" y="162" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">vCPU 스레드</text>
-<text x="740" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">KVM_RUN</text>
-<rect x="844" y="136" width="128" height="60" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
-<text x="908" y="162" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">디바이스 모델</text>
-<text x="908" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">PIO · MMIO</text>
-<text x="740" y="276" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">C3 병렬 처리</text>
-<rect x="676" y="288" width="128" height="60" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
-<text x="740" y="314" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">IOThread</text>
-<text x="740" y="334" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">AioContext</text>
-<rect x="844" y="288" width="128" height="60" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
-<text x="908" y="314" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">메인 루프 · BQL</text>
-<text x="908" y="334" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">bql_lock · QMP</text>
-<rect x="676" y="392" width="296" height="60" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="824" y="418" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">QOM · 프로세스 격리</text>
-<text x="824" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VM당 1 프로세스</text>
-<line x1="12" y1="492" x2="952" y2="492" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="12" y="514" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
-<rect x="100" y="504" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="122" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">A·C 커널 처리 · 우회</text>
-<rect x="326" y="504" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
-<text x="348" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">B 유저공간 복귀 · BQL</text>
-<rect x="565" y="504" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="587" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">경계 인터페이스</text>
-<rect x="713" y="504" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="735" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">게스트 · vCPU</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">A 커널 fast-path(*인커널 irqchip 시), B heavy exit·BQL, C kvm.ko io_bus·ioeventfd·IOThread 우회 경로</text>
+<rect x="12" y="104" width="188" height="364" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="24" y="95.0" width="53.199999999999996" height="18.0" fill="#0D1117"/>
+<text x="32" y="108.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">GUEST</text>
+<rect x="308" y="104" width="264" height="364" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="320" y="95.0" width="90.39999999999999" height="18.0" fill="#0D1117"/>
+<text x="328" y="108.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">KERNEL·KVM</text>
+<rect x="668" y="104" width="320" height="364" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="680" y="95.0" width="45.76" height="18.0" fill="#0D1117"/>
+<text x="688" y="108.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">QEMU</text>
+<path d="M 320 152 L 192 152" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="256" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">A3 fast</text>
+<path d="M 192 208 L 320 208" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="256" y="196" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">A2 Exit</text>
+<path d="M 192 256 L 320 256" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="256" y="244" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">B2 Exit</text>
+<path d="M 192 304 L 320 304" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="256" y="292" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">Exit</text>
+<path d="M 320 420 L 192 420" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="256" y="408" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">A4 IRQ 주입</text>
+<path d="M 428 160 L 476 160" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="452" y="148" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">B3</text>
+<path d="M 560 160 L 680 160" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="620" y="148" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">B3 heavy</text>
+<path d="M 680 196 L 560 196" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="620" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">B6 KVM_RUN</text>
+<path d="M 476 196 L 428 196" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="452" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">B6</text>
+<path d="M 428 304 L 680 304" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="620" y="292" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">C2 ioeventfd</text>
+<path d="M 680 328 L 620 328 L 620 420 L 560 420" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="620" y="436" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">C4 irqfd</text>
+<path d="M 780 176 L 876 176" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="828" y="164" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">B4 장치 에뮬</text>
+<path d="M 928 204 L 928 276" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="916" y="244" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">B5 BQL 잠금</text>
+<rect x="20" y="128" width="172" height="48" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="106" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Guest OS</text>
+<rect x="20" y="188" width="172" height="40" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="30" y="198" width="24" height="20" rx="10" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="42" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">A1</text>
+<text x="64" y="213" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">HLT*·EPT</text>
+<rect x="20" y="236" width="172" height="40" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="30" y="246" width="24" height="20" rx="10" fill="#E3B34128" stroke="#E3B341" stroke-width="1.1"/>
+<text x="42" y="260" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B1</text>
+<text x="64" y="261" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">PIO·MMIO</text>
+<rect x="20" y="284" width="172" height="40" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="30" y="294" width="24" height="20" rx="10" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="42" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">C1</text>
+<text x="64" y="309" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">virtio kick</text>
+<rect x="20" y="392" width="172" height="60" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="106" y="416" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">IRQ 수신·처리</text>
+<text x="106" y="436" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">vCPU 핸들러</text>
+<rect x="320" y="128" width="108" height="204" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="374" y="160" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">kvm.ko</text>
+<text x="374" y="184" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">VT-x·AMD-V</text>
+<text x="374" y="204" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">EPT·NPT</text>
+<line x1="332" y1="276" x2="416" y2="276" stroke="rgba(191,192,192,0.22)" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="374" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">io_bus</text>
+<rect x="476" y="144" width="84" height="104" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="518" y="188" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/dev/kvm</text>
+<text x="518" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F08A59">kvm_run</text>
+<rect x="320" y="392" width="240" height="60" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="440" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">in-kernel irqchip</text>
+<text x="440" y="436" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">APIC·타이머</text>
+<rect x="680" y="144" width="100" height="60" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="730" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">vCPU 스레드</text>
+<rect x="876" y="144" width="100" height="60" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="926" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">디바이스 모델</text>
+<rect x="680" y="276" width="100" height="68" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="730" y="296" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">IOThread</text>
+<text x="730" y="316" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">AioContext</text>
+<text x="730" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">C3 병렬</text>
+<rect x="876" y="276" width="100" height="68" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="926" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">메인 루프</text>
+<text x="926" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">bql_lock</text>
+<rect x="680" y="392" width="296" height="60" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="828" y="426" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">QOM · 격리</text>
+<line x1="12" y1="496" x2="952" y2="496" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="518" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="508" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="122" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">A·C 커널·우회</text>
+<rect x="261" y="508" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="283" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">B 유저·BQL</text>
+<rect x="409" y="508" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="431" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">경계</text>
+<rect x="479" y="508" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="501" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">게스트·vCPU</text>
+<line x1="628" y1="514" x2="652" y2="514" stroke="#8B98A9" stroke-width="1.5"/>
+<text x="660" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">실선 요청·진입</text>
+<line x1="756" y1="514" x2="780" y2="514" stroke="#8B98A9" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="788" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">점선 복귀·알림</text>
 </svg>

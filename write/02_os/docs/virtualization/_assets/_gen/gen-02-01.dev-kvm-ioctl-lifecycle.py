@@ -44,17 +44,17 @@ class KvmSeq(Seq):
             self.t(mx, y + 16, sub, 12 if has_kr(sub) else 11, MUTED, sfam, "middle")
 
 
-W, H = 920, 720
+W, H = 940, 788
 s = KvmSeq(
     W,
     H,
     "DEV-KVM IOCTL LIFECYCLE",
     "/dev/kvm 3단계 fd 생성과 ioctl 호출 순서",
-    "QEMU가 /dev/kvm 시스템 fd, VM fd, vCPU fd를 순서대로 열고 KVM_GET_VCPU_MMAP_SIZE를 시스템 fd에 호출한 뒤 struct kvm_run mmap과 KVM_RUN으로 진입하는 흐름.",
+    "QEMU가 /dev/kvm 시스템 fd, VM fd, vCPU fd를 순서대로 열고 KVM_GET_VCPU_MMAP_SIZE를 시스템 fd에 호출한 뒤 struct kvm_run mmap과 레지스터 초기화(x86 기준)·KVM_RUN으로 진입하는 흐름.",
     "시스템 fd → VM fd → vCPU fd 순으로 문맥을 열고, KVM_GET_VCPU_MMAP_SIZE는 시스템 fd에 호출",
 )
 
-xs = [116, 356, 596, 816]
+xs = [116, 360, 604, 836]
 s.lanes_custom(
     [
         ("QEMU", "VMM"),
@@ -66,42 +66,44 @@ s.lanes_custom(
     y0=100,
     lane_w=168,
 )
-s.rails(636)
+s.rails(712)
 
 # Activation bars
-s.act("QEMU", 160, 624)
-s.act("/dev/kvm", 164, 296)
-s.act("VM fd", 328, 452)
-s.act("/dev/kvm", 480, 504)
-s.act("vCPU fd", 528, 624)
+s.act("QEMU", 160, 700)
+s.act("/dev/kvm", 164, 320)
+s.act("VM fd", 348, 480)
+s.act("/dev/kvm", 508, 568)
+s.act("vCPU fd", 596, 700)
 
 # 각 레인 사이 빈 공간 중앙 좌표 (다른 라이프라인과 겹치지 않게 고정)
-G01 = 236
-G12 = 476
-G23 = 706
+G01 = 238
+G12 = 482
+G23 = 720
 
-# 1~4: 시스템 fd 단계
-s.call("QEMU", "/dev/kvm", 'open("/dev/kvm")', 176, INFO, "info", sub="kvm_fd", lx=G01)
-s.call("QEMU", "/dev/kvm", "KVM_GET_API_VERSION", 220, INFO, "info", sub="12 확인", lx=G01)
-s.call("QEMU", "/dev/kvm", "KVM_CREATE_VM", 264, OK, "ok", lx=G01)
-s.call("/dev/kvm", "QEMU", "vm_fd", 292, OK, "ok", dash="4 3", lx=G01)
+# 1~5: 시스템 fd 단계 (open 녹색 통일, kvm_fd 점선 반환 통일)
+s.call("QEMU", "/dev/kvm", 'open("/dev/kvm")', 172, OK, "ok", lx=G01)
+s.call("/dev/kvm", "QEMU", "kvm_fd", 200, OK, "ok", dash="4 3", lx=G01)
+s.call("QEMU", "/dev/kvm", "KVM_GET_API_VERSION", 240, INFO, "info", sub="12", lx=G01)
+s.call("QEMU", "/dev/kvm", "KVM_CREATE_VM", 284, OK, "ok", lx=G01)
+s.call("/dev/kvm", "QEMU", "vm_fd", 312, OK, "ok", dash="4 3", lx=G01)
 
-# 5~8: VM fd 단계
-s.call("QEMU", "VM fd", "KVM_SET_USER_MEMORY_REGION", 336, INFO, "info", sub="GPA ↔ HVA", lx=G12)
-s.call("QEMU", "VM fd", "KVM_CREATE_IRQCHIP", 380, INFO, "info", lx=G12)
-s.call("QEMU", "VM fd", "KVM_CREATE_VCPU", 420, OK, "ok", lx=G12)
-s.call("VM fd", "QEMU", "vcpu_fd", 448, OK, "ok", dash="4 3", lx=G12)
+# 6~9: VM fd 단계 (KVM_CREATE_IRQCHIP vCPU 생성 전 (x86) 제약 표기)
+s.call("QEMU", "VM fd", "KVM_SET_USER_MEMORY_REGION", 356, INFO, "info", sub="GPA ↔ HVA", lx=G12)
+s.call("QEMU", "VM fd", "KVM_CREATE_IRQCHIP", 404, INFO, "info", sub="vCPU 생성 전 (x86)", lx=G12)
+s.call("QEMU", "VM fd", "KVM_CREATE_VCPU", 448, OK, "ok", lx=G12)
+s.call("VM fd", "QEMU", "vcpu_fd", 476, OK, "ok", dash="4 3", lx=G12)
 
-# 9: 시스템 fd 호출 주의 (KVM_GET_VCPU_MMAP_SIZE)
-s.call("QEMU", "/dev/kvm", "KVM_GET_VCPU_MMAP_SIZE", 492, WARN, "warn", sub="시스템 fd 호출", lx=G01)
+# 10~11: 시스템 fd 호출 주의 (KVM_GET_VCPU_MMAP_SIZE + mmap_sz 점선 반환, 충분한 수직 간격)
+s.call("QEMU", "/dev/kvm", "KVM_GET_VCPU_MMAP_SIZE", 516, WARN, "warn", sub="시스템 fd 호출", lx=G01)
+s.call("/dev/kvm", "QEMU", "mmap_sz", 560, WARN, "warn", dash="4 3", lx=G01)
 
-# 10~12: vCPU fd 단계 + focal KVM_RUN
-s.call("QEMU", "vCPU fd", "mmap(kvm_run)", 536, INFO, "info", sub="공유 페이지", lx=G23)
-s.call("QEMU", "vCPU fd", "KVM_SET_SREGS · REGS", 580, INFO, "info", lx=G23)
-s.call("QEMU", "vCPU fd", "KVM_RUN", 620, ACC, "acc", sub="게스트 진입", lx=G23)
+# 12~14: vCPU fd 단계 + focal KVM_RUN (x86 기준·ARM64 ONE_REG 부제 표기)
+s.call("QEMU", "vCPU fd", "mmap(kvm_run)", 604, INFO, "info", sub="공유", lx=G23)
+s.call("QEMU", "vCPU fd", "KVM_SET_SREGS·REGS", 652, INFO, "info", sub="x86 (ARM64: ONE_REG)", lx=G23)
+s.call("QEMU", "vCPU fd", "KVM_RUN", 696, ACC, "acc", sub="진입", lx=G23)
 
 s.legend(
-    656,
+    732,
     [
         ("fd 생성 · 반환", OK),
         ("설정 · 매핑", INFO),

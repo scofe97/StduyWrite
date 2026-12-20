@@ -611,15 +611,15 @@
       <!-- Ring 1 Active Highlight Ring -->
       <circle id="s3-r1-hi" cx="286" cy="310" r="106" fill="none" stroke="#E3B341" stroke-width="2.6"/>
 
-      <!-- Blocked/Missing Trap dotted line (Ring 1 -> Ring 0 VMM) -->
-      <path id="s3-notrap-line" d="M 218 368 L 244 348" fill="none" stroke="#8B98A9" stroke-width="2" stroke-dasharray="4 4"/>
-      <g id="s3-notrap-x" transform="translate(231, 357)" opacity="0">
-        <circle r="11.5" fill="#271519" stroke="#F0616D" stroke-width="2"/>
-        <path d="M -4.2 -4.2 L 4.2 4.2 M 4.2 -4.2 L -4.2 4.2" stroke="#F0616D" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Blocked/Missing Trap dotted line (strictly inside Ring 1 band, clear of both Ring 0 r=60 and POPF arc r=95) -->
+      <path id="s3-notrap-line" d="M 214 364 L 236 347" fill="none" stroke="#8B98A9" stroke-width="2" stroke-dasharray="4 4"/>
+      <g id="s3-notrap-x" transform="translate(226, 355)" opacity="0">
+        <circle r="10" fill="#271519" stroke="#F0616D" stroke-width="2"/>
+        <path d="M -3.8 -3.8 L 3.8 3.8 M 3.8 -3.8 L -3.8 3.8" stroke="#F0616D" stroke-width="2.2" stroke-linecap="round"/>
       </g>
 
-      <!-- POPF red arc staying strictly INSIDE Ring 1 (r=83, lower half) -->
-      <path id="s3-popf-arc" d="M 206 332 A 83 83 0 0 0 366 332" fill="none" stroke="#F0616D" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ar-bad)" opacity="0"/>
+      <!-- POPF red arc staying strictly INSIDE Ring 1 (r=95, lower half, clear of notrap-x at r=75) -->
+      <path id="s3-popf-arc" d="M 194 334 A 95 95 0 0 0 378 334" fill="none" stroke="#F0616D" stroke-width="3.2" stroke-linecap="round" marker-end="url(#ar-bad)" opacity="0"/>
       <g id="s3-tok-popf" opacity="0">
         <rect x="-24" y="-11" width="48" height="22" rx="11" fill="#271519" stroke="#F0616D" stroke-width="1.6"/>
         <text x="0" y="4" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#F0616D">POPF</text>
@@ -627,7 +627,7 @@
 
       <!-- NO TRAP Callout (Lower-Left) -->
       <g id="s3-notrap-badge" opacity="0">
-        <line x1="221" y1="366" x2="188" y2="412" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="218" y1="364" x2="180" y2="412" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="3 3"/>
         <g transform="translate(36, 412)">
           <rect width="176" height="44" rx="6" fill="#271519" stroke="#F0616D" stroke-width="1.4"/>
           <text x="88" y="19" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#F0616D">POPF → NO TRAP ✕</text>
@@ -638,10 +638,10 @@
       <!-- Silent Ignore Outcome Callout (Lower-Right) -->
       <g id="s3-ignore-badge" opacity="0">
         <line x1="368" y1="348" x2="404" y2="412" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="3 3"/>
-        <g transform="translate(356, 412)">
-          <rect width="176" height="44" rx="6" fill="#271519" stroke="#F0616D" stroke-width="1.4"/>
-          <text x="88" y="19" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="#F0616D">EFLAGS.IF = 1 유지</text>
-          <text x="88" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#CBD5E1">IF·특권 플래그 무음 무시</text>
+        <g transform="translate(348, 412)">
+          <rect width="186" height="44" rx="6" fill="#271519" stroke="#F0616D" stroke-width="1.4"/>
+          <text x="93" y="19" text-anchor="middle" font-family="'Geist Mono','JetBrains Mono',monospace" font-size="11" font-weight="700" fill="#F0616D">EFLAGS.IF = 1(켜짐) 유지</text>
+          <text x="93" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#CBD5E1">IF·특권 플래그 무음 무시</text>
         </g>
       </g>
 
@@ -680,7 +680,7 @@
         </div>
       </div>
 
-      <div id="s1-ring-card" class="d-card" style="border-color: var(--acc); opacity: 0.15;">
+      <div id="s1-ring-card" class="d-card" style="border-color: var(--acc); opacity: 0.58;">
         <div class="d-hdr">
           <span class="tag tag-acc">AFTER · x86 보호 링 4계층</span>
           <span class="mono c-info" style="font-size:11.5px;">CS.CPL (2-bit: 0~3)</span>
@@ -709,7 +709,7 @@
         </div>
       </div>
 
-      <div id="s1-rule-strip" class="d-card" style="padding: 10px 14px; border-color: var(--border); opacity: 0.15;">
+      <div id="s1-rule-strip" class="d-card" style="padding: 10px 14px; border-color: var(--border); opacity: 0.58;">
         <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px;">
           <span class="c-mut">권한 검사 규칙</span>
           <span class="c-info" style="font-weight:700;">숫자 작을수록 고특권 · 명령마다 <span class="mono">CPL</span> 검사</span>
@@ -775,10 +775,10 @@
         </div>
         <div class="reg-strip">
           <span class="c-mut">EFLAGS.IF</span>
-          <span style="display:flex; align-items:center; gap:8px;">
-            <span class="bit-cell bit-1">1</span>
-            <span class="c-ok">── POPF ──▶</span>
-            <span id="s3-ok-bit" class="bit-cell bit-1">1</span>
+          <span style="display:flex; align-items:center; gap:6px;">
+            <span class="bit-cell bit-1" style="font-size:11.5px;">1(켜짐)</span>
+            <span class="c-ok">─POPF─▶</span>
+            <span id="s3-ok-bit" class="bit-cell bit-1" style="font-size:11.5px;">1(켜짐)</span>
           </span>
           <span id="s3-ok-stat" class="c-ok" style="font-family:var(--sans); font-size:12px; font-weight:700;">실행 전</span>
         </div>
@@ -792,10 +792,10 @@
         </div>
         <div class="reg-strip" style="border-color: #59272D;">
           <span class="c-mut">EFLAGS.IF</span>
-          <span style="display:flex; align-items:center; gap:8px;">
-            <span class="bit-cell bit-1">1</span>
-            <span class="c-bad">── NO TRAP ──▶</span>
-            <span class="bit-cell bit-bad">1 유지</span>
+          <span style="display:flex; align-items:center; gap:6px;">
+            <span class="bit-cell bit-1" style="font-size:11.5px;">1(켜짐)</span>
+            <span class="c-bad">─NO TRAP─▶</span>
+            <span class="bit-cell bit-bad" style="font-size:11.5px;">1(켜짐) 유지</span>
           </span>
           <span class="c-bad" style="font-family:var(--sans); font-size:12px; font-weight:700;">무음 무시 ✕</span>
         </div>
@@ -810,7 +810,7 @@
       <div id="s3-summary" class="sum-card">
         <div class="d-hdr" style="margin-bottom: 8px;">
           <span class="c-acc" style="font-size:12px; font-weight:700;">3단계 핵심 비교 요약</span>
-          <span class="c-mut" style="font-size:11.5px; font-weight:600;">비특권 민감 명령 17개</span>
+          <span class="c-mut" style="font-size:11.5px; font-weight:600;">3단계 비교</span>
         </div>
         <div class="sum-rows">
           <div class="sum-row">
@@ -1089,9 +1089,8 @@
       s3Layer.setAttribute('opacity', '0');
 
       if (t < 1.80) {
-        const pIn = qSteps(easeOut(prog(t, 0.0, 0.35)), 4);
         const pOut = 1 - qSteps(easeInOut(prog(t, 1.45, 1.80)), 4);
-        s1Unp.setAttribute('opacity', (pIn * pOut).toFixed(3));
+        s1Unp.setAttribute('opacity', pOut.toFixed(3));
         rings.setAttribute('opacity', '0');
         s1Callout.setAttribute('opacity', '0');
 
@@ -1100,13 +1099,13 @@
         s1Arr2.style.strokeDashoffset = `${dash}`;
         s1Arr3.style.strokeDashoffset = `${dash}`;
 
-        const tp = (t * 0.85) % 1;
+        const tp = (0.18 + t * 0.85) % 1;
         placeCircle($('s1-tok-1'), s1Arr1, lenS1_1, tp, true);
         placeCircle($('s1-tok-2'), s1Arr2, lenS1_2, (tp + 0.33) % 1, true);
         placeCircle($('s1-tok-3'), s1Arr3, lenS1_3, (tp + 0.66) % 1, true);
 
-        $('s1-ring-card').style.opacity = '0.16';
-        $('s1-rule-strip').style.opacity = '0.16';
+        $('s1-ring-card').style.opacity = '0.58';
+        $('s1-rule-strip').style.opacity = '0.58';
 
         chip.className = 'status-chip tag-bad';
         chip.textContent = '경계 없음';
@@ -1124,8 +1123,8 @@
         s1Callout.setAttribute('opacity', calloutOp.toFixed(3));
 
         const pCard = qSteps(easeOut(prog(t, 1.90, 2.50)), 4);
-        $('s1-ring-card').style.opacity = (0.16 + 0.84 * pCard).toFixed(3);
-        $('s1-rule-strip').style.opacity = (0.16 + 0.84 * pCard).toFixed(3);
+        $('s1-ring-card').style.opacity = (0.58 + 0.42 * pCard).toFixed(3);
+        $('s1-rule-strip').style.opacity = (0.58 + 0.42 * pCard).toFixed(3);
 
         chip.className = 'status-chip tag-info';
         chip.textContent = 'CS.CPL 활성';
@@ -1230,11 +1229,11 @@
     okBit.style.opacity = okDip.toFixed(3);
     okStat.style.opacity = okDip.toFixed(3);
     if (t < 10.75) {
-      okBit.textContent = '1';
+      okBit.textContent = '1(켜짐)';
       okBit.className = 'bit-cell bit-1';
       okStat.textContent = '실행 전';
     } else {
-      okBit.textContent = '0';
+      okBit.textContent = '0(끔)';
       okBit.className = 'bit-cell bit-0';
       okStat.textContent = '갱신 ✓';
     }
@@ -1267,7 +1266,7 @@
     } else {
       chip.className = 'status-chip tag-bad';
       chip.textContent = '무음 실패 ✕';
-      stxt.textContent = '비특권 민감 명령(POPF 등 17개) → Trap-and-Emulate 실패';
+      stxt.textContent = '비특권 민감 명령(POPF 무음 등 17개) → Trap-and-Emulate 실패';
     }
   };
 
