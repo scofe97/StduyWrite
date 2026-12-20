@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">clone·unshare·setns 네임스페이스 처리 흐름</title><desc id="dd">clone/clone3(새 자식 생성), unshare(호출 프로세스 분리), setns(기존 nsfd/pidfd 합류) 세 시스템 콜의 진입·커널 처리·nsproxy 반영·제약 4단계 비교. unshare의 PID·Time은 자식용 포인터만 바뀌어 fork가 필요하다.</desc>
+<rect width="960" height="504" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SYSCALL PROCESS · CLONE / UNSHARE / SETNS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">clone·unshare·setns 네임스페이스 처리 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">세 시스템 콜 모두 nsproxy를 복제·교체하며, unshare의 PID·Time은 자식용만 바꿔 fork가 필요합니다</text>
+<rect x="216" y="102" width="28" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="230" y="113" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">1</text>
+<text x="230" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">CALL</text>
+<rect x="420" y="102" width="28" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="434" y="113" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">2</text>
+<text x="434" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">KERNEL</text>
+<rect x="624" y="102" width="28" height="16" rx="8" fill="#F08A5928" stroke="#F08A59" stroke-width="0.9"/>
+<text x="638" y="113" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F08A59">3</text>
+<text x="638" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">APPLY</text>
+<rect x="828" y="102" width="28" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="842" y="113" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">4</text>
+<text x="842" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">RESULT</text>
+<line x1="16" y1="140" x2="944" y2="140" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="64" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#6A95D8">clone3</text>
+<text x="64" y="204" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">새 자식</text>
+<rect x="128" y="244" width="816" height="104" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="244" x2="944" y2="244" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="64" y="286" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F08A59">unshare</text>
+<text x="64" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">자신 분리</text>
+<line x1="16" y1="348" x2="944" y2="348" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="64" y="390" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">setns</text>
+<text x="64" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">기존 합류</text>
+<line x1="16" y1="452" x2="944" y2="452" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="128" y1="100" x2="128" y2="452" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<path d="M 320 192 L 344 192" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 524 192 L 548 192" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 728 192 L 752 192" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 320 296 L 344 296" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M 524 296 L 548 296" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<path d="M 728 296 L 752 296" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<path d="M 320 400 L 344 400" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 524 400 L 548 400" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 728 400 L 752 400" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<rect x="140" y="156" width="180" height="72" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="230" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: CLONE_NEW*</text>
+<text x="230" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">64bit flags</text>
+<rect x="344" y="156" width="180" height="72" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="434" y="184" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">copy_namespaces</text>
+<text x="434" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">새 구조 할당</text>
+<rect x="548" y="156" width="180" height="72" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="638" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">자식 nsproxy</text>
+<text x="638" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">부모 불변</text>
+<rect x="752" y="156" width="180" height="72" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="842" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">새 NS 실행</text>
+<text x="842" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">THREAD 불가</text>
+<rect x="140" y="260" width="180" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="230" y="288" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">시작: unshare()</text>
+<text x="230" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">CLONE_NEWPID</text>
+<rect x="344" y="260" width="180" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="434" y="288" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">ksys_unshare</text>
+<text x="434" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">스레드 검사</text>
+<rect x="548" y="260" width="180" height="72" rx="6" fill="#F08A591A" stroke="#F08A59" stroke-width="1.6"/>
+<text x="638" y="288" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">nsproxy 교체</text>
+<text x="638" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">PID·Time 자식용</text>
+<rect x="752" y="260" width="180" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="842" y="288" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">fork→PID 1</text>
+<text x="842" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">누락→ENOMEM</text>
+<rect x="140" y="364" width="180" height="72" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="230" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">시작: nsfd·pidfd</text>
+<text x="230" y="416" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ns fd 열기</text>
+<rect x="344" y="364" width="180" height="72" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="434" y="392" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">validate_nsset</text>
+<text x="434" y="416" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">권한 검증</text>
+<rect x="548" y="364" width="180" height="72" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="638" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">대상 NS 연결</text>
+<text x="638" y="416" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">참조 +1</text>
+<rect x="752" y="364" width="180" height="72" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="842" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">nsenter 진입</text>
+<text x="842" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">CLONE_FS→EINVAL</text>
+<line x1="12" y1="464" x2="912" y2="464" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="486" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="476" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="486" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">clone / clone3</text>
+<rect x="326" y="476" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="348" y="486" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">unshare 제약·경고</text>
+<rect x="539" y="476" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="561" y="486" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">핵심 분기 (Focal)</text>
+<rect x="752" y="476" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="774" y="486" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">setns 합류</text>
+</svg>

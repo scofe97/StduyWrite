@@ -8,7 +8,7 @@ related:
   - ../virtualization/README.md
   - ../../../08_cloud/book/networking-and-kubernetes/README.md
   - ../../../08_cloud/docs/kubernetes/README.md
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # 02_os/docs/kernel
@@ -23,7 +23,7 @@ updated: 2026-12-19
 - `01` 자원 제어 (`cgroup`)
   - [01-01.cgroup v2](./01-01.cgroup%20v2.md) — 단일 트리·컨트롤러·PSI·QoS 매핑과 throttling·OOM 분석
   - [01-02.cgroup v2 위임·rootless 자원 제한](./01-02.cgroup%20v2%20%EC%9C%84%EC%9E%84%C2%B7rootless%20%EC%9E%90%EC%9B%90%20%EC%A0%9C%ED%95%9C.md) — systemd `Delegate=` 위임과 rootless 한도
-  - 확장 후보: `cgroup 경로와 컨테이너·Pod 신원 연결`, `cgroup namespace`, `blk-cgroup · io.max`
+  - 확장 후보: `cgroup 경로와 컨테이너·Pod 신원 연결`, `blk-cgroup · io.max` (`cgroup namespace` 는 `04-01` 에 포함)
 - `02` 마운트·VFS·컨테이너 스토리지
   - [02-01.mount propagation](./02-01.mount%20propagation.md) — 마운트 네임스페이스 전파 4종과 CSI·HostPath 사고
   - [02-02.OverlayFS·idmapped mount — Netflix 사례](./02-02.OverlayFS%C2%B7idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) — idmapped mount 폭증과 전역 마운트 락 병목
@@ -32,8 +32,9 @@ updated: 2026-12-19
   - [03-01.SELinux](./03-01.SELinux.md) — 타입 강제·MCS 컨테이너 격리·모드·AVC 거절 해결 순서
   - 확장 후보: `capabilities·seccomp-bpf`, `AppArmor`, `Landlock`, `mlock·swap·core dump 비밀 유출`
   - 확장 후보: `경로 순회·심볼릭 링크 탈출(openat2)·파일 접근 제한과 프로세스 격리의 갈림`
-- `04` 프로세스 격리 (`namespace`) *(예정)*
-  - 예정 주제: `namespace` 8종·`clone3`/`unshare`/`setns`/`nsproxy`, `user namespace`·UID 매핑·rootless 격리
+- `04` 프로세스 격리 (`namespace`)
+  - [04-01.namespace 8종·구조·시스템 콜](./04-01.namespace%208%EC%A2%85%C2%B7%EA%B5%AC%EC%A1%B0%C2%B7%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%BD%9C.md) — `nsproxy`·`cred->user_ns`, 8종 연표, `clone`/`unshare`/`setns`, 개별 7종 경계와 실측
+  - [04-02.user namespace·UID 매핑·rootless](./04-02.user%20namespace%C2%B7UID%20%EB%A7%A4%ED%95%91%C2%B7rootless.md) — `uid_map`·`/etc/subuid`·중첩 소유권, `ns_capable` 스코핑, `docker run` 대 `unshare` 실측과 K8s User NS
 - `05` 커널 관측 인터페이스 (`/proc`·PSI)
   - [05-01.Linux PSI와 procfs 커널 관측 인터페이스](./05-01.Linux%20PSI%EC%99%80%20procfs%20%EC%BB%A4%EB%84%90%20%EA%B4%80%EC%B8%A1%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4.md) — PSI `some`·`full`과 `/proc`·소켓 역추적
   - 확장 후보: `kdump`·`core_pattern`, BPF map·`kernel.bpf_stats_enabled`·`/proc/PID/maps`

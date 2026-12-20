@@ -11,7 +11,7 @@ related:
   - network-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/README.md
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # OS 개발 키워드
@@ -81,7 +81,7 @@ updated: 2026-12-20
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
-| namespace 여덟 가지 · `unshare` | 필수 | [나머지 namespace](../08_cloud/book/container-security/04-02.%EB%82%98%EB%A8%B8%EC%A7%80%20namespace%EC%99%80%20%ED%98%B8%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B3%B8%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88.md) · [namespace와 루트](../08_cloud/book/container-security/04-01.namespace%EC%99%80%20%EB%A3%A8%ED%8A%B8%20%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC%20%E2%80%94%20%EA%B2%A9%EB%A6%AC%EB%A5%BC%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%91%90%20%EC%9E%A5%EC%B9%98.md) | Container Security 4장 |
+| namespace 여덟 가지 · `unshare` | 필수 | [namespace 8종·구조·시스템 콜](../02_os/docs/kernel/04-01.namespace%208%EC%A2%85%C2%B7%EA%B5%AC%EC%A1%B0%C2%B7%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%BD%9C.md) · [나머지 namespace](../08_cloud/book/container-security/04-02.%EB%82%98%EB%A8%B8%EC%A7%80%20namespace%EC%99%80%20%ED%98%B8%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B3%B8%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88.md) · [namespace와 루트](../08_cloud/book/container-security/04-01.namespace%EC%99%80%20%EB%A3%A8%ED%8A%B8%20%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC%20%E2%80%94%20%EA%B2%A9%EB%A6%AC%EB%A5%BC%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%91%90%20%EC%9E%A5%EC%B9%98.md) | Container Security 4장 |
 | cgroup v2 — controller · PSI | 필수 | [cgroup v2](../02_os/docs/kernel/01-01.cgroup%20v2.md) · [Control Group](../08_cloud/book/container-security/03-01.Control%20Group%20%E2%80%94%20%EC%9E%90%EC%9B%90%EC%9D%84%20%EC%A0%9C%ED%95%9C%ED%95%B4%20%EA%B5%B6%EA%B8%B0%EA%B8%B0%EB%A5%BC%20%EB%A7%89%EB%8B%A4.md) | Container Security 3장 |
 | cgroup v2 위임 — `Delegate=` · rootless 컨테이너의 `--memory` · `--cpus` 한도 | 추천 | [cgroup v2 위임·rootless 자원 제한](../02_os/docs/kernel/01-02.cgroup%20v2%20%EC%9C%84%EC%9E%84%C2%B7rootless%20%EC%9E%90%EC%9B%90%20%EC%A0%9C%ED%95%9C.md) | Linux Kernel Docs — cgroup v2 |
 | cgroup 경로와 컨테이너 · Pod 신원의 연결 | 추천 | | Container Security 3장 |
@@ -91,10 +91,10 @@ updated: 2026-12-20
 | mount propagation 네 가지 | 필수 | [mount propagation](../02_os/docs/kernel/02-01.mount%20propagation.md) | |
 | OverlayFS · copy-on-write | 필수 | [OverlayFS·user namespace](../02_os/docs/kernel/02-02.OverlayFS%C2%B7idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) | |
 | `docker` 그룹 · `docker.sock` 소켓 권한 — root 동급 위임 · `gpasswd -d` 회수 · `getent group` 멤버 감사 | 추천 | [docker 그룹·소켓 권한 감사](../08_cloud/docs/cmd/container/01-03.docker%20%EA%B7%B8%EB%A3%B9%C2%B7%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md) | Docker 공식 문서 — Daemon attack surface |
-| user namespace · rootless | 추천 | [OverlayFS·user namespace](../02_os/docs/kernel/02-02.OverlayFS%C2%B7idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) · [rootless 빌드의 조건](../07_devops/docs/artifact/container/01-02.rootless%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EC%A1%B0%EA%B1%B4.md) · [나머지 namespace](../08_cloud/book/container-security/04-02.%EB%82%98%EB%A8%B8%EC%A7%80%20namespace%EC%99%80%20%ED%98%B8%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B3%B8%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88.md) | Container Security 4장 |
+| user namespace · rootless | 추천 | [user namespace·UID 매핑·rootless](../02_os/docs/kernel/04-02.user%20namespace%C2%B7UID%20%EB%A7%A4%ED%95%91%C2%B7rootless.md) · [OverlayFS·user namespace](../02_os/docs/kernel/02-02.OverlayFS%C2%B7idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) · [rootless 빌드의 조건](../07_devops/docs/artifact/container/01-02.rootless%20%EB%B9%8C%EB%93%9C%EC%9D%98%20%EC%A1%B0%EA%B1%B4.md) · [나머지 namespace](../08_cloud/book/container-security/04-02.%EB%82%98%EB%A8%B8%EC%A7%80%20namespace%EC%99%80%20%ED%98%B8%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B3%B8%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88.md) | Container Security 4장 |
 | VM 대 컨테이너 — 격리 강도의 차이 | 추천 | [가상머신 격리](../08_cloud/book/container-security/05-01.%EA%B0%80%EC%83%81%EB%A8%B8%EC%8B%A0%20%E2%80%94%20%EC%99%9C%20VM%20%EA%B2%A9%EB%A6%AC%EA%B0%80%20%EB%8D%94%20%EA%B0%95%ED%95%98%EB%8B%A4%EA%B3%A0%20%ED%95%98%EB%8A%94%EA%B0%80.md) | Container Security 5장 |
 | 컨테이너 = namespace · cgroup · 파일시스템 — 재료가 아니라 조합 | 추천 | [컨테이너는 조합](../02_os/book/learning-modern-linux/06-02.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%EC%9D%98%20%EC%83%88%EB%A1%9C%EC%9B%80%EC%9D%80%20%EC%9E%AC%EB%A3%8C%EA%B0%80%20%EC%95%84%EB%8B%88%EB%9D%BC%20%EC%A1%B0%ED%95%A9%EC%97%90%20%EC%9E%88%EB%8B%A4.md) |  |
-| cgroup namespace | 선택 |  | [cgroup_namespaces(7)](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html) |
+| cgroup namespace | 선택 | [Cgroup과 Time 네임스페이스](../02_os/docs/kernel/04-01.namespace%208%EC%A2%85%C2%B7%EA%B5%AC%EC%A1%B0%C2%B7%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%BD%9C.md#cgroup%EA%B3%BC-time-%EB%84%A4%EC%9E%84%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4) | [cgroup_namespaces(7)](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html) |
 | hugetlbfs | 선택 |  | [HugeTLB Pages](https://docs.kernel.org/admin-guide/mm/hugetlbpage.html) |
 | containerd 스냅샷터 erofs · devmapper thin-pool · blockfile — overlayfs 대신 레이어를 파일시스템 이미지·블록 장치로 저장하고 읽기 요청 수와 페이지 캐시가 달라짐 | 선택 | | [스냅샷터 벤치마크](https://kuberneteslab.dev/ko/blog/snapshotter-benchmark/) |
 | btrfs · zfs · native 스냅샷터 — btrfs 는 커밋마다 부모와 사용량을 비교해 레이어 100개에서 느려지고 native 는 레이어마다 부모 전체를 복사함 | 선택 | [파일 시스템 아키텍처·캐시·유형](../02_os/book/systems-performance/08-02.%ED%8C%8C%EC%9D%BC%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%E2%80%94%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7%EC%BA%90%EC%8B%9C%C2%B7%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%9C%A0%ED%98%95.md) | [스냅샷터 벤치마크](https://kuberneteslab.dev/ko/blog/snapshotter-benchmark/) |
