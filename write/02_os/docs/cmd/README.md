@@ -5,7 +5,7 @@ status: draft
 related:
   - ../../README.md
   - ../../book/learning-modern-linux/README.md
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # 리눅스 명령어 시트
@@ -143,7 +143,7 @@ updated: 2026-12-19
 
 ## isolate — 격리와 자원 제한
 
-> 프로세스가 볼 수 있는 것(namespace)과 쓸 수 있는 양(cgroup)을 정하는 도구입니다. 후보는 `systemd-cgls`·`systemd-cgtop`·`systemd-run -p`·`systemctl set-property`·`/sys/fs/cgroup`·`unshare`·`nsenter`·`lsns` 입니다.
+> 프로세스가 볼 수 있는 것(namespace)과 쓸 수 있는 양(cgroup)을 정하는 도구입니다. 후보는 `systemd-cgls`·`systemd-cgtop`·`systemd-run -p`·`systemctl set-property`·`/sys/fs/cgroup` 입니다.
 
 resource 는 쓰이는 양을 재고, 여기는 쓸 수 있는 양에 한도를 겁니다.
 
@@ -151,6 +151,10 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 
 | 시트 | 다루는 명령 | 이런 때 찾습니다 |
 |------|------------|----------------|
+| [unshare](./isolate/unshare.md) | `unshare` | 부모와 분리된 새 네임스페이스에서 명령을 실행하거나, `--fork`·`--mount-proc`·`--map-root-user` 로 격리 환경을 만들 때 |
+| [nsenter·lsns](./isolate/nsenter%C2%B7lsns.md) | `nsenter` · `lsns` | 실행 중인 프로세스의 네임스페이스 목록·트리를 보고(`lsns`), 대상 PID·경로의 네임스페이스에 들어가 명령을 돌릴 때(`nsenter`) |
+| [chroot·pivot_root](./isolate/chroot%C2%B7pivot_root.md) | `chroot` · `pivot_root` | 프로세스 루트 디렉터리(`chroot`)나 mount namespace 루트 마운트(`pivot_root`)를 교체하고 오류를 판독할 때 |
+| [setpriv·capsh](./isolate/setpriv%C2%B7capsh.md) | `setpriv` · `capsh` | PAM 없이 `execve(2)` 직전에 프로세스 권한을 낮추거나(`setpriv`), capability 5집합·비트마스크를 실험·해석할 때(`capsh`) |
 
 
 

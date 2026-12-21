@@ -56,7 +56,7 @@ updated: 2026-12-21
 - 출간된 책을 읽고 정리한 정독본은 `book/` 에 둡니다. 남의 랩 저장소를 따라 하거나 직접 만든 도구로 배운 기록은 책이 아니므로 `project/` 에 둡니다.
 - GitHub 에 저장소가 있고 실제로 돌려 볼 수 있는 프로젝트는 남의 오픈소스여도 `project/` 입니다. 공식문서처럼 개념만 정리한 노트는 `docs/` 에 둡니다.
 - 커널 네트워크 자료구조(netns, veth, conntrack, netfilter)는 `08_cloud/book/networking-and-kubernetes/` 정독본이 정본입니다. 질문을 그 편으로 보내는 라우팅표는 해당 README 의 「질문별 정본」 절에 있습니다. 커널 네트워크 메커니즘(netns·veth·conntrack·netfilter) 본문은 이 카테고리에 새로 쓰지 않습니다. TLS 같은 프로토콜 주제는 [`docs/network/`](docs/network/README.md) 가 정본입니다.
-- 컨테이너 런타임 커널 격리·자원 제어(namespace·user namespace, cgroup v2, mount propagation, OverlayFS 사례)는 `docs/kernel/` 이 정본입니다. 보안 관점의 위협·격리 우회·seccomp 기초는 `container-security/` 에, 입문 보충은 `kubernetes-in-action/` 02-03 에 둡니다.
+- 컨테이너 런타임 커널 격리·자원 제어(namespace·user namespace, cgroup v2, mount propagation, OverlayFS 기본 구조·사례)는 `docs/kernel/` 이 정본입니다. 보안 관점의 위협·격리 우회·seccomp 기초는 `container-security/` 에, 입문 보충은 `kubernetes-in-action/` 02-03 에 둡니다.
 - 시스템 콜 인터페이스, /proc, VFS, 메모리 관리는 `learning-modern-linux/` (운영자 관점) 또는 `linux-kernel-programming/` (커널 모듈 작성자 관점)에 둡니다.
 - 커널 모듈(LKM) 개발, 커널 소스 빌드, 메모리 할당 API, 스케줄러·동기화 내부는 `linux-kernel-programming/` 에 둡니다.
 - 컨테이너 이미지 포맷·OCI 표준 같은 빌드 측면은 `07_devops/`에 둡니다. 런타임 측면이 아니므로 본 카테고리가 아닙니다.
@@ -82,7 +82,7 @@ updated: 2026-12-21
 |---|---|---|
 | 1단계 · Linux 사용 | 15편 | — |
 | 2단계 · 실행 모델 | 20편 | 주소 공간 · heap · stack · 프로세스 메모리 배치 |
-| 3단계 · 컨테이너 기반 | 17편 | — |
+| 3단계 · 컨테이너 기반 | 18편 | — |
 | 4단계 · 성능 분석 | 28편 | — |
 | 5단계 · 관측과 보안 | 29편 | 비밀의 수명 — 생성·사용·파기 · zeroing · `explicit_bzero` · `OPENSSL_cleanse` |
 | 6단계 · 커널 내부 | 18편 | — |
@@ -114,8 +114,8 @@ updated: 2026-12-21
 | 경로 | 범위 |
 |------|------|
 | [OS 로드맵](os-keywords.md) | 백엔드·Kubernetes 운영자가 OS 문제를 해석하는 학습 순서 |
-| [docs/cmd/](./docs/cmd/README.md) | 리눅스 명령 사용법을 명령별로 모은 조회용 시트 — 14개 하위 폴더 68편(파일·네트워크·프로세스·리소스·보안·서비스·텍스트·스토리지·커널 트레이싱 등). 책 노트가 원리를, 이 폴더가 옵션과 실행 예를 맡아 다른 리눅스 노트가 링크로 가져다 쓴다 (공식 매뉴얼 기반) |
-| [docs/kernel/](./docs/kernel/README.md) | 커널·컨테이너 메커니즘 8편 — `01` 자원 제어(cgroup v2·위임), `02` 마운트·VFS·스토리지(mount propagation·OverlayFS 사례), `03` 커널 보안(SELinux), `04` 프로세스 격리(namespace 8종·user namespace), `05` 커널 관측 인터페이스(PSI·procfs) |
+| [docs/cmd/](./docs/cmd/README.md) | 리눅스 명령 사용법을 명령별로 모은 조회용 시트 — 15개 하위 폴더 72편(파일·네트워크·프로세스·리소스·격리·보안·서비스·텍스트·스토리지·커널 트레이싱 등). 책 노트가 원리를, 이 폴더가 옵션과 실행 예를 맡아 다른 리눅스 노트가 링크로 가져다 쓴다 (공식 매뉴얼 기반) |
+| [docs/kernel/](./docs/kernel/README.md) | 커널·컨테이너 메커니즘 9편 — `01` 자원 제어(cgroup v2·위임), `02` 마운트·VFS·스토리지(mount propagation·OverlayFS 기본 구조·Netflix 사례), `03` 커널 보안(SELinux), `04` 프로세스 격리(namespace 8종·user namespace), `05` 커널 관측 인터페이스(PSI·procfs) |
 | [docs/performance/](./docs/performance/README.md) | 성능 측정·꼬리 지연 1편 — `01` Coordinated Omission·Open-Loop·백분위수 합산·팬아웃 꼬리 증폭·HdrHistogram (공식 문서·논문 기반) |
 | [docs/virtualization/](./docs/virtualization/README.md) | 가상화와 경계 기술 8편(`00~05` 구성) — `00` 가상화 개요·하이퍼바이저 유형·분류 지도(1편), `01` 하드웨어 가상화(CPU·메모리, 2편), `02` KVM·QEMU·I/O(2편), `03` 경계 기술(microVM·Kata/gVisor·macOS/WSL2, 3편), `04` 비교·관측, `05` 관리 계층·클라우드 가상화(ESXi·libvirt·OpenStack·KubeVirt) |
 | [docs/filesystem/](./docs/filesystem/README.md) | 디렉터리 배치(FHS 두 축·`/opt` 번들·OSTree 불변 OS)와 파일시스템 구현(예정) — OverlayFS·mount propagation 은 `docs/kernel/` 이 정본 |
