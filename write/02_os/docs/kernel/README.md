@@ -27,7 +27,8 @@ updated: 2026-12-21
 - `02` 마운트·VFS·컨테이너 스토리지
   - [02-01.mount propagation](./02-01.mount%20propagation.md) — 마운트 네임스페이스 전파 4종과 CSI·HostPath 사고
   - [02-02.OverlayFS·idmapped mount — Netflix 사례](./02-02.OverlayFS%C2%B7idmapped%20mount%20%E2%80%94%20Netflix%20%EC%82%AC%EB%A1%80.md) — idmapped mount 폭증과 전역 마운트 락 병목
-  - 확장 후보: `OverlayFS 기본 구조`, `containerd 스냅샷터(erofs·devmapper·blockfile·페이지 캐시 중복)`
+  - [02-03.OverlayFS 구조·VFS 스태킹·커널 제약](./02-03.OverlayFS%20%EA%B5%AC%EC%A1%B0%C2%B7VFS%20%EC%8A%A4%ED%83%9C%ED%82%B9%C2%B7%EC%BB%A4%EB%84%90%20%EC%A0%9C%EC%95%BD.md) — VFS 스태킹·copy-up·metacopy·whiteout·userxattr
+  - 확장 후보: `containerd 스냅샷터(erofs·devmapper·blockfile·페이지 캐시 중복)`
 - `03` 커널 보안·접근 통제 (`LSM·MAC`)
   - [03-01.SELinux](./03-01.SELinux.md) — 타입 강제·MCS 컨테이너 격리·모드·AVC 거절 해결 순서
   - 확장 후보: `capabilities·seccomp-bpf`, `AppArmor`, `Landlock`, `mlock·swap·core dump 비밀 유출`

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 464" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">copy-up 원자적 연결과 metacopy 지연 복사</title><desc id="dd">8MiB 파일 chmod 600 뒤 첫 쓰기(+1B)까지의 상하 2트랙 데이터 흐름. 상단 metacopy=off는 chmod에서 16,384블록 전체를 복사하고, 하단 metacopy=on은 0 extent·trusted.overlay.metacopy만 만든 뒤 첫 쓰기 때 데이터를 복사한다.</desc>
+<rect width="960" height="464" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">OVERLAYFS COPY-UP · METACOPY=OFF VS ON</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">copy-up 원자적 연결과 metacopy 지연 복사</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">ext4 8MiB 파일 실측: metacopy=off는 chmod에서 16,384블록 즉시 복사, on은 첫 쓰기까지 데이터 복사를 미룹니다</text>
+<rect x="214" y="98" width="32" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="230" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">01</text>
+<text x="230" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">TRIGGER</text>
+<rect x="418" y="98" width="32" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="434" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">02</text>
+<text x="434" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">TMPFILE</text>
+<rect x="622" y="98" width="32" height="16" rx="8" fill="#F08A5928" stroke="#F08A59" stroke-width="0.9"/>
+<text x="638" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F08A59">03</text>
+<text x="638" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">UPPER (CHMOD)</text>
+<rect x="826" y="98" width="32" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="842" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">04</text>
+<text x="842" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">WRITE (+1B)</text>
+<line x1="16" y1="136" x2="944" y2="136" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="64" y="192" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#E3B341">metacopy=off</text>
+<text x="64" y="218" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">즉시 복사</text>
+<rect x="128" y="268" width="816" height="132" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="268" x2="944" y2="268" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="64" y="324" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">metacopy=on</text>
+<text x="64" y="350" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">지연 복사</text>
+<line x1="16" y1="400" x2="944" y2="400" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="128" y1="96" x2="128" y2="400" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<path d="M 318 202 L 346 202" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="332" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">A1</text>
+<path d="M 522 202 L 550 202" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="536" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">A2</text>
+<path d="M 726 202 L 754 202" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="740" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">A3</text>
+<path d="M 318 334 L 346 334" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="332" y="322" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">B1</text>
+<path d="M 522 334 L 550 334" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="536" y="322" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">B2</text>
+<path d="M 726 334 L 754 334" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="740" y="322" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">B3</text>
+<rect x="142" y="156" width="176" height="92" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="230" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: chmod 600</text>
+<text x="230" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">lower/big.bin</text>
+<text x="230" y="232" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">8 MiB · 16,384 blk</text>
+<rect x="346" y="156" width="176" height="92" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="434" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">O_TMPFILE</text>
+<text x="434" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">데이터·속성 복사</text>
+<text x="434" y="232" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">workdir · clone/copy</text>
+<rect x="550" y="156" width="176" height="92" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="638" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">link → upper</text>
+<text x="638" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">16,384 blk (8 MiB)</text>
+<text x="638" y="232" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">즉시 복사 완료</text>
+<rect x="754" y="156" width="176" height="92" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="842" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">append +1B</text>
+<text x="842" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">upper 직접 갱신</text>
+<text x="842" y="232" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">16,392 blk</text>
+<rect x="142" y="288" width="176" height="92" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="230" y="314" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: chmod 600</text>
+<text x="230" y="340" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">lower/big.bin</text>
+<text x="230" y="364" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">8 MiB · 16,384 blk</text>
+<rect x="346" y="288" width="176" height="92" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="434" y="314" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">O_TMPFILE</text>
+<text x="434" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">데이터 복사 생략</text>
+<text x="434" y="364" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">속성·xattr만 복사</text>
+<rect x="550" y="288" width="176" height="92" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="638" y="314" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F08A59">link → upper</text>
+<text x="638" y="340" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">0 extent · 8 blk</text>
+<text x="638" y="364" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">overlay.metacopy</text>
+<rect x="754" y="288" width="176" height="92" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="842" y="314" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">append +1B</text>
+<text x="842" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">지연 데이터 복사</text>
+<text x="842" y="364" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">16,392 blk · xattr 제거</text>
+<line x1="12" y1="420" x2="912" y2="420" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="442" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="432" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="122" y="442" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">metacopy=off (즉시 복사)</text>
+<rect x="404" y="432" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="426" y="442" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">metacopy=on (지연 복사)</text>
+<rect x="695" y="432" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="717" y="442" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">메타데이터 전용 upper (Focal)</text>
+</svg>

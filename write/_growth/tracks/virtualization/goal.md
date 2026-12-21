@@ -52,6 +52,7 @@
   - [kernel/01-01](../../../02_os/docs/kernel/01-01.cgroup%20v2.md) — cgroup v2 구조와 자원 제어
   - [kernel/01-02](../../../02_os/docs/kernel/01-02.cgroup%20v2%20위임·rootless%20자원%20제한.md) — cgroup v2 위임과 rootless 자원 제한
   - [kernel/02-01](../../../02_os/docs/kernel/02-01.mount%20propagation.md) — mount propagation 전파 규칙
+  - [kernel/02-03](../../../02_os/docs/kernel/02-03.OverlayFS%20%EA%B5%AC%EC%A1%B0%C2%B7VFS%20%EC%8A%A4%ED%83%9C%ED%82%B9%C2%B7%EC%BB%A4%EB%84%90%20%EC%A0%9C%EC%95%BD.md) — OverlayFS 구조·VFS 스태킹·커널 제약
   - [kernel/02-02](../../../02_os/docs/kernel/02-02.OverlayFS·idmapped%20mount%20—%20Netflix%20사례.md) — OverlayFS·idmapped mount (Netflix 사례)
   - [artifact/container/03-02](../../../07_devops/docs/artifact/container/03-02.layer%20변경분·whiteout.md) — 이미지 layer 변경분과 whiteout
   - [artifact/container/01-02](../../../07_devops/docs/artifact/container/01-02.rootless%20빌드의%20조건.md) — rootless 빌드의 조건
