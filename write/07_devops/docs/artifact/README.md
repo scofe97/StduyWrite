@@ -120,6 +120,7 @@ JDK 를 담은 이미지가 왜 제각각인지, JDK 배포판이 왜 여럿인�
 - `container/` 도구 시트([cmd/image/](../cmd/README.md#image--이미지-빌드와-레지스트리)): `kaniko.md`(2025-06-03 보관 상태와 이전 경로 포함), `jib.md`, `buildpacks.md`
   - `buildkit` 은 [buildkit](../cmd/image/buildkit.md), `buildah` 는 [buildah](../cmd/image/buildah.md) 시트로 썼습니다
 - `container/01-06.멀티 플랫폼 이미지 빌드.md`
+- `container/04-05.capability·seccomp·읽기 전용 루트로 권한 축소.md` — 04-01~04-03 조립 시리즈에서 예고한 권한 축소 단계(명령 옵션은 [setpriv·capsh 시트](../../../02_os/docs/cmd/isolate/setpriv%C2%B7capsh.md))
 - `package/01-01.빌드 산출물과 CI 빌드의 조건.md`
 - `registry/` 의 01-03~01-05 세 편: 제목과 다룰 질문은 [레지스트리 운영](#레지스트리-운영)의 계획 표
 
