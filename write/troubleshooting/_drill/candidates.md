@@ -1,5 +1,5 @@
 ---
-title: 출제 후보 풀 — 103건 (Infratice A·B 79건 · 내부 학습 문서 C·D·E 24건)
+title: 출제 후보 풀 — 108건 (Infratice A·B 79건 · 내부 학습 문서 C·D·E 29건)
 tags: [drill, troubleshooting, sources, backlog]
 status: draft
 source:
@@ -7,14 +7,14 @@ source:
 related:
   - ./sources.md
   - ./README.md
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # 출제 후보 풀
 
 ---
 
-> 후보 총 103건(미승격 102건 · B `04-01-1` 1건 승격)입니다. A·B 79건은 Infratice 원문, C·D·E 24건은 `write/` 내부 학습 문서가 출처이며 해설은 두지 않습니다. 그날 문항으로 뽑아 풀면 계층 폴더에 사례 한 편으로 승격되고, 여기서는 승격 표시만 남습니다.
+> 후보 총 108건(미승격 107건 · B `04-01-1` 1건 승격)입니다. A·B 79건은 Infratice 원문, C·D·E 29건은 `write/` 내부 학습 문서가 출처이며 해설은 두지 않습니다. 그날 문항으로 뽑아 풀면 계층 폴더에 사례 한 편으로 승격되고, 여기서는 승격 표시만 남습니다.
 
 ## 이 파일이 있는 이유
 
@@ -131,9 +131,9 @@ updated: 2026-12-19
 
 
 
-## C 계층 — 서비스 메시 (8건)
+## C 계층 — 서비스 메시 (10건)
 
-> Istio/Envoy 사이드카·게이트웨이·트래픽 제어 문서에서 뽑은 후보 6건과, 분산 호출 경계에서 드러나는 관측 파이프라인(`06_observability/`) 후보 2건입니다. H(관측) 계층은 아직 열기 전이라 여기에 함께 둡니다.
+> Istio/Envoy 사이드카·게이트웨이·트래픽 제어 문서에서 뽑은 후보 6건과, 분산 호출 경계에서 드러나는 관측 파이프라인(`06_observability/`) 후보 2건, 클러스터 트래픽 정책·카나리 라우팅 후보 2건입니다. H(관측) 계층은 아직 열기 전이라 여기에 함께 둡니다.
 
 | 번호 | 증상 | 출처 | 승격 |
 |------|------|------|------|
@@ -145,12 +145,14 @@ updated: 2026-12-19
 | C-06 | 하위 서비스가 느려질 때 재시도를 켰는데 전체 지연과 오류율이 함께 치솟습니다 | [실패를 견디는 일을 프록시로 옮겼을 때](../../08_cloud/book/istio-in-action/06-01.%EC%8B%A4%ED%8C%A8%EB%A5%BC%20%EA%B2%AC%EB%94%94%EB%8A%94%20%EC%9D%BC%EC%9D%84%20%ED%94%84%EB%A1%9D%EC%8B%9C%EB%A1%9C%20%EC%98%AE%EA%B2%BC%EC%9D%84%20%EB%95%8C.md) | |
 | C-07 | 자동계측을 켠 뒤 오류가 난 요청의 분산 추적 절반이 조회되지 않습니다 | [OTel Operator 자동계측·Collector 샘플링](../../06_observability/docs/opentelemetry/01-01.OTel%20Operator%20%EC%9E%90%EB%8F%99%EA%B3%84%EC%B8%A1%C2%B7Collector%20%EC%83%98%ED%94%8C%EB%A7%81.md) | |
 | C-08 | 로그 양은 비슷한데 로그 저장소의 쿼리가 느려지고 메모리 사용량이 급증합니다 | [Grafana Loki](../../06_observability/02_LGTMStack/02-03.Grafana%20Loki.md) | |
+| C-09 | 네임스페이스에 격리 정책을 적용한 뒤 파드에서 내부·외부 서비스 이름 해석이 모두 타임아웃됩니다 | [NetworkPolicy 트래픽 분할과 CNI 강제](../../08_cloud/docs/kubernetes/networking/04-01.NetworkPolicy%20%ED%8A%B8%EB%9E%98%ED%94%BD%20%EB%B6%84%ED%95%A0%EA%B3%BC%20CNI%20%EA%B0%95%EC%A0%9C.md) | |
+| C-10 | 테스트 헤더와 쿠키를 함께 실은 카나리 검증 요청이 계속 구버전으로 라우팅됩니다 | [Argo CD·Argo Rollouts — 동기화·점진적 배포의 역할 나눔](../../07_devops/docs/gitops/01-02.Argo%20CD%C2%B7Argo%20Rollouts%20%E2%80%94%20%EB%8F%99%EA%B8%B0%ED%99%94%C2%B7%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%EC%9D%98%20%EC%97%AD%ED%95%A0%20%EB%82%98%EB%88%94.md) | |
 
 
 
-## D 계층 — 클라우드망 (6건)
+## D 계층 — 클라우드망 (8건)
 
-> 멀티 VPC 연결·클라우드별 기본값·리전 전환·외부 경로 광고·이그레스 제어 문서에서 뽑은 후보 6건입니다.
+> 멀티 VPC 연결·클라우드별 기본값·리전 전환·외부 경로 광고·이그레스 제어·클러스터 원격 접근 경로 문서에서 뽑은 후보 8건입니다.
 
 | 번호 | 증상 | 출처 | 승격 |
 |------|------|------|------|
@@ -160,12 +162,14 @@ updated: 2026-12-19
 | D-04 | 같은 매니페스트를 다른 클라우드에 배포했는데 외부 로드밸런서 동작이 달라집니다 | [GCP·Azure와 3사 비교](../../08_cloud/book/networking-and-kubernetes/06-02.GCP%C2%B7Azure%EC%99%80%203%EC%82%AC%20%EB%B9%84%EA%B5%90%20%E2%80%94%20%EA%B0%99%EC%9D%80%20%EB%AC%B8%EC%A0%9C%2C%20%EB%8B%A4%EB%A5%B8%20%EA%B8%B0%EB%B3%B8%EA%B0%92.md) | |
 | D-05 | 외부 라우터에서 클러스터 서비스 VIP 경로가 일부 노드에서만 보입니다 | [BGP 피어 라우터 경로 광고](../../08_cloud/book/cilium-up-and-running/10-02.BGP%20%EB%8A%94%20%ED%94%BC%EC%96%B4%20%EB%9D%BC%EC%9A%B0%ED%84%B0%EC%97%90%20Pod%20%EC%99%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%8C%80%EC%97%AD%20%EA%B2%BD%EB%A1%9C%EB%A5%BC%20%EA%B4%91%EA%B3%A0%ED%95%9C%EB%8B%A4.md) | |
 | D-06 | 허용 목록에 등록한 외부 연동 API 에서 간헐적으로 출발지 차단 응답이 옵니다 | [Egress 마스커레이딩·Egress Gateway](../../08_cloud/book/cilium-up-and-running/11-01.Egress%20%EB%8A%94%20%EB%A7%88%EC%8A%A4%EC%BB%A4%EB%A0%88%EC%9D%B4%EB%94%A9%EA%B3%BC%20Egress%20Gateway%20%EB%A1%9C%20%EB%82%98%EA%B0%80%EB%8A%94%20%EC%B6%9C%EB%B0%9C%EC%A7%80%EB%A5%BC%20%EC%A0%95%ED%95%98%EA%B3%A0%20Bandwidth%20Manager%20%EB%A1%9C%20%EC%86%8D%EB%8F%84%EB%A5%BC%20%EB%AC%B6%EB%8A%94%EB%8B%A4.md) | |
+| D-07 | 로컬 kubectl 명령이 401·403 으로 거절되지만 같은 계정의 콘솔·다른 단말에서는 정상 조회됩니다 | [관리형 K8s 컨트롤 플레인 접근·사람 IAM·RBAC 매핑](../../08_cloud/docs/kubernetes/security/01-03.%EA%B4%80%EB%A6%AC%ED%98%95%20K8s%20%EC%BB%A8%ED%8A%B8%EB%A1%A4%20%ED%94%8C%EB%A0%88%EC%9D%B8%20%EC%A0%91%EA%B7%BC%C2%B7%EC%82%AC%EB%9E%8C%20IAM%C2%B7RBAC%20%EB%A7%A4%ED%95%91.md) | |
+| D-08 | VPN 을 켠 뒤 사내 관리 콘솔은 열리는데 kubectl API 호출만 타임아웃으로 멈춥니다 | [멀티 클러스터 관리·Rancher·K9s·프록시 접근과 GitOps 전환](../../08_cloud/docs/kubernetes/operations/04-01.%EB%A9%80%ED%8B%B0%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EA%B4%80%EB%A6%AC%C2%B7Rancher%C2%B7K9s%C2%B7%ED%94%84%EB%A1%9D%EC%8B%9C%20%EC%A0%91%EA%B7%BC%EA%B3%BC%20GitOps%20%EC%A0%84%ED%99%98.md) | |
 
 
 
-## E 계층 — 런타임·연동 (10건)
+## E 계층 — 런타임·연동 (11건)
 
-> Spring·Tomcat·Security·Micrometer 문서 3건과, F(데이터·메시징) 계층을 따로 열기 전까지 앱 연동 장애로 함께 묶어 둔 `05_data/` 4건·`04_messaging/` 3건입니다.
+> Spring·Tomcat·Security·Micrometer 문서 3건과, F(데이터·메시징) 계층을 따로 열기 전까지 앱 연동 장애로 함께 묶어 둔 `05_data/` 4건·`04_messaging/` 3건, 컨테이너 종료 코드 진단 문서 1건입니다.
 
 | 번호 | 증상 | 출처 | 승격 |
 |------|------|------|------|
@@ -179,6 +183,7 @@ updated: 2026-12-19
 | E-08 | 실시간 스트림을 연 클라이언트가 먼저 끊었는데도 서버에 전송 오류가 뒤늦게 쌓입니다 | [Servlet AsyncContext·비동기 디스패치·SseEmitter](../../09_spring/docs/tomcat/01-01.Servlet%20AsyncContext%C2%B7%EB%B9%84%EB%8F%99%EA%B8%B0%20%EB%94%94%EC%8A%A4%ED%8C%A8%EC%B9%98%C2%B7SseEmitter%20%ED%94%8C%EB%9F%AC%EC%8B%9C.md) | |
 | E-09 | 중복 로그인을 차단했는데 먼저 로그인한 세션이 바로 끊기지 않습니다 | [SessionInformation·ConcurrentSessionFilter·LogoutFilter](../../09_spring/docs/spring-security/02-02.SessionInformation%C2%B7ConcurrentSessionFilter%C2%B7LogoutFilter.md) | |
 | E-10 | 모니터링 수집 대상을 추가하지 않았는데 앱 메모리와 TSDB 시계열 수가 급증합니다 | [Micrometer·Prometheus 메트릭 계측과 카디널리티 설계](../../09_spring/docs/actuator/01-02.Micrometer%C2%B7Prometheus%20%EB%A9%94%ED%8A%B8%EB%A6%AD%20%EA%B3%84%EC%B8%A1%EA%B3%BC%20%EC%B9%B4%EB%94%94%EB%84%90%EB%A6%AC%ED%8B%B0%20%EC%84%A4%EA%B3%84.md) | |
+| E-11 | 배포 교체 직후 파드가 종료 코드 137·143 으로 끝나지만 메모리 한도 초과 기록은 없습니다 | [Pod 종료 코드·Graceful Shutdown·비정상 종료 진단](../../08_cloud/docs/kubernetes/workloads/02-02.Pod%20%EC%A2%85%EB%A3%8C%20%EC%BD%94%EB%93%9C%C2%B7Graceful%20Shutdown%C2%B7%EB%B9%84%EC%A0%95%EC%83%81%20%EC%A2%85%EB%A3%8C%20%EC%A7%84%EB%8B%A8.md) | |
 
 
 ## 승격 표시
@@ -195,4 +200,4 @@ updated: 2026-12-19
 
 - [출제 소스](./sources.md) — 커버리지 맵, 출제 이력, 개수 세는 법
 - [드릴 진입점](./README.md) — 루틴과 채점 규약
-- [Infratice](https://github.com/kiku99/Infratice) — 이 중 A·B 79건의 원문(C·D·E 24건은 각 행의 `write/` 내부 학습 문서가 출처)
+- [Infratice](https://github.com/kiku99/Infratice) — 이 중 A·B 79건의 원문(C·D·E 29건은 각 행의 `write/` 내부 학습 문서가 출처)

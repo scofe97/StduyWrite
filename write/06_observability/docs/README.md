@@ -1,27 +1,30 @@
 ---
 title: 06_observability/docs — 관측 공식 문서 노트
-tags: [moc, observability, official-docs, exporters, incident-management, opentelemetry, platform]
+tags: [moc, observability, official-docs, audit, exporters, incident-management, opentelemetry, platform]
 status: draft
 related:
   - ../README.md
   - ../observability-keywords.md
+  - audit/README.md
   - exporters/README.md
   - incident-management/README.md
   - opentelemetry/README.md
   - platform/README.md
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # 관측 공식 문서 노트
 
 ---
 
-> 단행본 정독과 분리해 공식 문서와 1차 자료로 정리한 관측 운영 노트 8편의 지도입니다. 각 폴더의 읽기 순서와 상세 주제는 하위 README에서 확인합니다.
+> 단행본 정독과 분리해 공식 문서와 1차 자료로 정리한 관측 운영 노트 9편의 지도입니다. 각 폴더의 읽기 순서와 상세 주제는 하위 README에서 확인합니다.
 
 ## 폴더별 주제
 
 > 앞 번호는 폴더 안의 주제 묶음이고 뒤 번호는 읽기 순서입니다. 편 수는 디스크 기준 본문 수량입니다.
 
+- [audit/](audit/README.md) 1편. 4대 감사 로그 소스의 수집·정규화, WORM 불변 보존, 이상 탐지 경보를 다룹니다.
+  - 01 감사 로그 수집·불변 보존·이상 탐지 경보
 - [exporters/](exporters/README.md) 2편. 데이터베이스·미들웨어 exporter 운영과 합성 모니터링 프로브를 다룹니다.
   - 01 데이터베이스·미들웨어 exporter / 02 합성 모니터링·프로브 exporter
 - [incident-management/](incident-management/README.md) 4편. 장애 대응 절차와 메트릭·로그 상관 분석, AI 보조 RCA를 다룹니다.

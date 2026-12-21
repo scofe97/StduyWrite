@@ -10,7 +10,7 @@ related:
   - ../02_os/os-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/network-keywords.md
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # 관측 가능성 개발 키워드
@@ -29,7 +29,7 @@ updated: 2026-12-19
 | 구조화 이벤트가 기본 단위 | 필수 | | Observability Engineering 5·6장 |
 | 고카디널리티와 질문 중심 사고 | 추천 | | Observability Engineering 8장 |
 | Grafana 스택과 페르소나 · LGTM | 추천 | [Grafana 스택](../06_observability/book/observability_with_grafana/01-01.%EA%B4%80%EC%B8%A1%20%EA%B0%80%EB%8A%A5%EC%84%B1%EA%B3%BC%20Grafana%20%EC%8A%A4%ED%83%9D%20%E2%80%94%20%ED%8C%8C%EB%82%98%EB%A7%88%20%EC%9A%B4%ED%95%98%C2%B7%ED%8E%98%EB%A5%B4%EC%86%8C%EB%82%98%C2%B7LGTM.md) | Observability with Grafana 1장 |
-| Metrics Server 와 시계열 DB 의 갈림 | 추천 | | |
+| Metrics Server 와 시계열 DB 의 갈림 | 추천 | [자원 모니터링 파이프라인](../08_cloud/docs/kubernetes/operations/03-02.%EC%9E%90%EC%9B%90%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8.md) · [모니터링 개요·트러블슈팅 루틴](../08_cloud/docs/kubernetes/operations/03-01.%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%EA%B0%9C%EC%9A%94%C2%B7%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%20%EB%A3%A8%ED%8B%B4.md) | |
 | SRE 가 보는 관측과 모니터링 | 추천 | | Site Reliability Engineering 8장 |
 | 관측 가능성의 기원 | 선택 | | Observability Engineering 3장 |
 | RED · USE 방법 — 서비스는 요청 · 오류 · 지연, 자원은 사용률 · 포화 · 오류 | 추천 | [시그널 모델](../06_observability/01_Foundations/01-03.%EC%8B%9C%EA%B7%B8%EB%84%90%20%EB%AA%A8%EB%8D%B8%20%E2%80%94%20Golden%20Signals%2C%20RED%2C%20USE.md) | Systems Performance 2장 |
@@ -81,6 +81,7 @@ updated: 2026-12-19
 | 로그 수집기 — Fluent Bit DaemonSet · Promtail(2026-03-02 지원 종료, Grafana Alloy 로 이전) | 추천 | [Fluent Bit](../07_devops/book/aic_ai-infra-claude/04-02.%EB%A1%9C%EA%B7%B8%EC%99%80%20%EC%95%8C%EB%A6%BC%20%E2%80%94%20Loki%C2%B7Fluent%20Bit%C2%B7PrometheusRule.md) · [Grafana Alloy](02_LGTMStack/02-02.Grafana%20Alloy.md) | [Promtail](https://grafana.com/docs/loki/latest/send-data/promtail/) |
 | 라벨과 검색 빈도의 균형 | 필수 | [Loki 와 LogQL](../06_observability/book/observability_with_grafana/04-01.Loki%20%EC%99%80%20LogQL%20%E2%80%94%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%C2%B7%EB%A9%94%ED%8A%B8%EB%A6%AD%20%EC%BF%BC%EB%A6%AC%C2%B7%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.md) | Observability with Grafana 4장 |
 | 로그 저장소 보존 기간(retention)과 디스크 상한 — retention 이 걸리기 전에 디스크가 차면 쓰기가 거부되는 경우 · Compactor 가 보존 기간을 적용하는 방식 | 추천 | | [Loki Log retention](https://grafana.com/docs/loki/latest/operations/storage/retention/) |
+| 감사 로그 관측 파이프라인 · WORM 불변 보존 · 이상 탐지 경보 | 추천 | [감사 로그 수집·불변 보존·이상 탐지 경보 파이프라인](docs/audit/01-01.%EA%B0%90%EC%82%AC%20%EB%A1%9C%EA%B7%B8%20%EC%88%98%EC%A7%91%C2%B7%EB%B6%88%EB%B3%80%20%EB%B3%B4%EC%A1%B4%C2%B7%EC%9D%B4%EC%83%81%20%ED%83%90%EC%A7%80%20%EA%B2%BD%EB%B3%B4%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8.md) | |
 | Tempo 와 TraceQL · 구조 연산자 | 필수 | [Tempo 와 TraceQL](../06_observability/book/observability_with_grafana/06-01.Tempo%20%EC%99%80%20TraceQL%20%E2%80%94%20%EA%B5%AC%EC%A1%B0%20%EC%97%B0%EC%82%B0%EC%9E%90%C2%B7%EC%A0%84%ED%8C%8C%20%ED%97%A4%EB%8D%94%C2%B7%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.md) · [Grafana Tempo](02_LGTMStack/02-04.Grafana%20Tempo.md) | Observability with Grafana 6장 |
 | 지표 수집 프로토콜과 저장 아키텍처 | 추천 | [메트릭 수집·저장](../06_observability/book/observability_with_grafana/05-01.%EB%A9%94%ED%8A%B8%EB%A6%AD%20%E2%80%94%20%EC%88%98%EC%A7%91%20%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C%C2%B7%EC%A0%80%EC%9E%A5%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7exemplar.md) | Observability with Grafana 5장 |
 | exemplar — 지표에서 트레이스로 | 추천 | [Prometheus 너머](../06_observability/book/mastering_prometheus/15-01.Prometheus%20%EB%84%88%EB%A8%B8%20%E2%80%94%20%EC%84%B8%20%EC%8B%A0%ED%98%B8%EB%A5%BC%20%EC%9E%87%EB%8A%94%20%EA%B4%80%EC%B8%A1%20%EA%B0%80%EB%8A%A5%EC%84%B1%EA%B3%BC%20exemplar.md) | Mastering Prometheus 15장 |
@@ -102,6 +103,7 @@ updated: 2026-12-19
 | SLI · SLO · 에러 버짓 | 필수 | [SLO와 알림](01_Foundations/01-04.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) | Site Reliability Engineering 7장 |
 | SLO 를 Prometheus 로 정의하기 · burn rate | 필수 | [Prometheus SLO](../06_observability/book/mastering_prometheus/13-01.SLO%20%EB%A5%BC%20Prometheus%20%EB%A1%9C%20%EC%A0%95%EC%9D%98%ED%95%98%EA%B3%A0%20%EC%95%8C%EB%A6%BC%ED%95%98%EA%B8%B0%20%E2%80%94%20%EC%9A%94%EC%B2%AD%C2%B7%EC%9C%88%EB%8F%84%EC%9A%B0%20%EA%B8%B0%EB%B0%98%EA%B3%BC%20Sloth%C2%B7Pyrra.md) | Mastering Prometheus 13장 |
 | 합성 모니터링 · Blackbox Exporter — 외부 프로브 · DNS·TCP·TLS·HTTP 단계 지연 · 인증서 만료 알림 | 추천 | [Blackbox Exporter·합성 모니터링](docs/exporters/02-01.Blackbox%20Exporter·합성%20모니터링.md) | Observability with Grafana 9장 · [blackbox_exporter](https://github.com/prometheus/blackbox_exporter) |
+| 브라우저·E2E 합성 모니터링 · Playwright | 추천 | [Blackbox Exporter·합성 모니터링](docs/exporters/02-01.Blackbox%20Exporter%C2%B7%ED%95%A9%EC%84%B1%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81.md) | |
 | 사고 관리 · 온콜 · 지휘 체계 | 추천 | [장애 대응 SOP](docs/incident-management/01-01.장애%20대응%20SOP.md) · [런북](docs/incident-management/01-02.런북.md) · [사고 관리](../06_observability/book/observability_with_grafana/09-01.%EC%82%AC%EA%B3%A0%20%EA%B4%80%EB%A6%AC%20%E2%80%94%20%EA%B8%88%EC%9D%80%EB%8F%99%20%EC%A7%80%ED%9C%98%C2%B7SLI%20%EC%95%8C%EB%A6%BC%C2%B7IRM%20%EB%8F%84%EA%B5%AC%20%EC%85%8B.md) | Site Reliability Engineering 9장 |
 | Toil — 반복 운영 일을 재고 상한 두기 | 추천 | [Toil 측정·상한·자동화 기준](../07_devops/docs/platform/01-04.Toil%20측정·상한·자동화%20기준.md) | Site Reliability Engineering 5장 |
 | 사고에서 배우기 · 포스트모템 | 추천 | [포스트모템](docs/incident-management/01-03.포스트모템.md) | Site Reliability Engineering 10장 |

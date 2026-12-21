@@ -4,7 +4,7 @@ tags: [moc, index]
 status: final
 related:
   - _digest/README.md
-updated: 2026-10-06
+updated: 2026-12-21
 ---
 
 # write — 학습 문서 지도(MOC)
@@ -52,6 +52,8 @@ updated: 2026-10-06
 | [go-keywords.md](01_language/go-keywords.md) | 문법·타입 설계·동시성·서비스·터미널 세션 | `final` |
 | [network-keywords.md](02_os/network-keywords.md) | socket과 Linux 패킷 경로에서 클라우드 underlay와 오버레이 터널까지 | `final` |
 | [os-keywords.md](02_os/os-keywords.md) | DevOps 로서 쓰는 OS 지식부터 커널 내부까지 | `final` |
+| [architecture-keywords.md](03_architecture/architecture-keywords.md) | 설계 원칙·트레이드오프에서 DDD·EDA·시스템 설계·마이크로 프론트엔드까지 | `draft` |
+| [messaging-keywords.md](04_messaging/messaging-keywords.md) | 브로커·토픽·클라이언트에서 일관성 패턴·스트림 처리·워크플로우까지 | `draft` |
 | [k8s-keywords.md](08_cloud/k8s-keywords.md) | 오브젝트에서 내부 구조·보안·운영까지 | `final` |
 | [devops-keywords.md](07_devops/devops-keywords.md) | 전달 모델과 CI 파이프라인에서 GitOps·점진 배포·파이프라인 보안까지 | `draft` |
 | [data-keywords.md](05_data/data-keywords.md) | 데이터 시스템의 축에서 저장 엔진·복제·합의·스트림까지 | `final` |

@@ -7,6 +7,8 @@ related:
   - ../../network-keywords.md
   - ../../README.md
   - ./01-01.OpenLDAP%C2%B7base%20DN%20%EC%84%A4%EA%B3%84.md
+  - ./04-01.VPN%C2%B7%EC%A0%84%EC%9A%A9%EB%A7%9D%C2%B7ZTNA%20%EC%9B%90%EA%B2%A9%20%EC%A0%91%EA%B7%BC%20%ED%86%B5%EC%A0%9C.md
+  - ./05-01.Bastion%C2%B7PAM%C2%B7JIT%20%EC%99%80%20VPC%20%EB%A7%9D%20%EB%B6%84%EB%A6%AC%20%ED%9A%A1%EC%A0%81%20%EC%9D%B4%EB%8F%99%20%EB%B0%A9%EC%96%B4.md
   - ../cmd/README.md
   - ../network/README.md
   - ../../project/lampson-lab/README.md
@@ -18,7 +20,7 @@ related:
   - ../../../08_cloud/book/kubernetes-up-and-running/14-01.RBAC%20%E2%80%94%20%EC%9D%B8%EA%B0%80%EB%A5%BC%20%EC%84%A4%EA%B3%84%ED%95%98%EA%B3%A0%20%EC%9A%B4%EC%98%81%ED%95%98%EB%8A%94%20%EB%B2%95.md
   - ../../../08_cloud/book/kubernetes-patterns/26-01.Access%20Control%20%E2%80%94%20RBAC%EC%9C%BC%EB%A1%9C%20%EB%88%84%EA%B0%80%20%EB%AC%B4%EC%97%87%EC%9D%84%20%ED%95%A0%20%EC%88%98%20%EC%9E%88%EB%8A%94%EC%A7%80.md
   - ../../../09_spring/docs/spring-security/README.md
-updated: 2026-12-15
+updated: 2026-12-21
 ---
 
 # docs/identity-access
@@ -51,13 +53,13 @@ updated: 2026-12-15
   - SCIM 기반 계정 수명주기 — 입사·이동·퇴사에 맞춘 IdP→앱 계정 생성·변경·비활성화, SSO 로그인과 프로비저닝의 갈림
   - MFA·세션 관리·즉시 권한 회수와 정기 접근 검토의 경계(정기 검토 절차와 증적은 `07_devops/docs/governance/` 몫)
   - 1차 축: OASIS SAML 2.0 Technical Overview, RFC 7643·7644(SCIM Core Schema·Protocol), NIST SP 800-63B
-- `04` 네트워크 접근 통제 — VPN 과 ZTNA
-  - 경계 기반 VPN(IPsec·GRE, site-to-site 대 remote-access)의 신뢰 모델과 내부망 과노출 한계
+- `04` 네트워크 접근 통제 — VPN 과 ZTNA — 1편 작성 완료
+  - 경계 기반 VPN(IPsec·GRE, site-to-site 대 remote-access)의 신뢰 모델과 내부망 과노출 한계([VPN·전용망·ZTNA 원격 접근 통제](./04-01.VPN%C2%B7%EC%A0%84%EC%9A%A9%EB%A7%9D%C2%B7ZTNA%20%EC%9B%90%EA%B2%A9%20%EC%A0%91%EA%B7%BC%20%ED%86%B5%EC%A0%9C.md))
   - ZTNA(Zero Trust Network Access)와 VPN 의 갈림 — 신원·단말 기반 앱 단위 접근, SSE·SASE 계층 구조(Cloudflare Access·Twingate 등)
   - IPsec·VPN 암호 기초는 [컴퓨터 네트워킹 08-04](../../book/cntd_computer-networking-top-down/08-04.%EB%A7%9D%20%EA%B3%84%EC%B8%B5%EC%97%90%20%ED%86%B5%EC%A7%B8%EB%A1%9C%20%EC%94%8C%EC%9A%B0%EA%B3%A0%20%EB%AC%B4%EC%84%A0%EC%97%90%20%EB%B6%99%EC%9E%85%EB%8B%88%EB%8B%A4.md) 가 정본이고, `02_os/docs/network/` 는 터널 기초 후보 자리입니다. 여기서는 접근 통제 아키텍처에 집중합니다.
   - 1차 축: NIST SP 800-207, RFC 4301(IPsec Architecture), Cloudflare Zero Trust / ZTNA Docs
-- `05` 특권 접근 관리(PAM)·JIT 와 DB 접근 제어
-  - 특권 접근 관리(PAM)와 상시 고정 권한의 위험 — 저스트 인 타임(JIT) 임시 권한 승인·만료, Bastion 과 단명 SSH 인증서(`project/lampson-lab/` 참조 구현 연계)
+- `05` 특권 접근 관리(PAM)·JIT 와 DB 접근 제어 — 1편 작성 완료
+  - 특권 접근 관리(PAM)와 상시 고정 권한의 위험 — 저스트 인 타임(JIT) 임시 권한 승인·만료, Bastion 과 단명 SSH 인증서([Bastion·PAM·JIT 와 VPC 망 분리 횡적 이동 방어](./05-01.Bastion%C2%B7PAM%C2%B7JIT%20%EC%99%80%20VPC%20%EB%A7%9D%20%EB%B6%84%EB%A6%AC%20%ED%9A%A1%EC%A0%81%20%EC%9D%B4%EB%8F%99%20%EB%B0%A9%EC%96%B4.md) · `project/lampson-lab/` 참조 구현 연계)
   - 세션 레코딩과 명령·쿼리 감사 — 서버 SSH 세션 녹화와 DB 접근 제어 프록시(QueryPie 등)의 쿼리 감사·마스킹·차단 흐름
   - 클라우드 IAM·STS 설정은 `08_cloud/docs/public-cloud/`, 감사 로그 보존과 심사 증적 체계는 `07_devops/docs/governance/` 와 경계를 나눕니다.
   - 1차 축: NIST SP 800-53(AC·AU 통제군), OpenSSH Certificates Spec, OWASP Authorization Cheat Sheet

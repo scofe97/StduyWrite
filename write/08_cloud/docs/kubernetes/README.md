@@ -7,7 +7,7 @@ related:
   - ../../README.md
   - ../cmd/README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-18
+updated: 2026-12-21
 ---
 
 # 쿠버네티스 공식문서 정독
@@ -74,6 +74,8 @@ updated: 2026-12-18
   - 후보 · 우선순위 미정 · `Observability` · `Metrics For Kubernetes System Components`
   - 후보 · 우선순위 미정 · `metrics-server` (kubernetes-sigs/metrics-server)
     - HPA·`kubectl top` 이 읽는 지표
+- 04 — 멀티 클러스터 관리: [멀티 클러스터 관리·Rancher·K9s·프록시 접근과 GitOps 전환](operations/04-01.%EB%A9%80%ED%8B%B0%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EA%B4%80%EB%A6%AC%C2%B7Rancher%C2%B7K9s%C2%B7%ED%94%84%EB%A1%9D%EC%8B%9C%20%EC%A0%91%EA%B7%BC%EA%B3%BC%20GitOps%20%EC%A0%84%ED%99%98.md) — 네 계층 비교, 프록시·ACE 경로, GitOps 전환
+  - 세 모델 분류는 [멀티클러스터 세 모델](../../book/kubernetes-up-and-running/21-01.Multicluster%20%E2%80%94%20%EB%8A%98%EB%A6%AC%EA%B8%B0%20%EC%A0%84%EC%97%90%20%EA%B0%96%EC%B6%9C%20%EA%B2%83%EA%B3%BC%20%EB%8A%98%EB%A6%B0%20%EB%92%A4%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%84%B8%20%EB%AA%A8%EB%8D%B8.md) 가 정본이라 여기서는 관리 도구 비교와 접근·전환 흐름만 다룹니다
 
 ### API (`api/`)
 
@@ -95,7 +97,7 @@ updated: 2026-12-18
 ### 워크로드 (`workloads/`)
 
 - 01 — 파드 수명과 갱신: [파드 템플릿 변경·재기동](workloads/01-01.%ED%8C%8C%EB%93%9C%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EB%B3%80%EA%B2%BD%C2%B7%EC%9E%AC%EA%B8%B0%EB%8F%99.md)
-- 02 — 자원 한도와 장애 사례: [OOMKilled 사례](workloads/02-01.OOMKilled%20%EC%82%AC%EB%A1%80%20%E2%80%94%20Endowus%20Rebalance%20%EC%84%9C%EB%B9%84%EC%8A%A4.md)
+- 02 — 자원 한도와 장애 사례: [OOMKilled 사례](workloads/02-01.OOMKilled%20%EC%82%AC%EB%A1%80%20%E2%80%94%20Endowus%20Rebalance%20%EC%84%9C%EB%B9%84%EC%8A%A4.md), [Pod 종료 코드·Graceful Shutdown·비정상 종료 진단](workloads/02-02.Pod%20%EC%A2%85%EB%A3%8C%20%EC%BD%94%EB%93%9C%C2%B7Graceful%20Shutdown%C2%B7%EB%B9%84%EC%A0%95%EC%83%81%20%EC%A2%85%EB%A3%8C%20%EC%A7%84%EB%8B%A8.md)
 - 후보 — 파드 종료와 교체
   - 후보 · 우선순위 하 · Completed 상태 Pod 가 남아 보이는데도 서비스가 Running 인 이유 — restartPolicy 와 Deployment·ReplicaSet 의 Pod 교체. Running 과 Ready 의 차이는 [Pod STATUS 열 계산](api/02-03.Pod%20STATUS%20%EC%97%B4%20%EA%B3%84%EC%82%B0.md#4-status-%EB%A7%8C-%EB%B3%B4%EA%B3%A0-%ED%8C%90%EB%8B%A8%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%83) 가 정본입니다
 - 후보 — 오토스케일
@@ -109,6 +111,7 @@ updated: 2026-12-18
 - 02 — CNI 와 가상화 네트워크: [포트 보안·CNI 오버레이 선택](networking/02-01.%ED%8F%AC%ED%8A%B8%20%EB%B3%B4%EC%95%88%C2%B7CNI%20%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%20%EC%84%A0%ED%83%9D.md) — 포트 보안 차단 원리, 해결 세 갈래, Calico 오버레이·BGP 와 MTU 계산
 - 03 — Ingress 이전과 외부 연결: [Ingress·Istio·Gateway API 전환](networking/03-01.Ingress%C2%B7Istio%C2%B7Gateway%20API%20%EC%A0%84%ED%99%98.md) — NGINX 어노테이션 1:1 매핑, 라우트·인증 정책 이관, 병행 LB 무중단 전환
   - 후보 · 우선순위 중 · selector 없는 Service 와 EndpointSlice 로 클러스터 밖 VM 을 Ingress 뒤에 두기
+- 04 — 트래픽 분할과 NetworkPolicy: [NetworkPolicy 트래픽 분할과 CNI 강제](networking/04-01.NetworkPolicy%20%ED%8A%B8%EB%9E%98%ED%94%BD%20%EB%B6%84%ED%95%A0%EA%B3%BC%20CNI%20%EA%B0%95%EC%A0%9C.md) — 기본 거부·DNS 예외·셀렉터 AND/OR·상위 L7 보완
 - 후보 — CNI
   - 후보 · 우선순위 상 · [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)
     - 근거 [CNI와 kube-proxy — Pod 네트워크의 배선공과 로드밸런서](../../book/networking-and-kubernetes/04-02.CNI%EC%99%80%20kube-proxy%20%E2%80%94%20Pod%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%9D%98%20%EB%B0%B0%EC%84%A0%EA%B3%B5%EA%B3%BC%20%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C.md) · [쿠버네티스 CNI 깊게 공부하는 순서](../../../99_ETC/2026-11-24_%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20CNI%20%EA%B9%8A%EA%B2%8C%20%EA%B3%B5%EB%B6%80%ED%95%98%EB%8A%94%20%EC%88%9C%EC%84%9C.md)
@@ -124,12 +127,13 @@ updated: 2026-12-18
 
 ### 보안 (`security/`)
 
-- 01 — 신원·인가: [TLS 와 API 접근 보안](security/01-01.TLS%C2%B7API%20%EC%A0%91%EA%B7%BC%20%EB%B3%B4%EC%95%88.md), [ServiceAccount·워크로드 신원·RBAC](security/01-02.ServiceAccount%C2%B7%EC%9B%8C%ED%81%AC%EB%A1%9C%EB%93%9C%20%EC%8B%A0%EC%9B%90%C2%B7RBAC.md)
+- 01 — 신원·인가: [TLS 와 API 접근 보안](security/01-01.TLS%C2%B7API%20%EC%A0%91%EA%B7%BC%20%EB%B3%B4%EC%95%88.md), [ServiceAccount·워크로드 신원·RBAC](security/01-02.ServiceAccount%C2%B7%EC%9B%8C%ED%81%AC%EB%A1%9C%EB%93%9C%20%EC%8B%A0%EC%9B%90%C2%B7RBAC.md), [관리형 K8s 컨트롤 플레인 접근·사람 IAM·RBAC 매핑](security/01-03.%EA%B4%80%EB%A6%AC%ED%98%95%20K8s%20%EC%BB%A8%ED%8A%B8%EB%A1%A4%20%ED%94%8C%EB%A0%88%EC%9D%B8%20%EC%A0%91%EA%B7%BC%C2%B7%EC%82%AC%EB%9E%8C%20IAM%C2%B7RBAC%20%EB%A7%A4%ED%95%91.md)
   - 후보: OIDC 사용자 인증·Dex ([k8s-keywords.md](../../k8s-keywords.md) 5단계)
 - 02 — 파드 보안: [PodSecurity·securityContext·PSA](security/02-01.PodSecurity%C2%B7securityContext%C2%B7PSA.md)
-- 03 — 정책 강제 (후보): `ValidatingAdmissionPolicy`(CEL, [공식 문서](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/)), Kyverno·Gatekeeper 정책 강제
+- 03 — 정책 강제: [Kyverno·Admission 파이프라인과 정책 강제](security/03-01.Kyverno%C2%B7Admission%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%EA%B3%BC%20%EC%A0%95%EC%B1%85%20%EA%B0%95%EC%A0%9C.md) — `ValidatingAdmissionPolicy`(CEL)·Kyverno·Gatekeeper 정책 엔진 비교
 - 04 — 비밀·암호화 (후보): Secret 저장 암호화(`EncryptionConfiguration`·KMS), External Secrets Operator(ESO)
-- 05 — 감사·점검 (후보): Audit Policy·API 접근 하드닝·CIS Benchmark
+- 05 — 감사·점검: [Audit Policy·감사 로그와 프록시·IAM 추적 경계](security/05-01.Audit%20Policy%C2%B7%EA%B0%90%EC%82%AC%20%EB%A1%9C%EA%B7%B8%EC%99%80%20%ED%94%84%EB%A1%9D%EC%8B%9C%C2%B7IAM%20%EC%B6%94%EC%A0%81%20%EA%B2%BD%EA%B3%84.md)
+  - 후보: CIS Benchmark
 
 
 
