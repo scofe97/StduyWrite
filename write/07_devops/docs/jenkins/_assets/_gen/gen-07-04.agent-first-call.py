@@ -1,8 +1,8 @@
 # 타입 스펙: type-sequence
-# 07-05 §4 연결 직후 Controller 가 보내는 첫 호출을 Java 21 Agent 와 Java 17 Agent 가 각각 받는 순서
-"""07-05 연결 직후의 첫 호출 — 도식 생성기.
+# 07-04 §4 연결 직후 Controller 가 보내는 첫 호출을 Java 21 Agent 와 Java 17 Agent 가 각각 받는 순서
+"""07-04 연결 직후의 첫 호출 — 도식 생성기.
 
-실행: cd ~/runners-high/write/07_devops/docs/jenkins/_assets && python3 -B _gen/gen-07-05.agent-first-call.py
+실행: cd ~/runners-high/write/07_devops/docs/jenkins/_assets && python3 -B _gen/gen-07-04.agent-first-call.py
 """
 import pathlib
 import sys
@@ -94,6 +94,6 @@ d.legend(LEG_Y, [
     ("Java 17 Agent 의 실패", ACC),
 ])
 
-out_path = pathlib.Path(__file__).resolve().parent.parent / "07-05.agent-first-call.svg"
+out_path = pathlib.Path(__file__).resolve().parent.parent / "07-04.agent-first-call.svg"
 d.save(str(out_path))
 print("saved", out_path)

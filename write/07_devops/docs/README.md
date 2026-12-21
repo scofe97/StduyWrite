@@ -31,7 +31,7 @@ updated: 2026-12-20
   - 04 내구성: 재기동을 견디는 Pipeline
   - 05 Groovy 확장: Groovy 가 도는 위치, Shared Library, 전역 Hook·Listener·Extension Point
   - 06 보안: 인증·인가와 시크릿, 빌드 격리와 공격 표면
-  - 07 운영: Kubernetes 에 올리기, JCasC, 용량 산정과 모니터링, 코어·플러그인 업그레이드·Java 지원 정책·LTS 라인별 주의점
+  - 07 운영: Kubernetes 에 올리기, JCasC, 용량 산정과 모니터링, 릴리스 구성·Java 지원 정책, LTS 라인별 주의점, 코어·플러그인 업그레이드·롤백
   - 08 API: REST API 로 빌드 호출·추적, `wfapi` 로 stage 상태·로그 읽기
 - [sonarqube/](sonarqube/README.md) 19편. 2026.1 LTA 기준입니다.
   - 01 입문: 정적 분석이 푸는 결함, 서버 구성과 분석 흐름, Clean as You Code·MQR

@@ -7,7 +7,7 @@ related:
   - ../artifact/README.md
   - ../helm/README.md
   - ../sonarqube/README.md
-updated: 2026-12-17
+updated: 2026-12-21
 ---
 
 # 07_devops/docs/jenkins — Jenkins 의 구조와 동작 원리
@@ -21,6 +21,11 @@ updated: 2026-12-17
 > 장 번호 순서로 읽습니다. 1장과 2장이 뒤 편들의 전제이고, 3장부터는 필요한 장만 골라 읽어도 됩니다.
 
 「언제」 열은 그 문서를 펼칠 상황입니다.
+
+### 역할별 읽기 순서
+
+- 입문·파이프라인 사용자: `1장` → `3장` → `6장` → `8장` (구조 이해·Jenkinsfile 작성·보안 경계·REST API 연동)
+- 내부 원리·운영 담당자: `1장` → `2장` → `4장` → `5장` → `7장` (요청 경로·내구성·Groovy 확장·K8s 운영과 업그레이드)
 
 ### 1장 구조
 
@@ -97,9 +102,9 @@ Jenkins 를 올리는 방법과 설정을 재현하는 방법, 크기를 정하�
 | [07-01 K8s 위 Jenkins·동적 Pod](07-01.K8s%20%EC%9C%84%20Jenkins%C2%B7%EB%8F%99%EC%A0%81%20Pod.md) | VM 의 Jenkins 를 Kubernetes 로 옮길지, Helm 차트와 JCasC 가 각각 무엇을 맡는지 볼 때 |
 | [07-02 설정을 코드로 관리하는 JCasC](07-02.%EC%84%A4%EC%A0%95%EC%9D%84%20%EC%BD%94%EB%93%9C%EB%A1%9C%20%EA%B4%80%EB%A6%AC%ED%95%98%EB%8A%94%20JCasC.md) | UI 로 바꾼 설정을 다른 서버에 똑같이 재현할 수 없을 때 |
 | [07-03 용량 산정·성능 모니터링](07-03.%EC%9A%A9%EB%9F%89%20%EC%82%B0%EC%A0%95%C2%B7%EC%84%B1%EB%8A%A5%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81.md) | Controller 의 CPU·힙을 얼마로 잡을지, 느려진 원인을 어떤 지표로 찾을지 정할 때 |
-| [07-04 코어 업그레이드·플러그인 세트·롤백](07-04.%EC%BD%94%EC%96%B4%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8%20%EC%84%B8%ED%8A%B8%C2%B7%EB%A1%A4%EB%B0%B1.md) | 코어 메이저 버전을 올리기 전에 JVM 요구·JCasC 속성을 점검하거나, 플러그인 세트를 이미지에 굽고 롤백 범위를 정해야 할 때 |
-| [07-05 릴리스 구성과 Java 지원 정책](07-05.%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EA%B5%AC%EC%84%B1%EA%B3%BC%20Java%20%EC%A7%80%EC%9B%90%20%EC%A0%95%EC%B1%85.md) | jenkins.war 에 무엇이 들어 있는지, weekly·LTS 번호 규칙, Java 11·17·21·25 지원 시점과 Agent JVM 하한, Docker 이미지 태그의 JDK 를 확인할 때 |
-| [07-06 LTS 라인별 변경과 업그레이드 주의점](07-06.LTS%20%EB%9D%BC%EC%9D%B8%EB%B3%84%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%9D%98%EC%A0%90.md) | 2.462 에서 최신 LTS 로 올릴 때 baseline 별로 깨지는 변경, 건너뛰기 점검표, 걸리는 플러그인을 가려내는 공식 방법을 찾을 때 |
+| [07-04 릴리스 구성과 Java 지원 정책](07-04.%EB%A6%B4%EB%A6%AC%EC%8A%A4%20%EA%B5%AC%EC%84%B1%EA%B3%BC%20Java%20%EC%A7%80%EC%9B%90%20%EC%A0%95%EC%B1%85.md) | jenkins.war 에 무엇이 들어 있는지, weekly·LTS 번호 규칙, Java 11·17·21·25 지원 시점과 Agent JVM 하한, Docker 이미지 태그의 JDK 를 확인할 때 |
+| [07-05 LTS 라인별 변경과 업그레이드 주의점](07-05.LTS%20%EB%9D%BC%EC%9D%B8%EB%B3%84%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%20%EC%A3%BC%EC%9D%98%EC%A0%90.md) | 2.462 에서 최신 LTS 로 올릴 때 baseline 별로 깨지는 변경, 건너뛰기 점검표, 걸리는 플러그인을 가려내는 공식 방법을 찾을 때 |
+| [07-06 코어 업그레이드·플러그인 세트·롤백](07-06.%EC%BD%94%EC%96%B4%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8%20%EC%84%B8%ED%8A%B8%C2%B7%EB%A1%A4%EB%B0%B1.md) | 코어 메이저 버전을 올리기 전에 JVM 요구·JCasC 속성을 점검하거나, 플러그인 세트를 이미지에 굽고 롤백 범위를 정해야 할 때 |
 
 
 ### 8장 REST API

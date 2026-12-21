@@ -1,8 +1,8 @@
 # 타입 스펙: type-layers
-# 07-05 §1 jenkins.war 가 올라앉는 계층(JVM → Winstone·Jetty → 코어 라이브러리 → jenkins-core → 플러그인)과 Java 하한이 정해지는 자리
-"""07-05 jenkins.war 의 계층 — 도식 생성기.
+# 07-04 §1 jenkins.war 가 올라앉는 계층(JVM → Winstone·Jetty → 코어 라이브러리 → jenkins-core → 플러그인)과 Java 하한이 정해지는 자리
+"""07-04 jenkins.war 의 계층 — 도식 생성기.
 
-실행: cd ~/runners-high/write/07_devops/docs/jenkins/_assets && python3 -B _gen/gen-07-05.war-layers.py
+실행: cd ~/runners-high/write/07_devops/docs/jenkins/_assets && python3 -B _gen/gen-07-04.war-layers.py
 """
 import pathlib
 import sys
@@ -59,6 +59,6 @@ d.legend(Y0 + STRIDE * len(LAYERS) + 4, [
     ("WAR 밖", MUTED),
 ])
 
-out_path = pathlib.Path(__file__).resolve().parent.parent / "07-05.war-layers.svg"
+out_path = pathlib.Path(__file__).resolve().parent.parent / "07-04.war-layers.svg"
 d.save(str(out_path))
 print("saved", out_path)
