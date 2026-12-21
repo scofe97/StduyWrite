@@ -7,7 +7,7 @@ source:
   - GNU sed 4.9 (`--help` 원문)
 related:
   - ../README.md
-updated: 2026-11-13
+updated: 2026-12-21
 ---
 
 # sed 참조 시트
@@ -485,6 +485,21 @@ echo 'a1b22' | sed 's/[0-9]+/N/g'  # a1b22
 echo 'a1b22' | sed -E 's/[0-9]+/N/g'  # aNbN
 ```
 
+확장 정규식(ERE)의 OR 연산자 `|` 를 쓰면 `s|...|...|` 구분자와 충돌합니다.
+
+```bash
+# -E 패턴에 OR(|) 를 쓸 때 구분자도 | 면 중간 | 에서 명령이 닫혀 오류가 난다
+echo 'ERROR timeout' | sed -E 's|ERROR|WARN|HIT|' 2>&1; echo $?
+# sed: -e expression #1, char 14: unknown option to `s'
+# 1
+
+# 제3의 구분자 @ 로 바꾸면 패턴 안 | 가 OR 연산자로 읽힌다
+echo 'ERROR timeout' | sed -E 's@ERROR|WARN@HIT@'  # HIT timeout
+
+# / 와 | 가 함께 들어도 @ 구분자는 충돌하지 않는다
+echo 'GET /api/v1' | sed -E 's@/api/(v1|v2)@/v3@'  # GET /v3
+```
+
 ```bash
 # 쉼표를 공백으로
 sed 's/,/ /g' names.csv
@@ -657,7 +672,7 @@ sed -i 's/^X11Forwarding.*/X11Forwarding yes/' sshd_config \
 
 ## 주의사항과 동작 원리
 
-> `-n` 과 `-i` 를 함께 쓰면서 `p` 를 빼면 자동 출력이 꺼진 채 파일이 쓰입니다.
+> `-n` 과 `-i` 를 함께 쓸 때의 파일 비우기 위험과, `-i` 가 `inode` 를 교체해 단일 파일 마운트를 어긋나게 하는 동작을 다룹니다.
 
 ### -n 과 -i 를 함께 쓸 때의 위험
 
@@ -671,6 +686,67 @@ sed -i 's/^X11Forwarding.*/X11Forwarding yes/' sshd_config \
 cp fruits.txt f3.txt; sed -ni 's/apple/APPLE/' f3.txt; wc -c f3.txt  # 0 f3.txt
 ```
 
+### -i 의 inode 교체와 단일 파일 마운트
+
+> `-i` 는 원본을 제자리에서 고치지 않고 새 `inode` 파일로 바꿉니다. 단일 파일 bind mount 에서는 `cat >` 덮어쓰기를 씁니다.
+
+GNU `sed -i` 는 같은 디렉터리에 임시 파일을 만들어 출력한 뒤 `rename(2)` 으로 원본 경로에 덮어씁니다.[^sed-i-rename] 이 과정에서 파일의 식별 번호(`inode`)가 바뀝니다.
+
+아래 예는 Docker 와 GNU `sed`·`stat` 이 있는 Linux 호스트 셸 하나에서 실행합니다. macOS 는 `-i`·`-c` 인자 규칙과 공유 마운트(`virtiofs`) 동작이 달라 그대로 맞지 않습니다.
+
+```bash
+# Docker 가 있는 Linux 호스트에서 연습 파일 준비
+mkdir -p /tmp/sedsheet && cd /tmp/sedsheet
+printf 'port=8080\nmode=dev\n' > app.conf
+
+# 변경 전 inode 번호 확인 (숫자는 환경마다 다르다)
+#   stat -c   형식 지정자로 파일 정보를 출력한다 (--format). %i 는 inode, %n 은 이름이다
+stat -c '%i %n' app.conf  # 7379783 app.conf
+
+# -i 로 값을 바꾸면 새 파일로 교체돼 inode 번호가 바뀐다
+sed -i 's/8080/9090/' app.conf
+stat -c '%i %n' app.conf  # 7379784 app.conf
+```
+
+단일 파일 Docker bind mount(`-v host.conf:/etc/app/app.conf`)는 마운트 시점의 `inode` 에 묶입니다. 컨테이너 안에서 `sed -i` 를 돌리면 `EBUSY`(사용 중) 오류로 종료 코드 4 가 납니다.[^rename-ebusy]
+
+```bash
+# 같은 호스트 셸에서 단일 파일 bind mount 컨테이너 안의 sed -i 실행 (임시 파일명 sedBoHv9u 는 매번 다르다)
+#   docker run --rm   종료 시 컨테이너를 지운다
+#   docker run -v     호스트 파일 하나를 컨테이너 경로에 bind mount 한다
+docker run --rm \
+  -v /tmp/sedsheet/app.conf:/etc/app/app.conf \
+  debian:12 \
+  bash -c "sed -i 's/9090/9443/' /etc/app/app.conf; echo \$?"
+# sed: cannot rename /etc/app/sedBoHv9u: Device or resource busy
+# 4
+```
+
+Linux 호스트에서 `sed -i` 를 돌려도 호스트 경로만 새 `inode` 로 바뀌고 컨테이너는 옛 `inode` 를 계속 읽습니다. 이를 피하려면 임시 파일로 먼저 변환한 뒤 `>` 리다이렉션(`O_TRUNC`, 기존 파일을 비워 다시 쓰기)으로 원본 `inode` 를 유지합니다.
+
+```bash
+# 같은 호스트 셸에서 임시 파일로 변환한 뒤 cat > 로 기존 inode 에 덮어쓴다
+sed 's/9090/9443/' app.conf > /tmp/app.conf.new \
+  && cat /tmp/app.conf.new > app.conf
+
+# 덮어쓰기 뒤에도 inode 번호가 그대로다
+stat -c '%i %n' app.conf  # 7379784 app.conf
+
+# 바뀐 내용 확인
+cat app.conf
+```
+
+```bash
+# 결과
+port=9443
+mode=dev
+```
+
+```bash
+# 연습 파일과 임시 파일 정리
+cd / && rm -rf /tmp/sedsheet /tmp/app.conf.new
+```
+
 
 
 ## 관련 문서
@@ -680,6 +756,7 @@ cp fruits.txt f3.txt; sed -ni 's/apple/APPLE/' f3.txt; wc -c f3.txt  # 0 f3.txt
 - [grep 참조 시트](./grep.md) — 들여 쓴 주석까지 거르는 `grep -vE`
 - [tr 참조 시트](./tr.md) — 글자 하나씩 바꾸고 지우는 짝 도구
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
+- [nginx 권고와 TLS 1.3 끄기](../../network/01-04.nginx%20%EB%B3%B4%EC%95%88%20%EA%B6%8C%EA%B3%A0%EC%99%80%20TLS%201.3%20%EB%81%84%EA%B8%B0.md#단일-파일-마운트) — 단일 파일 bind mount 에서 `cat >` 덮어쓰기를 쓴 사례
 
 
 
@@ -702,3 +779,5 @@ cp fruits.txt f3.txt; sed -ni 's/apple/APPLE/' f3.txt; wc -c f3.txt  # 0 f3.txt
 [^sed-cmds]: GNU sed 4.9 매뉴얼(Debian 12 의 `info sed`), "sed commands summary" — `p` "Print the pattern space", `d` "Delete the pattern space; immediately start next cycle", `q` "(quit) Exit sed without processing any more commands or input", `=` "Print the current input line number (with a trailing newline)", `{ CMD ; CMD ... }` "Group several commands together", `s` "(substitute) Match the regular-expression against the content of the pattern space. If found, replace matched string with REPLACEMENT", `i` "insert TEXT before a line", `a` "Append TEXT after a line", `c` "Replace (change) lines with TEXT". <https://www.gnu.org/software/sed/manual/sed.html#sed-commands-list>
 [^sed-flags]: GNU sed 4.9 매뉴얼(Debian 12 의 `info sed`), "The s Command" — `g` "Apply the replacement to all matches to the REGEXP, not just the first", `NUMBER` "Only replace the NUMBERth match of the REGEXP", `p` "If the substitution was made, then print the new pattern space", `I` "The I modifier to regular-expression matching is a GNU extension". <https://www.gnu.org/software/sed/manual/sed.html#The-_0022s_0022-Command>
 [^sed-exit-codes]: GNU sed 4.9 매뉴얼(Debian 12 의 `info sed`), "Exit status" — "An exit status of zero indicates success", 1 은 "Invalid command, invalid syntax, invalid regular expression or a GNU sed extension command used with --posix", 2 는 "One or more of the input file specified on the command line could not be opened", 4 는 "An I/O error, or a serious processing error during runtime, GNU sed aborted immediately", "the commands q and Q can be used to terminate sed with a custom exit code value (this is a GNU sed extension)". <https://www.gnu.org/software/sed/manual/sed.html#Exit-status>
+[^sed-i-rename]: GNU sed 매뉴얼, "Command-Line Options" 의 `-i[SUFFIX]` — "When the end of the file is reached, the temporary file is renamed to the output file's original name." <https://www.gnu.org/software/sed/manual/sed.html#Command_002dLine-Options>
+[^rename-ebusy]: Linux `rename(2)` 매뉴얼 페이지 — `EBUSY`: "in use by the system (for example as a mount point), while the system considers this an error." <https://man7.org/linux/man-pages/man2/rename.2.html>

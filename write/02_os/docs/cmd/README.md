@@ -75,6 +75,7 @@ updated: 2026-12-21
 | [tr](./text/tr.md) | `tr` | 글자를 바꾸거나 줄이거나 지울 때 |
 | [paste·join·column](./text/paste%C2%B7join%C2%B7column.md) | `paste` · `join` · `column` | 두 파일의 줄을 잇거나 칸을 맞춰 표로 볼 때 |
 | [xargs](./text/xargs.md) | `xargs` | 앞 명령의 출력을 다음 명령의 인자로 넘길 때 |
+| [diff](./text/diff.md) | `diff` | 두 파일·디렉터리의 차이를 `-u`·`--color=always`·공백 무시 옵션으로 읽고 종료 코드 `0`·`1`·`2` 를 처리할 때 |
 
 
 

@@ -9,6 +9,7 @@ source:
   - "macOS 26.6.2 /usr/bin/curl (curl 8.7.1, man curl·man libcurl-errors 실측)"
 allow:
   - 127.0.0.1 · 192.0.2.1  # 루프백 및 RFC 5737 TEST-NET-1 문서 예시 주소
+  - "Authorization: Bearer %s · demo-token-123"  # 로컬 echo 시험용 자리표시·가짜 토큰
 related:
   - ../README.md
   - ./nc.md
@@ -18,7 +19,7 @@ related:
   - ../../../book/learning-modern-linux/07-03.%EC%A3%BC%EA%B3%A0%EB%B0%9B%EB%8A%94%20%EC%9D%BC%EC%9D%80%20%EA%B2%B0%EA%B5%AD%20%EB%AA%87%20%EA%B0%9C%EC%9D%98%20%EB%AA%85%EB%A0%B9%EC%9C%BC%EB%A1%9C%20%EC%A4%84%EC%96%B4%EB%93%A0%EB%8B%A4.md
   - ../../../book/paw_packet-analysis-wireshark/04-03.%EC%97%B4%EC%87%A0%EC%99%80%20%EC%8B%A4%ED%8C%A8.md
   - ../../../book/paw_packet-analysis-wireshark/05-02.%EC%9D%B4%EB%A6%84%EA%B3%BC%20%EC%9A%94%EC%B2%AD.md
-updated: "2026-12-14"
+updated: "2026-12-21"
 ---
 
 # curl 참조 시트
@@ -62,6 +63,13 @@ curl -sS -k --resolve app.example:18553:127.0.0.1 https://app.example:18553/
 
 # IPv4 또는 IPv6 경로만 강제 사용 (IPv4·IPv6 경로 분리)
 curl -sS -4 --connect-timeout 2 http://127.0.0.1:18550/ok
+
+# 자격증명 헤더를 표준 입력 설정으로 전달 (인증 헤더와 -K -)
+printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" \
+  | curl -sS -K - http://127.0.0.1:18550/echo-auth
+
+# ../ 경로를 정규화하지 않고 원문 그대로 전송 (경로 원문 전송과 본문 크기 측정)
+curl -sS --path-as-is http://127.0.0.1:18550/a/../b
 ```
 
 ### 주요 -w 형식 지정자
@@ -148,6 +156,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
             code, body = 200, b'slow\n'
         elif self.path == '/loop':
             self.send_response(302); self.send_header('Location', '/loop'); self.end_headers(); return
+        elif self.path == '/echo-auth':
+            auth = self.headers.get('Authorization', '(none)')
+            code, body = 200, f'auth={auth}\n'.encode()
+        elif self.path == '/empty':
+            code, body = 200, b''
+        elif self.path in ('/a/../b', '/b'):
+            code, body = 200, f'path={self.path}\n'.encode()
         else:
             code, body = routes.get(self.path, (200, b'tls-ok\n'))
         self.send_response(code); self.send_header('Content-Length', str(len(body))); self.end_headers()
@@ -325,12 +340,94 @@ curl -sS -6 --connect-timeout 2 http://localhost:18553/; echo $?
 # curl: (7) Failed to connect to localhost port 18553 after 0 ms: Couldn't connect to server / 7
 ```
 
+### 인증 헤더와 -K -
+
+> 인증 토큰과 비밀번호는 명령줄 인자 대신 권한을 제한한 파일이나 표준 입력 설정(`-K -`)으로 넘깁니다.
+
+```bash
+# 권한을 본인 읽기·쓰기(600)로 제한한 설정 파일에 헤더를 적고 -K 로 읽는다
+#   -K FILE       지정한 파일에서 curl 인자 설정을 읽는다 (--config)
+cat <<'EOF' > /tmp/curl-auth.cfg
+header = "Authorization: Bearer demo-token-123"
+EOF
+chmod 600 /tmp/curl-auth.cfg
+curl -sS -K /tmp/curl-auth.cfg http://127.0.0.1:18550/echo-auth
+# auth=Bearer demo-token-123
+
+# 파일조차 남기지 않으려면 -K - 로 표준 입력에서 설정 줄을 읽는다
+TOKEN='demo-token-123'
+printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" \
+  | curl -sS -K - http://127.0.0.1:18550/echo-auth
+# auth=Bearer demo-token-123
+
+# Basic 인증도 같은 방식으로 user 설정 줄을 넘기고 종료 시 변수를 지운다
+API_USER='demo-user'
+API_PASS='demo-pass'
+printf 'user = "%s:%s"\n' "$API_USER" "$API_PASS" \
+  | curl -sS -K - http://127.0.0.1:18550/echo-auth
+unset TOKEN API_USER API_PASS
+# auth=Basic ZGVtby11c2VyOmRlbW8tcGFzcw==
+```
+
+대화형 셸에서 비밀번호를 받을 때는 `read -rs` 로 화면 출력과 이력 노출을 줄입니다. OS 기본 `$USER` 변수를 덮어쓰지 않게 `API_USER` 같은 별도 이름을 씁니다. 설정 값 안에 `"` 나 `\` 가 들어 있으면 아래처럼 먼저 이스케이프해야 값이 잘리지 않습니다.[^config-opt]
+
+```bash
+# \ 와 " 를 이스케이프하지 않으면 \b 는 b 로 바뀌고 " 뒤의 c 가 잘린다
+API_USER='demo-user'
+API_PASS='a\b"c'
+printf 'user = "%s:%s"\n' "$API_USER" "$API_PASS" \
+  | curl -sS -K - http://127.0.0.1:18550/echo-auth
+# auth=Basic ZGVtby11c2VyOmFi  (원문: demo-user:ab)
+
+# \ 와 " 를 각각 \\ 와 \" 로 이스케이프해 원문을 보존한다
+ESC_PASS=$(printf '%s' "$API_PASS" | sed 's/\\/\\\\/g; s/"/\\"/g')
+printf 'user = "%s:%s"\n' "$API_USER" "$ESC_PASS" \
+  | curl -sS -K - http://127.0.0.1:18550/echo-auth
+unset API_USER API_PASS ESC_PASS
+# auth=Basic ZGVtby11c2VyOmFcYiJj  (원문: demo-user:a\b"c)
+```
+
+### 경로 원문 전송과 본문 크기 측정
+
+> `--path-as-is` 는 URL 경로의 `/../` 정규화를 막고, `-D`·`-o` 분리와 `wc -c` 조합은 빈 응답 본문을 정확히 셉니다.
+
+```bash
+# 기본 동작: curl 이 /a/../b 를 /b 로 정규화해 전송한다
+curl -sS http://127.0.0.1:18550/a/../b
+# path=/b
+
+# --path-as-is 를 붙이면 /../ 를 정리하지 않고 원문 경로를 서버에 보낸다
+#   --path-as-is  URL 경로의 /../ 와 /./ 구간을 정규화하지 않고 그대로 보낸다
+curl -sS --path-as-is http://127.0.0.1:18550/a/../b
+# path=/a/../b
+
+# 응답 헤더와 본문을 별도 파일로 분리해 빈 응답(/empty) 본문 크기를 측정한다
+#   -D FILE       수신한 응답 헤더를 지정 파일에 저장한다 (--dump-header)
+#   -o FILE       응답 본문을 지정 파일에 저장한다 (--output)
+curl \
+  -sS \
+  -D /tmp/hdr.txt \
+  -o /tmp/body.txt \
+  http://127.0.0.1:18550/empty
+grep -iE '^HTTP/|^content-length:' /tmp/hdr.txt
+wc -c < /tmp/body.txt
+```
+
+```bash
+# 결과
+HTTP/1.0 200 OK
+Content-Length: 0
+       0
+```
+
+`-i` 로 헤더와 본문을 섞어 파이프로 자르면 빈 줄(`\r\n`) 때문에 `2` 바이트 오차가 생깁니다. 빈 응답인지 판정할 때는 `-D`·`-o` 로 나눈 뒤 `wc -c` 로 잽니다.[^path-as-is][^dump-header]
+
 ### 실습 정리
 
 ```bash
-# 시험 서버 프로세스를 멈추고 임시 폴더를 지운다
+# 시험 서버 프로세스를 멈추고 임시 폴더와 예제 파일을 지운다
 kill $(cat /tmp/curl-lab/pid) 2>/dev/null
-rm -rf /tmp/curl-lab
+rm -rf /tmp/curl-lab /tmp/curl-auth.cfg /tmp/hdr.txt /tmp/body.txt
 ```
 
 
@@ -376,6 +473,53 @@ curl -sS -k --resolve app.example:18553:127.0.0.1 -o /dev/null -w '%{http_code}\
 
 `-k`(`--insecure`)는 TLS 인증서 검증 단계를 통째로 생략합니다.[^insecure-opt] 사설 CA 환경에서는 `-k` 대신 `--cacert <CA파일>` 로 신뢰할 인증서를 명시하거나 시스템 CA 저장소에 등록합니다.
 
+### -H·-u 의 ps 와 history 노출
+
+> `-H`·`-u` 로 넘긴 자격증명은 셸 이력과 프로세스 인자 조회에 노출될 수 있으므로 `-K -` 를 쓰고 `-v` 공유를 피합니다.
+
+```bash
+# macOS 26.6.2 실측: /slow 요청이 진행 중일 때 ps -ww -o args= 로 프로세스 인자를 조회한다
+# 1) -H 는 토큰 원문이 그대로 남는다
+curl -sS -H "Authorization: Bearer demo-token-123" http://127.0.0.1:18550/slow >/dev/null &
+CPID=$!; sleep 0.3; ps -ww -o args= -p "$CPID"; wait "$CPID"
+
+# 2) -u 는 curl 이 인자를 공백으로 덮어쓰지만 기동 직후 찰나에 보일 수 있다
+curl -sS -u "demo-user:demo-pass" http://127.0.0.1:18550/slow >/dev/null &
+CPID=$!; sleep 0.3; ps -ww -o args= -p "$CPID"; wait "$CPID"
+
+# 3) -K - 는 자격증명이 프로세스 인자에 아예 오르지 않는다
+printf 'header = "Authorization: Bearer %s"\n' "demo-token-123" \
+  | curl -sS -K - http://127.0.0.1:18550/slow >/dev/null &
+CPID=$!; sleep 0.3; ps -ww -o args= -p "$CPID"; wait "$CPID"
+```
+
+```bash
+# 결과 (실측 순서대로)
+/usr/bin/curl -sS -H Authorization: Bearer demo-token-123 http://127.0.0.1:18550/slow
+/usr/bin/curl -sS -u                     http://127.0.0.1:18550/slow
+/usr/bin/curl -sS -K - http://127.0.0.1:18550/slow
+```
+
+명령줄 `argv` 는 Linux 의 `/proc/<pid>/cmdline` 이나 `ps` 와 셸 이력 파일에 남습니다. `-u` 는 지원 환경에서 인자를 가려 주지만 기동 직후 찰나에 보일 수 있습니다. 그래서 `curl(1)` 도 파일이나 표준 입력 사용을 권합니다.[^user-ps]
+
+```bash
+# -K - 로 인자 노출을 막아도 -v 를 함께 켜면 Authorization 헤더가 stderr 에 그대로 찍힌다
+TOKEN='demo-token-123'
+printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" \
+  | curl -sS -v -K - -o /dev/null http://127.0.0.1:18550/echo-auth 2>&1 \
+  | grep -iE '^(> GET|> Authorization|< HTTP/)'
+unset TOKEN
+```
+
+```bash
+# 결과
+> GET /echo-auth HTTP/1.1
+> Authorization: Bearer demo-token-123
+< HTTP/1.0 200 OK
+```
+
+`-v` 출력에는 인증 헤더와 자격증명이 평문으로 섞이므로, 디버깅 로그나 터미널 화면을 공유할 때는 민감한 줄을 먼저 가립니다.[^verbose-secret]
+
 
 
 ## 관련 문서
@@ -396,6 +540,7 @@ curl -sS -k --resolve app.example:18553:127.0.0.1 -o /dev/null -w '%{http_code}\
 > macOS 26.6.2 실측과 `curl(1)`·`libcurl-errors(3)` 공식 매뉴얼을 기준으로 작성했습니다.
 
 - 검증 환경: macOS 26.6.2 (Darwin 25.6.0), `/usr/bin/curl` (`curl 8.7.1`, `libcurl/8.7.1`, `LibreSSL/3.3.6`) — 2026-12-14 실측
+- 추가 실측(2026-12-21): 동일 환경에서 `-K -`·`--path-as-is`·`-D`/`-o`·`ps` 노출 확인
 - [curl(1) Official Manual](https://curl.se/docs/manpage.html)
 - [libcurl-errors(3) — error codes in libcurl](https://curl.se/libcurl/c/libcurl-errors.html)
 - [Everything curl — Exit codes](https://everything.curl.dev/cmdline/exitcode.html)
@@ -406,3 +551,8 @@ curl -sS -k --resolve app.example:18553:127.0.0.1 -o /dev/null -w '%{http_code}\
 [^resolve]: `curl(1)` `--resolve <[+]host:port:addr[,addr]...>` — "Provide a custom address for a specific host and port pair. Using this, you can make the curl requests(s) use a specified address and prevent the otherwise normally resolved address to be used." <https://curl.se/docs/manpage.html>
 [^fail-opt]: `curl(1)` EXIT CODES `22` — "HTTP page not retrieved. The requested URL was not found or returned another error with the HTTP error code being 400 or above. This return code only appears if -f, --fail is used." <https://curl.se/docs/manpage.html>
 [^insecure-opt]: `curl(1)` `-k, --insecure` — "By default, every secure connection curl makes is verified to be secure before the transfer takes place. This option makes curl skip the verification step and proceed without checking." <https://curl.se/docs/manpage.html>
+[^config-opt]: `curl(1)` `-K, --config <file>` — "Specify the filename to -K, --config as '-' to make curl read the file from stdin." / "Within double quotes the following escape sequences are available: `\\`, `\"`, `\t`, `\n`, `\r` and `\v`. A backslash preceding any other letter is ignored." <https://curl.se/docs/manpage.html>
+[^path-as-is]: `curl(1)` `--path-as-is` — "Tell curl to not handle sequences of /../ or /./ in the given URL path. Normally curl squashes or merges them according to standards but with this option set you tell it not to do that." <https://curl.se/docs/manpage.html>
+[^dump-header]: `curl(1)` `-D, --dump-header <filename>` — "(HTTP FTP) Write the received protocol headers to the specified file. If no headers are received, the use of this option creates an empty file." <https://curl.se/docs/manpage.html>
+[^user-ps]: `curl(1)` `-u, --user <user:password>` — "On systems where it works, curl hides the given option argument from process listings. This is not enough to protect credentials from possibly getting seen by other users on the same system as they still are visible for a moment before cleared. Such sensitive data should be retrieved from a file instead or similar and never used in clear text in a command line." <https://curl.se/docs/manpage.html>
+[^verbose-secret]: `curl(1)` `-v, --verbose` — "Note that verbose output of curl activities and network traffic might contain sensitive data, including user names, credentials or secret data content. Be aware and be careful when sharing trace logs with others." <https://curl.se/docs/manpage.html>

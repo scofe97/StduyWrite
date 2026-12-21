@@ -7,7 +7,7 @@ related:
   - ../kubernetes/README.md
   - ../../../07_devops/docs/cmd/README.md
   - ../../../02_os/docs/cmd/README.md
-updated: 2026-11-21
+updated: 2026-12-21
 ---
 
 # 클라우드 명령어 시트
@@ -20,7 +20,7 @@ updated: 2026-11-21
 
 > 도구 하나를 한 시트에 두고, 하는 일에 따라 아래 분류의 하위 폴더에 둡니다.
 
-이 폴더 안에 쓴 시트는 [docker](container/01-01.docker.md)·[docker 컨테이너 실행·조회](container/01-02.docker%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%8B%A4%ED%96%89%C2%B7%EC%A1%B0%ED%9A%8C.md)·[docker 그룹·소켓 권한 감사](container/01-03.docker%20%EA%B7%B8%EB%A3%B9%C2%B7%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md)·[podman](container/02-01.podman.md)·[nerdctl](container/03-01.nerdctl.md) 다섯 편입니다. 나머지는 분류와 후보 명령만 정해 두었습니다. 시트를 쓰면 해당 분류의 표에 한 행을 더합니다.
+이 폴더 안에 쓴 시트는 [docker](container/01-01.docker.md)·[docker 컨테이너 실행·조회](container/01-02.docker%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%8B%A4%ED%96%89%C2%B7%EC%A1%B0%ED%9A%8C.md)·[docker 그룹·소켓 권한 감사](container/01-03.docker%20%EA%B7%B8%EB%A3%B9%C2%B7%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md)·[docker compose](container/01-04.docker%20compose.md)·[podman](container/02-01.podman.md)·[nerdctl](container/03-01.nerdctl.md) 여섯 편입니다. 나머지는 분류와 후보 명령만 정해 두었습니다. 시트를 쓰면 해당 분류의 표에 한 행을 더합니다.
 
 - [container: 컨테이너 실행과 조회](#container--컨테이너-실행과-조회)
 - [k8s: 클러스터 조작](#k8s--클러스터-조작)
@@ -48,6 +48,7 @@ updated: 2026-11-21
 | [docker](container/01-01.docker.md) | `docker save` · `docker load` · `docker export` · `docker import` | 이미지를 tar 로 내보내 다른 호스트에 들이고, 태그를 되살려 저장소에 올릴 때. 실행·조회 명령은 아래 시트에 있습니다 |
 | [docker 컨테이너 실행·조회](container/01-02.docker%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%8B%A4%ED%96%89%C2%B7%EC%A1%B0%ED%9A%8C.md) | `docker run` · `docker ps` · `docker logs` · `docker exec` · `docker inspect` · `docker stop` · `docker start` · `docker rm` | 컨테이너를 띄우고 목록·로그·상태를 읽고, 안에서 명령을 실행하고, 멈추고 지울 때. 종료 코드 125·126·127 과 `stop` 의 SIGTERM→SIGKILL 유예도 다룹니다 |
 | [docker 그룹·소켓 권한 감사](container/01-03.docker%20%EA%B7%B8%EB%A3%B9%C2%B7%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md) | `getent group` | `docker` 그룹이 왜 호스트 root 와 같은 권한인지 재현하고, `gpasswd -d` 로 회수하고, 허용 목록과 멤버를 비교해 감사할 때 |
+| [docker compose](container/01-04.docker%20compose.md) | `docker compose` | 여러 컨테이너 스택을 올리고 `up -d --no-deps` 단독 교체, `down` 과 `stop` 차이, `pull_policy`, 단일 파일 마운트 `inode` 를 다룰 때 |
 | [podman](container/02-01.podman.md) | `podman` | 데몬 없이 rootless 컨테이너·pod 를 띄우고, UID 매핑·저장소 분리·short-name 해석·Kubernetes YAML 생성·Quadlet 등록을 다룰 때 |
 | [nerdctl](container/03-01.nerdctl.md) | `nerdctl` | containerd 위의 컨테이너·이미지를 docker 문법으로 보고 실행하고, namespace 를 가르고, tar 로 반입한 이미지를 저장소에 올릴 때 |
 | [컨테이너 런타임 인터페이스·crictl](../kubernetes/architecture/02-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) | `crictl` | 워커 노드에서 `docker ps` 로 보이지 않는 Pod 컨테이너와 샌드박스를 CRI 소켓으로 볼 때 |
@@ -56,7 +57,7 @@ updated: 2026-11-21
 
 ### 남은 작업
 
-container 시트는 writing-method 기준으로 다시 쓰는 중입니다. `01-02.docker 컨테이너 실행·조회` 편은 끝났고, 나머지 네 편이 남았습니다. 명령은 자리 표시(`<저장소>`, `<이미지>`, `<namespace>`)로 일반화해 적습니다.
+container 시트는 writing-method 기준으로 다시 쓰는 중입니다. `01-02.docker 컨테이너 실행·조회` 와 `01-04.docker compose` 편은 끝났고, 나머지 네 편이 남았습니다. 명령은 자리 표시(`<저장소>`, `<이미지>`, `<namespace>`)로 일반화해 적습니다.
 
 - [docker](container/01-01.docker.md)
   - 재작성: writing-method 기준으로 다시 씁니다.
@@ -77,7 +78,7 @@ container 시트는 writing-method 기준으로 다시 쓰는 중입니다. `01-
     - `nerdctl namespace ls`: 없음. 이 편의 namespace 절이 이미 설명하는지 확인합니다.
     - `nerdctl login <저장소>`: 없음. docker login 절과 함께 적습니다.
     - `nerdctl -n <namespace> version`: 없음. 전용 확인 용법이 이 편에 있는지 확인합니다.
-- 이 다섯 편 밖에 둘 명령: `docker build -t <이름:태그> .` 는 이미지 빌드 도구라 [DevOps 명령어 시트](../../../07_devops/docs/cmd/README.md)의 image 분류 후보로 두고, `docker compose up -d --build`·`docker compose down -v` 는 이 폴더 container 분류의 새 편 후보로 둡니다.
+- 이 밖에 둘 명령: `docker build -t <이름:태그> .` 는 이미지 빌드 도구라 [DevOps 명령어 시트](../../../07_devops/docs/cmd/README.md)의 image 분류 후보로 둡니다. `docker compose` 는 [01-04.docker compose](container/01-04.docker%20compose.md) 편으로 작성을 마쳤습니다.
 
 
 
