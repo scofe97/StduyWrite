@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 776" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="open-info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1 1, 7 4, 1 7" fill="none" stroke="#6A95D8" stroke-width="1.3"/></marker>
+</defs>
+<title id="dt">JIT 승인과 단명 SSH 인증서·세션 감사 흐름</title><desc id="dd">운영자가 장애 티켓을 근거로 PAM·SSH CA에 JIT 접근을 요청하고 IdP·승인자의 MFA 검증과 기간 한정 승인을 거치면, CA가 30분 TTL 단명 SSH 인증서를 발급한다. 운영자는 PAM 프록시를 통해 운영 호스트에 접속해 TrustedUserCAKeys와 Principal 검증을 통과하고, 세션 PTY와 명령은 감사 저장소로 비동기 기록된다. 30분 뒤 인증서가 만료되면 재접속 요청은 PAM을 거쳐 운영 호스트에서 거부되고 거부 응답도 PAM을 거쳐 돌아오며, 기존 세션은 상한 정책으로 종료된다.</desc>
+<rect width="984" height="776" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PAM · JIT · SHORT-LIVED SSH CERTIFICATE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">JIT 승인과 단명 SSH 인증서·세션 감사 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">상시 고정 키 대신 요청·승인·단명 서명·세션 녹화·자동 만료 순으로 특권 접근을 통제합니다</text>
+<rect x="32" y="96" width="160" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="112" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">운영자</text>
+<text x="112" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">시작: 티켓 요청</text>
+<rect x="220" y="96" width="160" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="300" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">IdP·승인자</text>
+<text x="300" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">MFA · 승인</text>
+<rect x="412" y="96" width="160" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="492" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">PAM·SSH CA</text>
+<text x="492" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정책 · 서명 · 프록시</text>
+<rect x="604" y="96" width="160" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="684" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">운영 호스트</text>
+<text x="684" y="135" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">sshd · User CA</text>
+<rect x="792" y="96" width="160" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="872" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">감사 저장소</text>
+<text x="872" y="135" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">S3 · SIEM</text>
+<line x1="112" y1="150" x2="112" y2="704" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="300" y1="150" x2="300" y2="704" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="492" y1="150" x2="492" y2="704" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="684" y1="150" x2="684" y2="704" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="872" y1="150" x2="872" y2="704" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="108" y="172" width="8" height="296" rx="2" fill="#F5F5F30F" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="296" y="224" width="8" height="72" rx="2" fill="#F5F5F30F" stroke="#E3B341" stroke-width="0.9"/>
+<rect x="488" y="176" width="8" height="336" rx="2" fill="#F5F5F30F" stroke="#F08A59" stroke-width="0.9"/>
+<rect x="680" y="424" width="8" height="88" rx="2" fill="#F5F5F30F" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="108" y="564" width="8" height="100" rx="2" fill="#F5F5F30F" stroke="#F0616D" stroke-width="0.9"/>
+<rect x="488" y="568" width="8" height="96" rx="2" fill="#F5F5F30F" stroke="#F0616D" stroke-width="0.9"/>
+<rect x="680" y="584" width="8" height="64" rx="2" fill="#F5F5F30F" stroke="#F0616D" stroke-width="0.9"/>
+<path d="M 120 184 L 482 184" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="206" y="175" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1. JIT 접근 요청</text>
+<text x="206" y="202" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">티켓 · TTL 30m</text>
+<path d="M 484 236 L 310 236" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="396" y="227" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">2. MFA·승인 요청</text>
+<text x="396" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">역할 · 사유 대조</text>
+<path d="M 308 288 L 482 288" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="396" y="279" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">3. 기간 한정 승인</text>
+<text x="396" y="306" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">30m · operator</text>
+<path d="M 484 344 L 122 344" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="208" y="335" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">4. 단명 SSH 인증서 발급</text>
+<text x="208" y="362" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Valid 30m · Key ID</text>
+<path d="M 120 400 L 482 400" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="208" y="391" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">5. 프록시 SSH 접속</text>
+<text x="208" y="418" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">인증서 · Serial 제시</text>
+<path d="M 500 436 L 674 436" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="588" y="427" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">6. CA·Principal 검증</text>
+<text x="588" y="454" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">TrustedUserCAKeys</text>
+<path d="M 500 488 L 862 488" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#open-info)" stroke-dasharray="4 3"/>
+<text x="778" y="479" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">7. 세션 녹화·명령 전송</text>
+<text x="778" y="506" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">PTY · Serial · WORM</text>
+<line x1="48" y1="536" x2="344" y2="536" stroke="#F0616D" stroke-width="1.0" stroke-dasharray="6 4"/>
+<line x1="640" y1="536" x2="936" y2="536" stroke="#F0616D" stroke-width="1.0" stroke-dasharray="6 4"/>
+<rect x="348" y="524" width="288" height="24" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="0.9"/>
+<text x="492" y="541" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">30분 경과 · Valid 만료 (자동 회수)</text>
+<path d="M 120 576 L 482 576" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="208" y="567" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">8. 만료 인증서 재접속</text>
+<text x="208" y="594" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Valid 초과</text>
+<path d="M 500 596 L 674 596" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="588" y="587" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">8. PAM 경유 전달</text>
+<path d="M 676 632 L 502 632" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="588" y="623" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">9. 인증 거부 (expired)</text>
+<path d="M 484 652 L 122 652" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="208" y="643" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">9. 거부 전달 (expired)</text>
+<rect x="410.5" y="674" width="163.0" height="24" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.1"/>
+<text x="492" y="691" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">열린 세션 상한 종료</text>
+<line x1="12" y1="728" x2="936" y2="728" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="750" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="740" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="750" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">요청·감사</text>
+<rect x="209" y="740" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="231" y="750" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">승인·상한</text>
+<rect x="318" y="740" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="340" y="750" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">단명 인증서 (Focal)</text>
+<rect x="544" y="740" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="566" y="750" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">허용 접속</text>
+<rect x="653" y="740" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="675" y="750" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">만료 거부</text>
+</svg>

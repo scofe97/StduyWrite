@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 576" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Admission Control 파이프라인과 정책 평가 흐름</title><desc id="dd">API 요청이 AuthN·AuthZ 를 거쳐 Mutating 웹훅, OpenAPI 스키마 검증, 내장·외부 Validating 관문을 통과해 Deny 403 거부 또는 Audit 통과(타 검증 통과 시 etcd 저장)·PolicyReport 기록으로 갈리는 데이터 흐름이다.</desc>
+<rect width="976" height="576" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES · ADMISSION CONTROL DATA FLOW</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Admission Control 파이프라인과 정책 평가 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">인증·인가 뒤 Mutating → Schema → Validating 순서로 평가하며 Deny 는 403 거부, Audit 은 타 검증 통과 시 etcd 저장·PolicyReport 로 이어집니다</text>
+<rect x="16" y="180" width="944" height="112" fill="#F5F5F305"/>
+<line x1="16" y1="180" x2="960" y2="180" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<line x1="16" y1="292" x2="960" y2="292" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<rect x="16" y="404" width="944" height="112" fill="#F5F5F305"/>
+<line x1="16" y1="404" x2="960" y2="404" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<line x1="16" y1="516" x2="960" y2="516" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<line x1="108" y1="128" x2="108" y2="516" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<rect x="115" y="94" width="128" height="24" rx="12" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="179" y="111" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: Pod CREATE</text>
+<rect x="161" y="132" width="36" height="18" rx="9" fill="#F5F5F318"/>
+<text x="179" y="145" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">01</text>
+<text x="179" y="166" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="500" fill="#8B98A9">AUTHN·AUTHZ</text>
+<rect x="303" y="132" width="36" height="18" rx="9" fill="#F5F5F318"/>
+<text x="321" y="145" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">02</text>
+<text x="321" y="166" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="500" fill="#8B98A9">MUTATING</text>
+<rect x="445" y="132" width="36" height="18" rx="9" fill="#F5F5F318"/>
+<text x="463" y="145" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">03</text>
+<text x="463" y="166" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="500" fill="#8B98A9">SCHEMA</text>
+<rect x="587" y="132" width="36" height="18" rx="9" fill="#F08A5928" stroke="#F08A59" stroke-width="1.0"/>
+<text x="605" y="145" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">04</text>
+<text x="605" y="166" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">VALIDATING</text>
+<rect x="729" y="132" width="36" height="18" rx="9" fill="#F5F5F318"/>
+<text x="747" y="145" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">05</text>
+<text x="747" y="166" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="500" fill="#8B98A9">DECISION</text>
+<rect x="871" y="132" width="36" height="18" rx="9" fill="#F5F5F318"/>
+<text x="889" y="145" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">06</text>
+<text x="889" y="166" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="500" fill="#8B98A9">PERSIST·LOG</text>
+<text x="60" y="232" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">API SERVER</text>
+<text x="60" y="252" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">내장 파이프라인</text>
+<text x="60" y="344" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">POLICY ENGINE</text>
+<text x="60" y="364" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">외부 웹훅</text>
+<text x="60" y="456" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">AUDIT·REPORT</text>
+<text x="60" y="476" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">비차단 감사</text>
+<path d="M 234 236 L 321 236 L 321 309" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="312" y="211" width="18" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="321" y="224" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#6A95D8">1</text>
+<path d="M 376 348 L 443 348 L 443 275" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="410" y="323" width="18" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="419" y="336" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#6A95D8">2</text>
+<path d="M 518 236 L 548 236" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="523" y="209" width="22" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="534" y="222" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#6A95D8">3a</text>
+<path d="M 483 273 L 483 348 L 548 348" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<rect x="496" y="321" width="22" height="18" rx="9" fill="#0D1117" stroke="#F08A59" stroke-width="1.0"/>
+<text x="507" y="334" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F08A59">3b</text>
+<path d="M 605 311 L 605 275" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<path d="M 660 348 L 690 348" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<rect x="665" y="321" width="22" height="18" rx="9" fill="#0D1117" stroke="#F0616D" stroke-width="1.0"/>
+<text x="676" y="334" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F0616D">4a</text>
+<path d="M 605 385 L 605 460 L 690 460" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<rect x="622" y="433" width="22" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.0"/>
+<text x="633" y="446" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#E3B341">4b</text>
+<path d="M 660 224 L 832 224" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="736" y="199" width="22" height="18" rx="9" fill="#0D1117" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="747" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#3FB98C">5a</text>
+<path d="M 660 250 L 747 250 L 747 309" fill="none" stroke="#F0616D" stroke-width="1.2" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<path d="M 802 448 L 818 448 L 818 348 L 889 348 L 889 275" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<rect x="902" y="339" width="22" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.0"/>
+<text x="913" y="352" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#E3B341">5b</text>
+<path d="M 802 472 L 832 472" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="809" y="481" width="18" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="818" y="494" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#6A95D8">6</text>
+<rect x="124" y="199" width="110" height="74" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="179" y="222" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">AuthN · AuthZ</text>
+<text x="179" y="243" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">인증·RBAC 인가</text>
+<text x="179" y="263" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">401 / 403 차단</text>
+<rect x="266" y="311" width="110" height="74" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="321" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Mutating 웹훅</text>
+<text x="321" y="355" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="500" fill="#8B98A9">MutatingPolicy</text>
+<text x="321" y="375" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">IfNeeded 재호출</text>
+<rect x="408" y="199" width="110" height="74" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="463" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Schema 검증</text>
+<text x="463" y="243" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="500" fill="#8B98A9">OpenAPI v3</text>
+<text x="463" y="263" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">변이 결과 검증</text>
+<rect x="550" y="199" width="110" height="74" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="605" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">내장 검증</text>
+<text x="605" y="243" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="500" fill="#8B98A9">PSA · CEL VAP</text>
+<text x="605" y="263" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">웹훅 의존 없음</text>
+<rect x="550" y="311" width="110" height="74" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="605" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">Validating 웹훅</text>
+<text x="605" y="355" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="500" fill="#8B98A9">Kyverno · GK</text>
+<text x="605" y="375" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">timeout · Fail</text>
+<rect x="692" y="311" width="110" height="74" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
+<text x="747" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Deny 거부</text>
+<text x="747" y="355" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="500" fill="#F0616D">403 Forbidden</text>
+<text x="747" y="375" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#5E6B7E">allowed: false</text>
+<rect x="692" y="423" width="110" height="74" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.1"/>
+<text x="747" y="446" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Audit 통과</text>
+<text x="747" y="467" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#E3B341">위반 기록·허용</text>
+<text x="747" y="487" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#5E6B7E">Audit · Warn</text>
+<rect x="834" y="199" width="110" height="74" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="889" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">etcd 저장</text>
+<text x="889" y="243" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="500" fill="#3FB98C">201 Created</text>
+<text x="889" y="263" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">객체 영속화</text>
+<rect x="834" y="423" width="110" height="74" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="889" y="446" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">PolicyReport</text>
+<text x="889" y="467" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="500" fill="#8B98A9">wgpolicyk8s.io</text>
+<text x="889" y="487" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">백그라운드 스캔</text>
+<line x1="12" y1="532" x2="928" y2="532" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="554" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="544" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="554" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">핵심 검증 관문</text>
+<rect x="248" y="544" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="270" y="554" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">정상 저장(etcd)</text>
+<rect x="435" y="544" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="457" y="554" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Audit 통과·기록</text>
+<rect x="622" y="544" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="644" y="554" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Deny 403 거부</text>
+<rect x="809" y="544" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="831" y="554" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">파이프라인 단계</text>
+</svg>
