@@ -13,7 +13,7 @@ related:
   - ../devops-keywords.md
 review:
   status: pending
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 
 # 공식 문서 기반 DevOps 노트
@@ -68,8 +68,9 @@ updated: 2026-12-20
   - 01-01 git 덮어쓰기와 복구: `push --mirror` 와 `--all` 의 차이, `reset --hard` 와 `revert`, detached HEAD, `--force-with-lease`, 보호 브랜치
   - 02-01 Trunk-Based Development·GitHub Flow: 짧은 브랜치 수명, Feature Flag·추상화 분기, 단일 `main` 승격
   - 03-01 pre-commit·Gitleaks·CI 시크릿 탐지: 로컬 훅, Push Protection, CI 재검사, 폐기·`git-filter-repo`
-- [gitlab/](gitlab/README.md) 1편. 19.8 공식 문서 기준입니다.
+- [gitlab/](gitlab/README.md) 4편. 19.8 공식 문서 기준입니다.
   - 01 구조: GitLab 구성 요소와 요청 경로
+  - 04 운영: 버전 업그레이드 경로와 롤백 전략, GitLab 백업과 복원, GitLab 데이터 이관
 - [secrets/](secrets/README.md) 3편.
   - 01-01 CI-CD·GitOps 자격증명 통합, 01-02 GitOps 시크릿 관리 패턴 비교, 01-03 암호화 키 수명주기와 회전·폐기 정책
 - [iac/](iac/README.md) 5편. 선언형 프로비저닝, 서버 구성 자동화, 플랫폼 API 제어 평면을 다룹니다.
@@ -103,6 +104,13 @@ updated: 2026-12-20
 - `artifact/container/03-06` 서드파티 이미지 안 소프트웨어(nginx·JDK)의 CVE 대상 판단과 베이스 이미지 패치 흐름
 - `governance/` EOL 제품의 다단계 업그레이드: EOL(공식 패치·지원 종료)의 뜻, 수정 버전까지 거쳐야 하는 중간 정지 버전, 그동안의 임시 완화와 예외 만료 관리. GitLab·Harbor 구버전 같은 제품이 대상입니다.
 - `helm/01-03` 보강: JVM 옵션처럼 한 줄 문자열 값을 values 에 적으면 차트 기본값에 덧붙지 않고 통째로 대체됩니다. 기존 `-Xms`·`-Xmx` 와 보안 옵션을 한 줄에 합쳐 적어야 하는 이유를 리스트 통째 대체와 함께 다룹니다.
+- `gitlab/` 4장 예정 6편입니다. 자세한 항목은 [gitlab/README.md](gitlab/README.md) 에 있습니다.
+  - 01 구조 나머지
+    - `01-02` Linux 패키지(Omnibus) 구조와 설정 적용
+    - `01-03` 확장 구성 요소(Registry·Runner·Pages·KAS·MailRoom·검색·Geo)
+    - `01-04` HA 분리 구성과 관측 계층(Praefect·Patroni·PgBouncer·Consul·Exporter)
+  - 02 인증: `02-01` OIDC(OmniAuth) 외부 IdP·인증 브로커 연동(폐쇄망 사설 CA·다단 리버스 프록시 포함), `02-02` 세션 만료·2단계 인증과 비상 로그인
+  - 03 연동: `03-01` Webhook 동작과 자동 비활성화
 
 
 
