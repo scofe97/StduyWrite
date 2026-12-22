@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 648" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">CPU 가상화와 OS 프레임워크 연결 구조</title><desc id="dd">호스트 유저 공간 VMM이 OS 가상화 창구(A)를 거쳐 macOS XNU 커널 또는 Windows NT(루트 파티션) 아래 Hyper-V 하이퍼바이저(Type 1)의 특권 제어(B)로 CPU 가상화(EL2·VT-x·AMD-V)를 열어 게스트 VM을 실행(C)하고, MMU(EPT·NPT·Stage-2)가 메모리 경계를 강제하는 구조.</desc>
+<rect width="960" height="648" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VIRTUALIZATION · 03-03 · ARCHITECTURE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">CPU 가상화와 OS 프레임워크 연결 구조</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">VMM이 OS 창구(A)로 macOS XNU·Windows Hyper-V 특권 제어(B)를 거쳐 CPU 가상화(C)로 VM을 실행하고 MMU로 격리합니다.</text>
+<rect x="20" y="144" width="488" height="96" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="134.25" width="133.0" height="19.5" fill="#0D1117"/>
+<text x="40" y="148.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">호스트 유저 공간</text>
+<rect x="20" y="284" width="488" height="156" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="274.25" width="120.0" height="19.5" fill="#0D1117"/>
+<text x="40" y="288.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">특권 제어 계층</text>
+<rect x="652" y="144" width="288" height="296" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="664" y="134.25" width="185.0" height="19.5" fill="#0D1117"/>
+<text x="672" y="148.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">게스트 경량 리눅스 VM</text>
+<rect x="20" y="484" width="920" height="96" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="474.25" width="107.0" height="19.5" fill="#0D1117"/>
+<text x="40" y="488.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">물리 하드웨어</text>
+<rect x="92" y="92" width="192" height="28" rx="14" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="188" y="111" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: VMM VM 부팅 요청</text>
+<path d="M 188 120 L 188 170" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 204 200 L 294 200" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="250" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">A 공식 창구</text>
+<path d="M 344 228 L 344 256 L 196 256 L 196 306" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 374 228 L 374 306" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="386" y="268" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">창구 위임</text>
+<path d="M 374 348 L 374 378" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 176 424 L 176 510" fill="none" stroke="#E3B341" stroke-width="1.6" marker-end="url(#warn)"/>
+<path d="M 374 424 L 374 510" fill="none" stroke="#E3B341" stroke-width="1.6" marker-end="url(#warn)"/>
+<text x="276" y="464" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">B 특권 스위치 개방</text>
+<path d="M 540 512 L 540 362 L 666 362" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="596" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">C 격리 실행</text>
+<path d="M 796 512 L 796 394" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="808" y="464" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">메모리 경계 강제</text>
+<path d="M 796 332 L 796 234" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="808" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">컨테이너 실행</text>
+<rect x="36" y="172" width="168" height="56" rx="6" fill="#6A95D80E" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="120" y="195" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">런타임 VMM</text>
+<text x="120" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Docker·OrbStack·Lima</text>
+<rect x="296" y="172" width="196" height="56" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="394" y="195" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">OS 가상화 창구</text>
+<text x="394" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Mac VF·HVF · Win API</text>
+<rect x="668" y="172" width="256" height="60" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="796" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">OCI 컨테이너</text>
+<text x="796" y="218" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">앱 · namespace · cgroup</text>
+<rect x="668" y="332" width="256" height="60" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="796" y="356" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">게스트 리눅스 커널</text>
+<text x="796" y="378" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">linuxkit · orbstack · WSL2</text>
+<rect x="36" y="512" width="524" height="56" rx="6" fill="#E3B3410E" stroke="#E3B341" stroke-width="1.1"/>
+<text x="298" y="535" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">CPU 하드웨어 가상화 (EL2 · VT-x · AMD-V)</text>
+<text x="298" y="556" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">게스트 코드 고속 직접 실행 (Non-Root · 게스트 모드)</text>
+<rect x="668" y="512" width="256" height="56" rx="6" fill="#E3B3410E" stroke="#E3B341" stroke-width="1.1"/>
+<text x="796" y="535" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">MMU 메모리 울타리</text>
+<text x="796" y="556" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">EPT · NPT · Stage-2 격리</text>
+<rect x="36" y="308" width="196" height="116" rx="6" fill="#E3B3410E" stroke="#E3B341" stroke-width="1.1"/>
+<text x="134" y="358" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">macOS · XNU 커널</text>
+<text x="134" y="382" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">커널이 직접 특권 제어</text>
+<rect x="256" y="308" width="236" height="40" rx="6" fill="#6A95D80E" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="374" y="333" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Windows NT (루트 파티션)</text>
+<rect x="256" y="380" width="236" height="44" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="374" y="398" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Hyper-V 하이퍼바이저</text>
+<text x="374" y="417" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Type 1 · NT 아래 제어</text>
+<line x1="12" y1="600" x2="912" y2="600" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="622" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="612" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="622" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">호스트 VMM · NT</text>
+<rect x="300" y="612" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="322" y="622" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">OS 창구 (핵심)</text>
+<rect x="474" y="612" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="496" y="622" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">커널 · Hyper-V · HW</text>
+<rect x="739" y="612" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="761" y="622" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">게스트 VM · 컨테이너</text>
+</svg>

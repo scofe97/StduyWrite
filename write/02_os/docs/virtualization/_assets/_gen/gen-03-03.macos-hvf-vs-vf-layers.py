@@ -13,8 +13,8 @@ d = D(
     H,
     "VIRTUALIZATION · 03-03 · LAYER STACK",
     "macOS 가상화 두 층 — HVF vs VF",
-    "macOS XNU 커널과 Apple Silicon EL2·VT-x 위에서 저수준 Hypervisor.framework(vCPU·메모리 직접 제어)와 고수준 Virtualization.framework(VZLinuxBootLoader·virtio-fs·Rosetta 내장)가 나란히 갈라지는 5계층 구조를 대비한다.",
-    "저수준 HVF는 vCPU·메모리만 노출해 VMM 구현이 필요하고, 고수준 VF는 부트로더·virtio·Rosetta까지 기본 제공합니다.",
+    "macOS XNU 커널과 Apple Silicon EL2·VT-x 위에서 저수준 Hypervisor.framework(vCPU·메모리 직접 제어, macOS 15.0+ Apple Silicon GICv3 포함)와 고수준 Virtualization.framework(VZLinuxBootLoader·virtio-fs·Rosetta 내장)가 나란히 갈라지는 5계층 구조를 대비한다.",
+    "저수준 HVF는 vCPU·메모리 중심 API라 VMM 구현이 필요하고, 고수준 VF는 부트로더·virtio·Rosetta까지 기본 제공합니다.",
 )
 
 
@@ -56,8 +56,8 @@ for ri, (tag, sub) in enumerate(layers):
     d.t(IDX_X + IDX_W // 2, y + 44, sub, 13, MUTED, KR, "middle", 400)
 
 # 세로 연결 화살표 (z-order: 상자보다 먼저 그림)
-cx0 = COL_X0 + COL_W // 2  # 286
-cx1 = COL_X1 + COL_W // 2  # 650
+cx0 = COL_X0 + COL_W // 2  # 282
+cx1 = COL_X1 + COL_W // 2  # 638
 left_arrows = [(INFO, "info"), (WARN, "warn"), (WARN, "warn"), (WARN, "warn")]
 right_arrows = [(INFO, "info"), (OK, "ok"), (ACC, "acc"), (ACC, "acc")]
 
@@ -69,11 +69,11 @@ for ri in range(4):
     d.arrow([(cx0, y_from), (cx0, y_to)], c=c0, m=m0, sw=1.4)
     d.arrow([(cx1, y_from), (cx1, y_to)], c=c1, m=m1, sw=1.5)
 
-# 우열 VF 기본 제공 범위 측면 괄호 (L2~L1: y=276..408)
-BR_X = COL_X1 + COL_W + 12  # 816
-BR_Y0 = ROW_Y0 + 2 * ROW_STRIDE       # 276
-BR_Y1 = ROW_Y0 + 3 * ROW_STRIDE + ROW_H  # 408
-BR_MID = (BR_Y0 + BR_Y1) // 2         # 342
+# 우열 VF 기본 제공 범위 측면 괄호 (L1 Virtualization.framework 영역만: y=352..408)
+BR_X = COL_X1 + COL_W + 12               # 816
+BR_Y0 = ROW_Y0 + 3 * ROW_STRIDE          # 352 (L1 상단)
+BR_Y1 = ROW_Y0 + 3 * ROW_STRIDE + ROW_H  # 408 (L1 하단)
+BR_MID = (BR_Y0 + BR_Y1) // 2            # 380
 d.path(f"M {BR_X},{BR_Y0 + 4} H {BR_X + 8} V {BR_Y1 - 4} H {BR_X}", ACC, 1.4)
 d.t(BR_X + 16, BR_MID - 16, "VF 내장 범위", 13, ACC, KR, "start", 600)
 d.t(BR_X + 16, BR_MID + 4, "부트 · virtio", 13, MUTED, KR, "start", 400)
@@ -83,9 +83,9 @@ d.t(BR_X + 16, BR_MID + 24, "Rosetta 연동", 13, MUTED, KR, "start", 400)
 cells = [
     # (col_x, row, title, sub, color, focal)
     (COL_X0, 0, "컨테이너 · 리눅스 앱", "namespace, cgroup", INFO, False),
-    (COL_X0, 1, "리눅스 커널 · Sentry", "QEMU: 커널 / gvx: 시스콜 처리", INFO, False),
+    (COL_X0, 1, "리눅스 커널 · Sentry", "QEMU(커널) · gvx(유저 공간 시스콜)", INFO, False),
     (COL_X0, 2, "직접 구현 VMM", "QEMU(hvf), gvx", WARN, False),
-    (COL_X0, 3, "Hypervisor.framework", "hv_vcpu_run · 메모리 제어", WARN, False),
+    (COL_X0, 3, "Hypervisor.framework", "hv_vcpu_run · 메모리 · GIC(15+)", WARN, False),
     (COL_X1, 0, "리눅스 컨테이너", "namespace, cgroup", INFO, False),
     (COL_X1, 1, "경량 리눅스 VM", "게스트 리눅스 커널", INFO, False),
     (COL_X1, 2, "컨테이너 런타임", "Docker, OrbStack, Lima", OK, False),

@@ -4,8 +4,8 @@ scope: durable
 level: 기본
 last_verified: null
 blocked_count: null
-next_lesson: "03-02.Kata Containers·gVisor와 컨테이너 샌드박싱 Phase 1 진행 (03-01 Phase 2·증상 역색인 완료)"
-updated: 2026-12-21
+next_lesson: "3단계 kernel/04-01.namespace 8종·구조·시스템 콜 또는 1~2단계 Phase 3 클라우드 VM 일괄 실습 (03-03 Phase 2·증상 역색인·G1 완료)"
+updated: 2026-12-22
 ---
 
 # virtualization 학습 상태
@@ -212,6 +212,67 @@ updated: 2026-12-21
 - 핵심 절 2곳 자답 완료: `§1` 통과(호스트 `Ring 3` 위치·`/dev/kvm` 유지·3대 비용 정리), `§2+Spring` 통과(RAM 복제·`VMGenID` vs `CRaC`).
 - Phase 3 미실행(로컬 macOS KVM 부재·G1 시점 일괄 예정), Phase 4 이월(복습 시 일괄 진행, `last_verified: null` 유지).
 
+### 03-02 Phase 1 (12-21)
+- Q1 대상: `03-02` §1~§2 (`runc` 공유 커널·`seccomp`/LSM 한계, `gVisor` `Sentry`·`Gofer`·`Systrap`, 3단계 격리 경계)
+- Q1 첫 예측: `runc` 용어를 몰랐으며 `seccomp`·AppArmor가 있는데 왜 호스트 커널 탈출 위험이 남는지 모름.
+- Q1 판정: `몰랐던 사실` — 허용 경로와 단일 공유 커널 전파 인과, `gVisor` 유저공간 커널(`Sentry`·`Gofer`)·중첩 가상화 제약을 몰랐음.
+- Q1 근거: 필수 허용 syscall 전제 뒤 공유 커널 원인을 도출함. "단순 전달과 차이" 반문 뒤 `Sentry` 자체 처리·3단계 경계를 정리함.
+- Q1 도움: `도움받은 응답` (1차: `runc` 정의·필수 허용 syscall 전제. 2차: 버그 발동 인과·3단계 비교 그림 뒤 정리 통과).
+- Q1 방식·효과: 필수 허용 syscall 계층 도식(`도움됨`), 3단계 격리 경계 번호 흐름(`도움됨`), 중첩 가상화 3층 그림(`보충`).
+- 보강 후보: `03-02` ## 1 › ### 공유 커널 syscall 공격 표면 — `runc` 한 줄 사전 정의와 악성 파드 버그 발동·노드 전파 인과 명시
+- 보강 후보: `03-02` ## 1 › ### runc·gVisor·Kata 격리 비교 — 중첩 가상화 없는 일반 클라우드 VM에서 Kata 불가·gVisor 가능 이유 1줄 연결
+- Q2 대상: `03-02` §3 (Kata K8s·CRI 연동, Pod 단위 경량 VM 경계, `shim`·`kata-agent`·`vsock`·`virtio-fs`, VMM 스토리지)
+- Q2 첫 예측: 게스트 OS라 띄우기 느리고 `virtio`라 느려진다고 추측함. 중계·파일 전달은 모름. 비교는 격리 얻고 속도 잃음으로 답함.
+- Q2 판정: `잘못 알던 인과` — 단순 속도 저하로 추측함. 실제 원인은 커널·RAM·파일시스템 단절과 중계(`kata-agent`)·공유(`virtio-fs`) 필요성.
+- Q2 근거: 첫 예측에서 VM 단절과 중계 구조를 놓침. 호스트↔VM 벽 도식 뒤 에이전트·`shim` 방향을 짚었고 4단 설명 뒤 전체 흐름·비교를 정리함.
+- Q2 도움: `도움받은 응답` (1차: VT-x 게스트 커널 직행 설명·호스트↔VM 벽 도식. 2차: 두 번째 모름 → 5단계 흐름·VMM·비교표 설명 뒤 통과).
+- Q2 방식·효과: 게스트 RAM 내 `VM Exit` 0회 설명(`도움됨`), `runc` vs Kata 5단계 계층 도식(`도움됨`), `gVisor` vs Kata 1축 비교표(`도움됨`).
+- 보강 후보: `03-02` ## 3 › ### 게스트 커널·agent·virtio-fs — `shim` 존재 이유(데몬 재시작 분리·표준 중계)와 `virtiofsd` 데몬 뜻 1줄 보강
+- Q3 대상: `03-02` §4·Spring 관점 (`RuntimeClass` 분리, `podFixed`·Kata `limits` 계산, Spring I/O·호스트 eBPF 공백)
+- Q3 첫 예측: OOM은 VM 크기와 관련 있다고 추측함. eBPF 공백·Spring 지연·워크로드 분리 해법과 비교는 모름.
+- Q3 판정: `몰랐던 사실` — VM 크기 감각은 근접했으나 `podFixed`·호스트 eBPF 시야 단절·`RuntimeClass` 분리·앱 내부 관측을 몰랐음.
+- Q3 근거: 3장애 그림 뒤 추가 메모리·게스트 커널 시야 차단·경계 지연을 바로 정리함. 분리·해결은 2차 설명 뒤 자기 말로 정리 통과함.
+- Q3 도움: `도움받은 응답` (1차: `containerd`→`shim` 3분기·3장애 그림. 2차: 두 번째 모름 → `RuntimeClass`·`podFixed`·OTel 설명 뒤 통과).
+- Q3 방식·효과: `containerd`→3분기 `shim` 도식(`도움됨`), 복도 CCTV(eBPF) 비유(`도움됨`), 워크로드 분리 그림(`도움됨`).
+- 보강 후보: `03-02` ## 4 › ### CRI 핸들러와 RuntimeClass — `kubelet`→`containerd`→`shim`(`runc`·`runsc`·`kata`) 3분기 도식 추가 요청
+- Phase 1 완료(12-21): Q1~Q3 통과(Q2 `잘못 알던 인과`, Q1·Q3 `몰랐던 사실`, 3문항 모두 `도움받은 응답`). Phase 2 원문 대조 진입.
+
+### 03-02 Phase 2 (12-21)
+- 판정 표·원문 대조 이견 없음. `03-02` 자동 게이트(읽기 전용) 통과(`실패 항목 합계: 0`).
+- 핵심 절 2곳 자답 완료: `§3` 통과(1차 모름 뒤 두 다리·`gVisor` 구분 그림으로 정리, 도움받은 응답), `§1·§4·Spring` 통과.
+- 추가 질문 해소: Windows/macOS `gVisor` 리눅스 커널 전제(WSL2)·`dockerd` vs `containerd`·`nerdctl`·`runc` eBPF vs OTel 역할 구분.
+- Phase 3 미실행(로컬 macOS KVM 부재·G1 시점 일괄 예정), Phase 4 이월(복습 시 일괄 진행, `last_verified: null` 유지).
+
+### 03-03 Phase 1 (12-21)
+- Q1 대상: `03-03` §1 (XNU·NT 커널 제약, 5단계 컨테이너 구동 골격, 번역 계층 WSL1 vs 경량 리눅스 VM)
+- Q1 첫 예측: 원인(리눅스 시스콜·`namespace` 미지원)과 해결 방향(경량 리눅스 VM)은 일치함. `linuxkit`/`orbstack` 커널과 VMM 경계·CPU 가상화 vs vCPU 구분을 물었고, 비교에서 호환성 한계와 VM의 잃는 점이 빠짐.
+- Q1 판정: `몰랐던 사실` — 커널 불일치 원인과 경량 VM 방향은 일치했으나, 5단계 중 하이퍼바이저 프레임워크 층·WSL1 호환성 한계·VM의 메모리 및 호스트↔VM 경계 비용을 몰랐음.
+- Q1 근거: 첫 예측에서 번역 오버헤드만 짚고 호환성·VM 비용을 놓침. 5단계 계층 도식과 2전제 뒤 완전 호환(얻음) vs VM 무게(잃음)를 자기 말로 정리 통과함.
+- Q1 도움: `도움받은 응답` (1차: 커널·VMM·CPU가상화 정리 + 5단계 계층 도식 + 2전제 후 비교·정리 통과).
+- Q1 방식·효과: 5단계 실제 계층+번호 흐름 도식(`도움됨`), `linuxkit`/`orbstack` 커널 vs VMM 구분(`도움됨`).
+- 보강 후보: `03-03` ## 1 › ### 5단계 구동 골격과 Windows 컨테이너 — `linuxkit`·`orbstack`이 VM 안 게스트 커널이고 VMM은 호스트 쪽 관리기라는 1줄 구분 보강
+- Q2 대상: `03-03` §2~§3 (macOS `HVF` vs `VF` 추상화·트레이드오프, macOS 런타임 3종·`gvx`·`docker run -v` 파일 경계)
+- Q2 첫 예측: `KEXT` 기피 원인(커널 패닉·격리 붕괴)은 정확히 짚었으나, `HVF` vs `VF` 분리를 유저공간 격리 여부로 혼동함(부담·해결·비교 미응답).
+- Q2 판정: `잘못 알던 인과` — `KEXT` 위험 원인은 일치했으나, `HVF`와 `VF` 둘 다 유저공간 프레임워크이며 차이는 추상화 수준(저수준 부품 vs 표준 VM 키트)임을 혼동함.
+- Q2 근거: 첫 예측에서 `VF`만 유저공간 격리로 추론함. `KEXT`/`HVF`/`VF` 계층 도식과 맥 앱 개발자 입장·2다리(`vsock`·`virtio-fs`) 그림 뒤 핵심을 자기 말로 정리 통과함.
+- Q2 도움: `도움받은 응답` (1차: `HVF`/`VF` 둘 다 유저공간 도식 + 좁힌 질문. 2차: 자세히 설명 요청 → 개발자 입장 대조·2다리 단순화 그림 뒤 통과).
+- Q2 방식·효과: 7단계 한꺼번에 도식(`효과 낮음 — 복잡 체감`), `KEXT`/`HVF`/`VF` 계층 도식(`도움됨`), 맥 앱 개발자 입장 대조·2다리 단순화 그림(`도움됨`).
+- 보강 후보: `03-03` ## 3 도식(`03-03.macos-docker-run-flow`)·설명 — 7단계를 "다리 1(명령 전달 `vsock`) · 다리 2(파일 공유 `virtio-fs`)" 2축으로 먼저 요약해 인지부하 완화
+- Q3 대상: `03-03` §4 · Spring 관점 (Windows `WSL2` 유틸리티 VM, `ext4.vhdx` vs `/mnt/c` `9P` 경계와 `inotify`, 메모리·네트워크)
+- Q3 첫 예측: 작은 빌드 파일 오버헤드는 짐작했으나 리눅스 커널과의 연관성·`/mnt/c` `9P` 경계·해결·비교는 모름.
+- Q3 판정: `몰랐던 사실` — 작은 파일 I/O 오버헤드는 짐작했으나, `/mnt/c`의 `9P` 통역 왕복과 `ext4.vhdx` 직접 관리·`inotify` 경계 단절을 몰랐음.
+- Q3 근거: 첫 예측에서 리눅스 커널과 파일 경로의 관계를 물음. 집 안(`ext4.vhdx`) vs 옆집(`/mnt/c` `9P`) 2갈래 그림 뒤 경로별 오버헤드 차이를 바로 정리 통과함.
+- Q3 도움: `도움받은 응답` (1차: `ext4.vhdx` vs `/mnt/c` `9P`·`inotify` 2갈래 그림 + 좁힌 질문 뒤 통과).
+- Q3 방식·효과: 집 안(`~`·`ext4.vhdx`) vs 옆집(`/mnt/c`·`9P`·`NTFS`) 2갈래 도식(`도움됨`).
+- Phase 1 완료(12-21): Q1~Q3 통과(Q2 `잘못 알던 인과`, Q1·Q3 `몰랐던 사실`, 3문항 모두 `도움받은 응답`). Q2·Q3 공통 뿌리(호스트↔VM 파일 경계) 짚고 Phase 2 원문 대조 진입.
+
+### 03-03 Phase 2 (12-22)
+- 판정 표·원문 대조 이견 없음. `03-03` 자동 게이트(읽기 전용) 통과(`실패 항목 합계: 0`).
+- 핵심 절 2곳 자답 완료: `§2`(HVF vs VF 추상화 차이) 통과, `§4`(WSL2 `ext4.vhdx` vs `/mnt/c` `9P`·`inotify` 경계) 통과.
+- G1 3분 구두 설명(12-22): 1·3·4단계 핵심 인과는 독립 정리 통과함. 2단계(VM 1대·경량 VM·CPU 직접 실행+EPT 울타리·OS 프레임워크)는 보충 뒤 재확인 통과함(`도움받은 응답`, 복습 시 독립 리허설 권장).
+- 보강 후보: `03-03` ## 1 › ### 5단계 구동 골격과 Windows 컨테이너 — CPU 가상화(고속 직접 실행 + EPT 하드웨어 울타리) 특권 스위치를 OS 프레임워크가 유저공간 런타임에 열어 주는 1→2단계 다리 설명·도식 추가
+- Phase 3 미실행(로컬 macOS KVM 부재·G1 시점 일괄 예정), Phase 4 이월(복습 시 일괄 진행, `last_verified: null` 유지).
+
 
 
 ## 증상 역색인
@@ -237,6 +298,16 @@ updated: 2026-12-21
 - **microVM 전환 뒤 호스트 `top`에 Java 미표시·간헐 OOM**: 독립 게스트 커널 VM이라 호스트에서 내부 프로세스가 안 보인다. 게스트 내 Micrometer·OTel 전송과 게스트 커널 몫을 뺀 `-Xmx` 재산정을 본다.
 - **Firecracker로 K8s 파드·장기 VM 통합 시 볼륨·핫플러그 불가**: Firecracker는 공격 표면 최소화로 `virtio-fs`·vCPU 핫플러그·이주를 뺐다. 장기 운영·Kata 파드는 Cloud Hypervisor(GPU·기밀은 QEMU)를 고른다.
 
+### 03-02. Kata·gVisor 샌드박싱
+- **샌드박스(gVisor·Kata) 전환 뒤 JVM Pod 즉시 OOMKilled**: `RuntimeClass.overhead.podFixed` 누락 여부를 본다. Kata `runtime-rs`에서 CPU `limit`만 두고 메모리 `limit`을 비우면 `0 + overhead_memory`로 즉시 OOM된다.
+- **샌드박스 노드에서 호스트 DaemonSet eBPF(Falco·Tetragon) 로그 공백**: 호스트 커널에는 `runsc`·VMM 껍데기만 보인다. `gVisor` 내부 eBPF도 불가하므로 OTel Java Agent·Micrometer OTLP와 `stdout` 로그를 본다.
+- **클라우드 일반 VM 노드에 Kata 배포 실패·Firecracker 전환 시 `overlayfs` 실패**: 일반 VM의 `/dev/kvm`(중첩 가상화) 부재를 먼저 본다. Firecracker는 `virtio-fs` 미지원이므로 `devmapper` 블록 스토리지를 확인한다.
+
+### 03-03. macOS·WSL2 컨테이너
+- **macOS·WSL2에서 Spring Gradle 빌드·`git status` 지연 및 DevTools 핫 리로드 먹통**: 바인드 마운트가 호스트↔VM 경계(macOS `virtio-fs`·Windows `/mnt/c` `9P`)를 왕복하는지 본다. WSL2 소스는 `ext4.vhdx`(`~/...`)로 옮기고 macOS `.gradle` 캐시·DB는 Docker `named volume`으로 뺀다.
+- **Apple Silicon Mac `linux/amd64` 실행 실패·OrbStack `lxc`·`/dev/kvm` 부재**: `docker image inspect`와 `VF`+`Rosetta 2` 여부를 본다(Docker VMM은 미지원). `lxc`는 OrbStack 단일 VM 격리이며 ARM64에 `vmx`/`svm`은 원래 없다.
+- **16GB Windows 노트북 WSL2 Compose 8GB 초과 지연·OOM(`exit 137`)·`127.0.0.1` DB 접속 실패**: `.wslconfig` 기본값(RAM 50%·스왑 25%) 초과로 스왑·OOM에 걸렸는지 본다. Windows 호스트 DB에 `127.0.0.1`로 붙으려면 `networkingMode=mirrored` 설정 뒤 `wsl --shutdown`으로 재시작한다.
+
 
 
 ## 미해결 질문
@@ -245,7 +316,9 @@ updated: 2026-12-21
 
 
 ## 다음 레슨 후보 + 고른 이유
-- `03-02.Kata Containers·gVisor와 컨테이너 샌드박싱` — `03-01` Phase 2·증상 역색인 완료(12-21). 다음은 `03-02` → `03-03` 으로 G1을 완성한다.
+- `3단계 kernel/04-01`(namespace) 또는 `1~2단계 Phase 3 클라우드 VM 실습` — `03-03` Phase 2·증상 역색인·G1 완료(12-22). `03-03` 보강 후보 3건 메인 이관 뒤 선택한다.
+- `03-03.macOS HVF·VF와 Windows WSL2 컨테이너 구동 구조` — Phase 1·2 및 증상 역색인·G1 완료(12-22). Phase 3은 G1 시점에 몰아서 진행하고 Phase 4는 복습 시 일괄 진행한다.
+- `03-02.Kata Containers·gVisor와 컨테이너 샌드박싱` — Phase 1·2 및 증상 역색인 완료(12-21). Phase 3은 G1 시점에 몰아서 진행하고 Phase 4는 복습 시 일괄 진행한다.
 - `03-01.Firecracker·Cloud Hypervisor와 microVM` — Phase 1·2 및 증상 역색인 완료(12-21). Phase 3은 G1 시점에 몰아서 진행하고 Phase 4는 복습 시 일괄 진행한다.
 - `02-02.IO 가상화·virtio·VFIO·SR-IOV` — Phase 1·2 및 증상 역색인 완료(12-20). Phase 3(KVM 호스트 실습)은 G1 시점에 몰아서 진행하고 Phase 4는 복습 시 일괄 진행한다.
 - `01-02.메모리 가상화·EPT·NPT` — 5분 큰 그림 브리지 완료(12-20). 2D Page Walk·VPID·THP 세부는 큰 그림 우선 방향에 따라 생략하고 필요 시 재조회한다.
@@ -259,6 +332,8 @@ updated: 2026-12-21
 - `02-01` 저수준 세부(`/dev/kvm` 상수·`bql_lock` 내부) — 큰 그림 우선 생략. 다시 볼 조건: KVM I/O 병목이나 VMM 내부 구현을 직접 팔 때
 - `02-02` 저수준 세부(Virtqueue 필드·`vhost-user` 소켓 상수·`VFIO` `ioctl`·`SR-IOV` 회로) — 큰 그림 우선 생략. 다시 볼 조건: 고속 NIC·GPU 패스스루 튜닝 시
 - `03-01` 저수준 세부(`rust-vmm` 크레이트·`jailer` CLI·`Uffd`/`SharedMemfd`·`iommufd`) — 큰 그림 우선 생략. 다시 볼 조건: microVM 직접 구축 시
+- `03-02` 저수준 세부(`Systrap` 시그널 프레임·`LISAFS` RPC·`containerd` TOML 세부) — 큰 그림 우선 생략. 다시 볼 조건: 샌드박스 런타임 클러스터 직접 구축·튜닝 시
+- `03-03` 저수준 세부(Mach/XNU API 상수·Hyper-V VMBus 레지스터·`.wslconfig` 세부 키) — 큰 그림 우선 생략. 다시 볼 조건: macOS `minivm`(G4-b) 직접 구현·WSL2 심층 튜닝 시
 - 데스크톱 가상화(VDI) 제품 설계 — 로드맵 제외. 다시 볼 조건: 사내 원격 데스크톱 인프라를 직접 설계할 때
 - `How Linux Works, 3rd Edition` Ch3(Devices) — 장치 드라이버 기초. 다시 볼 조건: `02-02` I/O 가상화에서 막힐 때 (`02_os/book/` 미작성 후보)
 - `OSTEP` 36장(I/O Devices)·부록 B(VMM) — 장치·VMM 원리 참고. 다시 볼 조건: 드라이버·VMM 기초 보강 시 (`ostep/README.md` 미작성 목록)

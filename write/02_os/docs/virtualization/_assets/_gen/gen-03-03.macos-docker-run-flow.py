@@ -7,14 +7,14 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-W, H = 960, 552
+W, H = 960, 596
 d = D(
     W,
     H,
     "VIRTUALIZATION · 03-03 · SWIMLANE",
     "macOS docker run -v 요청·파일 경계 흐름",
-    "macOS 호스트의 docker run -v ./src:/app 명령이 Unix 소켓 포워딩으로 Virtualization.framework 경계를 건너 리눅스 VM의 dockerd·containerd·runc와 커널에서 컨테이너를 만들고, 실행 중인 컨테이너 앱의 /app 접근이 virtio-fs를 통해 호스트 APFS ./src와 왕복하는 7단계 흐름.",
-    "컨테이너 생성(1~4)은 소켓 포워딩으로 리눅스 VM에 전달되고, 실행 중 파일 I/O(5~7)는 virtio-fs로 호스트 APFS와 왕복합니다.",
+    "macOS 호스트의 docker run -v ./src:/app 명령이 다리 1(vsock, 1~4단계)을 통해 Virtualization.framework 경계를 건너 리눅스 VM의 dockerd·containerd·runc와 커널에서 컨테이너를 만들고, 실행 중인 컨테이너 앱의 /app 접근이 다리 2(virtio-fs, 5~7단계)를 통해 호스트 APFS ./src와 왕복하는 7단계 흐름.",
+    "다리 1(vsock, 1→4)은 컨테이너 생성 명령을 VM에 전달하고, 다리 2(virtio-fs, 5→7)는 실행 중 /app 파일 I/O를 호스트 APFS와 왕복합니다.",
 )
 
 
@@ -34,28 +34,37 @@ X0 = 132
 NX = [X0 + j * STRIDE for j in range(N_COLS)]   # [132, 300, 468, 636, 804] -> 끝 948
 CX = [x + NODE_W // 2 for x in NX]              # [204, 372, 540, 708, 876]
 
+# 상단 2축 다리 그룹 헤더 띠 (y=92..140, 높이 48)
+GRP_Y, GRP_H = 92, 48
+GRP1_X, GRP1_W = NX[0], (NX[3] + NODE_W) - NX[0]  # 132..780 (폭 648)
+GRP2_X, GRP2_W = NX[4], NODE_W                    # 804..948 (폭 144)
+
 LANE_H = 112
-LANE_TOP = [148, 260, 372]                      # 바닥 = 484
-NODE_Y = [t + 24 for t in LANE_TOP]             # [172, 284, 396]
-NODE_MID = [y + NODE_H // 2 for y in NODE_Y]    # [204, 316, 428]
+LANE_TOP = [196, 308, 420]                      # 바닥 = 532
+NODE_Y = [t + 24 for t in LANE_TOP]             # [220, 332, 444]
+NODE_MID = [y + NODE_H // 2 for y in NODE_Y]    # [252, 364, 476]
 
 # 구간 경계 x (col 3과 col 4 사이: 780..804의 정중앙)
 PHASE_X = 792
 
-# 시작 요청 트리거 칩 (노드 1의 CX[0]=204에 중앙 정렬, y=92..120)
+# 상단 2축 다리 그룹 헤더 (다리 1: 명령 전달 1→4 vs 다리 2: 파일 공유 5→7)
+d.tone(GRP1_X, GRP_Y, GRP1_W, GRP_H, WARN, r=6, op="10", sw=1.1)
+d.t(GRP1_X + GRP1_W // 2, GRP_Y + 20, "다리 1: 명령 전달 (1→4)", 13, WARN, KR, "middle", 600)
+d.t(GRP1_X + GRP1_W // 2, GRP_Y + 40, "vsock · 컨테이너 생성 경로", 13, MUTED, KR, "middle", 400)
+
+d.tone(GRP2_X, GRP_Y, GRP2_W, GRP_H, ACC, r=6, op="14", sw=1.2)
+d.t(GRP2_X + GRP2_W // 2, GRP_Y + 20, "다리 2: 파일 공유", 13, ACC, KR, "middle", 600)
+d.t(GRP2_X + GRP2_W // 2, GRP_Y + 40, "virtio-fs (5→7)", 12, ACC, MONO, "middle", 600)
+
+# 시작 요청 트리거 칩 (노드 1의 CX[0]=204에 중앙 정렬, y=152..180)
 TRIG_W, TRIG_H = 160, 28
-TRIG_X, TRIG_Y = CX[0] - TRIG_W // 2, 92        # x=124..284
+TRIG_X, TRIG_Y = CX[0] - TRIG_W // 2, 152       # x=124..284
 d.tone(TRIG_X, TRIG_Y, TRIG_W, TRIG_H, INFO, r=14, op="18", sw=1.1)
 d.t(CX[0], TRIG_Y + 19, "시작: docker run -v", 13, INFO, KR, "middle", 600)
 
-# 상단 구간 라벨 (생성 요청 1~4 vs 파일 I/O 왕복 5~7)
-d.t((300 + 780) // 2, 111, "컨테이너 생성 (1~4)", 13, MUTED, KR, "middle", 600)
-d.tone(NX[4], 92, NODE_W, 28, ACC, r=14, op="14", sw=1.1)
-d.t(CX[4], 111, "파일 I/O 왕복 (5~7)", 13, ACC, KR, "middle", 600)
-
-# 레인 구분선 및 구간 세로 점선
+# 레인 구분선 및 구간 세로 점선 (상단 그룹 헤더부터 하단 레인까지 연속 구분)
 d.line(DIV_X, LANE_TOP[0], DIV_X, LANE_TOP[2] + LANE_H, RULE, 0.9)
-d.line(PHASE_X, LANE_TOP[0], PHASE_X, LANE_TOP[2] + LANE_H, ACC, 0.9, dash="4 4")
+d.line(PHASE_X, GRP_Y, PHASE_X, LANE_TOP[2] + LANE_H, ACC, 0.9, dash="4 4")
 for y_div in (LANE_TOP[0], LANE_TOP[1], LANE_TOP[2], LANE_TOP[2] + LANE_H):
     d.line(16, y_div, W - 16, y_div, RULE, 0.8)
 
@@ -125,9 +134,9 @@ for lane, col, title, sub, c, focal in NODES:
     d.t(cx, y + 26, title, 13, ACC if focal else INK, fam_of(title), "middle", 600)
     d.t(cx, y + 48, sub, s_sz, ACC if focal else MUTED, fam_of(sub), "middle", 600 if focal else 400)
 
-# 범례 (y=504, 바닥 여백 24px >= 16px)
+# 범례 (y=552, 바닥 여백 20px >= 16px)
 d.legend(
-    504,
+    552,
     [
         ("macOS 호스트", INFO),
         ("소켓 중계", WARN),
