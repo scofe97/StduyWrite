@@ -26,7 +26,7 @@
 | **G1** | 1주차 (+7d) | - | GCP 1모듈 위에 LGTM(Prometheus·Loki·Grafana Alloy·Alertmanager)을 선언형으로 배포한다. 앱 NS `PodSecurity baseline` 유지, 관측 NS 최소 권한 분리, Alloy RO rootfs `/tmp` `emptyDir` 분리를 구성한다. 수집기 0개 침묵 중단을 감지하는 `absent()`/`up == 0` 메타 모니터링을 깨뜨리기 실험으로 검증하고 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
 | **G2** | 2주차 전반 (+11d) | - | OpenTelemetry Collector 와 Tempo 분산 추적 파이프라인을 연동한다. 샘플 앱 요청의 span p95 지연 분해와 Grafana Loki 로그↔Tempo `trace_id` 상관관계 대시보드를 JSON/Provisioning 코드로 완성한다. 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
 | **G3** | 2주차 후반~3주차 전반 (+16d) | - | SLI/SLO Multi-Window Multi-Burn-Rate `PrometheusRule` 과 `promtool test rules` CI 단위 테스트 게이트를 작성한다. Alertmanager `inhibit_rules`·라우팅을 검증하고 `limits` 부재·사이드카 혼입에 따른 메모리 분모 왜곡 오탐을 재현·해소해 실측한다. 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
-| **G4** | 3주차 후반 (+21d) | - | 피크 부하 실측(p95/p99) 기반으로 Pod `requests/limits` QoS 를 전환한다. 레지스트리 인증 실패·계정 잠금 급증을 선제 탐지하는 Loki 로그 경보(감사 로그 5대 시나리오 외 직접 작성·검증할 실습 산출물)를 구축하고 튜닝 전후 오탐 알림 감소율을 정량 계측한다. 검증 직후 GCP 모듈을 즉시 `terraform destroy` 하고 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
+| **G4** | 3주차 후반 (+21d) | - | 피크 부하 실측(p95/p99) 기반으로 Pod `requests/limits` QoS 를 전환한다. 부하를 걸어 HPA 확장과 CPU throttling 을 함께 관측한다. 레지스트리 인증 실패·계정 잠금 급증을 선제 탐지하는 Loki 로그 경보(감사 로그 5대 시나리오 외 직접 작성·검증할 실습 산출물)를 구축한다. CI 빌드 큐 적체·빌드 실패율·빌드 파드 OOM 경보를 추가하고 튜닝 전후 오탐 알림 감소율을 정량 계측한다. 검증 직후 GCP 모듈을 즉시 `terraform destroy` 하고 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
 
 
 

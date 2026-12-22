@@ -6,7 +6,7 @@
 
 - **예상 기간**: 28~35d (4~5주)
 - **실제 진행**: 착수 대기 (-)
-- **보관 위치**: 완료 후 `write/_growth/tracks/completed/k8s-day2-ebpf-finops/` 으로 이동
+- **보관 위치**: 완료 후 `write/_growth/tracks/completed/k8s-ops-advanced/` 으로 이동
 
 
 
@@ -26,7 +26,7 @@
 |---|---|---|---|
 | **G1** | 1~2주차 (+12d) | - | Cilium eBPF 랩에서 `kubeProxyReplacement: false` vs `true` 지연(p50/p99)·CPU·`hubble observe` 를 비교 실측한다. L2 ARP 충돌 재현, `CiliumEnvoyConfig`/Gateway API 인가 동등성·사이드카 제거 리소스 절감 실측, Falco eBPF 커스텀 룰 오탐/미탐 가드레일 검증과 3분 구두 방어·시나리오 발전 메모를 마친다. |
 | **G2** | 3주차 (+20d) | - | Argo Rollouts + k6 부하 자동 롤백 랩에서 카나리 단계 승격과 오류율·지연 임계 초과 시 `AnalysisTemplate` 자동 롤백을 실증한다. 실제 롤백 소요 시간·TPS·p95 정량 계측과 3분 구두 방어·시나리오 발전 메모를 마친다. |
-| **G3** | 4주차 (+28d) | - | Day-2 장애·업그레이드·스토리지 복구 랩에서 `kubeadm` 마이너 업그레이드, `etcd NOSPACE` 알람·압축·디프래그, `NotReady`·PDB/`drain` 교착을 실측한다. `StatefulSet` `replicas=0` → PVC 백업 → 코어 업그레이드 실패 주입 → PVC 롤백 리허설, `Retain` `Released` PV 탐지·정리와 3분 구두 방어·시나리오 발전 메모를 마친다. |
+| **G3** | 4주차 (+28d) | - | Day-2 장애·업그레이드·스토리지 복구 랩에서 `kubeadm` 마이너 업그레이드, `etcd NOSPACE` 알람·압축·디프래그, `NotReady`·PDB/`drain` 교착을 실측한다. Jenkins 컨트롤러를 대표 대상으로 `StatefulSet` `replicas=0` → PVC 백업 → 코어 업그레이드 실패 주입 → PVC 롤백 리허설을 수행한다. `Retain` `Released` PV 탐지·정리와 3분 구두 방어·시나리오 발전 메모를 마친다. |
 | **G4** | 5주차 (+35d) | - | K8s FinOps·Right-sizing 랩에서 OpenCost 설치·네임스페이스/워크로드 비용 배분·유휴 리소스 적정화를 실측하고 클라우드 컴퓨트·스토리지 비용 모델을 대조 정리한다. 3분 구두 방어·시나리오 발전 메모 완료 후 GCP 모듈을 즉시 `terraform destroy` 한다. |
 
 
@@ -72,6 +72,7 @@
     - [kubernetes/operations/01-02](../../../08_cloud/docs/kubernetes/operations/01-02.노드%20추가·제거.md) — `cordon`/`drain`·PDB 교착과 퇴역 제약
     - [kubernetes/storage/01-01](../../../08_cloud/docs/kubernetes/storage/01-01.NFS%20CSI·PVC%20수명·불변성.md) — `Retain`/`Released` PV 정리·PVC 백업/복구
     - [kubernetes/storage/01-02](../../../08_cloud/docs/kubernetes/storage/01-02.PVC%20장애%20진단.md) — PVC Pending·Multi-Attach·용량 초과 진단
+    - [jenkins/07-06](../../../07_devops/docs/jenkins/07-06.코어%20업그레이드·플러그인%20세트·롤백.md) — 코어 업그레이드(JVM 하한·분리 플러그인·JCasC)·`ref/plugins` 복사 규칙·복원 범위(`plugins/` vs `JENKINS_HOME`)
   - 표적 복습
     - [production-kubernetes/02-02](../../../08_cloud/book/production-kubernetes/02-02.Deployment%20Models%20—%20머신%20자동화와%20업그레이드.md) — 업그레이드 전략·애드온 호환성
     - [kubernetes/scheduling/01-01](../../../08_cloud/docs/kubernetes/scheduling/01-01.노드%20압박%20축출·디스크%20관리.md) — `DiskPressure`·노드 압박 축출
@@ -132,13 +133,13 @@
 
 ## 진행 상태 정본
 
-- `write/_growth/tracks/k8s-day2-ebpf-finops/STATE.md` (착수 시 생성)
+- `write/_growth/tracks/k8s-ops-advanced/STATE.md` (착수 시 생성)
 
 
 
 ## 완료 후기
 
-> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/k8s-day2-ebpf-finops/` 으로 옮긴다.
+> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/k8s-ops-advanced/` 으로 옮긴다.
 
 - **달라진 점**: 시작 전과 비교해 스스로 설명·구현·진단할 수 있게 된 것
 - **막혔던 지점과 해법**: 가장 오래 걸린 개념·장애와 돌파한 근거

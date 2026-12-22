@@ -7,7 +7,7 @@
 - **예상 기간**: 42d (6주 — 우선 모듈 14d(2주) + 심화 모듈 28d(4주), 여유 시 확장)
 - **모듈 편성**: 우선 모듈(G1~G2 · 면접 직결, G1 은 1~2주 독립 투입 가능) + 심화 모듈(G3~G5 · 호스트·라우팅·터널 전 구간)
 - **실제 진행**: 착수 대기 (-)
-- **보관 위치**: 완료 후 `write/_growth/tracks/completed/linux-net-troubleshooting/` 으로 이동
+- **보관 위치**: 완료 후 `write/_growth/tracks/completed/network-linux-debug/` 으로 이동
 
 
 
@@ -137,8 +137,8 @@
   - 실습 환경: GCP 1모듈 직렬(월 ₩50,000 상한)로 운영한다. G1·G3~G5 는 `net-lab` 1VM(`pd-standard`)을 쓴다. G2 는 `k8s-cluster` 3VM(`pd-standard`)을 다시 `apply` 해 실측하고 완료 즉시 `destroy` 한다. G1 에서 G2 로 이어 갈 때도 `k8s-cluster` 를 `apply` 하기 전에 `net-lab` 을 `destroy` 하고 G3 에서 다시 띄운다. G1·G2 단독 종료 시에도 사용 중인 VM 을 즉시 `destroy` 한다.
   - 코드 관리: 실전 토폴로지·매니페스트는 [`k8s-practice-manifest`](https://github.com/scofe97/k8s-practice-manifest)(`labs/`·`infra/`·`scripts/`)에서 관리한다(`runners-lab` 기존 랩은 보조 참조).
 - **제외 범위**
-  - TLS·PKI·mTLS(`pki-mtls` 트랙 소유) · Istio 트래픽 관리(`k8s-3vm-istio-gitops` 트랙 소유) · `lampson-lab`(`pki-mtls` 후속 심화)
-  - Cilium eBPF 재설치·Hubble·FQDN(`k8s-day2-ebpf-finops` 트랙 소유)
+  - TLS·PKI·mTLS(`security-pki-mtls` 트랙 소유) · Istio 트래픽 관리(`k8s-cluster-gitops` 트랙 소유) · `lampson-lab`(`security-pki-mtls` 후속 심화)
+  - Cilium eBPF 재설치·Hubble·FQDN(`k8s-ops-advanced` 트랙 소유)
   - `_digest/` 전량 · 구세대 `netstat` · DHCP 본류 편입(`paw/05-01`·`05-03` 게이트 보조만)
 
 
@@ -158,13 +158,13 @@
 
 ## 진행 상태 정본
 
-- `write/_growth/tracks/linux-net-troubleshooting/STATE.md`
+- `write/_growth/tracks/network-linux-debug/STATE.md`
 
 
 
 ## 완료 후기
 
-> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/linux-net-troubleshooting/` 으로 옮긴다.
+> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/network-linux-debug/` 으로 옮긴다.
 
 - **달라진 점**: 시작 전과 비교해 스스로 설명·구현·진단할 수 있게 된 것
 - **막혔던 지점과 해법**: 가장 오래 걸린 개념·장애와 돌파한 근거

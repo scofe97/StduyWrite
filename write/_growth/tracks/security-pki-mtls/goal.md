@@ -1,12 +1,12 @@
 # 인증서→폐쇄망 PKI→TLS·mTLS
 
-> 이직 역량 강화 단기 2순위 트랙으로 [상위 방향](../../goal.md)(변하지 않는 근본)을 폐쇄망 PKI·Harbor·TLS·mTLS 에 적용한다. `k8s-3vm-istio-gitops` 직후 같은 GCP `k8s-cluster` 3VM 을 `enable_airgap=true` 로 전환해 연속 수행한다.
+> 이직 역량 강화 단기 2순위 트랙으로 [상위 방향](../../goal.md)(변하지 않는 근본)을 폐쇄망 PKI·Harbor·TLS·mTLS 에 적용한다. `k8s-cluster-gitops` 직후 같은 GCP `k8s-cluster` 3VM 을 `enable_airgap=true` 로 전환해 연속 수행한다.
 
 ## 일정
 
 - **예상 기간**: 14~21d (2~3주)
 - **실제 진행**: 착수 대기 (-)
-- **보관 위치**: 완료 후 `write/_growth/tracks/completed/pki-mtls/` 으로 이동
+- **보관 위치**: 완료 후 `write/_growth/tracks/completed/security-pki-mtls/` 으로 이동
 
 
 
@@ -23,8 +23,8 @@
 | 단계 | 목표 기한 | 완료일 | 달성 기준 |
 |---|---|---|---|
 | **G1** | 1주차 전반 (+4d) | - | `openssl` 2계층 사설 CA(`pathlen:0`)·CRL 을 만들고 OS(`update-ca-certificates`)·JVM(`keytool`)·`containerd` 신뢰 저장소 배포와 깨뜨리기 3종을 재현한다. 전사 Root CA 배포 전략을 포함해 3분 구두 방어와 시나리오 발전 메모를 마친다. |
-| **G2** | 1주차 후반~2주차 전반 (+10d) | - | `k8s-cluster` 3VM 을 `enable_airgap=true` 폐쇄망(내부 DNS `bind9`·사설 HTTPS Harbor)으로 전환한다. OCI Distribution Auth JWT `scope`·`robot$` 최소 권한 분리·`private` 프로젝트 전환·선언형 Retention + 스케줄 GC 와 CVE 3단계 실측(bind mount `sed -i` vs `cat >` inode 차이·`openssl s_client -tls1_3`·`jcmd VM.flags`)을 재현하고 3분 구두 방어와 시나리오 발전 메모를 마친다. |
-| **G3** | 2주차 후반 (+14d) | - | 폐쇄망 `kubeadm` 3VM 에서 Ingress TLS·무중단 Secret 교체·`cert-manager` Private CA Issuer 를 실측한다. 외부 시크릿(ESO 또는 Sealed Secrets `strict`) 전환과 `PodSecurity restricted`(비루트·RO rootfs·`capabilities.drop: [ALL]`·`seccompProfile`)를 검증하고 3분 구두 방어와 시나리오 발전 메모를 마친다. |
+| **G2** | 1주차 후반~2주차 전반 (+10d) | - | `k8s-cluster` 3VM 을 `enable_airgap=true` 폐쇄망(내부 DNS `bind9`·사설 HTTPS Harbor)으로 전환한다. OCI Distribution Auth JWT `scope`·`robot$` 최소 권한 분리·`private` 프로젝트 전환과 선언형 Retention + 스케줄 GC 를 구성한다. 실행 중인 파드와 매니페스트의 태그를 보호 목록으로 대조하고 `dry-run` 뒤 GC 를 돌려 `df` 로 물리 회수량을 실측한다. 외부망 없이 빌드되도록 Gradle 배포본(`distributionUrl`)·의존성·베이스 이미지를 내부 저장소로 중계한다. 자격증명을 바꾸기 전에 사용처(호출원) 목록을 점검하고 인증 실패 시 즉시 멈추는 스크립트로 교체한다. CVE 3단계 실측(bind mount `sed -i` vs `cat >` inode 차이·`openssl s_client -tls1_3`·`jcmd VM.flags`)을 재현하고 3분 구두 방어와 시나리오 발전 메모를 마친다. |
+| **G3** | 2주차 후반 (+14d) | - | 폐쇄망 `kubeadm` 3VM 에서 Ingress TLS·무중단 Secret 교체·`cert-manager` Private CA Issuer 를 실측한다. 내부 Helm 차트 2단계로 `helm package` → 사설 Harbor OCI(`oci://…/charts/<name>:<semver>`) 발행 및 배포 참조 버전 핀 전환을 수행한다. 외부 시크릿(ESO 또는 Sealed Secrets `strict`) 전환과 `PodSecurity restricted`(비루트·RO rootfs·`capabilities.drop: [ALL]`·`seccompProfile`)를 검증한다. 이어서 3분 구두 방어와 시나리오 발전 메모를 마친다. |
 | **G4** | 3주차 (+21d) | - | 폐쇄망 Istio Sidecar `STRICT` mTLS(`connection_security_policy="none"` 소거 확인·SPIFFE `principals`·인증서 자동 회전)를 관측한다. 앱·Ingress·Service Mesh 3계층 mTLS 선택 기준을 3분 구두 방어와 시나리오 발전 메모로 정리한 뒤 GCP `k8s-cluster` 3VM 을 즉시 `terraform destroy` 해 고정비 `$0` 으로 복귀한다. |
 
 
@@ -94,10 +94,10 @@
   - Kubernetes(`PodSecurity`) · OpenShift · `cert-manager` · Istio Docs
   - External Secrets Operator · Sealed Secrets
 - **실습 환경·저장소**
-  - `k8s-3vm-istio-gitops` 직후 같은 3VM(`pd-standard`)을 폐쇄망(`enable_airgap=true`)으로 전환해 쓴다.
+  - `k8s-cluster-gitops` 직후 같은 3VM(`pd-standard`)을 폐쇄망(`enable_airgap=true`)으로 전환해 쓴다.
   - G4 완료 즉시 `terraform destroy` 로 고정비 `$0` 에 복귀한다(월 ₩50,000 상한 내 1모듈 직렬 운영).
   - 실전 코드·매니페스트는 [`k8s-practice-manifest`](https://github.com/scofe97/k8s-practice-manifest)(`infra/`, `bootstrap/`, `charts/`, `apps/`, `platform/`, `scripts/`)에 둔다. 앱 소스는 [`k8s-practice-app`](https://github.com/scofe97/k8s-practice-app) 에 둔다.
-  - 내부 Helm 2단계: Harbor 구축 후 `helm package` 로 사설 OCI(`oci://…/charts/<name>:<semver>`)에 발행한다. `k8s-practice-manifest` 에는 환경별 `values.yaml` 과 버전 핀만 남긴다.
+  - 내부 Helm 2단계: Harbor 구축 후 `helm package` 로 사설 OCI(`oci://…/charts/<name>:<semver>`)에 발행한다. `k8s-practice-manifest` 에 차트 원본(`charts/`)은 보관하되 배포 참조만 Harbor OCI 버전 핀과 환경별 `values.yaml` 로 바꾼다.
 - **보조 참조 랩 (`runners-lab`)**
   - `net/paw/04-tls` (`look-tls.sh`·pcap) · `net/npg` · `net/learning-coredns`
   - `k8s/k8s-in-action/{05-pods,12-ingress,13-gateway-api}`
@@ -122,13 +122,13 @@
 
 ## 진행 상태 정본
 
-- `write/_growth/tracks/pki-mtls/STATE.md`
+- `write/_growth/tracks/security-pki-mtls/STATE.md`
 
 
 
 ## 완료 후기
 
-> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/pki-mtls/` 으로 옮긴다.
+> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/security-pki-mtls/` 으로 옮긴다.
 
 - **달라진 점**: 시작 전과 비교해 스스로 설명·구현·진단할 수 있게 된 것
 - **막혔던 지점과 해법**: 가장 오래 걸린 개념·장애와 돌파한 근거

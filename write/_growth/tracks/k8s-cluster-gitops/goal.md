@@ -6,7 +6,7 @@
 
 - **예상 기간**: 21~28d (3~4주)
 - **실제 진행**: 착수 대기 (-)
-- **보관 위치**: 완료 후 `write/_growth/tracks/completed/k8s-3vm-istio-gitops/` 으로 이동
+- **보관 위치**: 완료 후 `write/_growth/tracks/completed/k8s-cluster-gitops/` 으로 이동
 
 
 
@@ -25,9 +25,9 @@
 | 단계 | 목표 기한 | 완료일 | 달성 기준 |
 |---|---|---|---|
 | **G1** | 1주차 (+7d) | - | GCP `k8s-cluster` 3VM(`pd-standard`) 위에 `kubeadm`·`containerd`·Calico VXLAN·`bastion` HAProxy(`:80`/`:8404`)·`bind9` Split DNS 를 직접 세운다. API 이름 고정(`api.*.internal:6443`)과 NodePort·HAProxy·`bind9` DNS 기본 경로 연결을 `curl`/패킷으로 검증하고 3분 구두 방어와 시나리오 발전 메모를 마친다. |
-| **G2** | 2주차 (+14d) | - | 앱 배포(`stable`·`canary`)와 무중단 교체(`readinessProbe`·`preStop`·PID 1 시그널 전달·롤링 `502` 재현/해소)를 실측한다. RWO `RollingUpdate` Multi-Attach 교착과 `StatefulSet` 무중단 설계를 깨뜨려 검증하고 3분 구두 방어와 시나리오 발전 메모를 마친다. |
+| **G2** | 2주차 (+14d) | - | 앱·`Dockerfile`·매니페스트는 이전 실습 초안을 `k8s-practice-app`·`k8s-practice-manifest` 구조로 옮겨 출발점으로 쓰고 평문 비밀번호는 `Secret` 선주입으로 바꾼다. 앱 배포(`stable`·`canary`)와 무중단 교체(`readinessProbe`·`preStop`·PID 1 시그널 전달·롤링 `502` 재현/해소)를 실측한다. RWO `RollingUpdate` Multi-Attach 교착과 `StatefulSet` 무중단 설계를 깨뜨려 검증하고 3분 구두 방어와 시나리오 발전 메모를 마친다. |
 | **G3** | 3주차 (+21d) | - | Istio `Gateway`·`VirtualService`(헤더→가중치)·`DestinationRule`(subset) 카나리를 세우고 `EnvoyFilter` 대신 `MeshConfig.extensionProviders`+`AuthorizationPolicy(CUSTOM)` 과 Kubernetes Gateway API(`HTTPRoute`)를 구성한다. WebSocket `Upgrade`·ALPN `h2` vs `--http1.1`·Server-First(MariaDB) 간섭·`istiod` 업그레이드 시 `pilot.cni.enabled` 누락 지연 발현(`PodSecurity baseline` 거부)·HTTP/1.0 `426` 장애를 재현·해소하고 NodePort·Istio Gateway·DNS 3경로 최종 대조를 마친 뒤 3분 구두 방어와 시나리오 발전 메모를 마친다. |
-| **G4** | 4주차 (+28d) | - | `k8s-practice-app` `git push` → Jenkins(Kaniko, 클러스터 권한 분리) → 이미지 빌드/푸시 → `k8s-practice-manifest` 태그 갱신 → Argo CD App-of-Apps(`createSecret: false` 선주입·`charts/` 인라인 차트 + `values.schema.json`·PR `helm diff` 게이트·Image Updater write-back·`alphabetical` 롤백) E2E 자동 배포를 실측한다. `master`/`worker` 재부팅·`etcd` 백업/복구 장애 시험을 통과하고 3분 구두 방어와 시나리오 발전 메모를 마친다. |
+| **G4** | 4주차 (+28d) | - | 이전 실습 `Jenkinsfile`·매니페스트 초안을 검증하며 옮긴다. CI 는 `k8s-practice-app` `git push` → 변경 감지(`polling` 또는 `webhook`) → 단위 테스트 → Jenkins(`Kaniko`, 클러스터 권한 분리) 이미지 빌드·푸시까지 맡는다. 이어서 Argo CD Image Updater write-back 으로 `k8s-practice-manifest` 태그를 갱신해 Argo CD App-of-Apps 동기화로 잇는다. GitHub Actions 태그 PR 자동화는 중기 1 `cicd-iac-guardrails` 에서 확장한다. `createSecret: false` 선주입·`charts/` 인라인 차트(`values.schema.json`)·PR `helm diff` 게이트·`alphabetical` 롤백 E2E 를 실측한다. CI 가 `helm template` 결과의 443·TLS·CNI 값을 단언하고 배포 뒤 스모크 요청으로 확인한다. `sync-wave` 가 다음 단계로 넘어가는 Health 조건과 `AppProject`·`SyncWindows` 제한을 깨뜨려 확인한다. `master`/`worker` 재부팅·`etcd` 백업/복구 장애 시험을 통과하고 3분 구두 방어와 시나리오 발전 메모를 마친다. |
 
 
 
@@ -98,13 +98,14 @@
   - Jenkins · Kaniko · Helm(`values.schema.json`) · Argo CD · Argo CD Image Updater
 - **실습 환경·저장소**
   - GCP `k8s-cluster` 3VM(`pd-standard`, 온라인 `enable_airgap=false`) 위에서 1모듈 직렬로 구축한다.
-  - 월 ₩50,000 상한 내 고정비를 최소화한다. 완료 직후 삭제하지 않고 단기 2순위 `pki-mtls` 로 `enable_airgap=true` 전환해 이어 쓴다.
+  - 월 ₩50,000 상한 내 고정비를 최소화한다. 완료 직후 삭제하지 않고 단기 2순위 `security-pki-mtls` 로 `enable_airgap=true` 전환해 이어 쓴다.
   - 실전 코드는 2-Repo 로 나눠 관리한다(`runners-lab` 은 보조 참조). 앱 소스·CI 는 [`k8s-practice-app`](https://github.com/scofe97/k8s-practice-app) 에 둔다. 플랫폼·GitOps·인프라·내부 Helm 은 [`k8s-practice-manifest`](https://github.com/scofe97/k8s-practice-manifest)(`infra/`, `bootstrap/`, `charts/`, `apps/`, `platform/`, `scripts/`)에 둔다.
-  - 내부 Helm 1단계: `k8s-practice-manifest/charts/` 인라인 차트 + `values.schema.json` 으로 시작한다. Harbor OCI 발행 전환은 단기 2 `pki-mtls` 에서 수행한다.
+  - 앱·`Dockerfile`·`Jenkinsfile`·매니페스트는 이전 실습 초안을 위 2-Repo 폴더 구조로 옮겨 출발점으로 쓴다. 기존 `Jenkinsfile` 은 실행 검증 전 초안으로 다루고, 평문 비밀번호는 `Secret` 선주입으로 바꾼다.
+  - 내부 Helm 1단계: `k8s-practice-manifest/charts/` 인라인 차트 + `values.schema.json` 으로 시작한다. Harbor OCI 발행 전환은 단기 2 `security-pki-mtls` 에서 수행한다.
 - **제외 범위**
-  - 폐쇄망 PKI·mTLS(`pki-mtls` 트랙 소유)
+  - 폐쇄망 PKI·mTLS(`security-pki-mtls` 트랙 소유)
   - LGTM·OTel/Tempo·SLI/SLO(`observability-slo` 트랙 소유)
-  - Cilium eBPF/Hubble·Argo Rollouts/k6·FinOps(`k8s-day2-ebpf-finops` 트랙 소유) · `_digest/` 전량
+  - Cilium eBPF/Hubble·Argo Rollouts/k6·FinOps(`k8s-ops-advanced` 트랙 소유) · `_digest/` 전량
 
 
 
@@ -123,13 +124,13 @@
 
 ## 진행 상태 정본
 
-- `write/_growth/tracks/k8s-3vm-istio-gitops/STATE.md` (착수 시 생성)
+- `write/_growth/tracks/k8s-cluster-gitops/STATE.md` (착수 시 생성)
 
 
 
 ## 완료 후기
 
-> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/k8s-3vm-istio-gitops/` 으로 옮긴다.
+> 트랙을 마친 뒤 아래 세 항목을 정리한다. 이어서 이 폴더를 `write/_growth/tracks/completed/k8s-cluster-gitops/` 으로 옮긴다.
 
 - **달라진 점**: 시작 전과 비교해 스스로 설명·구현·진단할 수 있게 된 것
 - **막혔던 지점과 해법**: 가장 오래 걸린 개념·장애와 돌파한 근거
