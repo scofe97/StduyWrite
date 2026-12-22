@@ -97,9 +97,9 @@ updated: 2026-11-12
 
 총 2시간 30분 / 5 챕터. 한 세션이 *늘어지면 다음 날로 미루기* — testing effect 유지에 낫다.
 
-## 6. 졸업 기준 (`02b-learning-verification.md` §14 와 연동)
+## 6. 졸업 기준 (`learning-method/references/task-review.md` 「졸업과 식별 단위」와 연동)
 
-다음 *네 조건 모두 충족* 시 원본 학습 문서 `status: final` + 복습 졸업:
+다음 *네 조건 모두 충족* 시 복습 졸업 (원본 문서의 `status` 는 이 판정으로 바꾸지 않는다):
 
 - [ ] **회차 4 이상** — 회차 요건이 먼저다. 회차 1~3 은 q5 여도 졸업이 아니고, 회차 3 q5 는 §1 표대로 "졸업 후보"에 머문다
 - [ ] 본 회차 quality ≥ 4
@@ -113,11 +113,11 @@ updated: 2026-11-12
 ## 7. 회차 진행
 
 회차를 실제로 돌리는 것은 `/learning-review` 다. 모드 판별(회차·즉석), 판단 1·2·2b·3·4, 되묻기와 채점, 동작 C 회차 종합 평가의 절차 정본은
-`~/claude/.claude/skills/learning-method/references/runners/review.md` 에 있다.
+`~/claude/.claude/skills/learning-method/references/task-review.md` 에 있다.
 
 여기에 복붙용 프롬프트를 두지 않는다. 2026-09-13 까지 이 자리에 있던 §7.1~7.5 는 git push 트리거·편 단위·Q1~Q5 로 짜인 구 체계였고,
 §0 의 챕터 단위 전환과 §2 (A) 의 Phase 4 트리거가 들어온 뒤에도 갱신되지 않아 같은 문서 안에서 서로 어긋나 있었다.
-절차가 두 곳에 있으면 한쪽만 고쳐지는 일이 반복된다 — 간격표(§1)·졸업 기준(§6)처럼 *간격·졸업 기준의 개념*만 이 문서가 맡고, 날짜와 판정은 review-template.md 가, *진행 절차*는 러너가 맡는다.
+절차가 두 곳에 있으면 한쪽만 고쳐지는 일이 반복된다 — 간격표(§1)·졸업 기준(§6)처럼 *간격·졸업 기준의 개념*만 이 문서가 맡고, 날짜와 판정은 review-template.md 가, *진행 절차*는 task-review.md 가 맡는다.
 
 ## 8. 회차 통계 시각화 (README 와 연동)
 
@@ -133,9 +133,9 @@ updated: 2026-11-12
 
 ## 9. 참조
 
-- [review-template.md](review-template.md) — 복습 파일 5문제 표준 템플릿
+- [review-template.md](review-template.md) — 복습 파일 7문제 표준 템플릿
 - [../README.md](../README.md) — 복습 시스템 진입점 + 회차 통계
-- `~/claude/.claude/skills/learning-method/references/02b-learning-verification.md` §12~§15 — 학습 문서 하네스의 Stage 2 워크플로우 규약
+- `learning-method/references/task-review.md` · `learning-method/references/rule-quiz.md` — 복습 회차 진행·채점·오답 노트 규약
 - 학술 근거:
   - [Forgetting curve (Ebbinghaus)](https://en.wikipedia.org/wiki/Forgetting_curve)
   - [SuperMemo SM-2 algorithm](https://en.wikipedia.org/wiki/SuperMemo)

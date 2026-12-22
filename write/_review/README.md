@@ -6,7 +6,7 @@ related:
   - ./_template/review-template.md
   - ./_template/review-routine.md
   - ../README.md
-updated: 2026-09-09
+updated: 2026-12-22
 ---
 
 # write 학습 문서 복습 시스템
@@ -17,20 +17,11 @@ updated: 2026-09-09
 
 ## 빠른 시작
 
-> **단일 통합 프롬프트 1개** → [_template/coworker-prompts.md](_template/coworker-prompts.md)
+> **현재 기본 진입은 `/learning-session` 오프닝 5분입니다.** 세션을 열 때 연체·대기 챕터에서 상황형 2문항(가능하면 두 토픽)으로 지연·혼합 인출을 먼저 진행하고 결과를 `_queue.md` 의 물은 챕터 행에 갱신합니다.
 >
-> 이 프롬프트 하나만 Claude routine 에 박거나 직접 복붙하면 *상황을 알아서 판단* 해 회차 1·2·3·종합 평가 중 필요한 동작을 자동 실행합니다. 시나리오마다 다른 프롬프트 고를 필요 없음.
+> **`/learning-review` 는 원할 때 직접 여는 7문항 심화 회차 시트**입니다. 이전의 월·수·금 오전 9시(`cron: 0 9 * * 1,3,5`) 자동 스케줄 안내는 **폐기되어 실제로 돌지 않습니다**(로컬 `crontab`·`LaunchAgents` 미등록).
 
-**실행 주기**: 매주 월·수·금 오전 9시 (`cron: 0 9 * * 1,3,5`) — 학술 근거 기반 ([routine §5](_template/review-routine.md#5-pomodoro-결합-권장-패턴))
-
-**자동 등록 (`/schedule` 활용)**:
-
-```
-/schedule 등록:
-이름: weekly-review
-cron: 0 9 * * 1,3,5
-프롬프트: write/_review/_template/coworker-prompts.md 의 "통합 프롬프트" 섹션 그대로 실행
-```
+**이전 통합 프롬프트(수동 참고용)** → [_template/coworker-prompts.md](_template/coworker-prompts.md)
 
 운영 가이드·졸업 기준·간격 표 같은 상세 맥락은 [review-routine.md](_template/review-routine.md) 참조.
 
@@ -40,13 +31,13 @@ cron: 0 9 * * 1,3,5
 write/_review/
 ├── README.md                        ← 진입점 (현재 파일, 회차 통계 표)
 ├── _template/
-│   ├── review-template.md           ← 복습 파일 표준 템플릿 (5문제 + SM-2 + 3축)
+│   ├── review-template.md           ← 복습 파일 표준 템플릿 (7문제 + SM-2 + 3축)
 │   └── review-routine.md            ← 운영 가이드 (간격·트리거·졸업·코워크 프롬프트)
 └── YYYY-MM-DD/                      ← 회차별 날짜 폴더
-    └── {카테고리}_{번호}.review.md   ← 문서별 1파일
+    └── {큐 약칭}_ch{NN}.review.md   ← 챕터 단위 1파일 (옛 편 단위 시트는 보존)
 ```
 
-`_review/` 와 `_template/` 의 언더스코어 prefix 는 `second-brain-harness.md §4.1` <!-- 링크 끊김(2026-08): ../../../claude/.claude/skills/content/writing/references/second-brain-harness.md --> 의 "일반 최종본이 아님" 규약.
+`_review/` 와 `_template/` 의 언더스코어 prefix 는 `learning-method/references/task-review.md` 의 "일반 최종본이 아님" 규약.
 
 ## 핵심 원칙 3가지
 
@@ -134,4 +125,4 @@ write/_review/
 
 - [_template/review-template.md](_template/review-template.md) — 복습 파일 표준 템플릿
 - [_template/review-routine.md](_template/review-routine.md) — 운영 가이드 + 코워크 프롬프트 §7
-- `../../../claude/.claude/skills/content/writing/references/02-learned-docs.md` <!-- 링크 끊김(2026-08): ../../../claude/.claude/skills/content/writing/references/02-learned-docs.md --> §12~§15 — 학습 문서 하네스의 Stage 2 워크플로우 규약
+- `learning-method/references/task-review.md` · `learning-method/references/rule-quiz.md` — 현행 복습 회차 진행·채점 규약과 퀴즈·오답 노트 규칙
