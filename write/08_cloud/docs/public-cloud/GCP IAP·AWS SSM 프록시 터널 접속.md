@@ -95,9 +95,9 @@ updated: 2026-12-21
 
 GCP **IAP(Identity-Aware Proxy) TCP 포워딩**은 외부 IP 없는 VM 으로 SSH·RDP 를 암호화해 중계합니다.[^gcp-iap-tcp] 클라이언트는 Google 인증을 거쳐 IAP 에 연결합니다. 이어서 IAP 가 VPC 내부 VM 으로 TCP 스트림을 전달합니다.[^gcp-iap-tcp]
 
-작동 조건은 세 가지입니다. 첫째, 프로젝트에 `iap.googleapis.com` API 를 활성화합니다. 둘째, 접속 주체에게 `roles/iap.tunnelResourceAccessor` 역할과 Compute Engine SSH 권한을 부여합니다.[^gcp-iap-tcp]
+작동 조건은 두 가지입니다. 첫째, 접속 주체에게 `roles/iap.tunnelResourceAccessor` 와 `roles/compute.instanceAdmin.v1` 을 부여합니다.[^gcp-iap-tcp] 서비스 계정 VM 은 `roles/iam.serviceAccountUser` 가 필요하며,[^gcp-iap-tcp] OS Login 환경은 `roles/compute.osLogin` 을 씁니다.
 
-셋째, VPC 방화벽 인바운드 규칙에 IAP 전용 대역 `35.235.240.0/20` 을 허용합니다.[^gcp-iap-tcp] IPv6 환경은 `2600:2d00:1:7::/64` 를 쓰며 대상 포트는 `tcp:22` 등으로 지정합니다.[^gcp-iap-tcp]
+둘째, VPC 방화벽 인바운드 규칙에 IAP 전용 대역 `35.235.240.0/20` 을 허용합니다.[^gcp-iap-tcp] IPv6 환경은 `2600:2d00:1:7::/64` 를 쓰며 대상 포트는 `tcp:22` 등으로 지정합니다.[^gcp-iap-tcp] 실제 터널 데이터 경로 호스트는 `tunnel.cloudproxy.app`(HTTPS :443 WebSocket, gcloud SDK 기준)이며 `iap.googleapis.com` 은 IAP IAM 정책 조회·설정용 관리 API 호스트입니다.
 
 ```bash
 # IAP 전용 소스 대역에서 SSH(22번) 인바운드만 허용하는 VPC 방화벽 규칙을 만듭니다
@@ -137,7 +137,7 @@ AWS **SSM(Systems Manager) Session Manager** 는 인바운드 포트와 배스�
 
 연결을 인스턴스 쪽에서 바깥으로 여므로 EC2 보안 그룹의 인바운드 규칙은 0개로 둘 수 있습니다.[^aws-ssm][^aws-ssm-vpc] 필수 조건은 에이전트, IAM 인스턴스 프로파일, 443 아웃바운드 경로 세 가지입니다.[^aws-ssm-prereq]
 
-- SSM Agent: 기본 세션에는 최소 `2.3.68.0` 이상이 필요하며, SSH·포트포워딩 세션에는 `2.3.672.0` 이상이 설치되어 실행 중이어야 합니다.[^aws-ssm-prereq][^aws-ssm-ssh]
+- SSM Agent: 기본 세션에는 최소 `2.3.68.0` 이상이 필요하며,[^aws-ssm-prereq] SSH 세션에는 `2.3.672.0` 이상이 설치되어 실행 중이어야 합니다.[^aws-ssm-ssh]
 - IAM 인스턴스 프로파일: EC2 역할에 `AmazonSSMManagedInstanceCore` 정책을 붙입니다. 계정 단위 Default Host Management Configuration 으로도 대체할 수 있습니다.[^aws-ssm-iam][^aws-ssm-prereq]
 - 엔드포인트 443 도달성: NAT(Network Address Translation)가 없는 프라이빗 서브넷은 **AWS PrivateLink** Interface VPC Endpoint 구성이 필요합니다.[^aws-ssm-vpc]
 
@@ -145,9 +145,9 @@ AWS **SSM(Systems Manager) Session Manager** 는 인바운드 포트와 배스�
 
 PrivateLink 의 시간당·GB 당 과금 구조는 [AWS VPC·Transit Gateway·PrivateLink](./AWS%20VPC·Transit%20Gateway·PrivateLink.md)와 [AWS 비용 최적화·태깅](./AWS%20비용%20최적화·태깅.md)에 있습니다. Session Manager 자체는 Amazon EC2 에서 무료입니다(2026-12-21 확인).[^aws-ssm-pricing] 하이브리드·멀티클라우드 노드는 2026-09-30 부터 세션당 `$0.05` 가 청구됩니다.[^aws-ssm-pricing]
 
-기존 OpenSSH 클라이언트나 `scp` 가 필요하면 `AWS-StartSSHSession` 을 `ProxyCommand` 에 연결합니다.[^aws-ssm-ssh] `aws ssm start-session` 실행에는 로컬에 Session Manager plugin 이 필요하며, SSH·포트포워딩 세션에는 SSM Agent `2.3.672.0` 이상을 씁니다.[^aws-ssm-prereq][^aws-ssm-ssh] 아래 설정은 22번 인바운드 없이 인스턴스 ID(`i-*`)로 SSH 스트림을 넘기는 공식 예시입니다.[^aws-ssm-ssh]
+기존 OpenSSH 클라이언트나 `scp` 가 필요하면 `AWS-StartSSHSession` 을 `ProxyCommand` 에 연결합니다.[^aws-ssm-ssh] `aws ssm start-session` 은 로컬 Session Manager plugin 이 필요합니다.[^aws-ssm-prereq] SSH 경로는 plugin `1.1.23.0` 이상과 Agent `2.3.672.0` 이상이 조건입니다.[^aws-ssm-ssh]
 
-S3·CloudWatch Logs 세션 기록은 별도 설정을 켜야 활성화됩니다.[^aws-ssm] 또한 SSH 나 포트포워딩으로 연결한 Session Manager 세션은 종단 간 암호화 터널로 동작해 입출력이 기록되지 않으므로, 명령 감사가 필요하면 일반 셸 세션을 써야 합니다.[^aws-ssm-ssh]
+S3·CloudWatch Logs 세션 기록은 별도 설정을 켜야 활성화됩니다.[^aws-ssm] 또한 SSH 나 포트포워딩으로 연결한 Session Manager 세션은 종단 간 암호화 터널로 동작해 입출력이 기록되지 않으므로, 명령 감사가 필요하면 일반 셸 세션을 써야 합니다.[^aws-ssm-ssh] 아래 설정은 22번 인바운드 없이 인스턴스 ID(`i-*`)로 SSH 스트림을 넘기는 공식 예시입니다.[^aws-ssm-ssh]
 
 ```bash
 # ~/.ssh/config 일부 — AWS SSM Session Manager 로 SSH 스트림을 중계합니다
@@ -167,13 +167,17 @@ Host i-* mi-*
 |---|---|---|
 | 네트워크 연결 방향 | IAP(`35.235.240.0/20`) → VM `:22` 인바운드 | EC2 SSM Agent → 엔드포인트 `:443` 아웃바운드 |
 | VM 인바운드 22번 규칙 | `35.235.240.0/20` 대상 허용 필수 | 0개(인바운드 개방 불필요) |
-| 게스트 에이전트 의존 | 없음(`sshd` 만 있으면 동작) | SSM Agent 설치·실행 필수 |
+| 게스트 에이전트 의존 | 터널 자체는 없음(키 사전 배포 시 `sshd` 만으로 동작, 메타데이터 키 배포·OS Login 활성화는 에이전트 의존) | SSM Agent 설치·실행 필수 |
 | 필수 IAM 권한 | 사용자 `roles/iap.tunnelResourceAccessor` + SSH 권한 | 사용자 `ssm:StartSession`, EC2 `AmazonSSMManagedInstanceCore` |
 | 인터넷 없는 사설망 요건 | 외부 IP 없이 IAP 로 직접 도달 | PrivateLink Interface Endpoint(`ssm`·`ssmmessages`, 구버전 에이전트 대비 `ec2messages`) |
 | 세션 감사 로그 | Cloud Audit Logs(터널 생성·IAM 판정) | CloudTrail(API) + S3·CloudWatch Logs(설정 시. SSH·포트포워딩 세션은 입출력 미기록) |
 | 기본 서비스 요금(2026-12-21) | GCP 리소스 무료(비GCP·기기 정책은 유료) | EC2 무료(PrivateLink 별도, 하이브리드 세션당 `$0.05`) |
 
-게스트 에이전트가 죽었거나 커스텀 OS 이미지로 에이전트를 못 올리는 환경에서는 `sshd` 만으로 붙는 GCP IAP 가 단순합니다. 반대로 인바운드 방화벽 규칙 자체를 0으로 닫고 일반 셸 세션 입출력까지 S3 로 중앙 감사(설정 시 활성화, SSH·포트포워딩 세션은 미기록)해야 하는 AWS 환경에서는 SSM Session Manager 가 적합합니다.
+게스트 에이전트가 죽었거나 커스텀 OS 이미지로 에이전트를 못 올리는 환경에서는 공개 키가 미리 배포돼 있다면 `sshd` 만으로 붙는 GCP IAP 가 단순합니다. 메타데이터 키는 게스트 에이전트가 `authorized_keys` 에 기록하므로 에이전트가 멈추면 새 키가 반영되지 않습니다.[^gcp-guest-agent]
+
+OS Login 은 처음 활성화할 때 에이전트가 `sshd`·`nsswitch.conf`·PAM 을 설정합니다. 그 뒤에는 `sshd` 가 `AuthorizedKeysCommand`(`google_authorized_keys`)로 메타데이터 서버에서 키를 직접 조회합니다.[^gcp-guest-oslogin]
+
+반대로 인바운드 방화벽 규칙 자체를 0으로 닫고 일반 셸 세션 입출력까지 S3 로 중앙 감사(설정 시 활성화, SSH·포트포워딩 세션은 미기록)해야 하는 AWS 환경에서는 SSM Session Manager 가 적합합니다.
 
 
 
@@ -190,7 +194,7 @@ Host i-* mi-*
 2. IAP 제어 채널 진입(`2 :443`): 로컬 PC 의 `ProxyCommand` 가 Cloud IAM 인증을 거쳐 GCP IAP 엔드포인트로 연결합니다.
 3. Bastion 인바운드 진입(`3 :22`): IAP(`35.235.240.0/20`)가 Bastion(`10.200.0.10`)의 22번 포트로 터널을 엽니다.
 4. 내부 노드 중계(`4 -W %h:%p`): Bastion 의 `sshd` 가 노드 1(`10.200.0.20`) `:22` 로 스트림을 넘겨 SSH 와 `:80` 웹 UI 를 잇습니다.
-5. 내부 미러·DNS 조회(`5 900 ALLOW`): 노드 2(`10.200.0.30`)는 우선순위 `900` 규칙으로 Bastion DNS(`:53`)·Registry(`:443`)만 호출합니다.
+5. 내부 미러·DNS 조회(`5 900 ALLOW`): 노드 2(`10.200.0.30`)는 우선순위 `900` 규칙으로 Bastion DNS(`:53`)·Registry(`:443`·`:5000`)만 호출합니다.
 6. Bastion 업스트림 반입(`6 반입`): 외부 IP 를 가진 Bastion 만 외부 인터넷에서 이미지와 패키지를 받아 내부 미러에 채웁니다.
 7. Air-gap 외부 차단(`7 1000 DENY`): 우선순위 `1000` Egress 차단이 기본 허용(`65535`)을 덮어 외부 직통을 막습니다.
 
@@ -202,7 +206,7 @@ Air-gap 노드는 IAP 인바운드(`35.235.240.0/20`)를 열지 않으므로 Bas
 
 결과적으로 `ssh airgap-01` 을 쳐도 오류 없이 `bastion` 의 `sshd` 에 로그인됩니다. 호스트 프롬프트를 놓치면 Air-gap 노드라고 착각한 채 Bastion 에 설정을 덮어쓰는 사고로 이어집니다.
 
-반대로 `start-iap-tunnel %h %p` 로 넘겨도 Air-gap 노드는 IAP 방화벽 인바운드가 닫혀 있어 연결이 거부됩니다.[^gcloud-iap-tunnel] Bastion 의 `sshd` 가 내부망으로 한 홉 더 TCP 연결을 열어 주도록 OpenSSH `-W %h:%p` 옵션을 결합해야 합니다.[^ssh-man]
+반대로 `start-iap-tunnel %h %p` 는 위치 인자가 `INSTANCE_NAME INSTANCE_PORT` 입니다.[^gcloud-iap-tunnel] 따라서 IP(`10.200.0.20`)만 주면 방화벽보다 앞서 인스턴스 조회에서 실패하며, IP 대상은 `--network`·`--region` 이 필수이며 대상 그룹은 `--dest-group` 으로 지정합니다.[^gcloud-iap-tunnel] 그 관문을 넘더라도 노드의 IAP 방화벽 인바운드가 닫혀 있어 거부되므로 Bastion `sshd` 와 `-W %h:%p` 를 결합해야 합니다.[^ssh-man]
 
 OpenSSH `-W host:port` 는 원격 셸 없이 클라이언트 표준 입출력을 목적지 `host:port` 로 곧바로 포워딩합니다.[^ssh-man] 이 옵션은 `-N`, `-T`, `ExitOnForwardFailure`, `ClearAllForwardings` 를 자동으로 함께 켭니다.[^ssh-man]
 
@@ -357,7 +361,7 @@ gcloud compute instances create dev-worker-01 \
   --no-address
 ```
 
-선점 시 Compute Engine 은 기본 30초의 최선 노력 종료 유예를 줍니다. 시간이 지나도 내려가지 않으면 ACPI(전원 관리 규격) G3 강제 전원 차단 신호를 보냅니다.[^gcp-spot] 더 긴 정리가 필요하면 선택 옵션으로 최대 120초 선점 알림 기간을 지정합니다.[^gcp-spot]
+선점 시 Compute Engine 은 기본 30초의 최선 노력 종료 유예를 줍니다. 시간이 지나도 내려가지 않으면 ACPI(전원 관리 규격) G3 강제 전원 차단 신호를 보냅니다.[^gcp-spot] 더 긴 정리가 필요하면 선택 옵션 `--preemption-notice-duration` 으로 선점 알림 기간을 120초로 지정할 수 있습니다(기본값 0초).[^gcp-spot][^gcp-create-spot]
 
 주의할 과금 함정은 영구 디스크(Persistent Disk)입니다. `TERMINATED` 상태에서는 vCPU 와 메모리 요금만 멈춥니다. 붙어 있는 영구 디스크, 스냅샷, 고정 외부 IP 는 삭제할 때까지 스토리지·예약 요금이 계속 청구됩니다.[^gcp-spot][^gcp-stop]
 
@@ -491,12 +495,14 @@ GCP IAP TCP 포워딩이 깨집니다. IAP 는 `35.235.240.0/20` 에서 VM 22번
 [^gcp-stop]: Google Cloud — Stop and start a compute instance (게스트 `poweroff` → `TERMINATED`·정지 중 디스크 과금, 2026-12-21 확인). <https://cloud.google.com/compute/docs/instances/stop-start-instance>
 [^gcp-schedule]: Google Cloud — Schedule a VM instance to start and stop (서비스 에이전트 권한·최대 15분 지연, 2026-12-21 확인). <https://cloud.google.com/compute/docs/instances/schedule-instance-start-stop>
 [^gcp-sa]: Google Cloud — Service accounts (Compute Engine 서비스 에이전트 형식, 2026-12-21 확인). <https://cloud.google.com/compute/docs/access/service-accounts>
+[^gcp-guest-agent]: Google Cloud — Guest Agent README (비 OS Login 시 `authorized_keys` 관리·OS Login 활성화 시 `sshd`·`nsswitch.conf`·PAM 설정, 2026-12-22 확인). <https://github.com/GoogleCloudPlatform/guest-agent/blob/main/README.md>
+[^gcp-guest-oslogin]: Google Cloud — Guest OS Login README (`sshd` `AuthorizedKeysCommand` `google_authorized_keys` 메타데이터 키 직접 조회, 2026-12-22 확인). <https://github.com/GoogleCloudPlatform/guest-oslogin/blob/master/README.md>
 [^aws-spot-billing]: Amazon EC2 — Billing for interrupted Spot Instances (첫 1시간 내 EC2 중단 시 미과금·직접 중지/종료 시 초 단위 과금(SUSE 제외), 2026-12-21 확인). <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/billing-for-interrupted-spot-instances.html>
 [^aws-ssm]: AWS Systems Manager — AWS Systems Manager Session Manager (인바운드 포트·배스티온 불필요·포트포워딩·로깅 활성화, 2026-12-21 확인). <https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html>
 [^aws-ssm-prereq]: AWS Systems Manager — Prerequisites for Session Manager (SSM Agent 2.3.68.0+·Session Manager plugin·HTTPS 443 엔드포인트, 2026-12-21 확인). <https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-prerequisites.html>
 [^aws-ssm-vpc]: AWS Systems Manager — Create VPC endpoints for Systems Manager (`ssm`·`ssmmessages`·`ec2messages` PrivateLink, SSM Agent 3.3.40.0+ `ssmmessages` 우선 사용, 2026-12-21 확인). <https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-create-vpc.html>
 [^aws-ssm-iam]: AWS Systems Manager — Configure instance permissions (`AmazonSSMManagedInstanceCore`, 2026-12-21 확인). <https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-instance-permissions.html>
-[^aws-ssm-ssh]: AWS Systems Manager — Enable SSH connections through Session Manager (`AWS-StartSSHSession` `ProxyCommand`, SSM Agent 2.3.672.0+, Session Manager plugin, SSH·포트포워딩 입출력 미기록, 2026-12-21 확인). <https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-enable-ssh-connections.html>
+[^aws-ssm-ssh]: AWS Systems Manager — Enable SSH connections through Session Manager (`AWS-StartSSHSession` `ProxyCommand`, SSM Agent 2.3.672.0+, Session Manager plugin 1.1.23.0+, SSH·포트포워딩 입출력 미기록, 2026-12-21 확인). <https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-enable-ssh-connections.html>
 [^aws-ssm-pricing]: AWS Systems Manager Pricing (EC2 Session Manager 무료·하이브리드 `$0.05/session`, 2026-12-21 확인). <https://aws.amazon.com/systems-manager/pricing/>
 [^ssh-man]: OpenBSD Manual Pages — `ssh(1)` (`-W host:port` stdio 포워딩, 2026-12-21 확인). <https://man.openbsd.org/ssh.1>
 [^systemd-timer]: Linux manual page — `systemd.timer(5)` (`Persistent=` 기본 `false`·소급 실행 동작, 2026-12-21 확인). <https://man7.org/linux/man-pages/man5/systemd.timer.5.html>

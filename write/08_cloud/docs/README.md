@@ -39,7 +39,7 @@ updated: 2026-12-22
 
 Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫폼보다 전달 절차에 속해서 [07_devops](../../07_devops/README.md) 로 옮겼습니다. 각각 [`helm/`](../../07_devops/docs/helm/README.md)·[`kustomize/`](../../07_devops/docs/kustomize/README.md) 개념 폴더와 [Blue/Green 무중단 전환과 아키텍처 결정 기록](../../07_devops/book/aic_ai-infra-claude/05-02.Blue-Green%20%EB%AC%B4%EC%A4%91%EB%8B%A8%20%EC%A0%84%ED%99%98%EA%B3%BC%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%EA%B2%B0%EC%A0%95%20%EA%B8%B0%EB%A1%9D.md)·[점진적 배포 Canary와 claude-context](../../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) 정독 노트에 있습니다.
 
-[`cmd/`](cmd/README.md) 는 제품 폴더가 아니라 컨테이너·쿠버네티스 명령어 시트 자리입니다. 지금은 `container/` 에 docker·podman·nerdctl 시트 다섯 편이 있고, 나머지는 분류와 후보 명령만 정해 두었습니다.
+[`cmd/`](cmd/README.md) 는 제품 폴더가 아니라 컨테이너·쿠버네티스 명령어 시트 자리입니다. 지금은 `container/` 에 docker·podman·nerdctl 시트 여섯 편이 있고, 나머지는 분류와 후보 명령만 정해 두었습니다.
 
 제품 안의 하위 폴더 규칙은 그 폴더의 README 가 정합니다. `kubernetes/` 는 문서를 여덟 묶음 폴더(`architecture/`·`scheduling/`·`operations/`·`api/`·`workloads/`·`networking/`·`storage/`·`security/`)에 나눕니다. 각 편 파일명에는 `{장}-{절}.` 번호를 붙입니다. 새 제품을 다루게 되면 그 제품 폴더를 만들고 이 표에 한 줄을 더합니다. 제품 단위의 예외는 [`public-cloud/`](public-cloud/README.md) 하나이며, 공급자별 폴더를 나누지 않고 공통 개념 축으로 묶어 둡니다.
 
@@ -47,7 +47,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 ## 문서 목록
 
-> 제품별 현재 본문 60편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
+> 제품별 현재 본문 67편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
 
 ### kubernetes
 

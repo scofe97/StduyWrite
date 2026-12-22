@@ -65,7 +65,7 @@ Helm·Kustomize·Argo Rollouts·Argo CD 는 쿠버네티스 위에서 쓰지만 
 | 서브카테고리 | 범위 | 문서 |
 |--------------|------|------|
 | [kubernetes/](../_archive/08_cloud/kubernetes/README.md) | 데브툴스 운영(Jenkins·SonarQube·Harbor) | 11_devtools (3편) |
-| [docs/](./docs/README.md) | 공식 문서·제품 사이트 정독 — 공통 개념 정본(`kubernetes`·`istio`·`public-cloud`·`openshift`·`karpenter`·`keda`·`chaos-mesh`·`cncf-certification`)과 명령어 시트(`cmd`) | 60편 (`kubernetes` 35 · `istio` 7 · `cmd` 5 · `public-cloud` 5 · `openshift` 3 · `karpenter` 2 · `keda` 1 · `chaos-mesh` 1 · `cncf-certification` 1) |
+| [docs/](./docs/README.md) | 공식 문서·제품 사이트 정독 — 공통 개념 정본(`kubernetes`·`istio`·`public-cloud`·`openshift`·`karpenter`·`keda`·`chaos-mesh`·`cncf-certification`)과 명령어 시트(`cmd`) | 67편 (`kubernetes` 41 · `istio` 7 · `cmd` 6 · `public-cloud` 5 · `openshift` 3 · `karpenter` 2 · `keda` 1 · `chaos-mesh` 1 · `cncf-certification` 1) |
 | [book/kubernetes-in-action/](./book/kubernetes-in-action/README.md) | 《Kubernetes in Action, 2nd Edition》(Marko Lukša, Manning) 정독 — Kiada 예제 앱으로 기초·파드·볼륨·네트워킹·컨트롤러·워크로드 오브젝트를 바닥부터 쌓아 올림 | 정독 노트 51편 (1~18장 완독) + 오답 노트 1편 |
 | [book/kubernetes-patterns/](./book/kubernetes-patterns/README.md) | 《Kubernetes Patterns, 2nd Edition》(Ibryam·Huß, O'Reilly) 정독 — 기초·행위·구조·설정·보안·고급 6범주로 오브젝트 조합 패턴 카탈로그 정리 | 정독 노트 30편 (1~30장 완독) |
 | [book/networking-and-kubernetes/](./book/networking-and-kubernetes/README.md) | 《Networking and Kubernetes》 정독 — OSI/TCP-IP, Linux 네트워킹, 컨테이너·K8s 네트워킹, Service 추상화, AWS/GCP/Azure | 정독 노트 23편 (1~6장) + 보조 문서 4편(용어집·결정 치트시트·선수 개념·오답 노트) |

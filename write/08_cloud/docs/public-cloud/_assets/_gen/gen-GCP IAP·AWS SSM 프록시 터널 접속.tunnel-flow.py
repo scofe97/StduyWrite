@@ -148,7 +148,7 @@ nodes = [
     # Lane 1: GCP IAP (IAP 프록시 = Focal)
     (1, 0, "시작: 로컬 PC", "gcloud compute ssh", "--tunnel-through-iap", False, INFO),
     (1, 1, "Cloud IAM", "roles/iap.", "tunnelResourceAccessor", False, INFO),
-    (1, 2, "IAP 프록시", "35.235.240.0/20", "iap.googleapis.com", True, ACC),
+    (1, 2, "IAP 프록시", "35.235.240.0/20", "tunnel.cloudproxy.app", True, ACC),
     (1, 3, "Private VM", "외부 IP 0", "IAP :22 허용", False, WARN),
     # Lane 2: AWS SSM
     (2, 0, "시작: aws ssm", "로컬 PC", "start-session", False, INFO),
