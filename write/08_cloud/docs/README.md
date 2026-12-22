@@ -13,7 +13,7 @@ related:
   - keda/README.md
   - chaos-mesh/README.md
   - cmd/README.md
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # 08_cloud/docs
@@ -47,7 +47,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 ## 문서 목록
 
-> 제품별 현재 본문 59편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
+> 제품별 현재 본문 60편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
 
 ### kubernetes
 
@@ -78,6 +78,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 | istio | (바로 아래) | 03-02 | [Gateway·TLS 종료·ext-authz](istio/03-02.Gateway%C2%B7TLS%20%EC%A2%85%EB%A3%8C%C2%B7ext-authz.md) |
 | istio | (바로 아래) | 04-01 | [WasmPlugin 확장](istio/04-01.WasmPlugin%20%ED%99%95%EC%9E%A5.md) |
 | public-cloud | (바로 아래) | 네트워크 | [AWS VPC·Transit Gateway·PrivateLink](public-cloud/AWS%20VPC·Transit%20Gateway·PrivateLink.md) |
+| public-cloud | (바로 아래) | 네트워크·보안 접속 | [GCP IAP·AWS SSM 프록시 터널 접속](public-cloud/GCP%20IAP·AWS%20SSM%20프록시%20터널%20접속.md) |
 | public-cloud | (바로 아래) | 비용 | [AWS 비용 최적화·태깅](public-cloud/AWS%20비용%20최적화·태깅.md) |
 | public-cloud | (바로 아래) | 비용 | [K8s FinOps·OpenCost·Right-sizing](public-cloud/K8s%20FinOps·OpenCost·Right-sizing.md) |
 | public-cloud | (바로 아래) | 관리형 DB·재해 복구 | [AWS DR·Multi-Region·RDS PITR](public-cloud/AWS%20DR·Multi-Region·RDS%20PITR.md) |
@@ -90,7 +91,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 AWS 를 먼저 쓰되 GCP(BigQuery·Cloud Composer 등)와 Azure 도 같은 폴더에 둡니다. 공급자별 폴더를 따로 두지 않고 공통 개념 축(IAM·감사 로그·관리형 DB·재해 복구·네트워크·비용·그 밖)으로 정리합니다.
 
-- 현재 본문 4편(네트워크 1·비용 2·관리형 DB·재해 복구 1)이 작성되어 있습니다. 미작성 후보 8편과 상세 규칙은 [`public-cloud/README.md`](public-cloud/README.md) 에서 관리합니다.
+- 현재 본문 5편(네트워크·보안 접속 2·비용 2·관리형 DB·재해 복구 1)이 작성되어 있습니다. 미작성 후보 8편과 상세 규칙은 [`public-cloud/README.md`](public-cloud/README.md) 에서 관리합니다.
 - VPC Peering·Transit Gateway·PrivateLink·Direct Connect 의 AWS 설정·아키텍처는 `public-cloud/` 의 `네트워크` 축이 맡습니다. 온프레미스·커널·일반 네트워크 원리는 [02_os/docs/network/](../../02_os/docs/network/README.md) 가 맡으며, [network-keywords.md](../../02_os/network-keywords.md) 에서 `public-cloud/` 편으로 링크합니다.
 - 인증 심사에 낼 증적을 정하는 일은 [07_devops 의 `docs/governance/`](../../07_devops/docs/governance/README.md) 가 맡습니다.
 
