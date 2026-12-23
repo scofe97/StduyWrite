@@ -43,7 +43,7 @@ updated: 2026-12-07
 | CNI | Pod 대역으로 가는 경로 | Pod 가 붙을 때, 다른 노드의 대역을 배울 때 |
 | 사람 | 그때그때 필요한 경로 | `ip route add` 를 칠 때 |
 
-CNI 플러그인이 하는 일은 손으로 veth 를 만들고 경로를 넣던 실습과 같습니다. 네임스페이스를 정하고 인터페이스를 만들고 주소와 기본 경로를 넣습니다. 그 호출 한 번에 무엇이 넘어가는지는 [CNI와 kube-proxy §1](../../08_cloud/book/networking-and-kubernetes/04-02.CNI%EC%99%80%20kube-proxy%20%E2%80%94%20Pod%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%9D%98%20%EB%B0%B0%EC%84%A0%EA%B3%B5%EA%B3%BC%20%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C.md) 이 적어 둡니다. 다른 노드의 Pod 대역을 어디서 배워 와 같은 표에 넣는지는 [노드 간 경로를 누가 퍼뜨리는가](./kubernetes-%EB%85%B8%EB%93%9C-%EA%B0%84-%EA%B2%BD%EB%A1%9C%EB%A5%BC-%EB%88%84%EA%B0%80-%ED%8D%BC%EB%9C%A8%EB%A6%AC%EB%8A%94%EA%B0%80.md) 가 따로 다룹니다.
+CNI 플러그인이 하는 일은 손으로 veth 를 만들고 경로를 넣던 실습과 같습니다. 네임스페이스를 정하고 인터페이스를 만들고 주소와 기본 경로를 넣습니다. 그 호출 한 번에 무엇이 넘어가는지는 [CNI와 kube-proxy §1](../../08_cloud/book/networking-and-kubernetes/04-02.CNI%EC%99%80%20kube-proxy.md) 이 적어 둡니다. 다른 노드의 Pod 대역을 어디서 배워 와 같은 표에 넣는지는 [노드 간 경로를 누가 퍼뜨리는가](./kubernetes-%EB%85%B8%EB%93%9C-%EA%B0%84-%EA%B2%BD%EB%A1%9C%EB%A5%BC-%EB%88%84%EA%B0%80-%ED%8D%BC%EB%9C%A8%EB%A6%AC%EB%8A%94%EA%B0%80.md) 가 따로 다룹니다.
 
 
 
@@ -171,5 +171,5 @@ journalctl -u systemd-networkd
 - [노드 간 경로를 누가 퍼뜨리는가](./kubernetes-%EB%85%B8%EB%93%9C-%EA%B0%84-%EA%B2%BD%EB%A1%9C%EB%A5%BC-%EB%88%84%EA%B0%80-%ED%8D%BC%EB%9C%A8%EB%A6%AC%EB%8A%94%EA%B0%80.md) — 다른 노드의 Pod 대역 줄이 어디서 오는가
 - [결국은 선과 공기를 타고 다니는 비트다 §8](../../02_os/book/learning-modern-linux/07-01.%EA%B2%B0%EA%B5%AD%EC%9D%80%20%EC%84%A0%EA%B3%BC%20%EA%B3%B5%EA%B8%B0%EB%A5%BC%20%ED%83%80%EA%B3%A0%20%EB%8B%A4%EB%8B%88%EB%8A%94%20%EB%B9%84%ED%8A%B8%EB%8B%A4.md) — 라우팅 테이블이 다음 걸음을 정한다, `ip route`
 - [먼저 켜지는 것 하나가 나머지 전부를 켠다](../../02_os/book/learning-modern-linux/06-01.%EB%A8%BC%EC%A0%80%20%EC%BC%9C%EC%A7%80%EB%8A%94%20%EA%B2%83%20%ED%95%98%EB%82%98%EA%B0%80%20%EB%82%98%EB%A8%B8%EC%A7%80%20%EC%A0%84%EB%B6%80%EB%A5%BC%20%EC%BC%A0%EB%8B%A4.md) — 부팅 다섯 단계, PID 1, 유닛
-- [CNI와 kube-proxy §1](../../08_cloud/book/networking-and-kubernetes/04-02.CNI%EC%99%80%20kube-proxy%20%E2%80%94%20Pod%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%EC%9D%98%20%EB%B0%B0%EC%84%A0%EA%B3%B5%EA%B3%BC%20%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C.md) — CNI 호출 한 번에 넘어가는 것
+- [CNI와 kube-proxy §1](../../08_cloud/book/networking-and-kubernetes/04-02.CNI%EC%99%80%20kube-proxy.md) — CNI 호출 한 번에 넘어가는 것
 - [Linux 네트워크 진단 도구 §6](../../08_cloud/book/networking-and-kubernetes/02-04.Linux%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20%EC%A7%84%EB%8B%A8%20%EB%8F%84%EA%B5%AC%20%E2%80%94%20%EA%B3%84%EC%B8%B5%20%EC%88%9C%EC%84%9C%EB%8C%80%EB%A1%9C%20%EC%88%98%EC%82%AC%ED%95%98%EA%B8%B0.md) — 데이터패스를 따라 좁히는 사다리

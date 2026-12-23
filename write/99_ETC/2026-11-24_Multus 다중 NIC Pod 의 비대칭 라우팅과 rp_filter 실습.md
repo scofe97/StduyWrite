@@ -6,7 +6,7 @@ related:
   - ./README.md
   - ./2026-11-24_쿠버네티스 CNI 깊게 공부하는 순서.md
   - ../08_cloud/book/networking-and-kubernetes/02-02.커널이 패킷을 판정하는 층 — Netfilter·Conntrack·라우팅.md
-  - ../08_cloud/book/networking-and-kubernetes/04-02.CNI와 kube-proxy — Pod 네트워크의 배선공과 로드밸런서.md
+  - ../08_cloud/book/networking-and-kubernetes/04-02.CNI와 kube-proxy.md
   - ../02_os/book/learning-modern-linux/07-01.결국은 선과 공기를 타고 다니는 비트다.md
   - ../01_language/docs/go/net/02-01.Dial·Dialer.md
 allow:
@@ -545,7 +545,7 @@ kubectl exec pbr-server -n pbr-lab -c debug -- \
 | 1 | Strict | 들어온 인터페이스와 역방향 최적 경로의 인터페이스가 같아야 통과 |
 | 2 | Loose | 역방향 경로가 어느 인터페이스로든 존재하면 통과 |
 
-`rp_filter` 가 버린 패킷 수는 `nstat -az TcpExtIPReversePathFilter` 카운터로 봅니다. 카운터 해석은 [Calico 의 proxy_arp 와 rp_filter](../08_cloud/book/networking-and-kubernetes/04-02.CNI와%20kube-proxy%20—%20Pod%20네트워크의%20배선공과%20로드밸런서.md#calico-의-proxy_arp-와-rp_filter)에 나와 있습니다.
+`rp_filter` 가 버린 패킷 수는 `nstat -az TcpExtIPReversePathFilter` 카운터로 봅니다. 카운터 해석은 [Calico 의 proxy_arp 와 rp_filter](../08_cloud/book/networking-and-kubernetes/04-02.CNI와%20kube-proxy.md#proxy_arp와-rp_filter)에 나와 있습니다.
 
 ### 1단계. 서버의 기본 설정과 엄격 모드 적용
 
@@ -798,7 +798,7 @@ Multus 와 CNI 플러그인이 `ADD`·`DEL` 호출로 네임스페이스를 배�
 ## 참고 자료
 
 - [심화 1 · Martian 검사와 rp_filter](../08_cloud/book/networking-and-kubernetes/02-02.커널이%20패킷을%20판정하는%20층%20—%20Netfilter·Conntrack·라우팅.md#심화-1--martian-검사와-rp_filter) — `rp_filter` 값 0·1·2 와 `all`·인터페이스 최댓값 규칙
-- [Calico 의 proxy_arp 와 rp_filter](../08_cloud/book/networking-and-kubernetes/04-02.CNI와%20kube-proxy%20—%20Pod%20네트워크의%20배선공과%20로드밸런서.md#calico-의-proxy_arp-와-rp_filter) — `nstat -az TcpExtIPReversePathFilter` 드롭 카운터 진단
+- [Calico 의 proxy_arp 와 rp_filter](../08_cloud/book/networking-and-kubernetes/04-02.CNI와%20kube-proxy.md#proxy_arp와-rp_filter) — `nstat -az TcpExtIPReversePathFilter` 드롭 카운터 진단
 - [복수 NIC 환경의 라우팅과 정책 라우팅](../02_os/book/learning-modern-linux/07-01.결국은%20선과%20공기를%20타고%20다니는%20비트다.md#복수-nic-환경의-라우팅과-정책-라우팅) — `ip rule` 과 `table 100` 기반 정책 라우팅 원리
 - [Dial·Dialer](../01_language/docs/go/net/02-01.Dial·Dialer.md#공식-계약-dialer-구조체-필드와-dialcontext) — `Dialer.LocalAddr` 소켓 로컬 송신 주소 바인딩 계약
 - [쿠버네티스 CNI 깊게 공부하는 순서](./2026-11-24_%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20CNI%20%EA%B9%8A%EA%B2%8C%20%EA%B3%B5%EB%B6%80%ED%95%98%EB%8A%94%20%EC%88%9C%EC%84%9C.md#8-cni-선택과-다중-인터페이스) — CNI 학습 순서 중 8단계 Multus 다중 NIC 및 3단계 CNI 명세 위치

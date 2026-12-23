@@ -56,8 +56,8 @@
     - [kubernetes/networking/01-02](../../../08_cloud/docs/kubernetes/networking/01-02.Service·Ingress%20접속%20불가%20진단.md) — Service·Ingress 접속 불가 진단
     - [kubernetes/networking/04-01](../../../08_cloud/docs/kubernetes/networking/04-01.NetworkPolicy%20트래픽%20분할과%20CNI%20강제.md) — `NetworkPolicy` Default Deny·DNS 53 예외·CNI 강제
   - 표적 복습
-    - [networking-and-kubernetes/04-02](../../../08_cloud/book/networking-and-kubernetes/04-02.CNI와%20kube-proxy%20—%20Pod%20네트워크의%20배선공과%20로드밸런서.md) — CNI·`kube-proxy`
-    - [networking-and-kubernetes/04-03](../../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와%20DNS%20—%20클러스터%20안의%20방화벽과%20이름.md) — `NetworkPolicy`·DNS
+    - [networking-and-kubernetes/04-02](../../../08_cloud/book/networking-and-kubernetes/04-02.CNI와%20kube-proxy.md) — CNI·`kube-proxy`
+    - [networking-and-kubernetes/04-03](../../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와%20DNS.md) — `NetworkPolicy`·DNS
     - [networking-and-kubernetes/02-03](../../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF%20—%20kube-proxy를%20이해하는%20세%20기술.md) — `iptables`·IPVS·eBPF
     - [networking-and-kubernetes/04-04](../../../08_cloud/book/networking-and-kubernetes/04-04.Kubernetes%20네트워크%20실습%20—%20CNI%20부재부터%20정책·DNS까지.md) — K8s 네트워크 실습
     - [learning-coredns/06-02](../../../08_cloud/book/learning-coredns/06-02.기본%20Corefile의%20줄마다%20이유가%20있다.md) (§2~§5)

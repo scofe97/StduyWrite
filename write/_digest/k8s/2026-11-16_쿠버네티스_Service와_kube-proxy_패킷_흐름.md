@@ -45,9 +45,9 @@
 | LOG 로 훅 통과 추적 | nat 은 첫 패킷만 보니 모든 패킷이 지나는 mangle 에 LOG 를 거는 방법 | [iptables·IPVS·eBPF](../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF — kube-proxy를 이해하는 세 기술.md) (일부: LOG 타깃과 nat PREROUTING 매칭 확인, mangle 다섯 체인으로 훅 순서를 찍는 실험 없음) |
 | iptables 조회·갱신 비용 | 규칙을 선형으로 대조하고 룰셋을 다시 써서 Service 수천 개에서 느려지는 문제 | [iptables·IPVS·eBPF](../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF — kube-proxy를 이해하는 세 기술.md) |
 | IPVS 모드 | 해시로 백엔드를 찾고 스케줄러를 고를 수 있는 커널 L4 로드밸런서 | [iptables·IPVS·eBPF](../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF — kube-proxy를 이해하는 세 기술.md) |
-| nftables 모드 | iptables 모드의 후계로 권장되는 kube-proxy 모드 | [CNI와 kube-proxy](../../08_cloud/book/networking-and-kubernetes/04-02.CNI와 kube-proxy — Pod 네트워크의 배선공과 로드밸런서.md) (일부: 버전 이력·기본값 전환·커널 요구, 셋·맵 자료구조와 증분 갱신 내부 없음) |
+| nftables 모드 | iptables 모드의 후계로 권장되는 kube-proxy 모드 | [CNI와 kube-proxy](../../08_cloud/book/networking-and-kubernetes/04-02.CNI와 kube-proxy.md) (일부: 버전 이력·기본값 전환·커널 요구, 셋·맵 자료구조와 증분 갱신 내부 없음) |
 | Cilium kube-proxy 대체 | `connect()` 시점에 소켓 단계에서 백엔드를 골라 netfilter 를 건너뛰는 eBPF | [Cilium kube-proxy 대체](../../08_cloud/book/cilium-up-and-running/06-01.Cilium 은 kube-proxy 를 eBPF 로 대신하고 외부 서비스에 IP 와 경로를 붙인다.md) |
-| conntrack 포화·NodeLocal DNSCache | 한도를 넘으면 새 패킷이 버려지고, DNS 질의의 추적 항목을 노드 캐시로 없애 막는 구성 | [커널이 패킷을 판정하는 층](../../08_cloud/book/networking-and-kubernetes/02-02.커널이 패킷을 판정하는 층 — Netfilter·Conntrack·라우팅.md), [NetworkPolicy와 DNS](../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와 DNS — 클러스터 안의 방화벽과 이름.md) |
+| conntrack 포화·NodeLocal DNSCache | 한도를 넘으면 새 패킷이 버려지고, DNS 질의의 추적 항목을 노드 캐시로 없애 막는 구성 | [커널이 패킷을 판정하는 층](../../08_cloud/book/networking-and-kubernetes/02-02.커널이 패킷을 판정하는 층 — Netfilter·Conntrack·라우팅.md), [NetworkPolicy와 DNS](../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와 DNS.md) |
 | externalTrafficPolicy | 외부 트래픽을 받은 노드의 Pod 로만 보낼지 정해 소스 IP 보존과 홉 수를 맞바꾸는 설정 | [Service 5유형](../../08_cloud/book/networking-and-kubernetes/05-02.Service 5유형 — ClusterIP에서 LoadBalancer까지.md) |
 
 
@@ -55,7 +55,7 @@
 ## 자료와 실습
 
 - 자료:
-  - [Virtual IPs and Service Proxies (Kubernetes 문서)](https://kubernetes.io/docs/reference/networking/virtual-ips/): iptables·IPVS·nftables 모드의 동작과 트래픽 정책 명세입니다. 정독 노트는 [CNI와 kube-proxy](../../08_cloud/book/networking-and-kubernetes/04-02.CNI와 kube-proxy — Pod 네트워크의 배선공과 로드밸런서.md) 입니다.
+  - [Virtual IPs and Service Proxies (Kubernetes 문서)](https://kubernetes.io/docs/reference/networking/virtual-ips/): iptables·IPVS·nftables 모드의 동작과 트래픽 정책 명세입니다. 정독 노트는 [CNI와 kube-proxy](../../08_cloud/book/networking-and-kubernetes/04-02.CNI와 kube-proxy.md) 입니다.
   - [netfilter 문서](https://www.netfilter.org/documentation/): 다섯 훅과 테이블 통과 순서의 1차 자료입니다.
   - [Kubernetes Without kube-proxy (Cilium 문서)](https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/): 소켓 단계 부하 분산으로 iptables·conntrack 을 대신하는 구성입니다.
   - [A Deep Dive into Iptables and Netfilter Architecture](https://www.digitalocean.com/community/tutorials/a-deep-dive-into-iptables-and-netfilter-architecture): 훅과 테이블 순회 순서를 표로 정리한 튜토리얼입니다.

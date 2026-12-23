@@ -36,12 +36,12 @@
 | LoadBalancer·베어메탈 LB | 외부 LB IP 를 NodePort 앞에 붙이고, 클라우드가 없으면 MetalLB 같은 컨트롤러가 IP 를 알리는 구성 | [Service 5유형](../../08_cloud/book/networking-and-kubernetes/05-02.Service 5유형 — ClusterIP에서 LoadBalancer까지.md), [L2 Announcements](../../08_cloud/book/cilium-up-and-running/10-01.L2 Announcements 는 ARP 응답으로 서비스 IP 를 같은 L2 망에 알린다.md) |
 | nodePort·port·targetPort | 노드 포트 → Service 포트 → 컨테이너 포트로 이어지는 세 단계 매핑 | [Service 기초](../../08_cloud/book/kubernetes-in-action/11-01.Service 기초 — 파드 통신·ClusterIP·세션 어피니티.md), [Service 5유형](../../08_cloud/book/networking-and-kubernetes/05-02.Service 5유형 — ClusterIP에서 LoadBalancer까지.md) |
 | 다중 포트 Service | 한 Service 에 이름 붙은 포트를 여럿 두어 컨테이너별로 나누는 정의 | [Service 기초](../../08_cloud/book/kubernetes-in-action/11-01.Service 기초 — 파드 통신·ClusterIP·세션 어피니티.md) |
-| kube-proxy 규칙 동기화 | 데이터 경로에 서지 않고 Service 변경을 커널 NAT 규칙으로 옮기는 노드 에이전트 | [CNI와 kube-proxy](../../08_cloud/book/networking-and-kubernetes/04-02.CNI와 kube-proxy — Pod 네트워크의 배선공과 로드밸런서.md) |
+| kube-proxy 규칙 동기화 | 데이터 경로에 서지 않고 Service 변경을 커널 NAT 규칙으로 옮기는 노드 에이전트 | [CNI와 kube-proxy](../../08_cloud/book/networking-and-kubernetes/04-02.CNI와 kube-proxy.md) |
 | 크로스 노드·externalTrafficPolicy | 다른 노드의 Pod 로 넘길 때 홉과 SNAT 가 생기고, Local 로 두면 소스 IP 를 지키는 대신 대가가 따르는 설정 | [외부 노출](../../08_cloud/book/kubernetes-in-action/11-02.외부 노출 — NodePort·LoadBalancer·트래픽 정책.md) |
-| NetworkPolicy 격리 트리거 | Pod 가 정책에 선택되는 순간 그 방향을 기본 차단으로 뒤집고 허용만 더하는 규칙 | [NetworkPolicy와 DNS](../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와 DNS — 클러스터 안의 방화벽과 이름.md) |
-| Default Deny | 빈 `podSelector` 로 네임스페이스 전체를 잠근 뒤 필요한 경로만 여는 패턴 | [NetworkPolicy와 DNS](../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와 DNS — 클러스터 안의 방화벽과 이름.md) |
-| peer OR·AND 함정 | 대시 하나로 네임스페이스·Pod 셀렉터가 OR 에서 AND 로 바뀌는 YAML 문법 | [NetworkPolicy와 DNS](../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와 DNS — 클러스터 안의 방화벽과 이름.md) |
-| 정책 강제 CNI | 라벨을 주소 규칙으로 번역하는 CNI 나 컨트롤러가 없으면 정책이 오브젝트로만 남는 문제 | [NetworkPolicy와 DNS](../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와 DNS — 클러스터 안의 방화벽과 이름.md) |
+| NetworkPolicy 격리 트리거 | Pod 가 정책에 선택되는 순간 그 방향을 기본 차단으로 뒤집고 허용만 더하는 규칙 | [NetworkPolicy와 DNS](../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와 DNS.md) |
+| Default Deny | 빈 `podSelector` 로 네임스페이스 전체를 잠근 뒤 필요한 경로만 여는 패턴 | [NetworkPolicy와 DNS](../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와 DNS.md) |
+| peer OR·AND 함정 | 대시 하나로 네임스페이스·Pod 셀렉터가 OR 에서 AND 로 바뀌는 YAML 문법 | [NetworkPolicy와 DNS](../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와 DNS.md) |
+| 정책 강제 CNI | 라벨을 주소 규칙으로 번역하는 CNI 나 컨트롤러가 없으면 정책이 오브젝트로만 남는 문제 | [NetworkPolicy와 DNS](../../08_cloud/book/networking-and-kubernetes/04-03.NetworkPolicy와 DNS.md) |
 | Cilium identity 정책 | 라벨로 만든 identity 로 허용을 판정하고 L7 규칙까지 거는 eBPF 정책 엔진 | [Cilium 정책](../../08_cloud/book/cilium-up-and-running/12-01.Cilium 정책은 라벨에서 만든 identity 로 허용을 판정하고 정책이 붙으면 기본 거부가 된다.md) |
 | Ingress·Gateway API·Service Mesh | L4 Service 위에서 호스트·경로 라우팅과 mTLS 를 맡는 L7 층 | [Ingress와 Service Mesh](../../08_cloud/book/networking-and-kubernetes/05-03.Ingress와 Service Mesh — L7의 두 층.md) |
 | 마이크로세그멘테이션 | 경계 방어 대신 서비스 사이마다 최소 권한으로 경로를 여는 제로 트러스트 설계 | |
