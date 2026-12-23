@@ -34,14 +34,15 @@ updated: 2026-11-29
 
 ## 작성된 정독 노트
 
-10편 모두 작성했습니다. 편 번호는 장 번호(NN)와 장 안의 순서(MM)입니다.
+11편 모두 작성했습니다. 편 번호는 장 번호(NN)와 장 안의 순서(MM)입니다.
 
 | 편 | 노트 | 다루는 내용 |
 |----|------|------------|
 | 01-01 | [01-01.CKS 시험의 범위와 준비 — 자격증 경로·출제 도메인·시험 환경](./01-01.CKS%20%EC%8B%9C%ED%97%98%EC%9D%98%20%EB%B2%94%EC%9C%84%EC%99%80%20%EC%A4%80%EB%B9%84%20%E2%80%94%20%EC%9E%90%EA%B2%A9%EC%A6%9D%20%EA%B2%BD%EB%A1%9C%C2%B7%EC%B6%9C%EC%A0%9C%20%EB%8F%84%EB%A9%94%EC%9D%B8%C2%B7%EC%8B%9C%ED%97%98%20%ED%99%98%EA%B2%BD.md) | 자격증 경로, 출제 도메인과 비중, 시험 환경 |
 | 02-01 | [02-01.클러스터 경계 세우기 — NetworkPolicy·CIS 벤치마크·TLS Ingress](./02-01.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EA%B2%BD%EA%B3%84%20%EC%84%B8%EC%9A%B0%EA%B8%B0%20%E2%80%94%20NetworkPolicy%C2%B7CIS%20%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC%C2%B7TLS%20Ingress.md) | NetworkPolicy, kube-bench로 CIS 벤치마크 점검, Ingress TLS |
 | 02-02 | [02-02.노드와 접근 지점 지키기 — 메타데이터·바이너리 검증](./02-02.%EB%85%B8%EB%93%9C%EC%99%80%20%EC%A0%91%EA%B7%BC%20%EC%A7%80%EC%A0%90%20%EC%A7%80%ED%82%A4%EA%B8%B0%20%E2%80%94%20%EB%A9%94%ED%83%80%EB%8D%B0%EC%9D%B4%ED%84%B0%C2%B7%EB%B0%94%EC%9D%B4%EB%84%88%EB%A6%AC%20%EA%B2%80%EC%A6%9D.md) | 노드 포트 점검, 메타데이터 서버 접근 차단, 플랫폼 바이너리 체크섬 검증 |
-| 03-01 | [03-01.클러스터 굳히기 — API 접근·RBAC·ServiceAccount·업그레이드](./03-01.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EA%B5%B3%ED%9E%88%EA%B8%B0%20%E2%80%94%20API%20%EC%A0%91%EA%B7%BC%C2%B7RBAC%C2%B7ServiceAccount%C2%B7%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C.md) | API 요청 처리 순서, CSR로 사용자 만들기, RBAC, ServiceAccount 토큰, 업그레이드 |
+| 03-01 | [03-01.클러스터 굳히기 — API 접근·CSR·RBAC](./03-01.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EA%B5%B3%ED%9E%88%EA%B8%B0%20%E2%80%94%20API%20%EC%A0%91%EA%B7%BC%C2%B7CSR%C2%B7RBAC.md) | API 요청 처리 순서와 익명 접근 제어, CSR로 사용자 만들기, RBAC |
+| 03-02 | [03-02.파드 권한과 클러스터 업그레이드 — ServiceAccount·kubeadm](./03-02.%ED%8C%8C%EB%93%9C%20%EA%B6%8C%ED%95%9C%EA%B3%BC%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%20%E2%80%94%20ServiceAccount%C2%B7kubeadm.md) | ServiceAccount 최소 권한·토큰 발급/폐기, 버전 체계와 kubeadm 업그레이드 |
 | 04-01 | [04-01.노드 호스트 굳히기 — 패키지·계정·포트·AppArmor·seccomp](./04-01.%EB%85%B8%EB%93%9C%20%ED%98%B8%EC%8A%A4%ED%8A%B8%20%EA%B5%B3%ED%9E%88%EA%B8%B0%20%E2%80%94%20%ED%8C%A8%ED%82%A4%EC%A7%80%C2%B7%EA%B3%84%EC%A0%95%C2%B7%ED%8F%AC%ED%8A%B8%C2%B7AppArmor%C2%B7seccomp.md) | 호스트 OS 줄이기, 계정과 파일 권한, 외부 네트워크 줄이기, AppArmor·seccomp |
 | 05-01 | [05-01.파드 보안 설정 강제하기 — securityContext·Pod Security Admission·Gatekeeper](./05-01.%ED%8C%8C%EB%93%9C%20%EB%B3%B4%EC%95%88%20%EC%84%A4%EC%A0%95%20%EA%B0%95%EC%A0%9C%ED%95%98%EA%B8%B0%20%E2%80%94%20securityContext%C2%B7Pod%20Security%20Admission%C2%B7Gatekeeper.md) | securityContext, Pod Security Admission, OPA Gatekeeper |
 | 05-02 | [05-02.데이터와 실행 경계 지키기 — etcd 암호화·런타임 샌드박스·mTLS](./05-02.%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%99%80%20%EC%8B%A4%ED%96%89%20%EA%B2%BD%EA%B3%84%20%EC%A7%80%ED%82%A4%EA%B8%B0%20%E2%80%94%20etcd%20%EC%95%94%ED%98%B8%ED%99%94%C2%B7%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4%C2%B7mTLS.md) | etcd 암호화, RuntimeClass 샌드박스(gVisor·Kata), mTLS |
@@ -49,7 +50,7 @@ updated: 2026-11-29
 | 06-02 | [06-02.믿을 수 있는 이미지만 들이기 — 서명·digest·레지스트리 허용 목록·Trivy](./06-02.%EB%AF%BF%EC%9D%84%20%EC%88%98%20%EC%9E%88%EB%8A%94%20%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A7%8C%20%EB%93%A4%EC%9D%B4%EA%B8%B0%20%E2%80%94%20%EC%84%9C%EB%AA%85%C2%B7digest%C2%B7%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%97%88%EC%9A%A9%20%EB%AA%A9%EB%A1%9D%C2%B7Trivy.md) | 이미지 서명과 digest, 허용 레지스트리(ImagePolicyWebhook), Trivy 스캔 |
 | 07-01 | [07-01.실행 중인 클러스터 지켜보기 — Falco·불변 컨테이너·감사 로그](./07-01.%EC%8B%A4%ED%96%89%20%EC%A4%91%EC%9D%B8%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%A7%80%EC%BC%9C%EB%B3%B4%EA%B8%B0%20%E2%80%94%20Falco%C2%B7%EB%B6%88%EB%B3%80%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%C2%B7%EA%B0%90%EC%82%AC%20%EB%A1%9C%EA%B7%B8.md) | Falco 규칙, 불변 컨테이너, audit policy |
 
-2·5·6장은 두 편으로 나눴습니다. 6장은 원문 순서 대신 이미지를 만드는 쪽(06-01)과 들이는 쪽(06-02)으로 나눴습니다. 부록은 별도 편이 없습니다. 답은 2~7편의 「정답」 절에 들어 있습니다.
+2·3·5·6장은 두 편으로 나눴습니다. 6장은 원문 순서 대신 이미지를 만드는 쪽(06-01)과 들이는 쪽(06-02)으로 나눴습니다. 부록은 별도 편이 없습니다. 답은 2~7장의 각 편 「정답」 절에 들어 있으며, 2장 연습 4·5는 Kubernetes Dashboard 보관(archived)으로 02-02에서 제외했습니다.
 
 편 나눔의 근거가 된 장별 단어 수는 `pdftotext`로 쟀습니다. 1장 2,453, 2장 8,002, 3장 5,718, 4장 5,600, 5장 8,460, 6장 7,431, 7장 5,880, 부록 5,409단어입니다.
 
@@ -78,7 +79,7 @@ updated: 2026-11-29
 - 샌드박싱(seccomp·AppArmor·gVisor·Kata): [컨테이너 격리 강화](../container-security/08-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EA%B2%A9%EB%A6%AC%20%EA%B0%95%ED%99%94%20%E2%80%94%20%EC%83%8C%EB%93%9C%EB%B0%95%EC%8B%B1%EC%9D%98%20%EC%84%B8%20%EA%B0%88%EB%9E%98.md), [컨테이너 격리 깨뜨리기](../container-security/09-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EA%B2%A9%EB%A6%AC%20%EA%B9%A8%EB%9C%A8%EB%A6%AC%EA%B8%B0%20%E2%80%94%20%EC%84%A4%EC%A0%95%20%ED%95%98%EB%82%98%EB%A1%9C%20%EB%AC%B4%EB%84%88%EC%A7%80%EB%8A%94%20%EA%B2%BD%EA%B3%84.md)
 - 이미지 공급망: [이미지 공급망 보안](../container-security/06-02.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B3%B5%EA%B8%89%EB%A7%9D%20%EB%B3%B4%EC%95%88%20%E2%80%94%20%EB%B9%8C%EB%93%9C%EB%B6%80%ED%84%B0%20%EB%B0%B0%ED%8F%AC%EA%B9%8C%EC%A7%80.md)
 - 런타임 탐지: [컨테이너 런타임 보호](../container-security/13-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EB%B3%B4%ED%98%B8%20%E2%80%94%20%EC%A0%95%EC%83%81%EC%9D%84%20%EC%A0%95%EC%9D%98%ED%95%B4%20%EC%9D%B4%EC%83%81%EC%9D%84%20%EC%9E%A1%EB%8B%A4.md)
-- NetworkPolicy 일반 동작: [NetworkPolicy와 DNS](../networking-and-kubernetes/04-03.NetworkPolicy%EC%99%80%20DNS%20%E2%80%94%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%95%88%EC%9D%98%20%EB%B0%A9%ED%99%94%EB%B2%BD%EA%B3%BC%20%EC%9D%B4%EB%A6%84.md)
+- NetworkPolicy 일반 동작: [NetworkPolicy와 DNS](../networking-and-kubernetes/04-03.NetworkPolicy%EC%99%80%20DNS.md)
 - RBAC 설계와 운영: [RBAC 노트](../kubernetes-up-and-running/14-01.RBAC%20%E2%80%94%20%EC%9D%B8%EA%B0%80%EB%A5%BC%20%EC%84%A4%EA%B3%84%ED%95%98%EA%B3%A0%20%EC%9A%B4%EC%98%81%ED%95%98%EB%8A%94%20%EB%B2%95.md)
 - 어드미션 정책(Gatekeeper): [Policy and Governance](../kubernetes-up-and-running/20-01.Policy%20and%20Governance%20%E2%80%94%20Gatekeeper%20%EB%A1%9C%20%EB%A7%8C%EB%93%A4%EA%B8%B0%20%EC%A0%84%EC%97%90%20%EB%A7%89%EA%B3%A0%20%EB%A7%8C%EB%93%A0%20%EB%92%A4%EC%97%90%20%EC%84%B8%EB%8A%94%20%EB%B2%95.md)
 
@@ -105,11 +106,11 @@ updated: 2026-11-29
 
 | 항목 | 현재 값 |
 |------|--------|
-| 진행률 | 7/7 장, 정독 노트 10편. 부록 답은 각 편의 「정답」 절에 있음 |
+| 진행률 | 7/7 장, 정독 노트 11편. 부록 답은 각 편의 「정답」 절에 있음(2장 연습 4·5는 Dashboard 보관으로 02-02에서 제외) |
 | 난이도 레벨 | 미정 |
 | 막힌 지점 | 없음 |
 | 다음 레슨 후보 | 각 편의 「연습 문제」로 장별 복습 |
-| 최근 검증 결과 | 02-01~07-01은 2026-11-05·11-06에 게이트 실패 0과 적대적 내용 검증을 마쳤습니다. 01-01은 2026-11-27에 공식 페이지 기준으로 다시 대조했습니다(KCSA 설명 수정, 도식 세 장 추가). 수정 곳 수는 git 이력에 있습니다 |
+| 최근 검증 결과 | 02-01~07-01은 2026-11-05·11-06에 게이트 실패 0과 적대적 내용 검증을 마쳤습니다. 01-01은 2026-11-27에 공식 페이지 기준으로 다시 대조했습니다(KCSA 설명 수정, 도식 세 장 추가). 02-01·02-02·03-01·03-02는 2026-12-22에 보강했습니다(3장 03-01·03-02 분할 포함). 수정 곳 수는 git 이력에 있습니다 |
 | 버전 차이 기록 | 4 (시험 기준 쿠버네티스 버전, Cluster Setup 비중, System Hardening 비중, Pod 보안 항목 표기) |
 | 복습 회차 | 0 |
 

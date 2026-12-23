@@ -44,7 +44,7 @@
   - [kubernetes/architecture/02-01](../../../08_cloud/docs/kubernetes/architecture/02-01.컨테이너%20런타임%20인터페이스·crictl.md) — `containerd`·CRI 경계와 `crictl` 점검
   - [network/02-01](../../../02_os/docs/network/02-01.bind9·Split%20DNS.md) — `bind9` 권한 영역과 Split DNS
   - [kubernetes-in-action/11-02](../../../08_cloud/book/kubernetes-in-action/11-02.외부%20노출%20—%20NodePort·LoadBalancer·트래픽%20정책.md) — NodePort 와 외부 트래픽 경로
-  - [networking-and-kubernetes/04-02](../../../08_cloud/book/networking-and-kubernetes/04-02.CNI와%20kube-proxy%20—%20Pod%20네트워크의%20배선공과%20로드밸런서.md) — CNI 와 `kube-proxy` 패킷 경로
+  - [networking-and-kubernetes/04-02](../../../08_cloud/book/networking-and-kubernetes/04-02.CNI와%20kube-proxy.md) — CNI 와 `kube-proxy` 패킷 경로
   - [production-kubernetes/02-01](../../../08_cloud/book/production-kubernetes/02-01.Deployment%20Models%20—%20배포%20모델과%20고가용성%20인프라%20구축.md) — 컨트롤 플레인 HA 와 인프라 배치
 - **2단계 · 앱 배포·무중단 교체·RWO·`StatefulSet` (G2)**
   - [kubernetes-in-action/06-03](../../../08_cloud/book/kubernetes-in-action/06-03.lifecycle%20hook과%20Pod%20생애주기%20전체.md) — `preStop` 과 Pod 종료 생애주기
@@ -56,7 +56,7 @@
   - [kubernetes/operations/03-03](../../../08_cloud/docs/kubernetes/operations/03-03.kubectl%20debug·ephemeral%20container·볼륨%20attach%20장애%20진단.md) — 볼륨 attach 장애 추적과 현장 디버깅
   - [troubleshooting/배포마다 502](../../../troubleshooting/08_cloud/2026-09-12_배포할%20때마다%20잠깐%20나오는%20502.md) — 롤링 배포 중 502 재현과 해소
 - **3단계 · Istio 카나리·확장 인증·Gateway API·프로토콜·업그레이드 (G3)**
-  - [istio-in-action/04-01](../../../08_cloud/book/istio-in-action/04-01.문을%20여는%20일과%20길을%20내는%20일을%20가른다.md) — `Gateway` 와 `VirtualService` 역할 분리
+  - [istio-in-action/04-01](../../../08_cloud/book/istio-in-action/04-01.인그레스%20게이트웨이와%20라우팅.md) — `Gateway` 와 `VirtualService` 역할 분리
   - [istio-in-action/05-01](../../../08_cloud/book/istio-in-action/05-01.위험에%20노출되는%20트래픽을%20줄여%20가는%20순서.md) — `DestinationRule` subset·헤더→가중치 카나리
   - [istio/01-01](../../../08_cloud/docs/istio/01-01.사이드카%20트래픽%20가로채기·iptables%20체인.md) — 사이드카 가로채기와 CNI·`iptables` 경로
   - [istio/03-01](../../../08_cloud/docs/istio/03-01.VirtualService%20라우팅.md) — `VirtualService` 매치 순서와 라우팅
