@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">VXLAN IPv4 50바이트 헤더와 MTU 예산 비교</title><desc id="dd">바깥 이더넷 14B 는 L3 언더레이 MTU 에 포함되지 않으며, 바깥 IPv4 20B·UDP 8B·VXLAN 8B·안쪽 이더넷 14B 합계 50B 가 빠져 표준 1500B 는 1450B 로, OpenStack 1450B 는 1400B 로 줄어드는 구조를 보인다.</desc>
+<rect width="960" height="560" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES · VXLAN IPV4 HEADER &amp; MTU BUDGET</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">VXLAN IPv4 50바이트 헤더와 MTU 예산 비교</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">바깥 이더넷 14B 는 L3 MTU 밖이며 VXLAN 50B 세금이 빠지면 표준 1500→1450 · OpenStack 1450→1400 이 된다</text>
+<text x="24" y="112" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1. 프레임 필드 구성 (확대 · 바이트 단위)</text>
+<text x="72" y="140" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">MTU 제외</text>
+<line x1="128" y1="148" x2="452" y2="148" stroke="#F08A59" stroke-width="1.4"/>
+<line x1="128" y1="144" x2="128" y2="152" stroke="#F08A59" stroke-width="1.4"/>
+<line x1="452" y1="144" x2="452" y2="152" stroke="#F08A59" stroke-width="1.4"/>
+<text x="290" y="140" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">VXLAN 캡슐화 세금 50B (20+8+8+14)</text>
+<line x1="456" y1="148" x2="936" y2="148" stroke="#3FB98C" stroke-width="1.4"/>
+<line x1="456" y1="144" x2="456" y2="152" stroke="#3FB98C" stroke-width="1.4"/>
+<line x1="936" y1="144" x2="936" y2="152" stroke="#3FB98C" stroke-width="1.4"/>
+<text x="696" y="140" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Pod MTU (veth) = 언더레이 MTU - 50B</text>
+<rect x="24" y="160" width="96" height="72" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="72" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">바깥 Eth</text>
+<text x="72" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">14B (L2)</text>
+<rect x="128" y="160" width="96" height="72" rx="2" fill="#F08A5916" stroke="#F08A59" stroke-width="1.3"/>
+<text x="176.0" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">바깥 IPv4</text>
+<text x="176.0" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">20B</text>
+<rect x="224" y="160" width="68" height="72" rx="2" fill="#F08A5916" stroke="#F08A59" stroke-width="1.3"/>
+<text x="258.0" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">UDP</text>
+<text x="258.0" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">8B</text>
+<rect x="292" y="160" width="76" height="72" rx="2" fill="#F08A5916" stroke="#F08A59" stroke-width="1.3"/>
+<text x="330.0" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">VXLAN</text>
+<text x="330.0" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">8B</text>
+<rect x="368" y="160" width="84" height="72" rx="2" fill="#F08A5916" stroke="#F08A59" stroke-width="1.3"/>
+<text x="410.0" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">안쪽 Eth</text>
+<text x="410.0" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">14B</text>
+<rect x="456" y="160" width="92" height="72" rx="2" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="502" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">안쪽 IPv4</text>
+<text x="502" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">20B</text>
+<rect x="548" y="160" width="72" height="72" rx="2" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="584" y="188" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">TCP</text>
+<text x="584" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">20B</text>
+<rect x="620" y="160" width="316" height="72" rx="2" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="778" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">TCP 페이로드 (MSS 상한)</text>
+<text x="778" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">1410B (표준) / 1360B (OpenStack)</text>
+<line x1="128" y1="244" x2="936" y2="244" stroke="#8B98A9" stroke-width="1.0"/>
+<line x1="128" y1="240" x2="128" y2="248" stroke="#8B98A9" stroke-width="1.0"/>
+<line x1="936" y1="240" x2="936" y2="248" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="532" y="260" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">언더레이 L3 MTU 한도 (표준 1500B · OpenStack VXLAN 망 1450B)</text>
+<line x1="24" y1="280" x2="936" y2="280" stroke="rgba(191,192,192,0.22)" stroke-width="0.8" stroke-dasharray="4,4"/>
+<text x="24" y="304" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2. 언더레이 1500B vs 1450B 바이트 예산 (비례)</text>
+<line x1="248" y1="336" x2="848.0" y2="336" stroke="#8B98A9" stroke-width="1.0"/>
+<line x1="248.0" y1="331" x2="248.0" y2="341" stroke="#8B98A9" stroke-width="1.0"/>
+<line x1="268.0" y1="331" x2="268.0" y2="341" stroke="#8B98A9" stroke-width="1.0"/>
+<line x1="548.0" y1="331" x2="548.0" y2="341" stroke="#8B98A9" stroke-width="1.0"/>
+<line x1="828.0" y1="331" x2="828.0" y2="341" stroke="#8B98A9" stroke-width="1.0"/>
+<line x1="848.0" y1="331" x2="848.0" y2="341" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="248" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0</text>
+<text x="276.0" y="326" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F08A59">50B</text>
+<text x="548.0" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">750B</text>
+<text x="828.0" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#E3B341">1450</text>
+<text x="852.0" y="326" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">1500B</text>
+<line x1="828.0" y1="341" x2="828.0" y2="480" stroke="#E3B341" stroke-width="1.1" stroke-dasharray="4,3"/>
+<line x1="848.0" y1="341" x2="848.0" y2="480" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3,4"/>
+<text x="24" y="374" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">표준 이더넷 (1500B)</text>
+<rect x="248" y="352" width="20.0" height="34" rx="2" fill="#F08A5930" stroke="#F08A59" stroke-width="1.2"/>
+<rect x="268.0" y="352" width="580.0" height="34" rx="2" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="558.0" y="374" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">Pod MTU 1450B (MSS 1410B) + 50B = 1500B</text>
+<text x="864.0" y="374" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">정상</text>
+<text x="24" y="422" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">OpenStack 망 (1450B)</text>
+<rect x="248" y="400" width="20.0" height="34" rx="2" fill="#F08A5930" stroke="#F08A59" stroke-width="1.2"/>
+<rect x="268.0" y="400" width="560.0" height="34" rx="2" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="548.0" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">Pod MTU 1400B (MSS 1360B) + 50B = 1450B</text>
+<text x="864.0" y="422" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">정상</text>
+<text x="24" y="470" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">OpenStack 미조정 (1450B)</text>
+<rect x="248" y="448" width="20.0" height="34" rx="2" fill="#F08A5930" stroke="#F08A59" stroke-width="1.2"/>
+<rect x="268.0" y="448" width="560.0" height="34" rx="2" fill="#E3B34116" stroke="#E3B341" stroke-width="1.2"/>
+<rect x="828.0" y="448" width="20.0" height="34" rx="2" fill="#F0616D35" stroke="#F0616D" stroke-width="1.4"/>
+<text x="548.0" y="470" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">Pod 1450B + 50B = 1500B (50B 초과)</text>
+<text x="864.0" y="470" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">폐기·블랙홀</text>
+<line x1="12" y1="508" x2="936" y2="508" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="530" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="519" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="118" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VXLAN 세금 50B</text>
+<rect x="246" y="519" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="268" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">안쪽 헤더 (IP·TCP)</text>
+<rect x="422" y="519" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="444" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상 Pod MTU</text>
+<rect x="556" y="519" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="578" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">1450B 한계선</text>
+<rect x="687" y="519" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="709" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">MTU 초과 폐기</text>
+</svg>

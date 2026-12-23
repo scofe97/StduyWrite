@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 544" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">/var 단일 파티션 공존 위험과 별도 마운트 격리</title><desc id="dd">왼쪽은 /var 단일 파티션 안에 /var/lib/etcd, /var/lib/kubelet, /var/lib/containerd 가 함께 들어 nodefs 와 imagefs 여유를 공유해 etcd 장애 위험이 커지는 구조를, 오른쪽은 세 경로를 별도 마운트로 분리해 축출 신호와 장애 반경을 격리한 구조를 중첩 포함으로 보인다.</desc>
+<rect width="960" height="544" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES · DISK CONTAINMENT</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">/var 단일 파티션 공존 위험과 별도 마운트 격리</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">kubelet 기본 축출 임계값: nodefs.available &lt; 10% · imagefs.available &lt; 15% · inode &lt; 5%</text>
+<rect x="16" y="100" width="452" height="376" rx="8" fill="#0D1117"/>
+<rect x="16" y="100" width="452" height="376" rx="8" fill="#E3B3410B" stroke="#E3B341" stroke-width="1.2"/>
+<text x="32" y="124" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="#E3B341">단일 파티션 · /var (공유 디스크)</text>
+<text x="32" y="144" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">nodefs · imagefs 동일 파일시스템 공유</text>
+<rect x="36" y="156" width="412" height="304" rx="8" fill="#0D1117"/>
+<rect x="36" y="156" width="412" height="304" rx="8" fill="#6A95D80D" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="52" y="180" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="#6A95D8">/var/lib  (xfs 시 ftype=1 필수)</text>
+<rect x="56" y="196" width="372" height="72" rx="6" fill="#0D1117"/>
+<rect x="56" y="196" width="372" height="72" rx="6" fill="#F08A591F" stroke="#F08A59" stroke-width="1.6"/>
+<text x="70" y="220" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">/var/lib/etcd · 컨트롤 플레인 DB</text>
+<text x="70" y="242" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">이미지 · 로그 급증 시 함께 고갈 (쓰기 중단)</text>
+<rect x="56" y="280" width="372" height="72" rx="6" fill="#0D1117"/>
+<rect x="56" y="280" width="372" height="72" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.0"/>
+<text x="70" y="304" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">/var/lib/kubelet · emptyDir · 볼륨</text>
+<text x="70" y="326" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">nodefs &lt; 10% · inode &lt; 5% 도달 시 축출</text>
+<rect x="56" y="364" width="372" height="72" rx="6" fill="#0D1117"/>
+<rect x="56" y="364" width="372" height="72" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.0"/>
+<text x="70" y="388" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">/var/lib/containerd · 이미지 · overlayfs</text>
+<text x="70" y="410" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">imagefs &lt; 15% · inode &lt; 5% 도달 시 축출</text>
+<rect x="492" y="100" width="452" height="376" rx="8" fill="#0D1117"/>
+<rect x="492" y="100" width="452" height="376" rx="8" fill="#3FB98C0A" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="508" y="124" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="#3FB98C">별도 마운트 분리 · 격리 파티션</text>
+<text x="508" y="144" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">경로별 독립 파일시스템 · 장애 반경 차단</text>
+<rect x="512" y="156" width="412" height="84" rx="6" fill="#0D1117"/>
+<rect x="512" y="156" width="412" height="84" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="528" y="180" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="#3FB98C">마운트 1 · /var/lib/etcd (전용 디스크)</text>
+<rect x="528" y="192" width="380" height="36" rx="4" fill="#6A95D814" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="540" y="215" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">독립 디스크 IO 확보 · 이미지 증가와 완전 격리</text>
+<rect x="512" y="252" width="412" height="104" rx="6" fill="#0D1117"/>
+<rect x="512" y="252" width="412" height="104" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="528" y="276" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="#3FB98C">마운트 2 · /var/lib/kubelet (nodefs)</text>
+<rect x="528" y="288" width="380" height="56" rx="4" fill="#6A95D814" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="540" y="310" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">emptyDir·볼륨 독립 집계 (&lt;10%·inode &lt;5%)</text>
+<text x="540" y="330" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">/var/log 와 같은 파일시스템 권장</text>
+<rect x="512" y="368" width="412" height="88" rx="6" fill="#0D1117"/>
+<rect x="512" y="368" width="412" height="88" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="528" y="392" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="#3FB98C">마운트 3 · /var/lib/containerd (imagefs)</text>
+<rect x="528" y="404" width="380" height="40" rx="4" fill="#6A95D814" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="540" y="429" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">컨테이너 이미지 독립 집계 (&lt;15% · xfs ftype=1)</text>
+<line x1="12" y1="496" x2="912" y2="496" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="518" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="507" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="106" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">공유 시 핵심 위험 (etcd)</text>
+<rect x="303" y="507" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="325" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">공유 파티션 · 압박 영향</text>
+<rect x="508" y="507" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="530" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">별도 마운트 · 격리 구성</text>
+<rect x="713" y="507" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="735" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">경로 · 축출 집계 단위</text>
+</svg>
