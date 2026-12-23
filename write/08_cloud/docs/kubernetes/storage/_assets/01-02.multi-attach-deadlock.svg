@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 648" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Deployment RWO Multi-Attach 교착과 복구</title><desc id="dd">Deployment RollingUpdate(maxSurge=1, maxUnavailable=0)에서 새 파드가 다른 노드에 배정돼 Multi-Attach 교착에 빠지고, 구 파드 삭제만으로는 구 RS가 재생성해 실패하며, kubectl scale rs --replicas=0으로 구 RS를 내려 Detach 후 Attach에 성공하는 시퀀스 도식.</desc>
+<rect width="920" height="648" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · 01-02 §6</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Deployment RWO Multi-Attach 교착과 복구</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">구 파드만 지우면 구 RS가 재생성해 교착이 반복되고, 구 RS를 0으로 내려야 볼륨이 풀립니다</text>
+<rect x="24.0" y="100" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="122.0" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Deployment · 구 RS</text>
+<text x="122.0" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">maxSurge=1, Unavail=0</text>
+<rect x="249.33333333333337" y="100" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="347.33333333333337" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">구 파드 (node-1)</text>
+<text x="347.33333333333337" y="140" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">RWO 볼륨 보유</text>
+<rect x="474.66666666666674" y="100" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="572.6666666666667" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">attachdetach 컨트롤러</text>
+<text x="572.6666666666667" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">VolumeAttachment</text>
+<rect x="700.0" y="100" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="798.0" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">새 파드 (node-2)</text>
+<text x="798.0" y="140" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">RollingUpdate 생성</text>
+<line x1="122.0" y1="154" x2="122.0" y2="572" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="347.33333333333337" y1="154" x2="347.33333333333337" y2="572" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="572.6666666666667" y1="154" x2="572.6666666666667" y2="572" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="798.0" y1="154" x2="798.0" y2="572" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="262.9" y="160" width="168.8" height="24" rx="6" fill="#0D1117" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="347.33333333333337" y="177" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">node-1 ATTACHED=true</text>
+<rect x="343.3" y="196" width="8" height="112" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="568.7" y="240" width="8" height="36" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="794.0" y="212" width="8" height="64" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 130.0 220 L 788.0 220" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="460.0" y="210" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 새 RS: 파드 생성 (node-2)</text>
+<path d="M 580.7 260 L 788.0 260" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="685.3333333333334" y="250" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">2 FailedAttachVolume</text>
+<text x="685.3333333333334" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Multi-Attach (node-1 보유)</text>
+<rect x="702.5" y="288" width="191.1" height="24" rx="6" fill="#0D1117" stroke="#F0616D" stroke-width="1.2"/>
+<text x="798.0" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">ContainerCreating 교착</text>
+<rect x="44" y="328" width="832" height="240" rx="4" fill="#F5F5F305" stroke="#F5F5F338" stroke-width="1"/>
+<rect x="44" y="328" width="44" height="18" rx="2" fill="#0D1117" stroke="#F5F5F338" stroke-width="1"/>
+<text x="66" y="340" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="9" font-weight="600" fill="#8B98A9">ALT</text>
+<text x="100" y="343" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">[함정: 구 파드만 delete]</text>
+<rect x="343.3" y="372" width="8" height="52" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="568.7" y="404" width="8" height="20" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 130.0 380 L 337.3 380" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="234.66666666666669" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">3a 구 RS 즉시 재생성</text>
+<text x="234.66666666666669" y="398" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">구 파드 삭제 직후 다시 생성</text>
+<path d="M 355.3 416 L 562.7 416" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="460.00000000000006" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">node-1 RWO 재점유 · 교착 반복</text>
+<line x1="52" y1="440" x2="868" y2="440" stroke="#F5F5F333" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="60" y="460" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">[복구: scale rs &lt;구-RS&gt; --replicas=0]</text>
+<rect x="343.3" y="480" width="8" height="48" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="568.7" y="512" width="8" height="44" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="794.0" y="536" width="8" height="24" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 130.0 488 L 337.3 488" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="234.66666666666669" y="478" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">3b 구 RS=0 · 구 파드 종료</text>
+<text x="234.66666666666669" y="506" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">새 파드 기동까지 순단</text>
+<path d="M 355.3 524 L 562.7 524" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="460.00000000000006" y="514" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">node-1 Detach 완료</text>
+<path d="M 580.7 552 L 788.0 552" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="685.3333333333334" y="542" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">4 node-2 Attach · Running</text>
+<line x1="12" y1="592" x2="872" y2="592" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="614" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="603" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="114" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상 배치·보유</text>
+<rect x="226" y="603" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="248" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Multi-Attach 차단</text>
+<rect x="396" y="603" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="418" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">재생성 교착 함정</text>
+<rect x="543" y="603" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="565" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">구 RS=0 전환</text>
+<rect x="670" y="603" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="692" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Detach·Attach 복구</text>
+</svg>

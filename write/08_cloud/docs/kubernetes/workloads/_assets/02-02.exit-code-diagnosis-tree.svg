@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="100%" role="img" aria-labelledby="dt dd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 668" width="100%" role="img" aria-labelledby="dt dd">
 <defs>
 <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
 <marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
@@ -8,72 +8,85 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">kubectl describe 종료 코드 분기 진단</title><desc id="dd">kubectl describe pod의 Last State 종료 코드를 126/127, 1, 137, 139, 143으로 분기하고, 137(SIGKILL)을 Last State.Reason과 Events 기준으로 OOMKilled, Liveness Probe 실패, GracePeriod 만료 세 갈래로 나누는 진단 흐름도.</desc>
-<rect width="920" height="580" fill="#0D1117"/>
+<title id="dt">kubectl describe 종료 코드 분기 진단</title><desc id="dd">kubectl describe pod의 종료 코드를 126·127·128(StartError), 1, 137, 139, 143으로 분기하고, 137(SIGKILL)을 Reason과 Events 기준으로 OOMKilled, Liveness Probe 실패, 유예 만료(State.Terminated), 축출·누락 OOM 네 갈래로 나누는 진단 흐름도.</desc>
+<rect width="960" height="668" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">FLOWCHART · 02-02 §1</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">kubectl describe 종료 코드 분기 진단</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Exit Code로 1차 점검 지점을 가르고, 137은 Reason과 Events로 세 원인을 분리합니다</text>
-<rect x="336" y="92" width="248" height="36" rx="18" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.2"/>
-<text x="460" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: kubectl describe</text>
-<line x1="460" y1="128" x2="460" y2="156" stroke="#8B98A9" stroke-width="1.4"/>
-<text x="472" y="146" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">1 Exit Code 확인</text>
-<line x1="100" y1="156" x2="820" y2="156" stroke="#8B98A9" stroke-width="1.4"/>
-<path d="M 100 156 L 100 186" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
-<rect x="20" y="188" width="160" height="72" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
-<text x="100" y="210" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#E3B341">126 · 127</text>
-<text x="100" y="230" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">실행·권한 오류</text>
-<text x="100" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">ENTRYPOINT 점검</text>
-<path d="M 280 156 L 280 186" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
-<rect x="200" y="188" width="160" height="72" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
-<text x="280" y="210" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#E3B341">1</text>
-<text x="280" y="230" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">앱 예외·설정</text>
-<text x="280" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">logs --previous</text>
-<path d="M 460 156 L 460 186" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
-<rect x="380" y="188" width="160" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
-<text x="460" y="210" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F0616D">137 (SIGKILL)</text>
-<text x="460" y="230" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">강제 종료 시그널</text>
-<text x="460" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Reason·Events 분기</text>
-<path d="M 640 156 L 640 186" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
-<rect x="560" y="188" width="160" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
-<text x="640" y="210" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F0616D">139 (SIGSEGV)</text>
-<text x="640" y="230" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">메모리 참조 오류</text>
-<text x="640" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">네이티브·코어 점검</text>
-<path d="M 820 156 L 820 186" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
-<rect x="740" y="188" width="160" height="72" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
-<text x="820" y="210" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#6A95D8">143 (SIGTERM)</text>
-<text x="820" y="230" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">종료 요청 수신</text>
-<text x="820" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">롤아웃·축출 확인</text>
-<path d="M 460 260 L 460 290" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
-<text x="472" y="278" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">2 Reason · Events 대조</text>
-<polygon points="460,292 568,324 460,356 352,324" fill="#F08A5916" stroke="#F08A59" stroke-width="1.5"/>
-<text x="460" y="329" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Reason · Events?</text>
-<path d="M 352 324 L 160 324 L 160 394" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
-<text x="256" y="314" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">OOMKilled</text>
-<path d="M 460 356 L 460 394" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
-<text x="472" y="378" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">Unhealthy</text>
-<path d="M 568 324 L 760 324 L 760 394" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
-<text x="664" y="314" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">Error + 삭제</text>
-<rect x="20" y="396" width="280" height="108" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
-<text x="160" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#F0616D">3a OOMKilled</text>
-<text x="160" y="454" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">Reason: OOMKilled</text>
-<text x="160" y="478" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">dmesg · memory.events 확인</text>
-<rect x="320" y="396" width="280" height="108" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
-<text x="460" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#E3B341">3b Liveness 실패</text>
-<text x="460" y="454" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">Events: Unhealthy·Killing</text>
-<text x="460" y="478" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">프로브 경로·임계치 점검</text>
-<rect x="620" y="396" width="280" height="108" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
-<text x="760" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#6A95D8">3c GracePeriod 만료</text>
-<text x="760" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">Reason: Error (Pod Terminating 중)</text>
-<text x="760" y="466" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">PID 1 셸·유예 시간 점검</text>
-<text x="760" y="488" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">삭제 뒤 describe 불가 · Events·로그</text>
-<line x1="12" y1="528" x2="872" y2="528" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="12" y="550" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
-<rect x="100" y="540" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="122" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">제어·정상 경로</text>
-<rect x="248" y="540" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
-<text x="270" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">설정·앱·프로브 오류</text>
-<rect x="435" y="540" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
-<text x="457" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">치명 시그널·OOM</text>
-<rect x="609" y="540" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="631" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">핵심 3갈래 분기</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Exit Code로 1차 점검 지점을 가르고, 137은 Reason·Events·노드 기록으로 원인을 분리합니다</text>
+<rect x="352" y="92" width="256" height="36" rx="18" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="480" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: kubectl describe</text>
+<line x1="480" y1="128" x2="480" y2="156" stroke="#8B98A9" stroke-width="1.4"/>
+<text x="492" y="146" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">1 Exit Code 확인</text>
+<line x1="104" y1="156" x2="856" y2="156" stroke="#8B98A9" stroke-width="1.4"/>
+<path d="M 104 156 L 104 186" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<rect x="16" y="188" width="176" height="80" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="104" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#E3B341">126 · 127 · 128</text>
+<text x="104" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">셸 오류 · StartError</text>
+<text x="104" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Message · 권한 점검</text>
+<path d="M 292 156 L 292 186" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<rect x="204" y="188" width="176" height="80" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="292" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#E3B341">1</text>
+<text x="292" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">앱 예외 · 설정</text>
+<text x="292" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">logs --previous</text>
+<path d="M 480 156 L 480 186" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<rect x="392" y="188" width="176" height="80" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="480" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F0616D">137 (SIGKILL)</text>
+<text x="480" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">강제 종료 시그널</text>
+<text x="480" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Reason · Events 분기</text>
+<path d="M 668 156 L 668 186" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<rect x="580" y="188" width="176" height="80" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="668" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F0616D">139 (SIGSEGV)</text>
+<text x="668" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">메모리 참조 오류</text>
+<text x="668" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">네이티브 · 커널 로그</text>
+<path d="M 856 156 L 856 186" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="768" y="188" width="176" height="80" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="856" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#6A95D8">143 (SIGTERM)</text>
+<text x="856" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">종료 요청 수신</text>
+<text x="856" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">롤아웃 · soft 축출</text>
+<path d="M 480 268 L 480 302" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="492" y="290" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2 Reason · Events 대조</text>
+<polygon points="480,304 588,336 480,368 372,336" fill="#F08A5916" stroke="#F08A59" stroke-width="1.5"/>
+<text x="480" y="341" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Reason · Events?</text>
+<path d="M 588 336 L 712 336 L 712 386" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="652" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">Reason: Error</text>
+<polygon points="712,388 792,416 712,444 632,416" fill="#161B22" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="712" y="421" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">삭제 흐름?</text>
+<path d="M 372 336 L 132 336 L 132 478" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="252" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">Reason: OOMKilled</text>
+<path d="M 480 368 L 480 416 L 364 416 L 364 478" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="468" y="404" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">Events: Unhealthy</text>
+<path d="M 632 416 L 596 416 L 596 478" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="584" y="456" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">종료 진행 중</text>
+<path d="M 792 416 L 828 416 L 828 478" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="840" y="456" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">해당 없음</text>
+<rect x="24" y="480" width="216" height="116" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="132" y="506" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#F0616D">3a OOMKilled</text>
+<text x="132" y="532" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">Last State: OOMKilled</text>
+<text x="132" y="556" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">dmesg · memory.events</text>
+<text x="132" y="580" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">한도 · 오프힙 · 누수</text>
+<rect x="256" y="480" width="216" height="116" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="364" y="506" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#E3B341">3b Liveness 실패</text>
+<text x="364" y="532" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">Events: Unhealthy</text>
+<text x="364" y="556" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Last State: Error</text>
+<text x="364" y="580" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">프로브 · 데드락 점검</text>
+<rect x="488" y="480" width="216" height="116" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="596" y="506" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#6A95D8">3c 유예 만료</text>
+<text x="596" y="532" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">State.Terminated: Error</text>
+<text x="596" y="556" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">종료 진행 중만 관측</text>
+<text x="596" y="580" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">삭제 뒤 사라짐 · Events</text>
+<rect x="720" y="480" width="216" height="116" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="828" y="506" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#F0616D">3d 축출 · 누락 OOM</text>
+<text x="828" y="532" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">Evicted · Error 경합</text>
+<text x="828" y="556" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">hard eviction(0s) 확인</text>
+<text x="828" y="580" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">노드 dmesg · kubelet</text>
+<line x1="12" y1="616" x2="912" y2="616" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="638" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="627" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="118" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">제어 · 정상 경로</text>
+<rect x="246" y="627" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="268" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">설정 · 앱 · 프로브 오류</text>
+<rect x="446" y="627" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="468" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">치명 시그널 · OOM</text>
+<rect x="607" y="627" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="629" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">핵심 137 분기</text>
 </svg>

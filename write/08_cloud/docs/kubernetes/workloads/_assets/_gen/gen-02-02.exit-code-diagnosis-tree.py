@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# 타입 스펙: type-flowchart — 실제 값 갈림길. kubectl describe Last State의 종료 코드(126/127, 1, 139, 143, 137)별로 1차 점검 지점을 분기하고, 137(SIGKILL)은 Last State.Reason과 Events를 기준으로 OOMKilled·Liveness 실패·GracePeriod 만료 3갈래로 세분한다. focal 은 137의 3갈래 판정 마름모 1곳.
-"""kubectl describe 종료 코드 분기 및 137 세 갈래 진단 플로우차트.
+# 타입 스펙: type-flowchart — 실제 값 갈림길. kubectl describe 종료 코드(126·127·128 StartError, 1, 137, 139, 143)로 1차 점검 지점을 가르고, 137(SIGKILL)은 Reason·Events·삭제/축출 여부로 OOMKilled·Liveness 실패·유예 만료(State.Terminated)·축출/누락 OOM 4갈래로 세분한다. focal 은 137의 1차 판정 마름모 1곳.
+"""kubectl describe 종료 코드 분기 및 137 네 갈래 진단 플로우차트.
 
 선언이 SSOT 다. 생성된 SVG 를 손으로 고치지 않는다.
 """
@@ -21,21 +21,44 @@ except ModuleNotFoundError:
     _spec.loader.exec_module(_mod)
     from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-W, H = 920, 580
+
+class D2(D):
+    """공용 dd.py 수정 없이 본문·요약·범례 한글을 13px 이상으로 유지한다."""
+
+    def __init__(self, w, h, eyebrow, title, desc, lead=None):
+        super().__init__(w, h, eyebrow, title, desc, lead=None)
+        if lead:
+            self.t(12, 74, lead, 13, MUTED, KR, "start")
+
+    def legend(self, y, items):
+        self.line(12, y, self.w - 48, y, RULE, 0.8)
+        self.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 96
+        for lab, c in items:
+            self.o.append(
+                f'<rect x="{x}" y="{y + 11}" width="14" height="12" rx="2" '
+                f'fill="{c}22" stroke="{c}" stroke-width="1.1"/>'
+            )
+            self.t(x + 22, y + 22, lab, 13, MUTED, KR, "start")
+            tw = sum(13 if "가" <= ch <= "힣" else 8 for ch in lab)
+            x += 40 + tw
+
+
+W, H = 960, 668
 assert W % 4 == 0 and H % 4 == 0
 
-d = D(
+d = D2(
     W,
     H,
     "FLOWCHART · 02-02 §1",
     "kubectl describe 종료 코드 분기 진단",
-    "kubectl describe pod의 Last State 종료 코드를 126/127, 1, 137, 139, 143으로 분기하고, 137(SIGKILL)을 Last State.Reason과 Events 기준으로 OOMKilled, Liveness Probe 실패, GracePeriod 만료 세 갈래로 나누는 진단 흐름도.",
-    lead="Exit Code로 1차 점검 지점을 가르고, 137은 Reason과 Events로 세 원인을 분리합니다",
+    "kubectl describe pod의 종료 코드를 126·127·128(StartError), 1, 137, 139, 143으로 분기하고, 137(SIGKILL)을 Reason과 Events 기준으로 OOMKilled, Liveness Probe 실패, 유예 만료(State.Terminated), 축출·누락 OOM 네 갈래로 나누는 진단 흐름도.",
+    lead="Exit Code로 1차 점검 지점을 가르고, 137은 Reason·Events·노드 기록으로 원인을 분리합니다",
 )
 
-# ── 1. 시작 타원 (Oval, rx=20) ─────────────────────────────────────────────
-SX, SY, SW, SH = 336, 92, 248, 36
-SCX = SX + SW // 2  # 460
+# ── 1. 시작 타원 (Oval, rx=18) ─────────────────────────────────────────────
+SX, SY, SW, SH = 352, 92, 256, 36
+SCX = SX + SW // 2  # 480
 d.o.append(
     f'<rect x="{SX}" y="{SY}" width="{SW}" height="{SH}" rx="18" '
     f'fill="{INFO}18" stroke="{INFO}" stroke-width="1.2"/>'
@@ -45,23 +68,22 @@ d.t(SCX, SY + 23, "시작: kubectl describe", 13, INK, KR, "middle", 600)
 # 시작 → 분기 버스 (직교 세로선 + 가로 버스 + 5개 수직 화살표)
 BUS_Y = 156
 ROW2_Y = 188
-ROW2_H = 72
+ROW2_H = 80
 d.line(SCX, SY + SH, SCX, BUS_Y, MUTED, 1.4)
-d.t(SCX + 12, 146, "1 Exit Code 확인", 12, MUTED, KR, "start", 600)
+d.t(SCX + 12, 146, "1 Exit Code 확인", 13, MUTED, KR, "start", 600)
 
-# 5개 열 배치: 폭 160, 간격 20 → 20 + 5*160 + 4*20 = 900 (좌우 20 여백)
-COL_W = 160
-COL_GAP = 20
+# 5개 열 배치: 16 + 5*176 + 4*12 + 16 = 960 (중심 104, 292, 480, 668, 856)
+COL_W = 176
+COL_GAP = 12
 COLS = [
-    ("126 · 127", "실행·권한 오류", "ENTRYPOINT 점검", WARN, "warn"),
-    ("1", "앱 예외·설정", "logs --previous", WARN, "warn"),
-    ("137 (SIGKILL)", "강제 종료 시그널", "Reason·Events 분기", BAD, "bad"),
-    ("139 (SIGSEGV)", "메모리 참조 오류", "네이티브·코어 점검", BAD, "bad"),
-    ("143 (SIGTERM)", "종료 요청 수신", "롤아웃·축출 확인", INFO, "info"),
+    ("126 · 127 · 128", "셸 오류 · StartError", "Message · 권한 점검", WARN, "warn"),
+    ("1", "앱 예외 · 설정", "logs --previous", WARN, "warn"),
+    ("137 (SIGKILL)", "강제 종료 시그널", "Reason · Events 분기", BAD, "bad"),
+    ("139 (SIGSEGV)", "메모리 참조 오류", "네이티브 · 커널 로그", BAD, "bad"),
+    ("143 (SIGTERM)", "종료 요청 수신", "롤아웃 · soft 축출", INFO, "info"),
 ]
 
-col_cxs = [20 + i * (COL_W + COL_GAP) + COL_W // 2 for i in range(len(COLS))]
-# col_cxs = [100, 280, 460, 640, 820]
+col_cxs = [16 + i * (COL_W + COL_GAP) + COL_W // 2 for i in range(len(COLS))]
 d.line(col_cxs[0], BUS_Y, col_cxs[-1], BUS_Y, MUTED, 1.4)
 
 for idx, (code, title, action, col, mk) in enumerate(COLS):
@@ -69,88 +91,125 @@ for idx, (code, title, action, col, mk) in enumerate(COLS):
     bx = cx - COL_W // 2
     d.arrow([(cx, BUS_Y), (cx, ROW2_Y - 2)], col, mk, 1.4)
     d.tone(bx, ROW2_Y, COL_W, ROW2_H, col, r=6, op="14", sw=1.2)
-    d.t(cx, ROW2_Y + 22, code, 13, col, MONO, "middle", 700)
-    d.t(cx, ROW2_Y + 42, title, 12, INK, KR, "middle", 600)
-    d.t(cx, ROW2_Y + 60, action, 12, MUTED, KR, "middle", 400)
+    d.t(cx, ROW2_Y + 24, code, 13, col, MONO, "middle", 700)
+    d.t(cx, ROW2_Y + 46, title, 13, INK, KR, "middle", 600)
+    d.t(cx, ROW2_Y + 66, action, 13, MUTED, KR, "middle", 400)
 
-# ── 2. 137 전용 핵심 분기 마름모 (Focal 1곳: ACC) ──────────────────────────
-DIA_CX = col_cxs[2]  # 460
-DIA_CY = 324
-DIA_HW = 108
-DIA_HH = 32
+# ── 2. 137 1차 판정 마름모 (Focal 1곳: ACC, 출구 3개 이하) ──────────────────
+DIA1_CX = col_cxs[2]  # 480
+DIA1_CY = 336
+DIA1_HW = 108
+DIA1_HH = 32
 
-d.arrow([(DIA_CX, ROW2_Y + ROW2_H), (DIA_CX, DIA_CY - DIA_HH - 2)], ACC, "acc", 1.5)
-d.t(DIA_CX + 12, 278, "2 Reason · Events 대조", 12, ACC, KR, "start", 600)
+d.arrow([(DIA1_CX, ROW2_Y + ROW2_H), (DIA1_CX, DIA1_CY - DIA1_HH - 2)], ACC, "acc", 1.5)
+d.t(DIA1_CX + 12, 290, "2 Reason · Events 대조", 13, ACC, KR, "start", 600)
 
-pts = (
-    f"{DIA_CX},{DIA_CY - DIA_HH} "
-    f"{DIA_CX + DIA_HW},{DIA_CY} "
-    f"{DIA_CX},{DIA_CY + DIA_HH} "
-    f"{DIA_CX - DIA_HW},{DIA_CY}"
+pts1 = (
+    f"{DIA1_CX},{DIA1_CY - DIA1_HH} "
+    f"{DIA1_CX + DIA1_HW},{DIA1_CY} "
+    f"{DIA1_CX},{DIA1_CY + DIA1_HH} "
+    f"{DIA1_CX - DIA1_HW},{DIA1_CY}"
 )
 d.o.append(
-    f'<polygon points="{pts}" fill="{ACC}16" stroke="{ACC}" stroke-width="1.5"/>'
+    f'<polygon points="{pts1}" fill="{ACC}16" stroke="{ACC}" stroke-width="1.5"/>'
 )
-d.t(DIA_CX, DIA_CY + 5, "Reason · Events?", 13, INK, MONO, "middle", 600)
+d.t(DIA1_CX, DIA1_CY + 5, "Reason · Events?", 13, INK, MONO, "middle", 600)
 
-# ── 3. 137 세 갈래 결과 카드 (3a OOMKilled / 3b Liveness / 3c GracePeriod) ─
-CARD_Y = 396
-CARD_W = 280
-CARD_H = 108
-# 3장 배치: 20 + 280 + 20 + 280 + 20 + 280 = 900 (좌우 20 여백, 중심 160 / 460 / 760)
-CARD_CXS = [160, 460, 760]
+# ── 3. Error 하위 판정 마름모 (출구 2개: 삭제 흐름 vs 해당 없음) ─────────────
+DIA2_CX = 712
+DIA2_CY = 416
+DIA2_HW = 80
+DIA2_HH = 28
 
-CARDS = [
-    ("3a OOMKilled", "Reason: OOMKilled", "dmesg · memory.events 확인", None, BAD, "bad"),
-    ("3b Liveness 실패", "Events: Unhealthy·Killing", "프로브 경로·임계치 점검", None, WARN, "warn"),
-    ("3c GracePeriod 만료", "Reason: Error (Pod Terminating 중)", "PID 1 셸·유예 시간 점검", "삭제 뒤 describe 불가 · Events·로그", INFO, "info"),
-]
-
-# 왼쪽 갈래 (3a): 마름모 좌측 → 좌로 직선 → 아래로 화살표
 d.arrow(
-    [(DIA_CX - DIA_HW, DIA_CY), (CARD_CXS[0], DIA_CY), (CARD_CXS[0], CARD_Y - 2)],
-    BAD,
-    "bad",
-    1.5,
-)
-d.t(256, DIA_CY - 10, "OOMKilled", 12, BAD, MONO, "middle", 600)
-
-# 가운데 갈래 (3b): 마름모 하단 → 수직 화살표
-d.arrow([(DIA_CX, DIA_CY + DIA_HH), (CARD_CXS[1], CARD_Y - 2)], WARN, "warn", 1.5)
-d.t(DIA_CX + 12, 378, "Unhealthy", 12, WARN, MONO, "start", 600)
-
-# 오른쪽 갈래 (3c): 마름모 우측 → 우로 직선 → 아래로 화살표
-d.arrow(
-    [(DIA_CX + DIA_HW, DIA_CY), (CARD_CXS[2], DIA_CY), (CARD_CXS[2], CARD_Y - 2)],
+    [(DIA1_CX + DIA1_HW, DIA1_CY), (DIA2_CX, DIA1_CY), (DIA2_CX, DIA2_CY - DIA2_HH - 2)],
     INFO,
     "info",
     1.5,
 )
-d.t(664, DIA_CY - 10, "Error + 삭제", 12, INFO, KR, "middle", 600)
+d.t(652, DIA1_CY - 10, "Reason: Error", 12, INFO, MONO, "middle", 600)
 
-for idx, (title, sub1, sub2, sub3, col, _) in enumerate(CARDS):
+pts2 = (
+    f"{DIA2_CX},{DIA2_CY - DIA2_HH} "
+    f"{DIA2_CX + DIA2_HW},{DIA2_CY} "
+    f"{DIA2_CX},{DIA2_CY + DIA2_HH} "
+    f"{DIA2_CX - DIA2_HW},{DIA2_CY}"
+)
+d.o.append(
+    f'<polygon points="{pts2}" fill="{PAPER2}" stroke="{INFO}" stroke-width="1.3"/>'
+)
+d.t(DIA2_CX, DIA2_CY + 5, "삭제 흐름?", 13, INK, KR, "middle", 600)
+
+# ── 4. 137 네 갈래 결과 카드 (3a~3d: 24 + 4*216 + 3*16 + 24 = 960) ─────────
+CARD_Y = 480
+CARD_W = 216
+CARD_H = 116
+CARD_CXS = [132, 364, 596, 828]
+
+# 3a: 마름모 1 좌측 → 좌로 직선 → 아래로 화살표
+d.arrow(
+    [(DIA1_CX - DIA1_HW, DIA1_CY), (CARD_CXS[0], DIA1_CY), (CARD_CXS[0], CARD_Y - 2)],
+    BAD,
+    "bad",
+    1.5,
+)
+d.t(252, DIA1_CY - 10, "Reason: OOMKilled", 12, BAD, MONO, "middle", 600)
+
+# 3b: 마름모 1 하단 → 아래 → 좌로 직선 → 아래로 화살표
+d.arrow(
+    [(DIA1_CX, DIA1_CY + DIA1_HH), (DIA1_CX, 416), (CARD_CXS[1], 416), (CARD_CXS[1], CARD_Y - 2)],
+    WARN,
+    "warn",
+    1.5,
+)
+d.t(468, 404, "Events: Unhealthy", 12, WARN, MONO, "end", 600)
+
+# 3c: 마름모 2 좌측 → 좌로 직선 → 아래로 화살표
+d.arrow(
+    [(DIA2_CX - DIA2_HW, DIA2_CY), (CARD_CXS[2], DIA2_CY), (CARD_CXS[2], CARD_Y - 2)],
+    INFO,
+    "info",
+    1.5,
+)
+d.t(584, 456, "종료 진행 중", 13, INFO, KR, "end", 600)
+
+# 3d: 마름모 2 우측 → 우로 직선 → 아래로 화살표
+d.arrow(
+    [(DIA2_CX + DIA2_HW, DIA2_CY), (CARD_CXS[3], DIA2_CY), (CARD_CXS[3], CARD_Y - 2)],
+    BAD,
+    "bad",
+    1.5,
+)
+d.t(840, 456, "해당 없음", 13, BAD, KR, "start", 600)
+
+CARDS = [
+    ("3a OOMKilled", "Last State: OOMKilled", "dmesg · memory.events", "한도 · 오프힙 · 누수", BAD),
+    ("3b Liveness 실패", "Events: Unhealthy", "Last State: Error", "프로브 · 데드락 점검", WARN),
+    ("3c 유예 만료", "State.Terminated: Error", "종료 진행 중만 관측", "삭제 뒤 사라짐 · Events", INFO),
+    ("3d 축출 · 누락 OOM", "Evicted · Error 경합", "hard eviction(0s) 확인", "노드 dmesg · kubelet", BAD),
+]
+
+for idx, (title, sub1, sub2, sub3, col) in enumerate(CARDS):
     cx = CARD_CXS[idx]
     bx = cx - CARD_W // 2
     d.tone(bx, CARD_Y, CARD_W, CARD_H, col, r=6, op="12", sw=1.2)
-    if sub3:
-        d.t(cx, CARD_Y + 24, title, 14, col, KR, "middle", 700)
-        d.t(cx, CARD_Y + 48, sub1, 12, INK, KR, "middle", 500)
-        d.t(cx, CARD_Y + 70, sub2, 12, MUTED, KR, "middle", 400)
-        d.t(cx, CARD_Y + 92, sub3, 12, MUTED, KR, "middle", 400)
-    else:
-        d.t(cx, CARD_Y + 34, title, 14, col, KR, "middle", 700)
-        d.t(cx, CARD_Y + 58, sub1, 12, INK, MONO, "middle", 500)
-        d.t(cx, CARD_Y + 82, sub2, 12, MUTED, KR, "middle", 400)
+    d.t(cx, CARD_Y + 26, title, 14, col, KR, "middle", 700)
+    is_s1_kr = any("가" <= ch <= "힣" for ch in sub1)
+    is_s2_kr = any("가" <= ch <= "힣" for ch in sub2)
+    is_s3_kr = any("가" <= ch <= "힣" for ch in sub3)
+    d.t(cx, CARD_Y + 52, sub1, 13 if is_s1_kr else 12, INK, KR if is_s1_kr else MONO, "middle", 500)
+    d.t(cx, CARD_Y + 76, sub2, 13 if is_s2_kr else 12, MUTED, KR if is_s2_kr else MONO, "middle", 400)
+    d.t(cx, CARD_Y + 100, sub3, 13 if is_s3_kr else 12, MUTED, KR if is_s3_kr else MONO, "middle", 400)
 
 # ── 범례 (하단 여유 28px >= 16px) ──────────────────────────────────────────
-LEGEND_Y = 528
+LEGEND_Y = 616
 d.legend(
     LEGEND_Y,
     [
-        ("제어·정상 경로", INFO),
-        ("설정·앱·프로브 오류", WARN),
-        ("치명 시그널·OOM", BAD),
-        ("핵심 3갈래 분기", ACC),
+        ("제어 · 정상 경로", INFO),
+        ("설정 · 앱 · 프로브 오류", WARN),
+        ("치명 시그널 · OOM", BAD),
+        ("핵심 137 분기", ACC),
     ],
 )
 

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">비정상 종료 파드 4단계 진단 루틴</title><desc id="dd">비정상 종료 파드를 1 describe(State와 Last State), 2 logs --previous(RESTARTS=0 및 빈 출력 분기), 3 events(1시간 TTL과 events.k8s.io/v1 eventTime 주의), 4 debug --copy-to(general 프로파일 및 distroless 분기) 4단계 순서로 좁혀 들어가는 진단 단계 도식.</desc>
+<rect width="960" height="476" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">STEPS · 02-02 §4</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">비정상 종료 파드 4단계 진단 루틴</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">describe → logs --previous → events → debug --copy-to 순서로 좁혀 원인을 특정합니다</text>
+<text x="144" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#8B98A9">STEP 01</text>
+<line x1="144" y1="126" x2="144" y2="154" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="32" y="160" width="224" height="44" fill="#F5F5F30A" stroke="none"/>
+<circle cx="144" cy="182" r="26" fill="#0D1117" stroke="none"/>
+<circle cx="144" cy="182" r="26" fill="#6A95D81C" stroke="#6A95D8" stroke-width="1.5"/>
+<text x="144" y="188" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="16" font-weight="700" fill="#6A95D8">1</text>
+<text x="144" y="240" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#F5F5F3">1 describe</text>
+<text x="144" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">State · Last State</text>
+<rect x="42" y="280" width="204" height="112" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="144" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Exit Code · Reason</text>
+<text x="144" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">재시작: Last State</text>
+<text x="144" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">삭제: State.Terminated</text>
+<text x="368" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#8B98A9">STEP 02</text>
+<line x1="368" y1="126" x2="368" y2="154" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="256" y="160" width="224" height="44" fill="#F5F5F314" stroke="none"/>
+<circle cx="368" cy="182" r="26" fill="#0D1117" stroke="none"/>
+<circle cx="368" cy="182" r="26" fill="#6A95D81C" stroke="#6A95D8" stroke-width="1.5"/>
+<text x="368" y="188" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="16" font-weight="700" fill="#6A95D8">2</text>
+<text x="368" y="240" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#F5F5F3">2 logs --previous</text>
+<text x="368" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">직전 컨테이너 출력</text>
+<rect x="266" y="280" width="204" height="112" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="368" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">kubectl logs -p -c</text>
+<text x="368" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">RESTARTS=0 → 현재 로그</text>
+<text x="368" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">빈 출력 → 다음 단계</text>
+<text x="592" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#8B98A9">STEP 03</text>
+<line x1="592" y1="126" x2="592" y2="154" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="480" y="160" width="224" height="44" fill="#F5F5F30A" stroke="none"/>
+<circle cx="592" cy="182" r="26" fill="#0D1117" stroke="none"/>
+<circle cx="592" cy="182" r="26" fill="#6A95D81C" stroke="#6A95D8" stroke-width="1.5"/>
+<text x="592" y="188" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="16" font-weight="700" fill="#6A95D8">3</text>
+<text x="592" y="240" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#F5F5F3">3 events</text>
+<text x="592" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시간순 이벤트 대조</text>
+<rect x="490" y="280" width="204" height="112" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="592" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">--sort-by=.lastTimestamp</text>
+<text x="592" y="340" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">events.k8s.io/v1 eventTime</text>
+<text x="592" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">1h TTL 만료 · 중앙 로그</text>
+<text x="816" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F08A59">STEP 04</text>
+<line x1="816" y1="126" x2="816" y2="154" stroke="#F08A59" stroke-width="1.2"/>
+<rect x="704" y="160" width="224" height="44" fill="#F08A591A" stroke="none"/>
+<line x1="704" y1="160" x2="928" y2="160" stroke="#F08A59" stroke-width="1.2"/>
+<line x1="704" y1="204" x2="928" y2="204" stroke="#F08A59" stroke-width="1.2"/>
+<circle cx="816" cy="182" r="26" fill="#0D1117" stroke="none"/>
+<circle cx="816" cy="182" r="26" fill="#F08A591C" stroke="#F08A59" stroke-width="1.5"/>
+<text x="816" y="188" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="16" font-weight="700" fill="#F08A59">4</text>
+<text x="816" y="240" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#F08A59">4 debug --copy-to</text>
+<text x="816" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">즉시 종료 복제 진입</text>
+<rect x="714" y="280" width="204" height="112" rx="6" fill="#F08A5916" stroke="#F08A59" stroke-width="1.5"/>
+<text x="816" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">--profile=general</text>
+<text x="816" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">셸 있음 → -- /bin/sh</text>
+<text x="816" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">distroless → 볼륨·환경</text>
+<line x1="12" y1="424" x2="912" y2="424" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="446" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="435" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="118" y="446" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">순차 진단 단계 (1~3)</text>
+<rect x="278" y="435" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="300" y="446" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">즉시 종료 구제 진입 (4)</text>
+</svg>
