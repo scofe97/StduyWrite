@@ -49,5 +49,5 @@ for i, (c, title, cause, where, what) in enumerate(faults):
     d.t(x + 16, ROW + 82, where, 12, INK, KR, "start", 600)
     d.t(x + 16, ROW + 106, what, 11, MUTED, KR, "start")
 
-d.t(24, 432, "즉시 에러는 내 테이블에 길이 없다는 뜻이고, 타임아웃은 보냈는데 소식이 없다는 뜻이다", 12, ACC, KR, "start", 600)
+d.t(24, 432, "즉시 에러: 로컬 테이블 경로 없음 · 타임아웃: 발신 뒤 중간·리턴 소멸", 12, ACC, KR, "start", 600)
 d.save("03-01.where-it-dies.svg")

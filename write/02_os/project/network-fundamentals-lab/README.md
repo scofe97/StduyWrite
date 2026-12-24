@@ -18,6 +18,8 @@ related:
   - ../../../08_cloud/book/networking-and-kubernetes/README.md
   - ../../book/cntd_computer-networking-top-down/README.md
   - ../../book/paw_packet-analysis-wireshark/README.md
+  - ../../docs/network/README.md
+  - ../../docs/cmd/README.md
   - ../../../troubleshooting/README.md
   - ../../network-keywords.md
 learning:
@@ -27,24 +29,24 @@ learning:
   last_verified:            # Phase 4 자답·_review 회차 미실시 — 작성일로 대신 채우지 않습니다
   blocked_count: 0
   next_lesson: "01-01 온램프 Phase 1 — 읽기 전 예측"
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 # network-fundamentals-lab — 실습 인덱스
 
 ---
 
-> 이 폴더는 [`gnu-gnu/network-fundamentals-lab`](https://github.com/gnu-gnu/network-fundamentals-lab) 저장소를 블록 단위로 정독하며 정리하는 **랩 저장소 기반 학습노트**입니다. `book/` 폴더가 책을 장별로 따라가는 것과 달리, 이쪽 원자료는 **고장이 장전된 채로 뜨는 containerlab 토폴로지** 18편입니다.
+> 이 폴더는 [`gnu-gnu/network-fundamentals-lab`](https://github.com/gnu-gnu/network-fundamentals-lab) 저장소를 블록 단위로 정리하는 **고장 재현·진단 실습 노트**입니다. 이론은 `book/`·`docs/` 정본 링크로 넘기고 고장이 장전된 containerlab 토폴로지 18편의 증상과 실측만 기록합니다.
 
 ## 이 폴더를 여기 두는 이유
 
 > [N&K 정독본](../../../08_cloud/book/networking-and-kubernetes/README.md) 이 패킷이 지나가는 길을 맡는다면, 이 폴더는 그 길을 **고장 내서 확인하는 쪽**을 맡습니다.
 
-`02_os` 는 언어가 아닌 실행 환경, 곧 커널과 그 위의 자원·네트워크 메커니즘을 모으는 카테고리입니다. 커널이 패킷을 *어떻게 나르는가*(netns·veth·netfilter·conntrack)의 SSOT 는 `08_cloud` 의 [N&K 정독본](../../../08_cloud/book/networking-and-kubernetes/README.md) 이고, 이 폴더는 같은 메커니즘을 **깨진 상태에서 출발해** 증상으로 되짚습니다. 원리 자체는 N&K 정독본을 교차참조하고 여기서 다시 정의하지 않습니다.
+`02_os` 는 언어가 아닌 실행 환경, 곧 커널과 그 위의 자원·네트워크 메커니즘을 모으는 카테고리입니다. 커널이 패킷을 *어떻게 나르는가*(netns·veth·netfilter·conntrack)의 정본은 `08_cloud` 의 [N&K 정독본](../../../08_cloud/book/networking-and-kubernetes/README.md) 입니다. 이 폴더는 같은 메커니즘을 **깨진 상태에서 출발해** 증상으로 되짚습니다. 이론과 개념 정의는 본문에 다시 쓰지 않고 `book/`·`docs/network/`·`docs/cmd/` 정본 링크로 넘깁니다.
 
 같은 카테고리의 두 책과도 축이 갈립니다. [`cntd_computer-networking-top-down/`](../../book/cntd_computer-networking-top-down/README.md) 은 프로토콜을 규격으로 배우는 자리입니다. [`paw_packet-analysis-wireshark/`](../../book/paw_packet-analysis-wireshark/README.md) 는 그것을 캡처로 읽는 법을 맡습니다. 셋 다 TCP·IP·DNS·NAT 를 다룹니다. 다른 것은 출발점입니다 — **이 폴더만 "이미 망가진 상태"에서 시작합니다.** 규격을 알아도 증상에서 계층을 좁히는 일은 따로 훈련해야 하기 때문입니다.
 
-출간된 책이 아니라 GitHub 에 저장소가 있고 실제로 돌려 보는 containerlab 랩 저장소 기반이므로 `book/` 이 아니라 `project/` 에 둡니다. 프로토콜·진단 개념의 정본은 [`docs/network/`](../../docs/network/README.md) 와 [N&K 정독본](../../../08_cloud/book/networking-and-kubernetes/README.md) 에 맡기고, 이 폴더는 고장 재현 시나리오·실측 관측을 맡습니다. `02_os/README` 의 하위 폴더 표에서는 `(랩 저장소 기반)` 으로 표기해 `book/` 과 갈라 둡니다.
+출간된 책이 아니라 실제로 돌려 보는 containerlab 랩 저장소 기반이므로 `book/` 이 아니라 `project/` 에 둡니다. 이론·개념 정의와 키워드 해설은 본문에 쓰지 않고 `book/`·[`docs/network/`](../../docs/network/README.md)·[`docs/cmd/`](../../docs/cmd/README.md) 정본 링크로 대체합니다. 이 폴더는 저장소의 고장 재현 시나리오·증상 지문·진단 흐름·명령·실측 기록만 맡습니다. `02_os/README` 의 하위 폴더 표에서는 `(랩 저장소 기반)` 으로 표기해 `book/` 과 갈라 둡니다.
 
 
 
@@ -126,20 +128,20 @@ docker exec clab-09-conntrack-nat sysctl -w net.netfilter.nf_conntrack_tcp_timeo
 
 
 
-## 작성된 정독 노트
+## 작성된 실습 노트
 
-> 블록 하나가 노트 한 편입니다. 상태 칸은 Phase 2 를 마친 시점에 갱신합니다.
+> 블록 하나가 노트 한 편입니다. 상태 칸은 Phase 2 를 마친 시점에 갱신하며 정본 연결 칸에는 각 노트가 기대는 이론 축을 적습니다.
 
-| 노트 | 원자료 | 다루는 것 | 상태 |
-|---|---|---|---|
-| [주소를 읽고 도구 셋을 든다](./01-01.%EC%A3%BC%EC%86%8C%EB%A5%BC%20%EC%9D%BD%EA%B3%A0%20%EB%8F%84%EA%B5%AC%20%EC%85%8B%EC%9D%84%20%EB%93%A0%EB%8B%A4.md) | `00` | CIDR 표기·L2/L3 계층 감각·`ip`/`ping`/`tcpdump` | 초안 |
-| [같은 세그먼트 안에서만 통한다](./02-01.%EA%B0%99%EC%9D%80%20%EC%84%B8%EA%B7%B8%EB%A8%BC%ED%8A%B8%20%EC%95%88%EC%97%90%EC%84%9C%EB%A7%8C%20%ED%86%B5%ED%95%9C%EB%8B%A4.md) | `01·02·03` | ARP·MAC 학습과 루프 스톰·VLAN 트렁크 | 초안 |
-| [세그먼트를 넘으면 테이블이 전부다](./03-01.%EC%84%B8%EA%B7%B8%EB%A8%BC%ED%8A%B8%EB%A5%BC%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%85%8C%EC%9D%B4%EB%B8%94%EC%9D%B4%20%EC%A0%84%EB%B6%80%EB%8B%A4.md) | `04·05·06` | 라우팅 테이블과 왕복·LPM 블랙홀·TTL | 초안 |
-| [라우트가 스스로 걸어오게 한다](./03-02.%EB%9D%BC%EC%9A%B0%ED%8A%B8%EA%B0%80%20%EC%8A%A4%EC%8A%A4%EB%A1%9C%20%EA%B1%B8%EC%96%B4%EC%98%A4%EA%B2%8C%20%ED%95%9C%EB%8B%A4.md) | `17` | OSPF 인접·BGP 광고·추적 사다리 | 초안 |
-| [라우터 너머에 같은 L2를 만든다](./04-01.%EB%9D%BC%EC%9A%B0%ED%84%B0%20%EB%84%88%EB%A8%B8%EC%97%90%20%EA%B0%99%EC%9D%80%20L2%EB%A5%BC%20%EB%A7%8C%EB%93%A0%EB%8B%A4.md) | `07` | VXLAN 캡슐화·VTEP·VNI | 초안 |
-| [연결은 양 끝만의 일이 아니다](./05-01.%EC%97%B0%EA%B2%B0%EC%9D%80%20%EC%96%91%20%EB%81%9D%EB%A7%8C%EC%9D%98%20%EC%9D%BC%EC%9D%B4%20%EC%95%84%EB%8B%88%EB%8B%A4.md) | `08·09·10·11` | 3-way 실패 지문·conntrack·NAT·경로 비대칭 | 초안 |
-| [작은 것은 되고 큰 것만 멎는다](./06-01.%EC%9E%91%EC%9D%80%20%EA%B2%83%EC%9D%80%20%EB%90%98%EA%B3%A0%20%ED%81%B0%20%EA%B2%83%EB%A7%8C%20%EB%A9%8E%EB%8A%94%EB%8B%A4.md) | `12·13` | MTU·MSS·PMTUD·터널 50바이트 | 초안 |
-| [길은 멀쩡한데 안 통할 때](./07-01.%EA%B8%B8%EC%9D%80%20%EB%A9%80%EC%A9%A1%ED%95%9C%EB%8D%B0%20%EC%95%88%20%ED%86%B5%ED%95%A0%20%EB%95%8C.md) | `14·15·16` | DNS TTL·ICMP 차단·NAT 헤어핀 | 초안 |
+| 노트 | 원자료 | 다루는 것 | 정본 연결 | 상태 |
+|---|---|---|---|---|
+| [주소를 읽고 도구 셋을 든다](./01-01.%EC%A3%BC%EC%86%8C%EB%A5%BC%20%EC%9D%BD%EA%B3%A0%20%EB%8F%84%EA%B5%AC%20%EC%85%8B%EC%9D%84%20%EB%93%A0%EB%8B%A4.md) | `00` | CIDR 표기·L2/L3 계층 감각·`ip`/`ping`/`tcpdump` | N&K 00-03·CNTD 04-03/06-03 | 초안 |
+| [같은 세그먼트 안에서만 통한다](./02-01.%EA%B0%99%EC%9D%80%20%EC%84%B8%EA%B7%B8%EB%A8%BC%ED%8A%B8%20%EC%95%88%EC%97%90%EC%84%9C%EB%A7%8C%20%ED%86%B5%ED%95%9C%EB%8B%A4.md) | `01·02·03` | ARP·MAC 학습과 루프 스톰·VLAN 트렁크 | CNTD 06-03/06-04·docs/network 05-01 | 초안 |
+| [세그먼트를 넘으면 테이블이 전부다](./03-01.%EC%84%B8%EA%B7%B8%EB%A8%BC%ED%8A%B8%EB%A5%BC%20%EB%84%98%EC%9C%BC%EB%A9%B4%20%ED%85%8C%EC%9D%B4%EB%B8%94%EC%9D%B4%20%EC%A0%84%EB%B6%80%EB%8B%A4.md) | `04·05·06` | 라우팅 테이블과 왕복·LPM 블랙홀·TTL | CNTD 04-01·docs/network 03-03/06-01 | 초안 |
+| [라우트가 스스로 걸어오게 한다](./03-02.%EB%9D%BC%EC%9A%B0%ED%8A%B8%EA%B0%80%20%EC%8A%A4%EC%8A%A4%EB%A1%9C%20%EA%B1%B8%EC%96%B4%EC%98%A4%EA%B2%8C%20%ED%95%9C%EB%8B%A4.md) | `17` | OSPF 인접·BGP 광고·추적 사다리 | CNTD 05-01/05-02·docs/network 06-02 | 초안 |
+| [라우터 너머에 같은 L2를 만든다](./04-01.%EB%9D%BC%EC%9A%B0%ED%84%B0%20%EB%84%88%EB%A8%B8%EC%97%90%20%EA%B0%99%EC%9D%80%20L2%EB%A5%BC%20%EB%A7%8C%EB%93%A0%EB%8B%A4.md) | `07` | VXLAN 캡슐화·VTEP·VNI | N&K 03-02·CNTD 06-04 | 초안 |
+| [연결은 양 끝만의 일이 아니다](./05-01.%EC%97%B0%EA%B2%B0%EC%9D%80%20%EC%96%91%20%EB%81%9D%EB%A7%8C%EC%9D%98%20%EC%9D%BC%EC%9D%B4%20%EC%95%84%EB%8B%88%EB%8B%A4.md) | `08·09·10·11` | 3-way 실패 지문·conntrack·NAT·경로 비대칭 | N&K 02-02/02-03·docs/network 03-02/03-03/06-01 | 초안 |
+| [작은 것은 되고 큰 것만 멎는다](./06-01.%EC%9E%91%EC%9D%80%20%EA%B2%83%EC%9D%80%20%EB%90%98%EA%B3%A0%20%ED%81%B0%20%EA%B2%83%EB%A7%8C%20%EB%A9%8E%EB%8A%94%EB%8B%A4.md) | `12·13` | MTU·MSS·PMTUD·터널 50바이트 | CNTD 04-03/04-04·TII 13-02·docs/network 03-01 | 초안 |
+| [길은 멀쩡한데 안 통할 때](./07-01.%EA%B8%B8%EC%9D%80%20%EB%A9%80%EC%A9%A1%ED%95%9C%EB%8D%B0%20%EC%95%88%20%ED%86%B5%ED%95%A0%20%EB%95%8C.md) | `14·15·16` | DNS TTL·ICMP 차단·NAT 헤어핀 | CNTD 02-03·docs/network 02-01/03-03/06-01 | 초안 |
 
 
 
@@ -172,22 +174,28 @@ docker exec clab-09-conntrack-nat sysctl -w net.netfilter.nf_conntrack_tcp_timeo
 
 ## 이 폴더가 맡지 않는 것
 
-> 겹치는 주제가 많아 경계를 적어 둡니다. 이것이 없으면 같은 내용이 네 곳에 흩어집니다.
+> 겹치는 주제가 많아 경계를 적어 둡니다. 이 경계가 없으면 같은 이론이 여러 폴더에 흩어집니다.
 
-- **메커니즘의 원리**: netns·veth·netfilter·conntrack 자체는 [N&K 정독본](../../../08_cloud/book/networking-and-kubernetes/README.md) 이 SSOT 입니다. 이 폴더는 그 메커니즘이 깨졌을 때의 증상을 맡습니다
-- **프로토콜 규격**: TCP 혼잡 제어, DNS 레코드 종류 같은 규격은 [`cntd`](../../book/cntd_computer-networking-top-down/README.md) 가, 캡처 필터와 프로토콜 해독은 [`paw`](../../book/paw_packet-analysis-wireshark/README.md) 가 맡습니다
+- **메커니즘의 원리**: netns·veth·netfilter·conntrack 자체는 [N&K 정독본](../../../08_cloud/book/networking-and-kubernetes/README.md) 이 정본입니다. 이 폴더는 그 메커니즘이 깨졌을 때의 증상과 관측만 맡습니다
+- **프로토콜 규격**: TCP 혼잡 제어와 DNS 레코드 종류 같은 규격은 [`cntd`](../../book/cntd_computer-networking-top-down/README.md) 가 맡습니다. 캡처 필터와 프로토콜 해독은 [`paw`](../../book/paw_packet-analysis-wireshark/README.md) 가 맡습니다
+- **네트워크 운영·진단 이론**: 프로토콜 운영 원리와 장애 판별 이론은 [`docs/network/`](../../docs/network/README.md) 가 정본입니다. L2 루프·STP([`05-01`](../../docs/network/05-01.L2%20%EB%A3%A8%ED%94%84%C2%B7%EB%B8%8C%EB%A1%9C%EB%93%9C%EC%BA%90%EC%8A%A4%ED%8A%B8%20%EC%8A%A4%ED%86%B0%C2%B7STP.md)), 호스트 라우팅·비대칭·헤어핀([`06-01`](../../docs/network/06-01.%ED%98%B8%EC%8A%A4%ED%8A%B8%20%EB%9D%BC%EC%9A%B0%ED%8C%85%C2%B7%EB%B9%84%EB%8C%80%EC%B9%AD%20%EA%B2%BD%EB%A1%9C%EC%99%80%20%EC%83%81%ED%83%9C%20%EC%9E%A5%EB%B9%84.md)), 동적 라우팅 운영([`06-02`](../../docs/network/06-02.%EB%8F%99%EC%A0%81%20%EB%9D%BC%EC%9A%B0%ED%8C%85%20%EC%9A%B4%EC%98%81%C2%B7OSPF%20%EC%9D%B8%EC%A0%91%C2%B7BGP%20%EA%B4%91%EA%B3%A0%20%EC%82%AC%EB%8B%A4%EB%A6%AC.md))을 맡습니다. 진단·차단 신호([`03-01`](../../docs/network/03-01.%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%B3%B4%EB%A0%A4%EB%A9%B4%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%B9%98%EB%8A%94%EA%B0%80.md)·[`03-02`](../../docs/network/03-02.%ED%8C%A8%ED%82%B7%EC%9D%B4%20%EC%82%AC%EB%9D%BC%EC%A7%80%EB%8A%94%20%EB%84%A4%20%EC%9E%90%EB%A6%AC.md)·[`03-03`](../../docs/network/03-03.TCP%C2%B7ICMP%20%EC%B0%A8%EB%8B%A8%20%EC%8B%A0%ED%98%B8%EC%99%80%20TTL.md))와 Split DNS([`02-01`](../../docs/network/02-01.bind9%C2%B7Split%20DNS.md))도 그 정본으로 넘깁니다
+- **명령어 옵션 참조 시트**: 도구 옵션 시트는 [`docs/cmd/net/`](../../docs/cmd/README.md#net--네트워크) 가 맡습니다. `tcpdump`·`traceroute`·`iptables`·`ss`·`nc` 출력 해석을 거기서 찾습니다
 - **체크포인트 CP-1·CP-2**: 노트로 만들지 않습니다. 증상만 보고 푸는 것이라 답을 적는 순간 문항이 죽습니다. 풀고 나면 [`troubleshooting/`](../../../troubleshooting/README.md) 의 드릴 규약대로 `{계층}/YYYY-MM-DD_증상.md` 로 승격합니다
-- **실습 절차의 전재**: 저장소 README 가 지시서이고 이 노트는 개념 축입니다. 명령은 관전 포인트에 필요한 것만 옮깁니다
+- **이론 해설과 지시서 전재**: 이론·개념 정의와 키워드 해설은 본문에 쓰지 않습니다. `book/`·`docs/network/`·`docs/cmd/` 정본 링크로 대체합니다. 이 폴더는 저장소의 고장 재현 시나리오·증상 지문·진단 흐름·명령·실측 기록만 맡으며 지시서를 전재하지 않습니다
 
 
 
 ## 이 폴더의 작성 규약
 
-> 다른 `book/` 폴더와 한 가지가 다릅니다. 도식 밀도를 낮춰 잡았고, 그 이유를 남겨 둡니다.
+> 이 폴더는 `book/` 정독 노트와 쓰임이 달라 이론을 빼고 고장 재현과 진단 실측에만 집중합니다. 이론 중복을 막고 실습 중 바로 꺼내 볼 수 있게 아래 기준으로 씁니다.
 
-정독 노트는 흐름이 있는 `###` 마다 도식 한 장을 두는 것이 기준이고 최근 폴더들은 편당 여섯 장 안팎입니다. 이 폴더는 **편당 한두 장**으로 낮춥니다. 원자료가 실습 지시서라 노트의 무게중심이 설명이 아니라 "무엇을 보고 무엇을 판단하는가"에 있고, 토폴로지와 패킷 경로처럼 그릴 형태가 분명한 자리에만 두는 편이 맞기 때문입니다. 형태가 없는 절은 비워 둡니다.
+실습 노트에 프로토콜 이론과 키워드 해설까지 옮기면 `book/`·`docs/` 정본과 내용이 겹쳐 두 곳을 따로 고쳐야 합니다. 이를 막으려고 `project/` 실습 노트는 본문 구성과 도식 범위를 아래 규약으로 제한합니다.
 
-각 편 끝에는 `## 실습 메모` 절을 둡니다. 배포 명령, 봐야 할 지점, 실측을 채울 자리, 막힌 지점이 들어갑니다. **저자의 실측값은 옮기지 않았습니다.** 저자는 2026-07-12 에 macOS + Docker Desktop 에서 쟀고 이 맥은 OrbStack + arm64 라, 포트 번호나 타임라인이 달라질 수 있습니다. 남의 측정을 내 실측처럼 적지 않으려는 것이고, 그 칸은 Phase 3 에서 직접 재서 채웁니다.
+- **이론·키워드 분리**: 이론 본문과 키워드 정의표를 두지 않습니다. 각 절 도입에서 한 문장 전제만 밝히고 `book/`·`docs/` 정본 링크로 넘깁니다
+- **본문 집중 범위**: 장전된 고장, 증상 지문, 진단·관찰 명령, 수정 포인트, `## 실습 메모` 순서로 실습 핵심만 적습니다
+- **도식 제한**: 개념 설명 그림은 정본과 중복해 그리지 않습니다. 토폴로지·고장 소멸 지점·진단 매트릭스처럼 랩 시나리오에 묶인 그림만 편당 한두 장 둡니다
+
+각 편 끝에는 `## 실습 메모` 절을 두어 배포 명령, 봐야 할 지점, 실측 칸, 막힌 지점을 모읍니다. 저자의 실측값은 옮기지 않습니다. 저자는 2026-07-12 에 macOS + Docker Desktop 에서 측정했고 이 맥은 OrbStack + arm64 입니다. 환경이 달라 포트 번호나 타임라인이 바뀔 수 있으므로 실측 칸은 비워 두고 Phase 3 에서 직접 재서 채웁니다.
 
 
 

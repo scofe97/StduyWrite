@@ -41,6 +41,6 @@ d.t(484, 306, "블랙홀 — 영원히 모른다", 14, BAD, KR, "start", 600)
 d.t(484, 332, "같은 크기로 재전송하다 포기한다", 12, MUTED, KR, "start")
 d.t(484, 358, "작은 것은 통과하므로 연결은 된다", 12, BAD, KR, "start", 600)
 
-d.t(24, 428, "MSS clamp 는 오른쪽 결말에서 TCP 만 건져 낸다 — UDP·ICMP·터널은 그대로 죽는다",
+d.t(24, 428, "MSS clamp 는 오른쪽 결말에서 TCP 만 건져 낸다 — UDP·ICMP 엔 무력 · 터널은 입구에서만 적용",
     12, WARN, KR, "start", 600)
 d.save("06-01.pmtud-blackhole.svg")

@@ -34,7 +34,7 @@ related:
   - ../08_cloud/book/container-security/README.md
   - ../08_cloud/book/networking-and-kubernetes/README.md
   - ../08_cloud/book/learning-coredns/README.md
-updated: 2026-12-21
+updated: 2026-12-25
 ---
 
 # 02_os
@@ -65,7 +65,7 @@ updated: 2026-12-21
 - 증상에서 출발해 원인을 역추적하는 진단 문서는 최상위 [`troubleshooting/`](../troubleshooting/README.md)에 둡니다. 메커니즘을 설명하는 쪽은 N&K 정독본·`docs/kernel/`이 SSOT 이고, 진단 사례가 그것을 교차참조합니다.
 - 패킷을 떠서 읽는 일(캡처 필터·디스플레이 필터, 프로토콜 해독, tcpdump·tshark)은 `paw_packet-analysis-wireshark/` 에 둡니다. N&K 정독본이 커널의 패킷 전달을 맡고, 이쪽은 패킷 분석을 맡습니다. 애플리케이션 메트릭·로그·트레이스는 `06_observability/` 소관입니다.
 - 시스템 성능 분석(방법론·병목 진단, CPU·메모리·디스크·네트워크 성능, perf·Ftrace·BPF 추적)은 `systems-performance/` 에 둡니다. 커널 메커니즘 자체는 `linux-kernel-programming/`·`docs/kernel/`이 SSOT 이고, 앱·인프라 관측 운영은 `06_observability/` 소관입니다.
-- 메커니즘을 고장 내서 증상으로 되짚는 실습은 `network-fundamentals-lab/` 에 둡니다. 메커니즘 자체는 N&K 정독본이 SSOT 이고, 직접 푼 진단 사례는 최상위 [`troubleshooting/`](../troubleshooting/README.md) 소관입니다.
+- 메커니즘을 고장 내서 증상으로 되짚는 실습·실측은 `network-fundamentals-lab/` 에 둡니다. 이론 정본은 `book/`·[`docs/network/`](docs/network/README.md)에 둡니다(커널 자료구조는 N&K). 직접 푼 진단 사례는 최상위 [`troubleshooting/`](../troubleshooting/README.md) 소관입니다.
 - `docs/kernel/`과 `linux-kernel-programming/`은 둘 다 커널을 다루지만 시선이 다릅니다. 전자는 "Kubernetes가 cgroup 파일을 어떻게 쓰는가"(운영자), 후자는 "모듈에서 커널 메모리를 어떻게 할당하는가"(개발자) 관점입니다. 같은 메커니즘이 양쪽에 나오면 교차참조합니다.
 
 
@@ -132,7 +132,7 @@ updated: 2026-12-21
 | 경로 | 범위 |
 |------|------|
 | [네트워크 로드맵](./network-keywords.md) | 연결·리눅스 경로·관측·프록시·오버레이까지 네트워크 문제를 해석하는 학습 순서 |
-| [docs/network/](./docs/network/README.md) | 책 한 권에 묶이지 않는 네트워크 주제를 번호 묶음으로 — `01` TLS·PKI(5편), `02` DNS(1편), `03` 진단·관측(4편), `04` HTTP 파싱 경계(1편) 총 11편. TLS 는 이 폴더가 정본 (RFC·공식 문서 기반) |
+| [docs/network/](./docs/network/README.md) | 책 한 권에 묶이지 않는 네트워크 주제를 번호 묶음으로 — `01` TLS·PKI(5편), `02` DNS(1편), `03` 진단·관측(4편), `04` HTTP 파싱 경계(1편), `05` L2 스위칭·루프(1편), `06` 호스트 경로·라우팅(2편) 총 14편. TLS·프로토콜·운영 진단 이론은 이 폴더가 정본 (RFC·공식 문서 기반) |
 | [docs/proxy/](./docs/proxy/README.md) | 리버스 프록시·L4/L7·TLS·Envoy 12편 — `01` Nginx·HAProxy·Envoy 공통 메커니즘(헤더 전달·타임아웃·헬스체크·드레인·TLS 체인·Server-First 교착·업스트림 keepalive·인증 위임), `02` 쿠버네티스 프록시 계층·Envoy 426 설계, `03` WebSocket 프로토콜 전환·스트리밍 (공식 문서·RFC 기반) |
 | [docs/mail/](./docs/mail/README.md) | 인터넷 메일이 지금 모양이 된 이유를 RFC 로 따라가는 9편(역사·역할·배달·메일함·전송 보안·발신자 인증·대형 서비스·MTA·앱 발송) |
 | [networking-and-kubernetes/](../08_cloud/book/networking-and-kubernetes/README.md) | 커널 네트워크 메커니즘의 정본 — netns·veth·bridge·netfilter·conntrack·TC·eBPF·kube-proxy·CNI (책 기반, `08_cloud` 소재) |
@@ -142,7 +142,7 @@ updated: 2026-12-21
 | [paw_packet-analysis-wireshark/](./book/paw_packet-analysis-wireshark/README.md) | 선 위의 프레임을 떠서 프로토콜별로 읽는 법 — Wireshark 캡처·필터·TCP·TLS·응용 프로토콜·WLAN·보안 분석 (책 기반) |
 | [npg_network-programming-with-go/](./book/npg_network-programming-with-go/README.md) | 같은 네트워크 장치를 Go 표준 라이브러리로 짜는 애플리케이션 축 — TCP·UDP·Unix 소켓, HTTP 클라이언트·서비스, TLS, 직렬화·로깅. `cntd_`·`tii_` 가 규격과 패킷으로 보이는 것을 여기서 `net` 패키지 코드로 옮긴다 (책 기반) |
 | [sshm_ssh-mastery/](./book/sshm_ssh-mastery/README.md) | OpenSSH 운영·설정·포트 포워딩(local·remote·dynamic)과 리버스 터널 최소 모형 정독본 1편 (『SSH Mastery』 기반) |
-| [network-fundamentals-lab/](./project/network-fundamentals-lab/README.md) | 고장이 장전된 채로 뜨는 containerlab 토폴로지 18편 — 증상에서 계층을 좁히는 훈련. N&K 정독본이 맡는 메커니즘을 깨뜨려 확인하는 축이다 (랩 저장소 기반) |
+| [network-fundamentals-lab/](./project/network-fundamentals-lab/README.md) | 고장이 장전된 채로 뜨는 containerlab 토폴로지 18편 — 고장 재현·증상 진단·실측 훈련. 이론 정본은 `book/`·`docs/network/` 에 두고 여기서는 깨뜨려 확인한다 (랩 저장소 기반) |
 | [npg-lab/](./project/npg-lab/README.md) | 『Network Programming with Go』 8~10장 바탕 리버스 프록시(`npgproxy`) 구현·장애 리허설(업스트림·다운스트림·앞단·운영)과 ADR 기록 (runners-lab `net/npg`) |
 | [portal-tunnel/](./project/portal-tunnel/README.md) | 오픈소스 Go reverse tunnel 을 빌드해 띄우고 코드를 읽으며 기여까지 가는 시리즈 — 기초 개념·transport·TLS 신뢰 경계·identity 정책·SDK·코드 리뷰 (외부 저장소 기반) |
 
@@ -181,7 +181,7 @@ updated: 2026-12-21
 |---|---|---|---|
 | 커널 stable page write·저널 커밋이 쓰기를 디스크 대기에 묶는 경로 | [수거량에 비해 지나치게 긴 멈춤](../troubleshooting/01_language/2026-09-08_%EC%88%98%EA%B1%B0%EB%9F%89%EC%97%90%20%EB%B9%84%ED%95%B4%20%EC%A7%80%EB%82%98%EC%B9%98%EA%B2%8C%20%EA%B8%B4%20%EB%A9%88%EC%B6%A4.md) | 파일시스템 쓰기 경로(writeback·stable page·저널) 문서 | 없음 |
 | conntrack 한도의 기본값이 메모리(하드웨어)에서 유도됨, 범위는 노드 전체 | [아무것도 안 바꿨는데 늘어난 커넥션 리셋](../troubleshooting/02_os/2026-09-08_%EC%95%84%EB%AC%B4%EA%B2%83%EB%8F%84%20%EC%95%88%20%EB%B0%94%EA%BF%A8%EB%8A%94%EB%8D%B0%20%EB%8A%98%EC%96%B4%EB%82%9C%20%EC%BB%A4%EB%84%A5%EC%85%98%20%EB%A6%AC%EC%85%8B.md) | conntrack 한도 문서 | 일부 — 기본값 유도식·노드 전체 범위 |
-| conntrack insert_failed — 같은 흐름 두 번 집기(SNAT 커널 경쟁)와 conntrack -C/-S 의 구분 | [정확히 1초씩 늦는 요청](../troubleshooting/02_os/2026-09-12_%EC%A0%95%ED%99%95%ED%9E%88%201%EC%B4%88%EC%94%A9%20%EB%8A%A6%EB%8A%94%20%EC%9A%94%EC%B2%AD.md) | conntrack 문서 | 일부 — 경쟁 조건 기전, `-C`/`-S` 구분 |
+| conntrack insert_failed — 같은 흐름 두 번 집기(SNAT 커널 경쟁)와 conntrack -C/-S 의 구분 | [정확히 1초씩 늦는 요청](../troubleshooting/02_os/2026-09-12_%EC%A0%95%ED%99%95%ED%9E%88%201%EC%B4%88%EC%94%A9%20%EB%8A%A6%EB%8A%94%20%EC%9A%94%EC%B2%AD.md) | [docs/network/03-02](./docs/network/03-02.%ED%8C%A8%ED%82%B7%EC%9D%B4%20%EC%82%AC%EB%9D%BC%EC%A7%80%EB%8A%94%20%EB%84%A4%20%EC%9E%90%EB%A6%AC.md#snat-%ED%8F%AC%ED%8A%B8-%EA%B3%A0%EA%B0%88%EA%B3%BC-insert_failed) | 보강 완료 — 사례 문서 역링크 연결은 별도 정리 |
 | NAT 는 새 연결의 첫 패킷에서만 정해지고 기존 항목이 따른다 — UDP 항목은 질의가 이어지면 되살아나 새 규칙을 못 탐 | [저절로 풀리지 않는 일부 Pod 의 DNS 타임아웃](../troubleshooting/02_os/2026-09-22_%EC%A0%80%EC%A0%88%EB%A1%9C%20%ED%92%80%EB%A6%AC%EC%A7%80%20%EC%95%8A%EB%8A%94%20%EC%9D%BC%EB%B6%80%20Pod%20%EC%9D%98%20DNS%20%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83.md) | conntrack 문서 | 일부 — 규칙이 바뀌어도 기존 항목은 옛 변환 유지, 항목 갱신, `conntrack -D` |
 | NIC 링 버퍼 넘침 — rx_missed_errors 와 rx_dropped 의 구분, 컨테이너 안에서는 안 보임 | [초당 한 번 규칙적으로 늘어나는 드롭](../troubleshooting/02_os/2026-09-10_%EC%B4%88%EB%8B%B9%20%ED%95%9C%20%EB%B2%88%20%EA%B7%9C%EC%B9%99%EC%A0%81%EC%9C%BC%EB%A1%9C%20%EB%8A%98%EC%96%B4%EB%82%98%EB%8A%94%20%EB%93%9C%EB%A1%AD.md) | NIC 수신 경로(링 버퍼·카운터) 문서 | 일부 — 링 버퍼 한도, `rx_missed_errors` 정의 |
 | ECMP — 다음 홉을 흐름 해시로 고정(5-tuple), 바깥 헤더만 해시 | [몇몇 사용자만 들어오지 못하는 사이트](../troubleshooting/02_os/2026-09-14_%EB%AA%87%EB%AA%87%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A7%8C%20%EB%93%A4%EC%96%B4%EC%98%A4%EC%A7%80%20%EB%AA%BB%ED%95%98%EB%8A%94%20%EC%82%AC%EC%9D%B4%ED%8A%B8.md) | 라우팅(ECMP) 문서 | 일부 — 해시 키 구성, 조각·ICMP 오류가 다른 경로로 가는 문제 |

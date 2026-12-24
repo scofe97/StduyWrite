@@ -47,5 +47,5 @@ d.o.append(f'<rect x="{OX + CW2 + GAP2}" y="{ROW}" width="{CW2}" height="{CH2}" 
 d.t(OX + CW2 + GAP2 + 18, ROW + 26, "목적지 VTEP", 13, ACC, KR, "start", 600)
 d.t(OX + CW2 + GAP2 + 18, ROW + 48, "vni 가 자기 것일 때만 껍질을 벗긴다", 12, MUTED, KR, "start")
 
-d.t(24, 404, "outer 50바이트가 캡슐의 비용이다 — 14 + 20 + 8 + 8", 12, SOFT, KR, "start")
+d.t(24, 404, "캡슐 비용 50B — outer IP 20·UDP 8·VXLAN 8 (36B) + inner EthII 14B", 12, SOFT, KR, "start")
 d.save("04-01.encapsulation.svg")
