@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1024" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">운영 중 API 서버 주소 변경과 실패 시 롤백 흐름</title><desc id="dd">운영 중 API 서버 주소를 변경할 때 PKI·ConfigMap 3종·etcd 스냅샷 백업 뒤 구 주소와 신 주소를 함께 담은 SAN 인증서를 먼저 반영하고, apiserver 순차 재기동과 새 VIP LB 병행 생성 뒤 신규 주소 TLS 검증을 통과하면 컨트롤 플레인 kubeconfig·ConfigMap·워커 kubelet을 순차 갱신하며 각 게이트 실패 시 중단 또는 백업 인증서·kubeconfig·ConfigMap 재적용으로 분기하는 절차.</desc>
+<rect width="960" height="1024" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES · API SERVER ADDRESS MIGRATION FLOW</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">운영 중 API 서버 주소 변경과 실패 시 롤백 흐름</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">구·신 주소를 함께 담은 SAN 인증서와 새 VIP LB를 먼저 준비하고 검증 게이트를 거쳐 클러스터 단절을 막습니다</text>
+<rect x="128" y="96" width="272" height="36" rx="18" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.2"/>
+<text x="264" y="119" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: API 서버 주소 변경</text>
+<rect x="56" y="172" width="416" height="60" rx="6" fill="#0D1117"/>
+<rect x="56" y="172" width="416" height="60" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="264" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1. PKI · ConfigMap · etcd 백업</text>
+<text x="264" y="218" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">/etc/kubernetes · ConfigMap 3종 · 스냅샷</text>
+<rect x="56" y="272" width="416" height="60" rx="6" fill="#0D1117"/>
+<rect x="56" y="272" width="416" height="60" rx="6" fill="#F08A591E" stroke="#F08A59" stroke-width="1.6"/>
+<text x="264" y="296" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2. 구+신 주소 SAN 인증서 선반영</text>
+<text x="264" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">apiserver.crt 재발급 · 기존 연결 유지</text>
+<rect x="56" y="372" width="416" height="60" rx="6" fill="#0D1117"/>
+<rect x="56" y="372" width="416" height="60" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="264" y="396" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3. apiserver 재기동 · 새 VIP LB 생성</text>
+<text x="264" y="418" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">static Pod 순차 재기동 · 기존 멤버 등록</text>
+<polygon points="264,472 464,512 264,552 64,512" fill="#161B22" stroke="#E3B341" stroke-width="1.3"/>
+<text x="264" y="517" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4. 신규 주소 TLS · /readyz?</text>
+<rect x="576" y="482" width="344" height="60" rx="6" fill="#0D1117"/>
+<rect x="576" y="482" width="344" height="60" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="748" y="506" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4b. 전환 중단 · 구 인증서 복원</text>
+<text x="748" y="528" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">PKI 백업 복구 · 구 VIP LB 유지</text>
+<rect x="56" y="592" width="416" height="60" rx="6" fill="#0D1117"/>
+<rect x="56" y="592" width="416" height="60" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="264" y="616" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">5. 컨트롤 플레인 · ConfigMap 갱신</text>
+<text x="264" y="638" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">kubeadm-config · cluster-info · kubeconfig</text>
+<rect x="56" y="692" width="416" height="60" rx="6" fill="#0D1117"/>
+<rect x="56" y="692" width="416" height="60" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="264" y="716" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">6. 워커 kubelet · kube-proxy 전환</text>
+<text x="264" y="738" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">kubelet.conf · CNI · 외부 kubectl</text>
+<polygon points="264,792 464,832 264,872 64,832" fill="#161B22" stroke="#F0616D" stroke-width="1.3"/>
+<text x="264" y="837" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">7. 노드 Ready · etcd 헬스?</text>
+<rect x="576" y="802" width="344" height="60" rx="6" fill="#0D1117"/>
+<rect x="576" y="802" width="344" height="60" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="748" y="826" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">7b. 백업 인증서 · 설정 재적용</text>
+<text x="748" y="848" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">인증서 · kubeconfig · ConfigMap 3종</text>
+<rect x="96" y="912" width="336" height="48" rx="24" fill="#0D1117"/>
+<rect x="96" y="912" width="336" height="48" rx="24" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="264" y="932" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">8. 완료: 구 VIP LB · 구 SAN 회수</text>
+<text x="264" y="951" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">신규 FQDN · VIP 단독 운영</text>
+<path d="M 264 132 L 264 168" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 264 232 L 264 268" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 264 332 L 264 368" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 264 432 L 264 468" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 264 552 L 264 588" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="276" y="575" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">4a 통과</text>
+<path d="M 264 652 L 264 688" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 264 752 L 264 788" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 264 872 L 264 908" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="276" y="895" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">7a 통과</text>
+<path d="M 464 512 L 572 512" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="520" y="500" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">4b 실패</text>
+<path d="M 464 832 L 572 832" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<text x="520" y="820" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">7b 실패</text>
+<line x1="12" y1="976" x2="936" y2="976" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="998" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="987" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="118" y="998" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">핵심 선행 (SAN)</text>
+<rect x="244" y="987" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="266" y="998" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">백업·순차 갱신</text>
+<rect x="378" y="987" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="400" y="998" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">사전 중단</text>
+<rect x="478" y="987" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="500" y="998" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">설정 재적용 롤백</text>
+<rect x="625" y="987" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="647" y="998" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">검증 통과·완료</text>
+</svg>

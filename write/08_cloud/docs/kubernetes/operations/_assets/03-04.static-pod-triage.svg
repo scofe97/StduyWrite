@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 920" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">static pod 컨트롤 플레인 장애 진단과 복구 분기</title><desc id="dd">신규 파드 Pending이나 Deployment·EndpointSlice 조정 중단이 발생했을 때 kubectl API 응답과 서빙 인증서(무응답 시 03-05, 서빙 x509 시 TLS 01-01 §3 분기), 노드 kubelet·CRI 데몬 활성 여부, crictl ps -a 컨테이너 존재 여부(없으면 kubelet 로그·mirror pod로 YAML 파싱 오류와 이미지 pull 실패를 구분), Running·Lease 정지 시 루프백 헬스·crictl logs 점검, kubeadm certs check-expiration 만료일 판정(apiserver 로그 x509) 대 플래그·manifests 안 .bak 잔재 수정 순으로 원인을 가르고 외부 백업(/etc/kubernetes/backup) 후 복구 및 Lease renewTime 갱신으로 정상화를 검증한다.</desc>
+<rect width="984" height="920" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES · STATIC POD · DIAGNOSIS &amp; RECOVERY</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">static pod 컨트롤 플레인 장애 진단과 복구 분기</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">API 응답 → kubelet·CRI → 컨테이너 상태 → 만료일·설정 순으로 좁혀 안전 복구합니다</text>
+<path d="M 160 132 L 160 158" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 272 188 L 690 188" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 160 216 L 160 246" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M 272 276 L 690 276" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 160 304 L 160 334" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M 272 364 L 374 364" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 584 364 L 690 364" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 480 396 L 480 444 L 690 444" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 160 392 L 160 502" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M 276 532 L 374 532" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 480 560 L 480 592 L 166 592" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
+<path d="M 160 560 L 160 622" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M 280 660 L 690 660" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 160 696 L 160 744 L 690 744" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<line x1="904" y1="276" x2="944" y2="276" stroke="#3FB98C" stroke-width="1.3"/>
+<line x1="904" y1="364" x2="944" y2="364" stroke="#3FB98C" stroke-width="1.3"/>
+<line x1="904" y1="444" x2="944" y2="444" stroke="#3FB98C" stroke-width="1.3"/>
+<line x1="904" y1="660" x2="944" y2="660" stroke="#3FB98C" stroke-width="1.3"/>
+<line x1="904" y1="744" x2="944" y2="744" stroke="#3FB98C" stroke-width="1.3"/>
+<line x1="944" y1="276" x2="944" y2="824" stroke="#3FB98C" stroke-width="1.3"/>
+<path d="M 944 824 L 730 824" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="36" y="92" width="248" height="40" rx="20" fill="#F08A5916" stroke="#F08A59" stroke-width="1.5"/>
+<text x="160.0" y="117.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: Pending·조정 중단</text>
+<polygon points="160,160 272,188 160,216 48,188" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="160" y="193" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">kubectl API 응답?</text>
+<polygon points="160,248 272,276 160,304 48,276" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="160" y="281" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">kubelet·CRI 활성?</text>
+<polygon points="160,336 272,364 160,392 48,364" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="160" y="369" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">crictl ps -a 존재?</text>
+<polygon points="480,332 584,364 480,396 376,364" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="480" y="369" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">kubelet 파싱 오류?</text>
+<polygon points="160,504 276,532 160,560 44,532" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="160" y="537" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Running·Lease 정지?</text>
+<polygon points="160,624 280,660 160,696 40,660" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="160" y="657" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">인증서 만료?</text>
+<text x="160" y="675" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">check-expiration</text>
+<rect x="692" y="160" width="212" height="56" rx="20" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="798.0" y="183" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 API·서빙 TLS 분기</text>
+<text x="798.0" y="203" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">03-05 · TLS 01-01 §3</text>
+<rect x="692" y="248" width="212" height="56" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.3"/>
+<text x="798.0" y="271" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2 데몬·런타임 기동</text>
+<text x="798.0" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">systemctl · journalctl</text>
+<rect x="692" y="336" width="212" height="56" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.3"/>
+<text x="798.0" y="359" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3a YAML 문법 수정</text>
+<text x="798.0" y="379" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">외부 백업 · 20s 대기</text>
+<rect x="692" y="416" width="212" height="56" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.3"/>
+<text x="798.0" y="439" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3b 이미지 pull 수정</text>
+<text x="798.0" y="459" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">kubelet·mirror 확인</text>
+<rect x="376" y="504" width="208" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.3"/>
+<text x="480.0" y="527" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4 로컬 헬스·로그 점검</text>
+<text x="480.0" y="547" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">10257·10259 · logs</text>
+<rect x="692" y="632" width="212" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.3"/>
+<text x="798.0" y="655" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">5 인증서 갱신·이동</text>
+<text x="798.0" y="675" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">certs renew · 20s 원복</text>
+<rect x="692" y="716" width="212" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.3"/>
+<text x="798.0" y="739" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">6 플래그·.bak 수정</text>
+<text x="798.0" y="759" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">외부 백업 · 저장</text>
+<circle cx="160" cy="592" r="4" fill="#8B98A9"/>
+<circle cx="944" cy="364" r="4" fill="#3FB98C"/>
+<circle cx="944" cy="444" r="4" fill="#3FB98C"/>
+<circle cx="944" cy="660" r="4" fill="#3FB98C"/>
+<circle cx="944" cy="744" r="4" fill="#3FB98C"/>
+<rect x="248" y="804" width="480" height="40" rx="20" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.5"/>
+<text x="488.0" y="829.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">복구 검증: crictl Running · Lease renewTime 갱신</text>
+<text x="480" y="176" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 아니오 · 무응답·x509</text>
+<text x="174" y="236" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">예 · pods·leases</text>
+<text x="480" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">2 아니오 · inactive</text>
+<text x="174" y="324" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">예 · 소켓 정상</text>
+<text x="324" y="352" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3 아니오 · 없음</text>
+<text x="638" y="352" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3a 예 · 문법</text>
+<text x="586" y="432" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3b 아니오 · pull 실패</text>
+<text x="174" y="452" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">예 · 컨테이너 존재</text>
+<text x="326" y="520" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">4 예 · 정지</text>
+<text x="326" y="580" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">원인 판별 뒤 분기</text>
+<text x="146" y="580" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">아니오 · Exited</text>
+<text x="486" y="648" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">5 예 · 만료일 경과</text>
+<text x="426" y="732" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">6 아니오 · 설정·.bak</text>
+<line x1="12" y1="876" x2="936" y2="876" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="898" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="887" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="114" y="898" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">증상 진입</text>
+<rect x="186" y="887" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="208" y="898" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">API·TLS 분기</text>
+<rect x="310" y="887" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="332" y="898" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">데몬·컨테이너 부재</text>
+<rect x="464" y="887" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="486" y="898" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">헬스·인증서·설정</text>
+<rect x="605" y="887" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="627" y="898" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">복구 검증</text>
+</svg>
