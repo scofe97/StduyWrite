@@ -13,7 +13,7 @@ related:
   - ../../project/npg-lab/README.md
 review:
   status: pending
-updated: 2026-12-21
+updated: 2026-12-24
 ---
 
 # 프록시와 로드밸런서
@@ -25,7 +25,7 @@ updated: 2026-12-21
 > 00 번대는 참고 편 자리, 01 번대는 프록시 공통 메커니즘, 02 번대는 쿠버네티스 환경에서 프록시가 놓이는 계층, 03 번대는 프로토콜 전환과 스트리밍을 다룹니다.
 
 - **00 참고**: 아직 쓴 편이 없습니다.
-- **01 공통 메커니즘**: Nginx·HAProxy·Envoy 를 나란히 놓고 보는 연재이며, 번호가 읽기 순서입니다. 앞 네 편은 [클라이언트 정보 전달과 신뢰 경계](./01-01.proxy_set_header·option%20forwardfor.md), [502·504 와 시간·크기 제한](./01-02.proxy_read_timeout·client_max_body_size·timeout%20server.md), [백엔드 건강 판정과 드레인](./01-03.Health%20Checks·max_fails.md), [TLS 인증서 체인과 갱신](./01-04.SSL%20certificate%20chains·crt.md)입니다. 뒤 네 편은 [Server-First 프록시 교착](./01-06.ssl_preread·inspect-delay·tls_inspector.md), [업스트림 연결 풀과 유휴 기한](./01-07.upstream%20keepalive·http-reuse·idle%20timeout.md), [인증 위임·OAuth2 Proxy·API Gateway](./01-10.%EC%9D%B8%EC%A6%9D%20%EC%9C%84%EC%9E%84%C2%B7OAuth2%20Proxy%C2%B7API%20Gateway.md), [Server 헤더 제거·동적 모듈 ABI·error_page](./01-11.Server%20%ED%97%A4%EB%8D%94%20%EC%A0%9C%EA%B1%B0%C2%B7%EB%8F%99%EC%A0%81%20%EB%AA%A8%EB%93%88%20ABI%C2%B7error_page.md)입니다.
+- **01 공통 메커니즘**: Nginx·HAProxy·Envoy 를 나란히 놓고 보는 연재이며, 번호가 읽기 순서입니다. 앞 네 편은 [클라이언트 정보 전달과 신뢰 경계](./01-01.proxy_set_header·option%20forwardfor.md), [502·504 와 시간·크기 제한](./01-02.proxy_read_timeout·client_max_body_size·timeout%20server.md), [백엔드 건강 판정과 드레인](./01-03.Health%20Checks·max_fails.md), [TLS 인증서 체인과 갱신](./01-04.SSL%20certificate%20chains·crt.md)입니다. 뒤 다섯 편은 [Server-First 프록시 교착](./01-06.ssl_preread·inspect-delay·tls_inspector.md), [업스트림 연결 풀과 유휴 기한](./01-07.upstream%20keepalive·http-reuse·idle%20timeout.md), [부하 분산 알고리즘과 L4 선택 기준](./01-08.%EB%B6%80%ED%95%98%20%EB%B6%84%EC%82%B0%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98%EA%B3%BC%20L4%20%EC%84%A0%ED%83%9D%20%EA%B8%B0%EC%A4%80.md), [인증 위임·OAuth2 Proxy·API Gateway](./01-10.%EC%9D%B8%EC%A6%9D%20%EC%9C%84%EC%9E%84%C2%B7OAuth2%20Proxy%C2%B7API%20Gateway.md), [Server 헤더 제거·동적 모듈 ABI·error_page](./01-11.Server%20%ED%97%A4%EB%8D%94%20%EC%A0%9C%EA%B1%B0%C2%B7%EB%8F%99%EC%A0%81%20%EB%AA%A8%EB%93%88%20ABI%C2%B7error_page.md)입니다.
 - **02 놓이는 계층**: 라이브 환경을 실측해 [세 계층의 비교](./02-00.three-layers-overview.md)를 먼저 보고, [API 서버 HA·로드밸런서](../../../08_cloud/docs/kubernetes/operations/01-05.API%20서버%20HA·로드밸런서.md)(정본은 `08_cloud`), [진입 리버스 프록시](./02-02.ingress-reverse-proxy.md), [아웃바운드 격리](./02-03.outbound-isolation.md), [Envoy 426·헬스체크 설계](./02-04.Envoy%20426·헬스체크%20설계.md)를 차례로 다룹니다.
 - **03 프로토콜 전환·스트리밍**: [WebSocket 프록시와 Upgrade·Connection 전달](./03-01.WebSocket%20프록시와%20Upgrade·Connection%20전달.md)에서 hop-by-hop 헤더 제거, HTTP/1.0·HTTP/2(RFC 8441) 제약, Nginx·HAProxy·Envoy 의 업그레이드 설정과 `1006` 유휴 끊김 진단을 다룹니다.
 
@@ -53,8 +53,6 @@ updated: 2026-12-21
   - HAProxy [`mode tcp`·`send-proxy`](https://docs.haproxy.org/2.8/configuration.html)
   - Envoy [`tcp_proxy`](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/listeners/network_filters/tcp_proxy_filter)·[`proxy_protocol`](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/listeners/listener_filters/proxy_protocol)
   - [PROXY protocol 규격](https://www.haproxy.org/download/2.8/doc/proxy-protocol.txt)
-- 01-08 부하 분산 알고리즘과 draining: 연결 단위와 요청 단위 분산, HTTP/2·gRPC 장기 연결 편중
-  - 구현: Nginx [`upstream`](https://nginx.org/en/docs/http/ngx_http_upstream_module.html), HAProxy [`balance`](https://docs.haproxy.org/2.8/configuration.html), Envoy [load balancers](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/upstream/load_balancing/load_balancers)
 - 01-09 rate limit 과 429: Nginx [`limit_req`](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html), HAProxy [`stick-table`](https://docs.haproxy.org/2.8/configuration.html), Envoy [local rate limit](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/http/http_filters/local_rate_limit_filter)
 
 보류한 주제는 다음과 같습니다.

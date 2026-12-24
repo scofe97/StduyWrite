@@ -8,7 +8,7 @@ related:
   - ../kernel/README.md
   - ../../../07_devops/docs/artifact/README.md
   - ../../../08_cloud/README.md
-updated: 2026-12-21
+updated: 2026-12-24
 ---
 
 # docs/virtualization
@@ -45,12 +45,12 @@ updated: 2026-12-21
   - `steal time`·`perf kvm stat`·호스트와 게스트 시야 차이
   - 컨테이너 내부 원리(`namespace`·`cgroup`·`pivot_root`)는 [02_os/docs/kernel/](../kernel/README.md)과 [07_devops/docs/artifact/container/04-01](../../../07_devops/docs/artifact/container/04-01.rootfs·namespace·pivot_root%20로%20컨테이너%20조립.md)·[04-02](../../../07_devops/docs/artifact/container/04-02.cgroup%20v2%20로%20자원%20직접%20제한.md)·[04-03](../../../07_devops/docs/artifact/container/04-03.veth%C2%B7cgroup%C2%B7OverlayFS%20%EB%A1%9C%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%91%90%20%EB%8C%80%20%ED%86%B5%ED%95%A9%20%EC%A1%B0%EB%A6%BD.md)·[04-04](../../../07_devops/docs/artifact/container/04-04.Go%20%EB%AF%B8%EB%8B%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%B0%B8%EA%B3%A0%20%EA%B5%AC%ED%98%84%20%EC%9D%BD%EA%B8%B0.md)가 정본이므로 여기서는 비교·관측만 다루고 링크로 이어받습니다.
   - 1차 축: `perf-kvm(1)`, Linux Kernel Docs(`virt/kvm/`)
-- `05` 가상화 관리 계층과 클라우드 가상화 원리
+- `05` 가상화 관리 계층과 클라우드 가상화 원리 — 1편 작성 완료 (`05-03`)
   - 베어메탈 하이퍼바이저와 관리 계층 — ESXi(VMkernel·VMX·멀티 VM/파드 실행 계층, 자체 드라이버 모델·HCL 호환성 제약 vs KVM 커널 드라이버 생태계)·Xen·`libvirt` 아키텍처
   - 가상 네트워크 — TAP/veth·Linux Bridge·OVS·vSwitch 패킷 경로(IaaS 가상 스위치와 NFV(미들박스 가상화) 층위 구분)
-  - 가상 스토리지와 라이브 마이그레이션 — 가상 디스크(`qcow2`·VMDK·raw)·스냅샷, Pre-copy/Post-copy 메모리 라이브 마이그레이션
+  - 가상 스토리지와 라이브 마이그레이션 — 가상 디스크(`qcow2`·VMDK·raw)·스냅샷(미작성), [05-03 라이브 마이그레이션과 쿠버네티스 노드](./05-03.%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98%EA%B3%BC%20%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EB%85%B8%EB%93%9C.md)(Pre-copy·Post-copy·쿠버네티스 노드·etcd 영향과 `drain` 비교, 작성 완료)
   - 클라우드 VM 오케스트레이션 원리 — OpenStack(Nova·Neutron·Cinder)과 KubeVirt가 제어 평면에서 `libvirt`/KVM·가상 NIC·볼륨을 제어해 VM(및 파드 안 VM)을 띄우는 종단 흐름을 다룹니다. 제품 설정·운영은 `08_cloud/docs/` 몫이며 하부 가상 자원 제어 원리에 집중합니다.
-  - 1차 축: libvirt Architecture/Driver, OpenStack Nova/Neutron, KubeVirt Architecture, VMware ESXi/vSphere, Xen Project Docs
+  - 1차 축: QEMU Migration Docs, libvirt Architecture/Driver, OpenStack Nova/Neutron, KubeVirt Architecture, VMware ESXi/vSphere, Xen Project Docs
 
 
 
