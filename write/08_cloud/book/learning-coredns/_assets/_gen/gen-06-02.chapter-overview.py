@@ -1,5 +1,5 @@
 # 06-02 학습 목표 뒤 전체 지도 — 질의 여섯 종류가 기본 Corefile 의 어느 줄에서 어떻게 끝나는가.
-# 본문 근거: 이 노트 §1(L72-L90) · §2(L92-L108) · §3(L110-L140) · §4(L143-L232) · §5(L243-L296) · §6(L298-L308).
+# 본문 근거: 이 노트 §1 · §2 · §3 · §4 · §5 · §6.
 # 원서 근거: 원서 6장 p.16-23 (CoreDNS/Kubernetes integration, Default Configuration Example 6-11, Stub Domains Example 6-13).
 # 타입 스펙: type-dp-security-matrix — 질의(행) × 받는 줄·결과(열) 격자가 논지다.
 #           2026-10-03 절 제목을 이은 노드 사슬에서 실제 이름이 든 격자로 다시 그렸다.
@@ -18,14 +18,20 @@ def fam(txt):
     return KR if any("가" <= c <= "힣" for c in txt) else MONO
 
 
-COLS = [(20, 300, "질의"), (330, 170, "받는 줄"), (510, 260, "결과"), (780, 80, "절")]
+COLS = [(20, 276, "질의"), (306, 174, "받는 줄"), (490, 286, "결과"), (786, 74, "절")]
 rows = [
-    (("orders.default.svc.cluster.local", "A · 서비스"), ("kubernetes", "Services 메모리"), ("즉석에서 만든 응답", "cache 30 의 이득은 작음"), "§1 · §2"),
-    (("nginx.default.svc.cluster.local", "A · 헤드리스"), ("kubernetes", "EndpointSlice watch"), ("파드 IP 여럿", "noendpoints 면 NXDOMAIN"), "§3"),
-    (("10.7.240.10 의 PTR", "서비스 CIDR 안"), ("kubernetes", "역방향 존"), ("서비스 이름", ""), "§4"),
-    (("8.8.8.8 의 PTR", "클러스터와 무관"), ("forward", "fallthrough 로 넘어옴"), ("상류의 PTR 응답", "fallthrough 없으면 NXDOMAIN"), "§4"),
-    (("www.example.org", "A · 외부 이름"), ("forward", "/etc/resolv.conf"), ("상류 응답", "cache 30 이 실제로 일함"), "§2 · §4"),
-    (("host.corp.example.com", "A · 사내 이름"), ("corp.example.com:53", "최장 일치 블록"), ("10.0.0.10 의 응답", ""), "§5"),
+    (("orders.default.svc.cluster.local", "A · 서비스"), ("kubernetes", "Services 메모리"),
+     ("즉석 응답 (kubeadm 미캐시)", "비-kubeadm 도 cache 실익 작음"), "§1 · §2"),
+    (("nginx.default.svc.cluster.local", "A · 헤드리스"), ("kubernetes", "EndpointSlice watch"),
+     ("파드 IP 여럿", "noendpoints 면 NXDOMAIN(없음)"), "§3"),
+    (("10.7.240.10 의 PTR", "역방향(IP→이름) · 서비스 CIDR"), ("kubernetes", "역방향 존"),
+     ("서비스 이름", ""), "§4"),
+    (("8.8.8.8 의 PTR", "역방향(IP→이름) · 클러스터 밖"), ("forward", "fallthrough 로 넘어옴"),
+     ("상류의 PTR 응답", "fallthrough 없으면 NXDOMAIN(없음)"), "§4"),
+    (("www.example.org", "A · 외부 이름"), ("forward", "/etc/resolv.conf"),
+     ("상류 응답", "cache 30 이 실제로 일함"), "§2 · §4"),
+    (("host.corp.example.com", "A · 사내 이름"), ("corp.example.com:53", "최장 일치 블록"),
+     ("10.0.0.10 의 응답", ""), "§5"),
 ]
 FOCAL = 0
 Y0, PITCH, RH = 132, 64, 56
@@ -45,7 +51,10 @@ for i, cells in enumerate(rows):
             d.t(x + w / 2, y + 34, cell, 13, ACC if i == FOCAL else MUTED, KR)
             continue
         main, sub = cell
-        size = 12 if (k == 0 and fam(main) == MONO) else 13 if fam(main) == MONO else 14
+        if fam(main) == MONO:
+            size = 12 if (k == 0 or len(main) >= 18) else 13
+        else:
+            size = 13 if len(main) >= 14 else 14
         col = ACC if (i == FOCAL and k == 0) else INK
         if sub:
             d.t(x + 12, y + 24, main, size, col, fam(main), "start", 600)
@@ -53,8 +62,8 @@ for i, cells in enumerate(rows):
         else:
             d.t(x + 12, y + 34, main, size, col, fam(main), "start", 600)
 
-d.t(20, 544, "1~3절 · 플러그인이 메모리에서 답하는 방식 · 4절 · 열두 줄이 질의를 나누는 자리", 13, MUTED, KR, "start")
-d.t(20, 568, "5절 · 서버 블록을 하나 더 · 6절 · 지금은 없는 federation", 13, MUTED, KR, "start")
+d.t(20, 544, "1~3절 · 메모리 응답·감시 비용 · 4절 · Corefile 11줄", 13, MUTED, KR, "start")
+d.t(20, 568, "5절 · 스텁 도메인 · 6절 · 없는 federation", 13, MUTED, KR, "start")
 
 d.legend(592, [("레코드를 쌓아 두지 않는다", ACC)])
 d.save("06-02.chapter-overview.svg")

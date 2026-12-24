@@ -43,12 +43,12 @@ class SeqKR(Seq):
         s.t(x, y + 5, txt, 13, c, _kr(txt))
 
 
-W, H = 880, 600
+W, H = 880, 668
 d = SeqKR(W, H, "LEARNING COREDNS · 06-01 §6",
           "SRV 응답은 A 도 함께 준다",
-          "이 예제에서는 ADDITIONAL 구간에 대상의 A 레코드가 실린다. "
-          "명세상 이 구간은 선택적이며, 없으면 대상 이름을 추가로 조회해야 한다.",
-          "붉은 점선은 ADDITIONAL 이 없을 때 필요한 조회입니다")
+          "이 예제에서는 응답 1건에 ANSWER 의 SRV 와 ADDITIONAL 의 A 가 함께 실려 추가 조회 없이 바로 접속한다. "
+          "아래 구분선 뒤는 ADDITIONAL 이 비어 있을 때 필요한 대안 경로다.",
+          "주황 묶음이 응답 1건 · 붉은 점선은 ADDITIONAL 부재 시 대안 경로입니다")
 
 
 # dd.state 는 상자 폭을 ASCII 기준(len*7px)으로 잡아 한글(11px)이 상자를 넘치고,
@@ -64,20 +64,29 @@ def chip(a, txt, y, c):
 
 d.lanes([("파드 안 클라이언트", "dnstools"),
          ("클러스터 DNS", "CoreDNS")], y0=104, lane_w=300)
-d.rails(408)
+d.rails(556)
 
-d.msg("파드 안 클라이언트", "클러스터 DNS", "SRV 질의(1회)", 192, MUTED,
+d.msg("파드 안 클라이언트", "클러스터 DNS", "SRV 질의 (1회)", 188, MUTED,
       sub="_http._tcp.headless.default.svc.cluster.local")
-d.msg("클러스터 DNS", "파드 안 클라이언트", "응답 1건 · ANSWER 구간", 252, MUTED,
-      sub="SRV 4건 — 0 25 80 <대상 이름>")
-d.msg("클러스터 DNS", "파드 안 클라이언트", "같은 응답 · ADDITIONAL 구간", 316, ACC, mk="acc",
-      sub="A 4건 — 대상 이름별 IP 주소")
-d.msg("파드 안 클라이언트", "클러스터 DNS", "ADDITIONAL 부재 시 추가 A 질의(4회)", 384, BAD, mk="bad", dash="5 4")
 
-chip("파드 안 클라이언트", "즉시 엔드포인트 접속", 452, OK)
+# ANSWER + ADDITIONAL 을 응답 1건 묶음으로 표시 (레인 x=174, x=682 대칭)
+d.tone(200, 224, 456, 148, ACC, 6, "0c", 1.2)
+d.t(214, 244, "DNS 응답 1건 (ANSWER + ADDITIONAL 동봉)", 12, ACC, KR, "start", 600)
+d.msg("클러스터 DNS", "파드 안 클라이언트", "ANSWER 구간 · SRV 4건", 280, MUTED,
+      sub="우선순위 0 · 가중치 25 · 포트 80 · 대상 이름")
+d.msg("클러스터 DNS", "파드 안 클라이언트", "ADDITIONAL 구간 · A 4건 동봉", 336, ACC, mk="acc",
+      sub="대상 이름별 IP 주소 (10.5.104.3 외 셋)")
 
-d.t(20, 496, "ADDITIONAL 구간은 명세상 선택 사항 · 부재 시 대상별 A/AAAA 재조회 필요", 13, MUTED, KR, "start")
-d.t(20, 520, "이 출력은 A 동봉 · 추가 질의 왕복 절약", 13, MUTED, KR, "start")
+# 주황 응답 수신 직후 클라이언트 레인에 결합
+chip("파드 안 클라이언트", "즉시 엔드포인트 접속", 404, OK)
 
-d.legend(544, [("ADDITIONAL 동봉 레코드", ACC), ("ADDITIONAL 부재 시 추가 질의", BAD), ("즉시 접속 가능 상태", OK)])
+# 구분선 및 대안 경로 영역 분리
+d.line(24, 444, W - 24, 444, RULE, 1.0, "6 4")
+d.t(428, 468, "대안 경로 · ADDITIONAL 구간 부재 시 (명세상 선택 사항)", 12, BAD, KR, "middle", 600)
+d.msg("파드 안 클라이언트", "클러스터 DNS", "추가 A 질의 (엔드포인트별 4회)", 516, BAD, mk="bad", dash="5 4",
+      sub="대상 이름 → IP 주소 개별 재조회 필요")
+
+d.t(20, 588, "ADDITIONAL 동봉 시 추가 질의 왕복 절약 · 미동봉 시 대상별 A/AAAA 재조회", 13, MUTED, KR, "start")
+
+d.legend(612, [("응답 1건 · ADDITIONAL 동봉", ACC), ("ADDITIONAL 부재 시 추가 질의", BAD), ("즉시 접속 가능 상태", OK)])
 d.save("06-01.srv-additional.svg")

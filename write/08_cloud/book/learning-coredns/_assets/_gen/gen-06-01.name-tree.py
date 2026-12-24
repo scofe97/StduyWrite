@@ -8,14 +8,14 @@
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, PAPER2, RULE, BAD, OK, KR, MONO
 
-W, H = 940, 656
+W, H = 940, 672
 d = D(W, H, "LEARNING COREDNS · 06-01 §5",
       "클러스터 도메인 아래 이름이 갈리는 자리",
       "명세의 모든 레코드는 클러스터 도메인 하나 아래 들어간다. 그 아래에서 svc 갈래와 pod 갈래가 "
       "나뉘고, 왼쪽 갈래만 Service 선언에서 유도되며 오른쪽 갈래는 현행 명세 1.1.0 에서 빠졌다.",
       "붉은 갈래는 명세가 스스로 걷어낸 자리입니다")
 
-NW, NH = 260, 56
+NW, NH = 280, 56
 ROOT_Y, L2_Y, L3_Y, L4_Y = 100, 208, 316, 424
 LX, RX = 250, 690
 
@@ -25,6 +25,7 @@ for cx in (LX, RX):
     d.line(cx, 176, cx, L2_Y, MUTED, 1.0)
     d.line(cx, L2_Y + NH, cx, L3_Y, MUTED, 1.0)
     d.line(cx, L3_Y + NH, cx, L4_Y, MUTED, 1.0)
+    d.line(cx, L4_Y + NH, cx, 508, MUTED, 1.0)
 
 
 def node(cx, y, name, sub, c=INK, tone=False):
@@ -43,14 +44,17 @@ node(RX, L2_Y, "pod", "현행 명세 제외 갈래", BAD, True)
 node(LX, L3_Y, "<namespace>", "")
 node(RX, L3_Y, "<namespace>", "")
 node(LX, L4_Y, "<service>", "레코드 생성 지점")
-node(RX, L4_Y, "a-b-c-d", "파드 존재 확인 없음")
+node(RX, L4_Y, "a-b-c-d", "pods insecure: 존재 미확인")
 
-d.t(LX, 512, "A/AAAA · SRV", 15, ACC, MONO, "middle", 600)
-d.t(LX, 534, "clusterIP: 단일 주소 / None: Ready 엔드포인트 수만큼", 13, MUTED, KR)
-d.t(LX, 556, "_포트이름._프로토콜 접두 시 SRV 생성", 13, MUTED, KR)
-d.t(RX, 512, "A 레코드 한정", 15, BAD, KR, "middle", 600)
-d.t(RX, 534, "와일드카드 인증서 용도", 13, MUTED, KR)
-d.t(RX, 556, "DNS 신원 보장 약화", 13, MUTED, KR)
+d.tone(36, 508, 428, 84, ACC, 6, "12", 1.4)
+d.t(LX, 534, "A/AAAA · SRV", 15, ACC, MONO, "middle", 600)
+d.t(LX, 558, "clusterIP: 단일 주소 · None: Ready 엔드포인트마다", 13, MUTED, KR)
+d.t(LX, 580, "_포트이름._프로토콜 접두 시 SRV 생성", 13, MUTED, KR)
 
-d.legend(584, [("선언 기반 유도 갈래", OK), ("현행 명세 제외 갈래", BAD), ("최종 생성 레코드", ACC)])
+d.box(484, 508, 412, 84, PAPER2, RULE, 1.0, 6)
+d.t(RX, 534, "A 레코드 한정", 15, BAD, KR, "middle", 600)
+d.t(RX, 558, "와일드카드 인증서 용도", 13, MUTED, KR)
+d.t(RX, 580, "DNS 신원 보장 약화", 13, MUTED, KR)
+
+d.legend(620, [("선언 기반 유도 갈래", OK), ("현행 명세 제외 갈래", BAD), ("최종 생성 레코드", ACC)])
 d.save("06-01.name-tree.svg")

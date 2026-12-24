@@ -15,7 +15,7 @@ d = D(W, H, "LEARNING COREDNS · 06-04 §3",
 COLS = [(20, 300, "묻는 방법"), (330, 260, "1.8 까지"), (600, 260, "지금 · 1.9.0 이후")]
 rows = [
     (("kube-dns.kube-system", "svc.cluster.local · A"), ("VIP 하나", "ClusterIP 라서", INK), ("VIP 하나", "그대로", INK)),
-    (("*.kube-dns.kube-system", "svc.cluster.local · A"), ("엔드포인트 레코드 둘", "이름은 질의 그대로", OK), ("레코드가 오지 않음", "1.9.0 에서 기능 제거", ACC)),
+    (("*.kube-dns.kube-system", "svc.cluster.local · A"), ("예시 엔드포인트(모두)", "이름은 질의 그대로", OK), ("레코드 없음 · NXDOMAIN", "1.9.0 에서 기능 제거", ACC)),
     (("헤드리스 서비스를 따로", "같은 셀렉터 · SRV"), ("엔드포인트별 SRV", "명세 안의 길", INK), ("엔드포인트별 SRV", "명세 안의 길", INK)),
     (("kubectl get endpointslices", "-l kubernetes.io/service-name=kube-dns"), ("kubectl 로 확인", "DNS 밖", MUTED), ("주소 목록", "DNS 밖", INK)),
 ]
@@ -35,6 +35,8 @@ for i, (q, then, now) in enumerate(rows):
         x, w, _ = COLS[k]
         if c == ACC:
             d.tone(x, y, w, RH, ACC, 6, "12", 1.4)
+        elif c == OK:
+            d.tone(x, y, w, RH, OK, 6, "12", 1.2)
         else:
             d.box(x, y, w, RH, PAPER2, RULE, 1.0, 6)
         d.t(x + 12, y + 28, main, 14, c, KR, "start", 600)

@@ -71,9 +71,9 @@ for k, (nm, start, span, color, label) in enumerate(rows):
 for k, start, span, color, label in extra:
     bar(row_y(k), start, span, color, label)
 
-d.t(TX + PITCH * 2, 412, "삭제 및 재생성 시점", 13, ACC, KR)
-d.t(LX, 448, "Deployment: 파드 이름 · IP 모두 변경", 13, MUTED, KR, "start")
-d.t(LX, 472, "고정된 동료 집합이 필요한 워크로드: StatefulSet", 13, MUTED, KR, "start")
+d.t(TX + PITCH * 2, 412, "삭제 및 재생성 시점 (템플릿 미변경 기준)", 13, ACC, KR)
+d.t(LX, 448, "Deployment: 파드 이름 · IP 변경 (템플릿 미변경 시 해시 유지 · 변경 시 해시도 교체)", 13, MUTED, KR, "start")
+d.t(LX, 472, "StatefulSet: 서수 이름 유지 · IP 만 교체 (고정된 동료 집합 워크로드)", 13, MUTED, KR, "start")
 
 d.legend(500, [("파드 이름 바뀜", BAD), ("IP 주소 변경", INFO), ("파드 이름 유지", ACC)])
 d.save("06-01.name-lifespan.svg")

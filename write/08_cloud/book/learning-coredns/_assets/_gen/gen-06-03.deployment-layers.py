@@ -1,52 +1,67 @@
-# 06-03 §4 — Deployment 한 장을 바깥에서 안으로 다섯 겹으로 읽는다.
-# 원서 근거: 6장 "Kubernetes" p.27-28(Example 6-18, Deployment part 1), p.28(Example 6-19, part 2),
-#            p.29-30(Example 6-20, part 3), p.30("MEMORY LIMIT ESTIMATION" 상자).
-#            replicas 2 와 RollingUpdate maxUnavailable 1 / serviceAccountName·볼륨·dnsPolicy Default 이고
-#            "the dnsPolicy called 'Default' is not the default for pods. The default for pods is
-#            ClusterFirst" / 컨테이너 하나에 프로세스 하나이며 "In the earlier kube-dns implementation,
-#            these different functions ran as separate processes" / "CoreDNS requests a minimum of
-#            one-tenth of a CPU, but does not put a limit on the CPU consumption" /
-#            "The limit of 170 Mi ... was the same amount as set for the original kube-dns container" /
-#            liveness 5회 실패면 재시작, readiness 통과면 clusterIP 부하 분산 풀에 들어간다.
-# 타입 스펙: type-layers — 바깥 겹이 안쪽 겹을 품는 계층이고, 왼쪽 여백의 방향 표시가 논지다.
-#           축약: 스펙의 폭 800~880 은 1000 viewBox 기준이라 880 캔버스에 비례로 줄여 740 을 쓴다.
+# 06-03 §4 — Deployment 한 장을 바깥에서 안으로 읽고, 컨테이너 내부에 자원과 보안·두 프로브를 병렬 배치한다.
+# 본문 근거: 이 노트 §4 「Deployment 기본 설정」 — 01 Deployment spec, 02 파드 템플릿, 03 컨테이너 하나
+#            (내부 병렬 카드: 04 자원과 보안 · 05 두 프로브).
+# 1차 근거: coredns/deployment coredns.yaml.sed(L85-165), kubeadm dns.go(coreDNSReplicas = 2),
+#           Kubernetes Deployment RollingUpdate maxSurge 25%, livenessProbe initialDelaySeconds 60.
+# 타입 스펙: type-layers — 바깥 겹이 안쪽 겹을 품는 계층이고, 컨테이너 안에 자원·보안과 프로브가 병렬로 놓인다.
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
+from dd import D, ACC, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
 
 W, H = 880, 620
 d = D(W, H, "LEARNING COREDNS · 06-03 §4",
-      "Deployment 한 장을 다섯 겹으로 읽는다",
-      "위에서 아래로 갈수록 안쪽 겹이다. 각 겹이 정하는 것과 그 값이 어디서 왔는지가 다르고, "
-      "첫째 겹의 복제본 2 와 넷째 겹의 170Mi 가 이 편 제목의 숫자다. 본문은 다섯 겹을 바깥·가운데·안쪽 세 소절로 묶어 읽는다.",
-      "주황 겹에 kube-dns 에서 가져온 170Mi 가 있습니다")
+      "Deployment 설정 계층과 컨테이너 내부 구성",
+      "위에서 아래로 갈수록 안쪽 겹이다. Deployment spec 과 파드 템플릿 아래에 컨테이너 하나가 놓이고, "
+      "자원과 보안 설정 및 두 프로브는 그 컨테이너 스펙 안에 병렬로 들어간다.",
+      "주황 카드에 kube-dns 에서 가져온 170Mi 가 있습니다")
 
-LX, LW, LH, Y0 = 100, 740, 68, 112
-layers = [
-    ("01", "Deployment spec", "복제본 2 · RollingUpdate maxUnavailable 1", False),
-    ("02", "파드 템플릿", "serviceAccountName · 볼륨 · dnsPolicy Default", False),
-    ("03", "컨테이너 하나", "프로세스 하나 · kube-dns 는 프로세스 셋", False),
-    ("04", "자원과 보안", "CPU 상한 없음 · 메모리 170Mi · NET_BIND_SERVICE", True),
-    ("05", "두 프로브", "활성 5회 실패 시 재시작 · 준비 통과 시 풀 편입", False),
-]
+LX, LW, Y0 = 100, 740, 108
 
-for i, (tag, name, sub, focal) in enumerate(layers):
-    y = Y0 + i * LH
-    if focal:
-        d.tone(LX, y, LW, LH, ACC, 0, "12", 1.4)
-    else:
-        d.box(LX, y, LW, LH, PAPER2, RULE, 1.0, 0)
-    d.t(LX + 16, y + 40, tag, 9, ACC if focal else SOFT, MONO, "start", 600)
-    d.t(LX + 64, y + 40, name, 16, ACC if focal else INK, KR, "start", 600)
-    d.t(LX + LW - 16, y + 40, sub, 12, MUTED, KR, "end")
+# 01 Deployment spec
+d.box(LX, Y0, LW, 64, PAPER2, RULE, 1.0, 4)
+d.t(LX + 16, Y0 + 38, "01", 12, MUTED, MONO, "start", 600)
+d.t(LX + 56, Y0 + 38, "Deployment spec", 15, INK, KR, "start", 600)
+d.t(LX + LW - 16, Y0 + 38, "복제본 2(kubeadm) · RollingUpdate maxUnavailable 1 · maxSurge 25%", 12, MUTED, KR, "end")
 
-d.path(f"M 60 {Y0 + 12} L 60 {Y0 + 5 * LH - 12}", SOFT, 1.4, m="soft")
-d.t(20, Y0 - 8, "바깥에서", 12, SOFT, KR, "start")
-d.t(20, Y0 + 5 * LH + 20, "안으로", 12, SOFT, KR, "start")
+# 02 파드 템플릿
+Y1 = Y0 + 72
+d.box(LX, Y1, LW, 64, PAPER2, RULE, 1.0, 4)
+d.t(LX + 16, Y1 + 38, "02", 12, MUTED, MONO, "start", 600)
+d.t(LX + 56, Y1 + 38, "파드 템플릿", 15, INK, KR, "start", 600)
+d.t(LX + LW - 16, Y1 + 38, "serviceAccountName · Corefile 볼륨 · dnsPolicy Default", 12, MUTED, KR, "end")
 
-BOT = Y0 + 5 * LH
+# 03 컨테이너 하나 (내부에 04 자원과 보안 · 05 두 프로브 병렬 카드)
+Y2, H2 = Y1 + 72, 188
+d.box(LX, Y2, LW, H2, PAPER2, RULE, 1.0, 4)
+d.t(LX + 16, Y2 + 34, "03", 12, MUTED, MONO, "start", 600)
+d.t(LX + 56, Y2 + 34, "컨테이너 하나", 15, INK, KR, "start", 600)
+d.t(LX + LW - 16, Y2 + 34, "단일 프로세스 · kube-dns 는 프로세스 셋", 12, MUTED, KR, "end")
+
+CY, CH, CW = Y2 + 56, 116, 346
+# 04 자원과 보안 (좌측 병렬 카드 · focal)
+d.tone(LX + 16, CY, CW, CH, ACC, 6, "12", 1.4)
+d.t(LX + 32, CY + 26, "04", 12, ACC, MONO, "start", 600)
+d.t(LX + 60, CY + 26, "자원과 보안", 14, ACC, KR, "start", 600)
+d.t(LX + 32, CY + 54, "CPU 요청 100m · 상한 없음", 12, INK, KR, "start")
+d.t(LX + 32, CY + 78, "메모리 요청 70Mi · 상한 170Mi", 12, INK, KR, "start")
+d.t(LX + 32, CY + 102, "NET_BIND_SERVICE · 비루트 53 바인드", 12, MUTED, KR, "start")
+
+# 05 두 프로브 (우측 병렬 카드)
+RX = LX + 16 + CW + 16
+d.box(RX, CY, CW, CH, PAPER, RULE, 1.0, 6)
+d.t(RX + 16, CY + 26, "05", 12, MUTED, MONO, "start", 600)
+d.t(RX + 44, CY + 26, "두 프로브", 14, INK, KR, "start", 600)
+d.t(RX + 16, CY + 54, "liveness · /health:8080 (유예 60s · 5회)", 12, INK, KR, "start")
+d.t(RX + 16, CY + 78, "실패 시 kubelet 이 컨테이너 재시작", 12, MUTED, KR, "start")
+d.t(RX + 16, CY + 102, "readiness · /ready:8181 → 풀 편입", 12, INK, KR, "start")
+
+BOT = Y2 + H2
+d.path(f"M 60 {Y0 + 16} L 60 {BOT - 12}", SOFT, 1.4, m="soft")
+d.t(20, Y0 - 4, "바깥에서", 12, SOFT, KR, "start")
+d.t(20, BOT + 18, "안으로", 12, SOFT, KR, "start")
+
 d.t(LX, BOT + 44, "2겹 · dnsPolicy Default = 노드 설정 · 파드 기본은 ClusterFirst", 13, MUTED, KR, "start")
-d.t(LX, BOT + 68, "4겹 · CPU 상한 없음 · 메모리 상한만 · 초과 시 커널이 종료", 13, MUTED, KR, "start")
+d.t(LX, BOT + 68, "04·05 는 03 컨테이너 스펙 내부의 병렬 필드", 13, MUTED, KR, "start")
 d.t(LX, BOT + 92, "170Mi · 성능이 아닌 kube-dns 호환에서 온 값", 13, MUTED, KR, "start")
 
-d.legend(BOT + 120, [("제목의 170Mi 가 있는 겹", ACC)])
+d.legend(BOT + 120, [("제목의 170Mi 가 있는 카드", ACC)])
 d.save("06-03.deployment-layers.svg")

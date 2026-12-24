@@ -15,12 +15,12 @@ d = D(W, H, "LEARNING COREDNS · 06-04 §7",
       "VIP 를 담은 성공 응답 대신 NXDOMAIN 을 내서, 클라이언트가 검색 경로의 다음 항목으로 넘어가게 한다.",
       "주황 칸이 옵션이 바꾸는 유일한 응답입니다")
 
-COLS = [(20, 200, "서비스"), (230, 190, "기본 응답"), (430, 200, "ignore empty_service"), (640, 220, "클라이언트의 다음 걸음")]
+COLS = [(20, 200, "서비스"), (230, 190, "기본 응답"), (430, 200, "ignore empty_service"), (640, 220, "클라이언트 동작(옵션 적용 시)")]
 rows = [
     (("ClusterIP", "ready 있음"), ("VIP 의 A", ""), ("VIP 의 A", "같음"), ("VIP 로 접속", "")),
-    (("ClusterIP", "ready 없음"), ("VIP 의 A", "성공 응답"), ("NXDOMAIN", "이름이 없는 것처럼"), ("다음 검색 도메인", "보조 클러스터로 넘김")),
-    (("헤드리스", "ready 없음"), ("헤드리스 규칙대로", ""), ("같음", "옵션 밖"), ("—", "")),
-    (("ExternalName", ""), ("CNAME", ""), ("같음", "옵션 밖"), ("—", "")),
+    (("ClusterIP", "ready 없음"), ("VIP 의 A", "성공 응답"), ("NXDOMAIN", "이름이 없는 것처럼"), ("다음 검색 도메인", "보조 클러스터로 장애 조치")),
+    (("헤드리스", "ready 없음"), ("헤드리스 규칙대로", ""), ("같음", "옵션 밖"), ("변화 없음", "")),
+    (("ExternalName", ""), ("CNAME", ""), ("같음", "옵션 밖"), ("변화 없음", "")),
 ]
 FOC = (1, 2)
 Y0, PITCH, RH = 132, 70, 60
@@ -38,7 +38,7 @@ for i, cells in enumerate(rows):
         else:
             d.box(x, y, w, RH, PAPER2, RULE, 1.0, 6)
         fam = MONO if main in ("ClusterIP", "ExternalName", "NXDOMAIN", "CNAME") else KR
-        col = ACC if focal else (SOFT if main == "—" else INK)
+        col = ACC if focal else (MUTED if main == "변화 없음" else INK)
         if i == 1 and k == 1:
             col = BAD
         if sub:

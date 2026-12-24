@@ -24,28 +24,32 @@ def node(x, y, w, h, title, sub, focal=False, mono_sub=False):
     d.t(x + 12, y + 50, sub, 12, MUTED, MONO if mono_sub else KR, "start")
 
 
-def arrow(x1, y, x2, label):
+def arrow(x1, y, x2, label, sub=None, mono_top=False):
     d.path(f"M {x1 + 2} {y} L {x2 - 3} {y}", MUTED, 1.3, m="ar")
+    mx = (x1 + x2) / 2
     if label:
-        d.t((x1 + x2) / 2, y - 8, label, 12, MUTED, KR)
+        d.t(mx, y - 9, label, 12 if not mono_top else 11, INK if mono_top else MUTED, MONO if mono_top else KR)
+    if sub:
+        d.t(mx, y + 18, sub, 11, MUTED, MONO)
 
 
-# 공통 출발점
-d.t(20, 118, "external DNS", 12, SOFT, KR, "start", 600)
-node(20, 128, 170, 68, "Service web", "LB IP 203.0.113.10", mono_sub=False)
-node(255, 128, 175, 68, "external-dns 컨트롤러", "Service · Ingress 감시")
-node(505, 128, 200, 68, "바깥 DNS 서버", "Route 53 · CoreDNS 등")
-arrow(190, 162, 255, "감시")
-arrow(430, 162, 505, "API 로 기록")
-node(745, 128, 115, 68, "바깥 클라이언트", "그 서버에 질의")
-arrow(705, 162, 745, "")
+# 상단: external-dns
+d.t(20, 118, "external-dns", 12, SOFT, MONO, "start", 600)
+node(20, 128, 140, 68, "Service web", "LB 203.0.113.10")
+node(224, 128, 184, 68, "external-dns 컨트롤러", "Service · Ingress 감시")
+node(480, 128, 176, 68, "바깥 DNS 서버", "Route 53 · CoreDNS")
+node(724, 128, 136, 68, "바깥 클라이언트", "바깥 서버에 질의")
+arrow(160, 162, 224, "감시")
+arrow(408, 162, 480, "API 기록")
+arrow(656, 162, 724, "A 응답")
 
-d.t(20, 238, "k8s_external", 12, SOFT, KR, "start", 600)
-node(20, 248, 170, 68, "Service web", "LB IP 203.0.113.10")
-node(260, 248, 250, 68, "CoreDNS · k8s_external", "services.example.com 존", mono_sub=False)
-node(580, 248, 280, 68, "web.default.services.example.com", "A 203.0.113.10 · SOA · NS")
-arrow(190, 282, 260, "읽음")
-arrow(510, 282, 580, "직접 응답")
+# 하단: k8s_external (끝 상자 대칭 + 응답 레코드는 화살표 라벨로)
+d.t(20, 238, "k8s_external", 12, SOFT, MONO, "start", 600)
+node(20, 248, 140, 68, "Service web", "LB 203.0.113.10")
+node(224, 248, 260, 68, "CoreDNS · k8s_external", "services.example.com 존")
+node(724, 248, 136, 68, "바깥 클라이언트", "CoreDNS 에 질의")
+arrow(160, 282, 224, "읽음")
+arrow(484, 282, 724, "web.default.services.example.com", "A 203.0.113.10 · SOA · NS", mono_top=True)
 
 node(20, 352, 840, 68, "외부 이름 전용 CoreDNS 별도 배포",
      "바깥 서비스 거부 공격 · 클러스터 DNS 다운 시 서비스 상당수 동반 중단", focal=True)

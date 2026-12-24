@@ -36,6 +36,7 @@ box(LX, 410, LW, 60, "10-5-104-3", "IP 대시 변환 형태(기본값)", focal=T
 
 box(RX, 210, RW, 60, "myhost", "hostname 값 적용 · §7 예제", mono=True)
 box(RX, 310, RW, 60, "파드 이름", "대상 파드가 없거나 63자를 넘으면 대시 형태")
+box(RX, 410, RW, 60, "2001-db8--0", "IPv6 ':' → '-' · 끝이 '-' 면 0 추가 (2001:db8::)", mono=True)
 
 for y0, y1 in ((170, 210), (270, 310), (370, 410)):
     d.path(f"M {LX + LW / 2} {y0 + 2} L {LX + LW / 2} {y1 - 3}", MUTED, 1.3, m="ar")
@@ -45,7 +46,8 @@ for y in (240, 340):
     d.path(f"M {LX + LW + 2} {y} L {RX - 3} {y}", MUTED, 1.3, m="ar")
     d.t((LX + LW + RX) / 2, y - 8, "예", 12, MUTED, KR)
 
-d.t(RX, 446, "IPv6 · ':' 를 '-' 로 · 끝이 '-' 면 0 을 붙임", 12, MUTED, KR, "start")
+d.line(LX + LW + 2, 440, RX - 2, 440, MUTED, 1.1, "4 4")
+d.t((LX + LW + RX) / 2, 432, "IPv6 규칙", 12, MUTED, KR)
 
 d.legend(490, [("§6 예제가 받은 이름", ACC), ("판단 조건", WARN)])
 d.save("06-01.target-name-rule.svg")
