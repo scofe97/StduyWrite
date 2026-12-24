@@ -3,6 +3,8 @@
 #           스택 … 컨테이너마다 자기 네트워크 스택을 가지면서도 게스트 OS 없이" — 절 제목이
 #           곧 축이므로 행을 그 축으로 두고 세대를 열로 놓는다.
 # 타입 스펙: type-dp-security-matrix.md — 행이 축이고 열이 세대다 — 본문이 "두 번째 행만 따라 읽으면"이라 읽는 법을 지정한다
+import sys
+sys.path.insert(0, ".")
 import dd, ddx
 from dd import D, INK, MUTED, SOFT, RULE, ACC, WARN, INFO, PAPER2, KR, MONO
 
@@ -20,24 +22,25 @@ CELLS = [
     ["호스트 OS 하나", "게스트 OS 여러 개", "게스트 OS 없음"],
     ["1개", "게스트마다 1개", "컨테이너마다 1개"],
     ["앱 하나만 차지", "A팀도 B팀도 8080", "컨테이너마다 따로"],
-    ["라이브러리 · 배포", "라이브러리 · 배포", "이 자리를 겨냥"],
+    ["라이브러리 · 배포", "라이브러리 · 배포", "커널 공유 (격리 설정)"],
 ]
 FOCAL = (1, 2)   # 스택 행 × 컨테이너 열 — 절 제목이 묻는 값
 
 for cx, g in zip(CX, GENS):
-    d.t(cx + CW // 2, 148, g, 12, SOFT, KR, "middle", 600)
+    d.t(cx + CW // 2, 148, g, 13, SOFT, KR, "middle", 600)
 
 for r, (y, axis) in enumerate(zip(ROWS_Y, AXES)):
     d.box(LX, y, LW, RH, PAPER2, RULE, 0.9, 6)
-    d.t(LX + 16, y + 38, ddx.fit(axis, 12, LW - 32, axis), 12, MUTED, KR, "start", 600)
+    d.t(LX + 16, y + 38, ddx.fit(axis, 13, LW - 32, axis), 13, MUTED, KR, "start", 600)
     for c, cx in enumerate(CX):
         txt = CELLS[r][c]
         if (r, c) == FOCAL:
-            d.tone(cx, y, CW, RH, ACC, 6, "12", 1.4); col = ACC
+            d.tone(cx, y, CW, RH, ACC, 6, "12", 1.4)
+            col = ACC
         else:
             col = WARN if (r == 2 and c == 0) else INFO
             d.box(cx, y, CW, RH, PAPER2, RULE, 0.9, 6)
-        d.t(cx + CW // 2, y + 38, ddx.fit(txt, 12, CW - 24, txt), 12, col, KR)
+        d.t(cx + CW // 2, y + 38, ddx.fit(txt, 13, CW - 24, txt), 13, col, KR)
 
 # 컨테이너가 두 이점을 함께 취한다는 결론은 본문 §1 이 맡는다
 d.legend(476, [("사실", INFO), ("충돌이 나던 자리", WARN), ("절 제목이 묻는 값", ACC)])
