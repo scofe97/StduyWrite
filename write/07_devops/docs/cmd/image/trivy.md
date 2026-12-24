@@ -635,7 +635,7 @@ Total: 10 (UNKNOWN: 0, LOW: 3, MEDIUM: 5, HIGH: 2, CRITICAL: 0)
 
 10건에서 6건으로 줄었습니다. 날짜(`exp:`)를 붙이면 그날까지만 넘어가는 항목이 됩니다.[^ignorefile]
 
-`.trivyignore` 는 `trivy` 를 실행한 폴더에서 읽으므로 다른 폴더에서 돌리면 적용되지 않습니다. 파일 위치는 `--ignorefile` 로 바꿉니다.
+`.trivyignore` 는 `trivy` 를 실행한 폴더에서 읽으므로 다른 폴더에서 돌리면 적용되지 않습니다. 파일 위치는 `--ignorefile` 로 바꿉니다. Harbor 의 시스템·프로젝트 CVE Allowlist 평가 함정은 [Harbor 프로젝트 격리와 접근 제어](../../artifact/registry/01-03.Harbor%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EA%B2%A9%EB%A6%AC%EC%99%80%20%EC%A0%91%EA%B7%BC%20%EC%A0%9C%EC%96%B4.md#4-cve-allowlist-%ED%8F%89%EA%B0%80-%ED%95%A8%EC%A0%95)가 다룹니다.
 
 ### 실습 정리
 
@@ -868,6 +868,7 @@ rm -rf /root/sheet-trivy
 - [믿을 수 있는 이미지만 들이기](../../../../08_cloud/book/cks-study-guide/06-02.%EB%AF%BF%EC%9D%84%20%EC%88%98%20%EC%9E%88%EB%8A%94%20%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A7%8C%20%EB%93%A4%EC%9D%B4%EA%B8%B0%20%E2%80%94%20%EC%84%9C%EB%AA%85%C2%B7digest%C2%B7%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC%20%ED%97%88%EC%9A%A9%20%EB%AA%A9%EB%A1%9D%C2%B7Trivy.md) — 스캔을 하는 이유와 심각도의 뜻
 - [이미지 작게 만들고 미리 검사하기](../../../../08_cloud/book/cks-study-guide/06-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%9E%91%EA%B2%8C%20%EB%A7%8C%EB%93%A4%EA%B3%A0%20%EB%AF%B8%EB%A6%AC%20%EA%B2%80%EC%82%AC%ED%95%98%EA%B8%B0%20%E2%80%94%20%EB%B2%A0%EC%9D%B4%EC%8A%A4%20%EC%9D%B4%EB%AF%B8%EC%A7%80%C2%B7%EB%A9%80%ED%8B%B0%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%C2%B7Hadolint%C2%B7Kubesec.md) — Dockerfile 과 매니페스트를 미리 검사하는 도구
 - [이미지 구조·digest](../../artifact/container/03-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EA%B5%AC%EC%A1%B0%C2%B7digest.md) — 이미지를 이루는 층과 digest 의 구조
+- [Harbor 프로젝트 격리와 접근 제어](../../artifact/registry/01-03.Harbor%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EA%B2%A9%EB%A6%AC%EC%99%80%20%EC%A0%91%EA%B7%BC%20%EC%A0%9C%EC%96%B4.md#4-cve-allowlist-%ED%8F%89%EA%B0%80-%ED%95%A8%EC%A0%95) — Trivy Adapter 연동과 시스템·프로젝트 CVE Allowlist 평가 함정
 
 
 

@@ -100,6 +100,8 @@ ssh_port_t                     tcp      22
 /etc/shadow	system_u:object_r:shadow_t:s0
 ```
 
+SSH 포트를 비표준 번호로 바꿀 때 `ssh_port_t` 선반영 순서는 [sshd·sshd_config 참조 시트](../ssh/sshd%C2%B7sshd_config.md#ssh-%ED%8F%AC%ED%8A%B8-%EB%B3%80%EA%B2%BD%ED%95%98%EA%B8%B0-%EC%83%88-%ED%8F%AC%ED%8A%B8-%EB%B3%91%ED%96%89-%EC%A0%84%ED%99%98)에 있습니다.
+
 ### 경로 규칙을 더하고 파일에 적용
 
 > 표준이 아닌 디렉터리를 웹 콘텐츠로 라벨링할 규칙을 더한 뒤 `restorecon` 으로 적용합니다.
@@ -256,6 +258,7 @@ restorecon(8) 은 라벨이 이미 있는 파일의 타입 칸만 고치고, 사
 - [SELinux](../../kernel/03-01.SELinux.md) — 라벨이 저장되는 곳과 거절을 고치는 순서
 - [getenforce·setenforce·sestatus](./getenforce%C2%B7setenforce%C2%B7sestatus.md) — 모드 확인과 전환
 - [ausearch·audit2why·audit2allow](./ausearch%C2%B7audit2why%C2%B7audit2allow.md) — 거절을 읽는 명령
+- [sshd·sshd_config 참조 시트](../ssh/sshd%C2%B7sshd_config.md#ssh-%ED%8F%AC%ED%8A%B8-%EB%B3%80%EA%B2%BD%ED%95%98%EA%B8%B0-%EC%83%88-%ED%8F%AC%ED%8A%B8-%EB%B3%91%ED%96%89-%EC%A0%84%ED%99%98) — `ssh_port_t` 선반영과 SSH 포트 병행 전환 절차
 
 
 

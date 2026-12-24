@@ -359,7 +359,7 @@ ssh-ed25519 id_work@cli
 ssh-ed25519 lab
 ```
 
-실습 준비가 넣은 키 둘 뒤에 방금 올린 `lab key` 가 한 줄 늘었고, 두 번째 실행은 줄을 늘리지 않았습니다. 확인 없이 붙이는 `-f` 는 같은 키를 둘 이상 복사할 수 있습니다.[^force]
+실습 준비가 넣은 키 둘 뒤에 방금 올린 `lab key` 가 한 줄 늘었고, 두 번째 실행은 줄을 늘리지 않았습니다. 확인 없이 붙이는 `-f` 는 같은 키를 둘 이상 복사할 수 있습니다.[^force] 운영 서버 SSH 키의 공존 전환과 누락 경로 점검은 [운영 자격증명 일괄 교체 절차](../../../../07_devops/docs/secrets/02-01.%EC%9A%B4%EC%98%81%20%EC%9E%90%EA%B2%A9%EC%A6%9D%EB%AA%85%20%EC%9D%BC%EA%B4%84%20%EA%B5%90%EC%B2%B4%20%EC%A0%88%EC%B0%A8.md#ssh-%ED%82%A4-%EA%B3%B5%EC%A1%B4-%EC%A0%84%ED%99%98%EA%B3%BC-%EB%88%84%EB%9D%BD-%EA%B2%BD%EB%A1%9C)가 다룹니다.
 
 ### 에이전트 쓰기
 
@@ -690,6 +690,7 @@ ssh -o BatchMode=yes srv hostname; echo rc=$?    # srv / 0
 - [scp·sftp 참조 시트](./scp·sftp.md) — 같은 키로 파일을 주고받는 방법
 - [sshd·sshd_config 참조 시트](./sshd·sshd_config.md) — `PubkeyAuthentication`·`AuthorizedKeysFile` 과 로그 읽기
 - [TLS 는 키를 어떻게 안전하게 나누는가 — 핸드셰이크·세션 인증·HTTPS·SSH](../../../book/ostep_operating-systems-three-easy-pieces/45-02.TLS%20는%20키를%20어떻게%20안전하게%20나누는가%20—%20핸드셰이크·세션%20인증·HTTPS·SSH.md) — 공개 키로 상대를 확인하는 원리
+- [운영 자격증명 일괄 교체 절차](../../../../07_devops/docs/secrets/02-01.%EC%9A%B4%EC%98%81%20%EC%9E%90%EA%B2%A9%EC%A6%9D%EB%AA%85%20%EC%9D%BC%EA%B4%84%20%EA%B5%90%EC%B2%B4%20%EC%A0%88%EC%B0%A8.md#ssh-%ED%82%A4-%EA%B3%B5%EC%A1%B4-%EC%A0%84%ED%99%98%EA%B3%BC-%EB%88%84%EB%9D%BD-%EA%B2%BD%EB%A1%9C) — SSH 키 공존 전환, 누락 경로 점검, 구 키 폐기 절차
 
 
 

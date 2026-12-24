@@ -207,7 +207,7 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 | [ssh 접속·config·포트 포워딩](./ssh/ssh.md) | `ssh` · `~/.ssh/config` | 서버에 접속하거나 점프 호스트를 거치거나 터널을 열 때 |
 | [ssh-keygen·ssh-copy-id·ssh-agent](./ssh/ssh-keygen%C2%B7ssh-copy-id%C2%B7ssh-agent.md) | `ssh-keygen` · `ssh-copy-id` · `ssh-agent` · `ssh-add` | 키를 만들어 올리고, 비밀번호 없이 접속하고, `known_hosts` 를 정리할 때 |
 | [scp·sftp](./ssh/scp%C2%B7sftp.md) | `scp` · `sftp` | 서버와 파일을 주고받거나 서버 사이로 옮길 때 |
-| [sshd·sshd_config](./ssh/sshd%C2%B7sshd_config.md) | `sshd` · `sshd_config` | 접속이 거절된 이유를 찾거나 서버 설정을 조일 때 |
+| [sshd·sshd_config](./ssh/sshd%C2%B7sshd_config.md) | `sshd` · `sshd_config` | 접속이 거절된 이유를 찾거나 서버 설정을 조이고, SSH 포트 변경·OpenStack Nova 포트 주의사항을 확인할 때 |
 
 
 
