@@ -10,11 +10,14 @@
 # 이력: 2026-09-02 재제작(단계 사슬 → 배치도). 2026-11-18 — 패킷 한 개가 A 에서 C 로 가는 길로 화살표
 #       방향을 맞추고(호스트 2 는 위로), 「겉봉 4겹 + 원본」 칩 대신 아래에 층과 바이트 수를 펼쳤다.
 #       본문 §4 의 층 목록과 MTU 계산이 이 띠로 옮겨 왔다.
+# 이력: 2026-12-24 포트를 4789/8472 둘로, 아래 괄호에 IP MTU 기준을 밝혔다. 제목 라벨 13px.
 # 좌표: Layout conventions 타입이라 공식이 없다. 호스트 폭 380 대칭, 세로 stride 90 하나. 전부 4의 배수.
+import sys
+sys.path.insert(0, ".")
 import ddx
 from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, PAPER, PAPER2, KR, MONO
 
-W, H = 1000, 660
+W, H = 1000, 684
 HW, HY, HH = 380, 150, 290
 LX, RX = 24, 596
 LC, RC = LX + HW // 2, RX + HW // 2        # 214 · 786
@@ -47,7 +50,7 @@ def box(cx, cy, w, h, t, sub, c=None, focal=False, dim=False):
     else:
         d.box(x, y, w, h, PAPER2, c or RULE, 1.1, 6)
         tc = c or INK
-    d.t(cx, cy - 4, ddx.fit(t, 12, w - 16, t), 12, tc,
+    d.t(cx, cy - 4, ddx.fit(t, 13, w - 16, t), 13, tc,
         MONO if all(ord(ch) < 128 for ch in t) else KR, "middle", 600)
     d.t(cx, cy + 15, ddx.fit(sub, 11, w - 14, sub), 11, SOFT if dim else MUTED, KR)
 
@@ -72,7 +75,7 @@ d.path(f"M {RX+102} {BR_Y-24} L {RX+102} {CT_Y+24+6}", MUTED, 1.4, m="ar")
 
 # 터널 — 모양이 바뀌는 유일한 구간
 d.path(f"M {LC+BR_W//2+8} {VT_Y} L {RC-BR_W//2-10} {VT_Y}", ACC, 1.8, m="acc")
-d.t(500, VT_Y - 12, "UDP 4789", 12, ACC, MONO, "middle", 600)
+d.t(500, VT_Y - 12, "UDP 4789/8472", 13, ACC, MONO, "middle", 600)
 d.t(500, VT_Y + 22, "물리망은 바깥 헤더만 읽음", 11, MUTED, KR)
 
 # 터널을 건너는 패킷 — 바깥에서 안쪽으로
@@ -80,7 +83,7 @@ SY, SH = 496, 60
 d.t(24, SY - 16, "터널을 건너는 패킷 — 왼쪽이 바깥", 12, SOFT, KR, "start", 600)
 CELLS = [(128, "바깥 Ethernet", "14 · 다음 홉 MAC", ACC),
          (172, "바깥 IP", "20 · VTEP 주소", ACC),
-         (152, "UDP", "8 · 목적지 4789", ACC),
+         (152, "UDP", "8 · 4789/8472", ACC),
          (152, "VXLAN", "8 · VNI 24비트", ACC),
          (140, "안쪽 Ethernet", "14 · 컨테이너 MAC", OK),
          (168, "안쪽 IP 패킷", "1450 까지", OK)]
@@ -89,7 +92,7 @@ XS = []
 for w, t, sub, c in CELLS:
     d.o.append(f'<rect x="{x}" y="{SY}" width="{w}" height="{SH}" rx="6" '
                f'fill="{c}12" stroke="{c}" stroke-width="1.1"/>')
-    d.t(x + w // 2, SY + 25, ddx.fit(t, 12, w - 14, t), 12, c,
+    d.t(x + w // 2, SY + 25, ddx.fit(t, 13, w - 14, t), 13, c,
         MONO if all(ord(ch) < 128 for ch in t) else KR, "middle", 600)
     d.t(x + w // 2, SY + 45, ddx.fit(sub, 11, w - 12, sub), 11, MUTED, KR)
     XS.append((x, w))
@@ -97,7 +100,8 @@ for w, t, sub, c in CELLS:
 # 바깥 IP 부터 안쪽 Ethernet 까지 네 칸이 MTU 를 깎는다
 bx0, bx1 = XS[1][0], XS[4][0] + XS[4][1]
 d.path(f"M {bx0} {SY+SH+8} L {bx0} {SY+SH+16} L {bx1} {SY+SH+16} L {bx1} {SY+SH+8}", MUTED, 1.2)
-d.t((bx0 + bx1) // 2, SY + SH + 34, "20 + 8 + 8 + 14 = 50 바이트 · 1500 에서 빼면 1450", 12, MUTED, KR)
+d.t((bx0 + bx1) // 2, SY + SH + 36, "20 + 8 + 8 + 14 = 50B · 1500B → 1450B", 13, INK, KR)
+d.t((bx0 + bx1) // 2, SY + SH + 56, "IP MTU 1500B 기준 (바깥 Ethernet 14B 제외)", 13, MUTED, KR)
 
 d.legend(H - 48, [("VTEP 와 바깥 헤더", ACC), ("컨테이너와 원본 프레임", OK),
                   ("호스트 경계와 브리지", INFO)])

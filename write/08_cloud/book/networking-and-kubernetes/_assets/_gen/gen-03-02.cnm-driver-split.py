@@ -10,7 +10,10 @@
 # 이력: 2026-11-18 — 이 구조가 2016년 무렵의 것임을 머리글과 저장소 상자에 밝혔다. 지금의 overlay 는
 #       swarm mode 가 상태를 맡는다. 범례를 다섯 색에서 네 색으로 줄였고 local 드라이버 예시를
 #       1차 자료가 드는 bridge 하나로 좁혔다.
+# 이력: 2026-12-24 libkv 를 한 마디로 풀고, 지금 swarm 은 내장 Raft 라는 단서를 저장소 상자 밑에 붙였다.
 # 좌표: Layout conventions 타입이라 공식이 없다. 가로 stride 236 하나, 갈래 y 오프셋 ±84. 전부 4의 배수.
+import sys
+sys.path.insert(0, ".")
 import ddx
 from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, PAPER, PAPER2, KR, MONO
 
@@ -51,10 +54,11 @@ ddx.ring_label(d, 24, 104, "CNM · libnetwork 가 제공하는 범위", 11, INFO
 box(CX[0], MID, "네트워크를 만든다", "docker network create", "드라이버 선택")
 box(CX[1], MID, "노드 간 조율이 필요한가", "옆 노드의 대역을 알아야 하나", "이 물음이 가름", w=220)
 
-d.path(f"M {CX[0]+BW//2+8} {MID} L {CX[1]-BW//2-10} {MID}", MUTED, 1.5, m="ar")
+# 판단 상자는 폭 220 이라 연결선도 그 반폭(110)에서 잰다
+d.path(f"M {CX[0]+BW//2+6} {MID} L {CX[1]-110-6} {MID}", MUTED, 1.5, m="ar")
 
-BR = CX[1] + BW // 2 + 36
-d.path(f"M {CX[1]+BW//2+8} {MID} L {BR} {MID}", MUTED, 1.5)
+BR = CX[1] + 110 + 28
+d.path(f"M {CX[1]+110+6} {MID} L {BR} {MID}", MUTED, 1.5)
 d.path(f"M {BR} {MID} L {BR} {MID-ARM} L {CX[2]-BW//2-10} {MID-ARM}", OK, 1.5, m="ok")
 d.path(f"M {BR} {MID} L {BR} {MID+ARM} L {CX[2]-BW//2-10} {MID+ARM}", BAD, 1.5, m="bad")
 # 갈래 라벨은 세로 구간 위에 중앙 정렬로 — 왼쪽 상자(…462)와 오른쪽 상자(522…) 사이 통로에만 든다
@@ -62,10 +66,11 @@ d.t(BR, MID - ARM - 16, "아니오", 11, OK, KR, "middle")
 d.t(BR, MID + ARM + 24, "예", 11, BAD, KR, "middle")
 
 box(CX[2], MID - ARM, "local 드라이버", "bridge 등", "한 호스트에서 끝남", OK)
-box(CX[2], MID + ARM, "global 드라이버", "overlay 등", "libkv 추상화에 의존", BAD)
+box(CX[2], MID + ARM, "global 드라이버", "overlay 등", "libkv = KV 저장소 공통 API", BAD)
 
 d.path(f"M {CX[2]+BW//2+8} {MID+ARM} L {CX[3]-BW//2-10} {MID+ARM}", ACC, 1.6, m="acc")
 box(CX[3], MID + ARM, "키-값 저장소", "Consul · etcd · Zookeeper", "따로 세워야 했음", focal=True)
+d.t(CX[3], MID + ARM + BH // 2 + 22, "지금 swarm 은 내장 Raft", 11, SOFT, KR)
 d.t(CX[3], MID - ARM, "밖에서 가져올 것 없음", 12, OK, KR)
 
 # 저장소를 따로 세우는 부담이 Kubernetes 에게 중복이었다는 설명은 본문으로 옮겼다

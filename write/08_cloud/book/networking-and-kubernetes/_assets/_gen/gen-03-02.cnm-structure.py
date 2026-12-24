@@ -8,7 +8,10 @@
 # 이력: 2026-11-18 재제작. 옛 판은 컨트롤러 → endpoint → network → 외부 KV 저장소를 한 줄 사슬로 이었는데
 #       화살표가 무엇을 나르는지 없었고, KV 저장소는 cnm-driver-split 과 겹쳤다. 설계 문서의 모델 그림
 #       (sandbox 셋 · endpoint 넷 · network 둘)로 바꿨다.
+# 이력: 2026-12-24 endpoint 부제를 「예: veth 한쪽」으로, 한글 라벨을 13px 로.
 # 좌표: sandbox 폭 264, 중심 180 · 500 · 820. network 폭 392, 중심 276 · 724. 전부 4의 배수.
+import sys
+sys.path.insert(0, ".")
 import ddx
 from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, PAPER, PAPER2, KR, MONO
 
@@ -35,19 +38,19 @@ for cx, name in SBX:
                f'fill="{c}06" stroke="{c}" stroke-width="{1.4 if focal else 1.1}" stroke-dasharray="7 6"/>')
     ddx.ring_label(d, x, SB_Y, "sandbox", 11, c, off=16)
     d.t(cx, SB_Y + 36, name, 13, ACC if focal else INK, KR, "middle", 600)
-    d.t(cx, SB_Y + 56, "인터페이스 · 라우팅 · DNS", 11, MUTED, KR)
+    d.t(cx, SB_Y + 56, "인터페이스 · 라우팅 · DNS", 13, MUTED, KR)
 
 for ex, ni in EPS:
     nc = NETS[ni][2]
     d.box(ex - EP_W // 2, EP_Y - EP_H // 2, EP_W, EP_H, PAPER2, nc, 1.1, 6)
-    d.t(ex, EP_Y - 2, "endpoint", 12, nc, MONO, "middle", 600)
-    d.t(ex, EP_Y + 14, "veth 한쪽", 11, MUTED, KR)
+    d.t(ex, EP_Y - 2, "endpoint", 13, nc, MONO, "middle", 600)
+    d.t(ex, EP_Y + 15, ddx.fit("예: veth 한쪽", 13, EP_W - 8, "ep"), 13, MUTED, KR)
     d.path(f"M {ex} {EP_Y + EP_H // 2 + 6} L {ex} {NET_Y - 10}", nc, 1.4, m="info" if ni == 0 else "ok")
 
 for cx, name, c in NETS:
     d.box(cx - NET_W // 2, NET_Y, NET_W, NET_H, PAPER2, c, 1.1, 6)
     d.t(cx, NET_Y + 28, name, 13, c, MONO, "middle", 600)
-    d.t(cx, NET_Y + 48, "서로 직접 통신하는 endpoint 의 묶음 · 예: 리눅스 브리지", 11, MUTED, KR)
+    d.t(cx, NET_Y + 48, ddx.fit("직접 통신하는 endpoint 의 묶음 · 예: 리눅스 브리지", 13, NET_W - 12, "net"), 13, MUTED, KR)
 
 # 구현 예(netns · veth · 브리지)와 컨트롤러 설명은 본문 §3 이 맡는다
 d.legend(NET_Y + NET_H + 28, [("두 network 에 걸친 sandbox", ACC), ("network 1 에 속함", INFO),

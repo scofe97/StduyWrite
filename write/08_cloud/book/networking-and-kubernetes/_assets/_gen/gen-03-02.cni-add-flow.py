@@ -7,7 +7,9 @@
 #       CNI_NETNS · stdin 설정 · stdout 결과), kubernetes/website network-plugins.md(1.24 부터 CNI 관리는
 #       kubelet 범위 밖), kubernetes/cri-api v0.34.0 api.proto(RunPodSandbox),
 #       containerd v2.1.4 docs/cri/config.md(conf_dir /etc/cni/net.d · bin_dirs /opt/cni/bin).
-# 이력: 2026-11-18 신설.
+# 이력: 2026-11-18 신설. 2026-12-24 화살표에 1.~6. 번호를 붙이고 플러그인 실행 구간과 종료를 표시했다.
+import sys
+sys.path.insert(0, ".")
 import ddx
 from dd import Seq, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, PAPER, PAPER2, KR, MONO
 
@@ -23,13 +25,17 @@ ddx.lanes(d, [("kubelet", "CRI 클라이언트"), ("컨테이너 런타임", "co
               ("CNI 플러그인", "실행 파일"), ("Pod netns", "새 네임스페이스")], lane_w=200)
 K, R, P, N = "kubelet", "컨테이너 런타임", "CNI 플러그인", "Pod netns"
 d.rails(432)
+# 플러그인은 ADD 를 받은 동안만 실행되고 결과를 내면 끝난다 — 실행 구간 막대와 종료 표지
+px = d.LX[P]
+d.o.append(f'<rect x="{px-8}" y="328" width="16" height="84" rx="3" fill="{ACC}22" stroke="{ACC}" stroke-width="1.1"/>')
+d.t(px, 432, "× 실행 종료", 11, ACC, KR)
 
-d.msg(K, R, "RunPodSandbox", 196, sub="CRI 호출")
-d.msg(R, N, "netns 생성", 244, c=INFO, mk="info")
-d.selfmsg(R, "/etc/cni/net.d", 292, sub="설정 파일을 읽음")
-d.msg(R, P, "CNI_COMMAND=ADD", 340, c=ACC, mk="acc", sub="CNI_NETNS · 설정은 stdin")
-d.msg(P, N, "eth0 · IP · route", 372, c=OK, mk="ok")
-d.msg(P, R, "result JSON", 404, dash="5 5", sub="stdout")
+d.msg(K, R, "1. RunPodSandbox", 196, sub="CRI 호출")
+d.msg(R, N, "2. netns 생성", 244, c=INFO, mk="info")
+d.selfmsg(R, "3. /etc/cni/net.d", 292, sub="설정 파일을 읽음")
+d.msg(R, P, "4. CNI_COMMAND=ADD", 340, c=ACC, mk="acc", sub="CNI_NETNS · 설정은 stdin")
+d.msg(P, N, "5. eth0 · IP · route", 372, c=OK, mk="ok")
+d.msg(P, R, "6. result JSON", 404, dash="5 5", sub="stdout")
 d.msg(R, K, "sandbox ready", 428, dash="5 5")
 
 d.legend(456, [("플러그인을 실행하는 호출", ACC), ("netns 를 만드는 쪽", INFO),
