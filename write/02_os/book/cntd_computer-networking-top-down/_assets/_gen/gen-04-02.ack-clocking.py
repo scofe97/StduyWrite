@@ -1,12 +1,10 @@
-# 04-02 §5 버퍼블로트 — ACK 클록킹의 실제 전송 흐름. 가정용 라우터 큐에서 하나가 나가면
-# 한 RTT 뒤 그 ACK 가 세그먼트를 하나 불러들여 같은 큐에 넣는다. 나간 만큼 들어오니 큐 길이가 그대로다.
-# 값은 원문 시나리오(전송 20 ms · 버스트 25)를 쓰되 RTT 는 원문 자신의 결론(21번째·큐 다섯)과 맞는 400 ms 다.
-# 본문 정오 노트가 이 어긋남을 검산한다.
-# 타입 스펙: type-sequence — 주체 넷 사이의 시간순 메시지. 한 바퀴가 곧 RTT 이고 큐 길이는 레인 옆 상태로 붙인다.
+# 04-02 §5 버퍼블로트 — ACK 클록킹의 정상 상태 흐름.
+# 가정: 윈도 25개 고정 · 기준 RTT 400 ms · 병목 전송 20 ms/패킷 (BDP 20개) → 정상 상태 큐 5개(+100 ms) · 관측 RTT 500 ms.
+# 타입 스펙: type-sequence — 참여자 넷 사이의 시간순 메시지 교환.
 import sys; sys.path.insert(0, ".")
-from dd import D, Seq, ACC, MUTED, SOFT, INK, OK, WARN, BAD, INFO, PAPER, PAPER2, RULE, KR, MONO
+from dd import Seq, ACC, MUTED, SOFT, INK, OK, INFO, PAPER2, RULE, KR, MONO
 
-W, H = 1000, 560
+W, H = 1000, 616
 
 
 def _kr(txt):
@@ -14,7 +12,20 @@ def _kr(txt):
 
 
 class SeqKR(Seq):
-    """Seq 는 라벨 font 를 MONO 로 하드코딩한다 — 한글이 섞이면 갈라 쓴다(계약 §프리미티브)."""
+    """Seq 의 레인·메시지·상태에 한글 13px 스택을 적용한다."""
+    def lanes(s, names, y0=132, lane_w=196):
+        s.LX = {}
+        n = len(names)
+        span = (s.w - 48 - 24) - lane_w
+        for i, (nm, sub) in enumerate(names):
+            x = 24 + lane_w / 2 + (span * i / (n - 1) if n > 1 else 0)
+            s.LX[nm] = x
+            s.box(x - lane_w / 2, y0, lane_w, 48, PAPER2, RULE, 1.0)
+            s.t(x, y0 + 21, nm, 13, INK, KR, "middle", 600)
+            s.t(x, y0 + 40, sub, 13 if _kr(sub) == KR else 12, MUTED, _kr(sub))
+        s.lane_top = y0 + 48
+        return s.LX
+
     def msg(s, a, b, label, y, c=MUTED, mk="ar", dash=None, sub=None):
         x1, x2 = s.LX[a], s.LX[b]
         dxn = 1 if x2 > x1 else -1
@@ -22,51 +33,49 @@ class SeqKR(Seq):
         mx = (x1 + x2) / 2
         s.t(mx, y - 9, label, 13, c, _kr(label), "middle", 600)
         if sub:
-            s.t(mx, y + 17, sub, 13, MUTED, _kr(sub))
+            s.t(mx, y + 18, sub, 13, MUTED, _kr(sub))
 
     def state(s, a, txt, y, c):
         x = s.LX[a]
-        w = len(str(txt)) * (12.0 if any("가" <= ch <= "힣" for ch in str(txt)) else 7.0) + 18
-        s.o.append(f'<rect x="{x - w / 2}" y="{y - 11}" width="{w}" height="22" rx="4" '
-                   f'fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
+        w = sum(13.0 if "가" <= ch <= "힣" else 7.5 for ch in str(txt)) + 22
+        s.o.append(f'<rect x="{x - w / 2}" y="{y - 12}" width="{w}" height="24" rx="4" '
+                   f'fill="{c}22" stroke="{c}" stroke-width="1.2"/>')
         s.t(x, y + 5, txt, 13, c, _kr(txt), "middle", 600)
 
 
 d = SeqKR(W, H, "COMPUTER NETWORKING TOP-DOWN · 04-02 §5",
-          "하나가 나가면 하나가 들어옵니다",
-          "원문 Figure 4.10 의 ACK 클록킹. 가정용 라우터의 출력 큐에서 세그먼트가 하나 나가고 한 RTT 뒤 그 ACK 가 "
-          "세그먼트를 하나 더 불러들여 같은 큐에 넣으므로, 손실이 없는데도 큐 길이가 줄지 않고 지연이 그대로 남는다.",
-          "나간 만큼 들어오니 큐 길이 다섯이 유지됩니다")
+          "하나가 나가면 ACK가 새 패킷 하나를 불러들입니다",
+          "고정 윈도 25개 조건에서 가정용 라우터 출력 큐에서 세그먼트 하나가 나가고 앞서 보낸 패킷의 ACK가 20 ms마다 돌아와 "
+          "새 세그먼트 하나를 다시 큐에 넣으므로, 손실 없이 큐 5개와 관측 RTT 500 ms가 고정된다.",
+          "나간 만큼 들어와 큐 길이 5개(+100 ms)가 유지됩니다")
 
-d.lanes([("TCP 송신자", "home host"),
-         ("출력 큐", "home router"),
-         ("병목 링크", "20 ms / pkt"),
-         ("게임 서버", "remote")], y0=104, lane_w=196)
-d.rails(474)
+# 상단 가정 띠
+d.box(24, 88, 928, 32, PAPER2, RULE, 0.9, 5)
+d.t(488, 109, "가정: 윈도 25개 고정 · 기준 RTT 400 ms · 전송 20 ms/패킷 · BDP = 400 ms × (1개 ÷ 20 ms) = 20개",
+    13, MUTED, KR, "middle", 600)
 
-# 한 바퀴 — 큐에서 나감 → 링크 → 서버 → ACK → 새 세그먼트 → 같은 큐로
-d.state("출력 큐", "큐 길이 5", 166, ACC)
+d.lanes([
+    ("TCP 송신자", "윈도 25개 고정"),
+    ("가정 라우터 큐", "출력 버퍼"),
+    ("병목 링크", "20 ms / 패킷"),
+    ("원격 서버", "ACK 응답"),
+], y0=132, lane_w=192)
+d.rails(496)
 
-d.msg("출력 큐", "병목 링크", "세그먼트 하나 나감", 206, OK, "ok", sub="큐 −1")
-d.msg("병목 링크", "게임 서버", "링크 위 20 ms", 246, MUTED, "ar", sub="병목 속도")
-d.msg("게임 서버", "TCP 송신자", "ACK", 292, INFO, "info", sub="한 RTT 뒤 도착")
-d.msg("TCP 송신자", "출력 큐", "ACK 가 하나를 더 부름", 338, ACC, "acc", sub="큐 +1")
+# 정상 상태 한 바퀴 (1~4 순서)
+d.state("가정 라우터 큐", "큐 5개 (+100 ms)", 202, ACC)
 
-d.state("출력 큐", "큐 길이 5", 386, ACC)
-d.t(d.LX["출력 큐"], 416, "그대로", 13, ACC, KR, "middle", 600)
+d.msg("가정 라우터 큐", "병목 링크", "1 세그먼트 1개 송출", 248, OK, "ok", sub="큐 5 → 4")
+d.msg("병목 링크", "원격 서버", "2 서버까지 전달", 296, MUTED, "ar", sub="링크 전송에 20 ms")
+d.msg("원격 서버", "TCP 송신자", "3 ACK 회신 (20 ms마다)", 348, INFO, "info", sub="앞선 패킷 ACK · RTT 400 ms")
+d.msg("TCP 송신자", "가정 라우터 큐", "4 새 세그먼트 1개 투입", 400, ACC, "acc", sub="큐 4 → 5")
 
-# 한 바퀴 = RTT 표시
-RX = 40
-d.line(RX, 206, RX, 338, SOFT, 1.0, "4 4")
-d.line(RX, 206, RX + 10, 206, SOFT, 1.0)
-d.line(RX, 338, RX + 10, 338, SOFT, 1.0)
-d.t(RX + 16, 268, "한 바퀴", 13, SOFT, KR, "start", 600)
-d.t(RX + 16, 286, "= RTT", 12, SOFT, MONO, "start")
+d.state("가정 라우터 큐", "큐 5개 유지", 452, ACC)
 
-# 결과 — 정상 상태 식
-d.tone(300, 440, 400, 46, ACC, 6, "14", 1.4)
-d.t(500, 460, "정상 상태 큐 = 윈도 − 대역폭·지연 곱", 13, ACC, KR, "middle", 600)
-d.t(500, 478, "25 − 20 = 5", 12, SOFT, MONO)
+# 하단 기준 RTT vs 관측 RTT 구분 박스 (유일한 focal 요약 박스)
+d.tone(172, 504, 632, 52, ACC, 6, "14", 1.4)
+d.t(488, 526, "정상 상태 큐 = 고정 윈도 25 − BDP 20 = 5개 · +100 ms 지연", 13, ACC, KR, "middle", 600)
+d.t(488, 546, "기준 RTT 400 ms (큐 0) · 관측 RTT 500 ms (기준 400 + 큐 100 ms)", 13, INK, KR, "middle")
 
-d.legend(H - 44, [("큐에서 나감", OK), ("ACK", INFO), ("ACK 가 불러들인 세그먼트 · 줄지 않는 큐", ACC)])
+d.legend(H - 44, [("큐에서 송출", OK), ("ACK 회신", INFO), ("ACK가 부른 투입 · 큐 5개 유지", ACC)])
 d.save("04-02.ack-clocking.svg")

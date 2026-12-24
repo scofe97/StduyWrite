@@ -1,62 +1,56 @@
-# 타입 스펙: type-dp-security-matrix — 어느 조합이 되고 안 되는가를 격자로 본다.
-#   축약: 역할×대상 권한 격자가 아니라 포트×VLAN 배정 격자다. "이 포트는 이 도메인" 이라는 결정을 칸으로 읽는 구조는 같다.
+# 타입 스펙: type-dp-security-matrix — 물리 스위치 16개 포트의 VLAN 소속 배정 격자.
+#   축약: 역할×대상 권한 격자가 아니라 포트×VLAN 배정 격자다. 각 포트의 브로드캐스트 도메인 소속을 칸으로 읽는다.
 # 출처: 《Computer Networking A Top-Down Approach》 9판 §6.4.4 Figure 6.25 · Figure 6.26 —
-#   16 포트 스위치, 2~8 이 EE VLAN, 9~15 가 CS VLAN, 1 과 16 은 미배정
+#   16포트 스위치, 포트 2~8 EE(전기공학) VLAN, 포트 9~15 CS(컴퓨터과학) VLAN, 포트 1·16 미배정
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, INFO, OK, KR, MONO
 
-W, H = 1000, 508
+W, H = 960, 444
 d = D(W, H, "SECTION 6.4.4 · PORT-BASED VLANS",
-      "포트를 갈라 브로드캐스트 도메인을 나눕니다",
-      "물리 스위치 하나의 포트를 그룹으로 나누면 그룹마다 별개의 브로드캐스트 도메인이 된다. 사람이 부서를 옮기면 배선이 아니라 설정을 바꾼다.",
-      "포트 배정은 원문 Figure 6.25 그대로입니다")
+      "포트를 그룹으로 나눠 브로드캐스트 도메인을 가릅니다",
+      "물리 스위치 한 대의 16개 포트를 EE(전기공학)와 CS(컴퓨터과학) VLAN으로 분할하고, 포트 8은 배선 없이 설정으로 이동한다.",
+      "트렁킹과 802.1Q 4바이트 태그는 아래 별도 도식에서 다룹니다.")
 
-PX, PY, PW, PH = 40, 140, 56, 56
-d.t(40, 122, "물리 스위치 하나 · 포트 16 개", 11, SOFT, KR, "start", 600)
+PX, PY, STEP, CW, PH = 32, 128, 56, 52, 64
+d.t(32, 112, "물리 스위치 1대 · 포트 16개 (포트-VLAN 매핑 표)", 13, SOFT, KR, "start", 600)
+
 for i in range(16):
     p = i + 1
-    x = PX + i * PW
-    if 2 <= p <= 8:
-        c, tag = INFO, "EE"
+    x = PX + i * STEP
+    if p == 8:
+        c, tag, op, sw = ACC, "EE→CS", "20", 1.6
+    elif 2 <= p <= 7:
+        c, tag, op, sw = INFO, "EE", "14", 1.2
     elif 9 <= p <= 15:
-        c, tag = OK, "CS"
+        c, tag, op, sw = OK, "CS", "14", 1.2
     else:
-        c, tag = MUTED, "미배정"
-    d.tone(x, PY, PW - 4, PH, c, 4, "14", 1.2)
-    d.t(x + (PW - 4) / 2, PY + 24, str(p), 12, c, MONO, "middle", 600)
-    d.t(x + (PW - 4) / 2, PY + 42, tag, 11, c, KR)
+        c, tag, op, sw = MUTED, "미배정", "10", 0.9
+    d.tone(x, PY, CW, PH, c, 4, op, sw)
+    d.t(x + CW // 2, PY + 24, str(p), 13, c, MONO, "middle", 600)
+    d.t(x + CW // 2, PY + 48, tag, 12 if p in (1, 8, 16) else 13, c, MONO if tag in ("EE", "CS", "EE→CS") else KR, "middle", 600 if p == 8 else 400)
 
-d.line(PX + PW, 212, PX + 8 * PW - 4, 212, INFO, 1.4)
-d.t(PX + 4.5 * PW, 230, "EE VLAN — 포트 2 ~ 8", 11, INFO, KR)
-d.line(PX + 8 * PW, 212, PX + 15 * PW - 4, 212, OK, 1.4)
-d.t(PX + 11.5 * PW, 230, "CS VLAN — 포트 9 ~ 15", 11, OK, KR)
+# Group brackets (y=208, text at y=232 — 24px below line)
+d.line(PX + STEP, 208, PX + 7 * STEP + CW, 208, INFO, 1.5)
+d.t(PX + 4.5 * STEP - 2, 232, "EE(전기공학) VLAN · 포트 2~8", 13, INFO, KR, "middle", 600)
 
-d.t(40, 268, "이 배치가 푸는 세 가지", 12, INK, KR, "start", 600)
-for i, (head, body) in enumerate([
-    ("트래픽 격리", "브로드캐스트가 자기 그룹 밖으로 안 나감"),
-    ("스위치 낭비", "그룹마다 스위치를 두지 않고 하나로 끝냄"),
-    ("사람 관리", "부서를 옮기면 배선 대신 설정을 바꿈"),
-]):
-    y = 294 + i * 26
-    d.t(40, y, "·", 11, ACC, KR, "start", 600)
-    d.t(54, y, head, 11, INK, KR, "start", 600)
-    d.t(160, y, body, 11, MUTED, KR, "start")
+d.line(PX + 8 * STEP, 208, PX + 14 * STEP + CW, 208, OK, 1.5)
+d.t(PX + 11.5 * STEP - 2, 232, "CS(컴퓨터과학) VLAN · 포트 9~15", 13, OK, KR, "middle", 600)
 
-d.box(560, 268, 400, 128, PAPER2, f"{ACC}44", 1.2, 7)
-d.t(576, 292, "스위치 둘을 잇는 법 — VLAN 트렁킹", 11, ACC, KR, "start", 600)
-d.line(576, 302, 944, 302, RULE, 0.8)
-d.t(576, 324, "VLAN 마다 포트를 하나씩 이으면 N 개 VLAN 에", 11, MUTED, KR, "start")
-d.t(576, 342, "포트가 N 개씩 듦 — 대신 트렁크 포트 하나를", 11, MUTED, KR, "start")
-d.t(576, 360, "모든 VLAN 에 속하게 두고 802.1Q 태그 4 바이트로", 11, MUTED, KR, "start")
-d.t(576, 378, "어느 VLAN 의 프레임인지 표시함", 11, MUTED, KR, "start")
+# 3 benefit cards (y=260..364, h=104)
+CARDS = [
+    (32, "1 · 트래픽 격리", "브로드캐스트 · 플러딩을", "같은 VLAN 안에 가둠", INFO),
+    (336, "2 · 스위치 낭비 해소", "물리 스위치 1대로", "여러 부서 LAN 수용", OK),
+    (640, "3 · 배선 없는 이동", "포트 8을 EE → CS로", "설정 한 줄로 변경", ACC),
+]
+for x, head, l1, l2, c in CARDS:
+    d.tone(x, 260, 288, 104, c, 6, "12", 1.2)
+    d.t(x + 16, 288, head, 13, c, KR, "start", 600)
+    d.line(x + 16, 300, x + 272, 300, RULE, 0.8)
+    d.t(x + 16, 326, l1, 13, INK, KR, "start")
+    d.t(x + 16, 348, l2, 13, MUTED, KR, "start")
 
-d.line(24, 416, W - 48, 416, RULE, 0.8)
-d.t(24, 438, "802.1Q 태그는 고정값 81-00 인 TPID 2 바이트와 태그 제어 정보 2 바이트로 이뤄지고, "
-             "그 안에 12 비트 VLAN 식별자와 3 비트 우선순위 필드가 들어감", 11, MUTED, KR, "start")
-d.t(24, 456, "태그는 보내는 쪽 스위치가 붙임 — 받는 쪽 스위치가 읽어 떼어 냄", 11, MUTED, KR, "start")
-
-d.legend(468, [("EE VLAN", INFO), ("CS VLAN", OK), ("미배정 포트", MUTED), ("VLAN 이 푸는 것", ACC)])
+d.legend(392, [("EE(전기공학) VLAN", INFO), ("CS(컴퓨터과학) VLAN", OK), ("이동 전 EE → CS (포트 8)", ACC), ("미배정 포트", MUTED)])
 
 out = pathlib.Path(__file__).resolve().parent.parent / "06-04.vlan-ports.svg"
 d.save(out)

@@ -1,9 +1,8 @@
-# 타입 스펙: type-flowchart — 판정을 물어 가며 좁히는 결정 흐름. 마름모가 물음이고 사각이 결과다.
-# 출처: 《Computer Networking A Top-Down Approach》 9판 §6.2.3 Figure 6.6 · Figure 6.7 —
-#   D=101110, G=1001, r=3. 나머지·몫·검산은 이 생성기가 modulo-2 로 직접 계산해 찍는다.
+# 타입 스펙: type-flowchart — 판정을 물어 가며 좁히는 결정 흐름. 마름모가 수신 판정이고 사각이 단계·결과다.
+# 출처: 《Computer Networking A Top-Down Approach》 9판 §6.2.3 Figure 6.6 · Figure 6.7 (D=101110, G=1001, r=3)
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from dd import D as Dg, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, INFO, OK, BAD, KR, MONO
+from dd import D as Dg, PAPER2, INK, MUTED, RULE, ACC, INFO, OK, BAD, WARN, KR, MONO
 
 DATA, GEN = "101110", "1001"
 R = len(GEN) - 1
@@ -25,73 +24,102 @@ QUOT, REM = mod2(DATA + "0" * R, GEN)
 SENT = DATA + REM
 assert mod2(SENT, GEN)[1] == "0" * R, "보내는 비트는 G 로 나누어떨어져야 합니다"
 
-W, H = 940, 572
+W, H = 940, 640
 d = Dg(W, H, "SECTION 6.2.3 · CYCLIC REDUNDANCY CHECK",
        "나머지가 0 이면 통과시킵니다",
-       "송신이 나머지를 붙여 보내고 수신이 같은 생성기로 다시 나눈다. 나머지가 0 이 아니면 오류를 검출한 것이다.",
-       f"D={DATA}, G={GEN}, r={R} — 원문 Figure 6.7 의 예입니다")
+       "송신이 modulo-2 나눗셈 나머지를 붙여 부호어를 보내고, 수신이 같은 생성기로 나누어 나머지가 0 인지 판정한다.",
+       lead=f"D={DATA}, G={GEN}, r={R} · modulo-2(XOR) 나눗셈 절차")
 
-FX, FW = 40, 300
-for y, title, sub in [
-    (110, "송신이 D 와 생성기 G 정함", f"D = {DATA} · G = {GEN}"),
-    (186, "D 를 r 비트 밀고 G 로 나눔", f"{DATA}{'0' * R} ÷ {GEN}"),
-    (262, "나머지 R 을 뒤에 붙여 보냄", f"보내는 비트 = {SENT}"),
-]:
-    d.box(FX, y, FW, 56, PAPER2, RULE, 0.9)
-    d.t(FX + FW / 2, y + 24, title, 11, INK, KR, "middle", 600)
-    d.t(FX + FW / 2, y + 43, sub, 11, MUTED, MONO)
-for y0 in (168, 244, 320):
-    d.arrow([(FX + FW / 2, y0), (FX + FW / 2, y0 + 14)], MUTED, "ar", 1.3)
+FX, FW = 24, 324
+CX = FX + FW / 2
 
-CXD, CYD, HWD, HHD = FX + FW / 2, 386, 148, 46
-d.o.append(f'<path d="M {CXD - HWD} {CYD} L {CXD} {CYD - HHD} L {CXD + HWD} {CYD} L {CXD} {CYD + HHD} Z" '
-           f'fill="{ACC}14" stroke="{ACC}" stroke-width="1.5"/>')
-d.t(CXD, CYD - 6, f"받은 {len(SENT)} 비트를 G 로 나눈", 11, ACC, KR, "middle", 600)
-d.t(CXD, CYD + 12, "나머지가 0 인가", 11, ACC, KR, "middle", 600)
+# 시작 트리거
+d.t(FX, 106, "시작: 송신 데이터 D 준비", 13, INFO, KR, "start", 600)
 
-d.path(f"M {CXD} {CYD + HHD} L {CXD} 452 L 115 452 L 115 466", OK, 1.3, m="ok")
-d.path(f"M {CXD} {CYD + HHD} L {CXD} 452 L 265 452 L 265 466", BAD, 1.3, m="bad")
-d.t(96, 446, "예", 11, OK, KR, "end", 600)
-d.t(284, 446, "아니오", 11, BAD, KR, "start", 600)
-d.tone(40, 466, 150, 52, OK, 6, "14", 1.2)
-d.t(115, 490, "받아들임", 11, OK, KR, "middle", 600)
-d.t(115, 508, "네트워크 계층으로", 11, MUTED, KR)
-d.tone(190, 466, 150, 52, BAD, 6, "14", 1.2)
-d.t(265, 490, "오류 검출함", 11, BAD, KR, "middle", 600)
-d.t(265, 508, "프레임을 버림", 11, MUTED, KR)
+STEPS = [
+    (118, "1", "D 와 생성기 G 합의", f"D = {DATA} · G = {GEN} · r = {R}"),
+    (184, "2", "modulo-2 (XOR) 나눗셈", f"{DATA}{'0' * R} ÷ {GEN} → R = {REM}"),
+    (250, "3", "부호어 D + R 전송", f"전송 {len(SENT)}비트 = {SENT}"),
+]
+for y, num, title, sub in STEPS:
+    d.box(FX, y, FW, 52, PAPER2, RULE, 0.9)
+    d.t(FX + 18, y + 22, num, 12, INFO, MONO, "start", 600)
+    d.t(FX + 38, y + 22, title, 13, INK, KR, "start", 600)
+    d.t(FX + 38, y + 42, sub, 11, MUTED, MONO, "start")
 
-PX, PW = 396, 520
-def card(y, h, title, c, rows, mono_first=True):
-    d.box(PX, y, PW, h, PAPER2, f"{c}44", 1.2, 7)
-    d.t(PX + 20, y + 24, title, 11, c, KR, "start", 600)
-    d.line(PX + 20, y + 34, PX + PW - 20, y + 34, RULE, 0.8)
-    for i, (a, b) in enumerate(rows):
-        yy = y + 56 + i * 22
-        d.t(PX + 20, yy, a, 11, MUTED, KR, "start")
-        d.t(PX + PW - 20, yy, b, 11, INK, MONO, "end", 600)
+d.arrow([(CX, 170), (CX, 182)], MUTED, "ar", 1.3)
+d.arrow([(CX, 236), (CX, 248)], MUTED, "ar", 1.3)
 
-card(104, 156, "이 예의 값", INFO, [
-    ("보낼 데이터 D", DATA),
-    ("생성기 G — 맨 앞은 반드시 1", GEN),
-    ("덧붙이는 비트 수 r", str(R)),
-    ("나눗셈의 몫", QUOT),
-    ("나머지 R — 이것이 CRC", REM),
+# 송신 / 링크 전송(오류 가능) / 수신 경계선 (세로 화살표와 겹치지 않게 좌우 분할)
+BY = 328
+d.line(FX, BY, CX - 14, BY, WARN, 1.2, "5 4")
+d.line(CX + 14, BY, FX + FW, BY, WARN, 1.2, "5 4")
+d.t(FX + FW, BY - 10, "링크 전송 (오류 가능)", 13, WARN, KR, "end", 600)
+d.arrow([(CX, 302), (CX, 350)], WARN, "warn", 1.4)
+
+# 단계 4: 수신 마름모 판정 (초점 1곳)
+CYD, HWD, HHD = 402, 156, 50
+d.o.append(
+    f'<path d="M {CX - HWD} {CYD} L {CX} {CYD - HHD} L {CX + HWD} {CYD} L {CX} {CYD + HHD} Z" '
+    f'fill="{ACC}14" stroke="{ACC}" stroke-width="1.5"/>'
+)
+d.t(CX, CYD - 6, f"4  수신 {len(SENT)}비트 ÷ G", 13, ACC, KR, "middle", 600)
+d.t(CX, CYD + 16, "나머지가 0 인가?", 13, ACC, KR, "middle", 600)
+
+# 분기 화살표 (좌/우 결과 상자 간격 28px 확보: 24..172 와 200..348)
+d.path(f"M {CX} {CYD + HHD} L {CX} 474 L 98 474 L 98 494", OK, 1.4, m="ok")
+d.path(f"M {CX} {CYD + HHD} L {CX} 474 L 274 474 L 274 494", BAD, 1.4, m="bad")
+d.t(84, 466, "예", 13, OK, KR, "end", 600)
+d.t(288, 466, "아니오", 13, BAD, KR, "start", 600)
+
+d.tone(24, 496, 148, 60, OK, 6, "14", 1.2)
+d.t(98, 520, "받아들임", 13, OK, KR, "middle", 600)
+d.t(98, 542, "상위 계층 전달", 13, MUTED, KR)
+
+d.tone(200, 496, 148, 60, BAD, 6, "14", 1.2)
+d.t(274, 520, "오류 검출함", 13, BAD, KR, "middle", 600)
+d.t(274, 542, "프레임 폐기", 13, MUTED, KR)
+
+# 오른쪽 요약 카드 (불릿 없이 키-값 표로 축약)
+PX, PW = 384, 532
+
+
+def kv_card(y, h, title, title_c, border_c, rows):
+    d.box(PX, y, PW, h, PAPER2, border_c, 1.2, 7)
+    d.t(PX + 18, y + 26, title, 13, title_c, KR, "start", 600)
+    d.line(PX + 18, y + 38, PX + PW - 18, y + 38, RULE, 0.8)
+    for i, (k, v, vc, vfam) in enumerate(rows):
+        yy = y + 64 + i * 26
+        d.t(PX + 18, yy, k, 13, MUTED, KR, "start")
+        d.t(PX + PW - 18, yy, v, 13 if vfam == KR else 12, vc, vfam, "end", 600)
+
+
+kv_card(118, 184, "예시 값 (modulo-2 · XOR)", INFO, f"{INFO}55", [
+    ("데이터 D (6비트)", DATA, INK, MONO),
+    ("생성기 G (맨 앞 1)", GEN, INK, MONO),
+    ("부가 비트 수 r", str(R), INK, MONO),
+    ("나눗셈 몫", QUOT, INK, MONO),
+    ("나머지 R (CRC)", REM, ACC, MONO),
 ])
-card(276, 100, "검산", INFO, [
-    (f"{QUOT} 곱하기 {GEN} XOR {REM}", DATA + "0" * R),
-    (f"보내는 {len(SENT)} 비트를 {GEN} 로 나눈 나머지", "0" * R),
-])
-d.box(PX, 392, PW, 126, PAPER2, RULE, 1.0, 7)
-d.t(PX + 20, 416, "이 방식이 보장하는 것", 11, INK, KR, "start", 600)
-d.line(PX + 20, 426, PX + PW - 20, 426, RULE, 0.8)
-for i, line in enumerate([
-    "연속한 r 비트 이하의 버스트 오류는 전부 검출",
-    "r + 1 비트를 넘는 버스트는 1 - 0.5^r 확률로 검출",
-    "수신이 하는 일은 나눗셈 한 번이라 하드웨어로 빠름",
-]):
-    d.t(PX + 20, 448 + i * 22, "·  " + line, 11, MUTED, KR, "start")
 
-d.legend(532, [("수신의 판정", ACC), ("통과", OK), ("검출", BAD), ("값과 검산", INFO)])
+kv_card(318, 106, "modulo-2 검산", INFO, f"{INFO}55", [
+    (f"({QUOT} × {GEN}) XOR {REM}", DATA + "0" * R, INK, MONO),
+    (f"수신 {SENT} ÷ {GEN} 나머지", "0" * R, OK, MONO),
+])
+
+kv_card(440, 134, "검출 보장과 한계", INK, RULE, [
+    ("길이 r 이하 버스트", "100% 검출", OK, KR),
+    ("길이 r+1 버스트", "1 - 0.5^(r-1)", INFO, MONO),
+    ("오류 E 가 G 의 배수", "미검출 (나머지 0)", BAD, KR),
+])
+
+d.legend(592, [
+    ("수신 판정", ACC),
+    ("통과 · 보장", OK),
+    ("오류 검출 · 한계", BAD),
+    ("링크 전송 경계", WARN),
+    ("단계 · 값", INFO),
+])
 
 out = pathlib.Path(__file__).resolve().parent.parent / "06-01.crc-check.svg"
 d.save(out)
