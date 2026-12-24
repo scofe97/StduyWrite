@@ -1,42 +1,42 @@
-# 05-02.clusterip-peel — ClusterIP 가 추상화한 것을 네 번에 걸쳐 벗긴다
-# 본문 요구: 1 veth 짝 찾기 → 2 netns 확인 → 3 프로세스 둘(웹 서버·/pause) → 4 iptables
-#           KUBE-SVC·KUBE-SEP 의 DNAT. 결론은 "DNS 레코드 + DNAT 체인 + Endpoints 삼위일체".
-# 타입 스펙: type-dp-security-matrix.md — 열 머리가 "치는 명령"과 "드러나는 것", 행이 명령 넷 — 세로 대조가 논지
+# 05-02.clusterip-peel — 요청 한 건이 ClusterIP 뒤에서 실제로 지나는 경계
+# 본문 요구: DNS 레코드 → ClusterIP → KUBE-SVC/KUBE-SEP DNAT → veth → Pod:8080,
+#           그리고 규칙의 원천인 EndpointSlice. 어느 일이 어느 netns 에서 벌어지는지가 논지다.
+# 타입 스펙: type-architecture — 경계(netns) 안팎의 연결을 번호 화살표로 보인다
+import sys
+sys.path.insert(0, ".")
 import dd, ddx
-from dd import D, INK, MUTED, SOFT, RULE, ACC, WARN, INFO, PAPER2, PAPER, KR, MONO
+from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, INFO, PAPER2, PAPER, KR, MONO
 
-W, H = 1000, 604   # 행 4개가 520 에서 끝난다
-d = D(W, H, "ClusterIP · PEELING THE ABSTRACTION",
-      "명령 넷으로 ClusterIP 를 끝까지 벗기면",
-      "veth 짝에서 시작해 네임스페이스와 pause 를 거쳐 iptables DNAT 까지 내려간다.",
-      lead="서비스라는 말의 실체는 DNS 레코드와 DNAT 체인과 Endpoints 목록 셋이다")
+W, H = 1000, 620
+d = D(W, H, "CLUSTERIP · PATH ACROSS NETNS",
+      "ClusterIP 요청이 지나는 경계",
+      "클라이언트 Pod 가 이름을 ClusterIP 로 풀고, 노드의 iptables 가 목적지를 Pod IP 로 바꿔 veth 너머로 넘긴다.",
+      lead="예시 주소 · iptables 모드 · 같은 노드에 있는 Pod 기준")
 
-LX, LW, RX, RW, RY, RH, GAP = 32, 384, 448, 520, 152, 76, 12
-STEPS = [
-    ("ip a (Pod · 노드)", "eth0@if5 와 짝이 되는 veth45d1f3e8@if5", INFO),
-    ("ip netns list", "Pod 의 네트워크 네임스페이스 cni-...", INFO),
-    ("ip netns pid", "웹 서버 프로세스와 네임스페이스를 쥔 /pause", INFO),
-    ("iptables -t nat -L", "KUBE-SVC → KUBE-SEP 가 Pod IP:8080 으로 DNAT", ACC),
-]
-d.t(LX + LW // 2, 140, "치는 명령", 12, SOFT, KR, "middle", 600)
-d.t(RX + RW // 2, 140, "드러나는 것", 12, SOFT, KR, "middle", 600)
-for i, (cmd, out, c) in enumerate(STEPS):
-    y = RY + i * (RH + GAP)
-    d.box(LX, y, LW, RH, PAPER2, RULE, 0.9, 6)
-    d.t(LX + 20, y + 34, f"{i+1}", 11, SOFT, MONO, "start")
-    d.t(LX + LW // 2, y + 46, cmd, 12, INK if c is not ACC else ACC, MONO, "middle", 600)
-    if c is ACC:
-        d.tone(RX, y, RW, RH, ACC, 6, "12", 1.4)
-    else:
-        d.box(RX, y, RW, RH, PAPER2, c, 1.1, 6)
-    d.t(RX + RW // 2, y + 46, ddx.fit(out, 12, RW - 24, out), 12,
-        ACC if c is ACC else MUTED, KR)
-    if i < 3:
-        d.path(f"M {LX+LW//2} {y+RH+2} L {LX+LW//2} {y+RH+GAP-2}", MUTED, 1.2, m="ar")
+ddx.band(d, 96, 476, "클라이언트 Pod netns", x=16, w=216)
+ddx.band(d, 184, 476, "워커 노드 · 호스트 netns", x=240, w=528)
+ddx.band(d, 96, 476, "백엔드 Pod netns", x=776, w=208)
 
-FY = RY + 4 * (RH + GAP) + 16
-d.t(36, FY + 24, "접근 경로 셋(서비스 이름 DNS · ClusterIP · Pod IP:8080)이 같은 Pod 에 닿는다 — 서비스는 그 셋의 합이다",
-    12, MUTED, KR, "start")
-d.legend(FY + 36, [("벗겨 나가는 층", INFO), ("실제로 주소를 바꾸는 자리", ACC)])
+ddx.node(d, 500, 136, "CoreDNS", "web → 10.96.0.20", w=216, h=52, c=INFO)
+ddx.node(d, 124, 300, "curl web", "eth0@if5", w=176, h=72, c=INFO)
+ddx.node(d, 500, 300, "iptables nat", "KUBE-SVC → KUBE-SEP", w=240, h=88, focal=True)
+ddx.node(d, 880, 300, "eth0", "10.244.1.12:8080", w=184, h=72, c=INFO)
+ddx.node(d, 880, 420, "/pause", "netns 를 붙잡음", w=184, h=56)
+
+d.path("M 124 262 L 124 136 L 390 136", MUTED, 1.5, m="ar")
+d.t(312, 126, "1 이름 조회", 11, MUTED, KR)
+d.path("M 214 300 L 378 300", MUTED, 1.5, m="ar")
+d.t(304, 290, "2 10.96.0.20:80", 11, MUTED, MONO)
+d.t(304, 322, "veth 짝", 11, SOFT, KR)
+d.t(500, 334, "3 DNAT", 11, ACC, KR, "middle", 600)
+d.path("M 622 300 L 786 300", MUTED, 1.5, m="ar")
+d.t(696, 290, "4 10.244.1.12:8080", 11, MUTED, MONO)
+d.t(696, 322, "veth 짝", 11, SOFT, KR)
+
+ddx.node(d, 500, 520, "EndpointSlice", "10.244.1.12:8080 ready", w=240, h=52, c=OK)
+d.path("M 500 492 L 500 346", OK, 1.4, m="ok", dash="6 5")
+d.t(512, 420, "kube-proxy 가 규칙으로 옮김", 11, OK, KR, "start")
+
+d.legend(568, [("요청이 지나는 자리", INFO), ("주소를 바꾸는 자리", ACC), ("규칙의 원천", OK)])
 d.save("05-02.clusterip-peel.svg")
 print("ok clusterip-peel")
