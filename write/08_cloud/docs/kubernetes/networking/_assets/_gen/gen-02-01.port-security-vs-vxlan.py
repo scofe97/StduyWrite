@@ -44,14 +44,14 @@ def draw_legend(y, items, size=13):
 
 
 # Start trigger
-d.t(24, 108, "시작: Pod A → Pod B 송신", 13, INFO, KR, "start", 600)
+d.t(16, 108, "시작: Pod A → Pod B 송신", 13, INFO, KR, "start", 600)
 
 # 5 columns (all multiples of 4, equal 28px gaps)
-C1X, C1W = 24, 152
-C2X, C2W = 204, 176
-C3X, C3W = 408, 148
-C4X, C4W = 584, 168
-C5X, C5W = 780, 156
+C1X, C1W = 16, 156
+C2X, C2W = 200, 196
+C3X, C3W = 424, 140
+C4X, C4W = 592, 168
+C5X, C5W = 788, 156
 
 # Row 1: Direct Routing (DROP)
 R1_ZONE_Y = 132
@@ -110,24 +110,24 @@ d.line(xc - 5, r1_mid - 5, xc + 5, r1_mid + 5, BAD, 2.0)
 d.line(xc - 5, r1_mid + 5, xc + 5, r1_mid - 5, BAD, 2.0)
 
 # Divider between Row 1 and Row 2
-d.line(24, 276, W - 24, 276, RULE, 0.8, dash="4,4")
+d.line(16, 276, W - 16, 276, RULE, 0.8, dash="4,4")
 
 # Row 2: VXLAN Overlay (PASS)
 R2_ZONE_Y = 300
 R2Y = 312
-d.t(C1X, R2_ZONE_Y, "VXLAN 오버레이 — 통과 (B1~B5)", 13, OK, KR, "start", 600)
+d.t(C1X, R2_ZONE_Y, "VXLAN 오버레이 — 통과 (B1~B4)", 13, OK, KR, "start", 600)
 
 # R2 Box 1: Pod A
 d.tone(C1X, R2Y, C1W, RH, INFO, r=8, op="14", sw=1.2)
-d.t(C1X + C1W / 2, R2Y + 28, "Pod A (Node 1)", 13, INFO, KR, weight=600)
-d.t(C1X + C1W / 2, R2Y + 56, "inner 10.244.1.10", 12, INK, MONO)
+d.t(C1X + C1W / 2, R2Y + 28, "Pod A (안쪽·inner)", 13, INFO, KR, weight=600)
+d.t(C1X + C1W / 2, R2Y + 56, "src 10.244.1.10", 12, INK, MONO)
 d.t(C1X + C1W / 2, R2Y + 80, "dst 10.244.2.20", 12, MUTED, MONO)
 
 # R2 Box 2: Calico VTEP (focal 1)
 d.tone(C2X, R2Y, C2W, RH, ACC, r=8, op="14", sw=1.4)
-d.t(C2X + C2W / 2, R2Y + 28, "Calico VTEP 캡슐화", 13, ACC, KR, weight=600)
-d.t(C2X + C2W / 2, R2Y + 56, "outer 10.0.0.11→.12", 12, INK, MONO)
-d.t(C2X + C2W / 2, R2Y + 80, "UDP 4789 (+50B)", 12, ACC, MONO)
+d.t(C2X + C2W / 2, R2Y + 28, "VTEP (터널 끝점) 캡슐화", 13, ACC, KR, weight=600)
+d.t(C2X + C2W / 2, R2Y + 56, "바깥(outer) 10.0.0.11→.12", 13, INK, KR)
+d.t(C2X + C2W / 2, R2Y + 80, "UDP 4789 (헤더 +50B)", 13, ACC, KR)
 
 # R2 Box 3: VM Interface (retained in lower path!)
 d.box(C3X, R2Y, C3W, RH, PAPER2, RULE, sw=1.1, r=8)
@@ -159,13 +159,15 @@ d.arrow([(C3X + C3W, r2_mid), (C4X - 4, r2_mid)], MUTED, "ar", 1.4)
 d.t((C3X + C3W + C4X) / 2, r2_mid - 12, "B3", 11, MUTED, MONO, weight=600)
 
 d.arrow([(C4X + C4W, r2_mid), (C5X - 4, r2_mid)], OK, "ok", 1.4)
-d.t((C4X + C4W + C5X) / 2, r2_mid - 12, "B4", 11, OK, MONO, weight=600)
+b4_mid = (C4X + C4W + C5X) / 2  # 774
+d.t(b4_mid, r2_mid - 12, "B4", 11, OK, MONO, weight=600)
 
-# Separate SG requirement note box (strictly separate from port security)
-SG_X, SG_Y, SG_W, SG_H = 556, 444, 240, 32
-d.line(C4X + C4W / 2, R2Y + RH, C4X + C4W / 2, SG_Y, WARN, 1.1, dash="3,3")
+# Separate SG prerequisite box linked to Node 1 -> Node 2 boundary (B4 / Node 2 ingress)
+SG_X, SG_Y, SG_W, SG_H = 524, 444, 420, 36
+d.line(b4_mid, r2_mid + 4, b4_mid, SG_Y, WARN, 1.2, dash="3,3")
+d.o.append(f'<circle cx="{b4_mid}" cy="{r2_mid}" r="3" fill="{WARN}"/>')
 d.tone(SG_X, SG_Y, SG_W, SG_H, WARN, r=6, op="14", sw=1.1)
-d.t(SG_X + SG_W / 2, SG_Y + 21, "B5 별도 SG: UDP 4789 허용 필요", 13, WARN, KR, weight=600)
+d.t(SG_X + SG_W / 2, SG_Y + 23, "선결 조건 · 보안 그룹(SG): UDP 4789 양방향 (수신 필수)", 13, WARN, KR, weight=600)
 
 # Legend
 draw_legend(

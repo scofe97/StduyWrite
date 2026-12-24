@@ -21,7 +21,7 @@ d = D(
 d.t(
     12,
     74,
-    "바깥 이더넷 14B 는 L3 MTU 밖이며 VXLAN 50B 세금이 빠지면 표준 1500→1450 · OpenStack 1450→1400 이 된다",
+    "바깥 L2(이더넷) 14B 는 L3(IP) MTU 밖이며 VXLAN 50B 가 빠지면 표준 1500→1450 · OpenStack 1450→1400 이 된다",
     13,
     MUTED,
     KR,
@@ -59,13 +59,13 @@ d.line(456, 144, 456, 152, OK, 1.4)
 d.line(936, 144, 936, 152, OK, 1.4)
 d.t(696, 140, "Pod MTU (veth) = 언더레이 MTU - 50B", 13, OK, KR, "middle", 600)
 
-FY, FH = 160, 72
+FY, FH = 156, 80
 # Outer Ethernet (excluded, neutral dashed)
 d.o.append(
     f'<rect x="24" y="{FY}" width="96" height="{FH}" rx="4" fill="{PAPER2}" stroke="{RULE}" stroke-width="1.1" stroke-dasharray="4 3"/>'
 )
-d.t(72, FY + 28, "바깥 Eth", 13, MUTED, KR, weight=600)
-d.t(72, FY + 52, "14B (L2)", 12, MUTED, MONO)
+d.t(72, FY + 32, "바깥 Eth", 13, MUTED, KR, weight=600)
+d.t(72, FY + 56, "14B (L2)", 12, MUTED, MONO)
 
 # Contiguous 50B VXLAN tax fields (ACC focal)
 tax_fields = [
@@ -76,30 +76,31 @@ tax_fields = [
 ]
 for fx, fw, name, sz in tax_fields:
     d.tone(fx, FY, fw, FH, ACC, r=2, op="16", sw=1.3)
-    d.t(fx + fw / 2, FY + 28, name, 13, ACC, KR, weight=600)
-    d.t(fx + fw / 2, FY + 52, sz, 12, INK, MONO)
+    d.t(fx + fw / 2, FY + 32, name, 13, ACC, KR, weight=600)
+    d.t(fx + fw / 2, FY + 56, sz, 12, INK, MONO)
 
 # Contiguous Inner Pod packet fields (INFO headers + OK payload)
 d.tone(456, FY, 92, FH, INFO, r=2, op="14", sw=1.2)
-d.t(456 + 46, FY + 28, "안쪽 IPv4", 13, INFO, KR, weight=600)
-d.t(456 + 46, FY + 52, "20B", 12, INK, MONO)
+d.t(456 + 46, FY + 32, "안쪽 IPv4", 13, INFO, KR, weight=600)
+d.t(456 + 46, FY + 56, "20B", 12, INK, MONO)
 
 d.tone(548, FY, 72, FH, INFO, r=2, op="14", sw=1.2)
-d.t(548 + 36, FY + 28, "TCP", 13, INFO, MONO, weight=600)
-d.t(548 + 36, FY + 52, "20B", 12, INK, MONO)
+d.t(548 + 36, FY + 32, "TCP", 13, INFO, MONO, weight=600)
+d.t(548 + 36, FY + 56, "20B", 12, INK, MONO)
 
 d.tone(620, FY, 316, FH, OK, r=2, op="14", sw=1.2)
-d.t(620 + 158, FY + 28, "TCP 페이로드 (MSS 상한)", 13, OK, KR, weight=600)
-d.t(620 + 158, FY + 52, "1410B (표준) / 1360B (OpenStack)", 13, INK, KR)
+d.t(620 + 158, FY + 24, "TCP 페이로드 · 최대 조각(MSS)", 13, OK, KR, weight=600)
+d.t(620 + 158, FY + 48, "1410B (표준) · 1360B (OpenStack)", 13, INK, KR)
+d.t(620 + 158, FY + 68, "TCP 옵션 제외 이론 상한", 13, MUTED, KR)
 
 # Underlay L3 MTU span label beneath Panel 1
 d.line(128, FY + FH + 12, 936, FY + FH + 12, MUTED, 1.0)
 d.line(128, FY + FH + 8, 128, FY + FH + 16, MUTED, 1.0)
 d.line(936, FY + FH + 8, 936, FY + FH + 16, MUTED, 1.0)
-d.t(532, FY + FH + 28, "언더레이 L3 MTU 한도 (표준 1500B · OpenStack VXLAN 망 1450B)", 13, MUTED, KR)
+d.t(532, FY + FH + 28, "언더레이 L3(IP) MTU 한도 (표준 1500B · OpenStack VXLAN 망 1450B)", 13, MUTED, KR)
 
 # Divider
-d.line(24, 280, W - 24, 280, RULE, 0.8, dash="4,4")
+d.line(24, 284, W - 24, 284, RULE, 0.8, dash="4,4")
 
 # ── Panel 2: Proportional Byte Budget Ruler (y=296..480) ──
 d.t(24, 304, "2. 언더레이 1500B vs 1450B 바이트 예산 (비례)", 13, INK, KR, "start", 600)
@@ -117,8 +118,8 @@ for bval in (0, 50, 750, 1450, 1500):
 d.t(RX0, RULER_Y - 10, "0", 11, MUTED, MONO)
 d.t(RX0 + 50 * SCALE + 8, RULER_Y - 10, "50B", 11, ACC, MONO, "start")
 d.t(RX0 + 750 * SCALE, RULER_Y - 10, "750B", 11, MUTED, MONO)
-d.t(RX0 + 1450 * SCALE, RULER_Y - 10, "1450", 11, WARN, MONO)
-d.t(RX0 + 1500 * SCALE + 4, RULER_Y - 10, "1500B", 11, MUTED, MONO, "start")
+d.t(RX0 + 1450 * SCALE - 2, RULER_Y - 10, "1450B", 11, WARN, MONO, "end")
+d.t(RX0 + 1500 * SCALE + 2, RULER_Y - 10, "1500B", 11, MUTED, MONO, "start")
 
 # Vertical guide line at 1450B limit (OpenStack tenant MTU)
 X1450 = RX0 + 1450 * SCALE  # 828
