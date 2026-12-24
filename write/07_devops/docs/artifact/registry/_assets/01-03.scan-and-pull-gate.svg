@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 676" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Harbor Push 자동 스캔과 Pull 배포 차단 흐름</title><desc id="dd">CI Robot Account 로 Push 된 이미지를 Harbor Core 가 저장하고 PUSH_ARTIFACT 이벤트를 발행한다. 프로젝트의 auto_scan 설정이 켜져 있으면 Core 가 Job Service 에 스캔 작업을 맡기고, Job Service 가 Trivy Adapter 와 요청·결과를 주고받은 뒤 HIGH 취약점 리포트를 PostgreSQL 에 기록한다. 이후 K8s Pull Robot 요청 시 Core 의 vulnerable.Middleware 가 DB 리포트와 CVE Allowlist 를 임계치와 대조해 임계치 이상·미스캔·스캔 미완료면 412 차단, 모두 예외이거나 임계치 미만이면 200 허용을 클라이언트에 반환한다.</desc>
+<rect width="996" height="676" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DATA FLOW · HARBOR ROBOT AUTH · TRIVY SCAN · DEPLOYMENT SECURITY</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Harbor Push 자동 스캔과 Pull 배포 차단 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">CI Push 뒤 Job Service 가 Trivy 스캔 결과를 DB 에 기록하고, K8s Pull 시 Core 가 임계치·스캔 상태·Allowlist 로 412 차단 또는 200 허용을 반환합니다</text>
+<rect x="148" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="166" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">01</text>
+<text x="166" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">PUSH</text>
+<rect x="296" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="314" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">02</text>
+<text x="314" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">SCAN</text>
+<rect x="444" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="462" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">03</text>
+<text x="462" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">REPORT · PULL</text>
+<rect x="592" y="98" width="36" height="16" rx="8" fill="#F08A5928" stroke="#F08A59" stroke-width="0.9"/>
+<text x="610" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">04</text>
+<text x="610" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">POLICY GATE</text>
+<rect x="814" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="832" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">05</text>
+<text x="832" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">RESULT</text>
+<line x1="16" y1="136" x2="980" y2="136" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="46" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">CI · K8S</text>
+<text x="46" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">클라이언트</text>
+<rect x="92" y="256" width="888" height="120" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="256" x2="980" y2="256" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="46" y="302" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">CORE</text>
+<text x="46" y="326" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">정책 · 저장</text>
+<line x1="16" y1="376" x2="980" y2="376" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="46" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#E3B341">JOB SVC</text>
+<text x="46" y="446" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">작업 워커</text>
+<rect x="92" y="496" width="888" height="120" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="496" x2="980" y2="496" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="46" y="542" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#E3B341">TRIVY · DB</text>
+<text x="46" y="566" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">스캐너 · DB</text>
+<line x1="16" y1="616" x2="980" y2="616" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="92" y1="96" x2="92" y2="616" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<path d="M 166 228 L 166 268" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 230 308 L 314 308 L 314 388" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 298 468 L 298 508" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 330 508 L 330 468" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 378 428 L 462 428 L 462 508" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 526 188 L 610 188 L 610 268" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 526 548 L 610 548 L 610 348" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<rect x="548" y="560" width="124" height="22" rx="4" fill="#0D1117"/>
+<text x="610" y="576" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">HIGH 스캔 결과</text>
+<path d="M 674 292 L 758 292 L 758 228" fill="none" stroke="#F0616D" stroke-width="1.6" marker-end="url(#bad)"/>
+<path d="M 674 324 L 906 324 L 906 228" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<rect x="102" y="148" width="128" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="166" y="171" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: CI Push</text>
+<text x="166" y="194" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">robot$pay+ci</text>
+<text x="166" y="217" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Push+Pull 권한</text>
+<rect x="398" y="148" width="128" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="462" y="171" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">K8s Pull 요청</text>
+<text x="462" y="194" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">robot$pay+pull</text>
+<text x="462" y="217" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">GET manifests</text>
+<rect x="694" y="148" width="128" height="80" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="758" y="171" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">412 차단</text>
+<text x="758" y="194" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">HIGH ≥ 임계치</text>
+<text x="758" y="217" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F0616D">미스캔·미완료 포함</text>
+<rect x="842" y="148" width="128" height="80" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="906" y="171" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">200 허용</text>
+<text x="906" y="194" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예외·미달 통과</text>
+<text x="906" y="217" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#3FB98C">Registry 반환</text>
+<rect x="102" y="268" width="128" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="166" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Core · Registry</text>
+<text x="166" y="314" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">v2auth · 저장</text>
+<text x="166" y="337" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">PUSH_ARTIFACT</text>
+<rect x="546" y="268" width="128" height="80" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="610" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Deployment Gate</text>
+<text x="610" y="314" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">임계치: High</text>
+<text x="610" y="337" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Allowlist 대조</text>
+<rect x="250" y="388" width="128" height="80" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.0"/>
+<text x="314" y="411" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">Job Service</text>
+<text x="314" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">스캔 작업 실행</text>
+<text x="314" y="457" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">리포트 DB 기록</text>
+<rect x="250" y="508" width="128" height="80" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.0"/>
+<text x="314" y="531" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">Trivy Adapter</text>
+<text x="314" y="554" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">scanner-pull</text>
+<text x="314" y="577" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">CVE-2026-1001</text>
+<rect x="398" y="508" width="128" height="80" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.0"/>
+<text x="462" y="531" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">PostgreSQL DB</text>
+<text x="462" y="554" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">스캔 리포트 저장</text>
+<text x="462" y="577" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">최고 심각도 HIGH</text>
+<rect x="180" y="233" width="20" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="190" y="246" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">1</text>
+<rect x="304" y="275" width="20" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.1"/>
+<text x="314" y="288" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">2</text>
+<rect x="262" y="473" width="20" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.1"/>
+<text x="272" y="486" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">3</text>
+<rect x="452" y="395" width="20" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.1"/>
+<text x="462" y="408" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">4</text>
+<rect x="600" y="155" width="20" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="610" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">5</text>
+<rect x="719" y="265" width="26" height="18" rx="9" fill="#0D1117" stroke="#F0616D" stroke-width="1.1"/>
+<text x="732" y="278" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">6a</text>
+<rect x="867" y="295" width="26" height="18" rx="9" fill="#0D1117" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="880" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">6b</text>
+<line x1="12" y1="632" x2="948" y2="632" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="654" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="644" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="654" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">인증·요청</text>
+<rect x="209" y="644" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="231" y="654" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">비동기 스캔·DB</text>
+<rect x="370" y="644" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="392" y="654" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">배포 정책 판정(Focal)</text>
+<rect x="609" y="644" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="631" y="654" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">412 차단</text>
+<rect x="731" y="644" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="753" y="654" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">200 허용</text>
+</svg>
