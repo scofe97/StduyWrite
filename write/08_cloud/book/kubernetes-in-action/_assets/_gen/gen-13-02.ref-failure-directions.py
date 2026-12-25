@@ -1,42 +1,95 @@
-# 13-02 §1 — 같은 사건이 양쪽에 다르게 기록된다
-# 본문이 "한쪽만 보면 한 문장만 읽게 된다"로 팁의 근거를 댄다. 그러니 두 방향을 좌우가 아니라
-# 위아래로 두고, 같은 오타가 Gateway 쪽과 Route 쪽에 어떻게 다르게 남는지를 나란히 보인다.
-# 타입 스펙: type-dp-security-matrix.md — 행은 조건 둘, 열은 보는 방향과 False 일 때 reason. 왼쪽 참조 그래프는 그 방향을 읽는 열쇠다.
+# 13-02 §1 — 네 가지 참조·엔드포인트 실패의 apply·Gateway·Route status·HTTP 응답 비교 행렬
+# 타입 스펙: type-dp-security-matrix
+# 커넥터 없는 순수 행렬. 각 행이 실패 시나리오, 각 열이 관측 지점이며 focal 1곳(backendRefs 오류의 Route status)을 강조한다.
+# 값 출처: Gateway API v1.7.1 shared_types.go (RouteStatus.Parents, Accepted, ResolvedRefs), httproute_types.go (500/503/404)
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, BAD, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
-import ddx
+from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-d = D(1200, 660, "KUBERNETES IN ACTION · 13-02",
-      "조건 둘은 보는 방향이 다르다",
-      "존재하지 않는 이름을 적어도 apply 는 성공한다. 스키마가 보는 것은 필드가 있는지와 문자열인지까지이고, "
-      "그 이름의 오브젝트가 실제로 있는지는 다른 오브젝트를 조회해야 알 수 있다.",
-      "13-01 §2 의 '모양은 강제해도 행동은 못 한다'가 참조에도 적용된다")
+W, H = 960, 444
+assert W % 4 == 0 and H % 4 == 0
 
-ddx.node(d, 300, 180, "Gateway", "부모", 260, 72, INFO)
-d.o.append(f'<rect x="170" y="286" width="260" height="88" rx="6" '
-           f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-d.t(300, 318, "HTTPRoute", 13, ACC, MONO, "middle", 600)
-d.t(300, 342, "두 방향으로 참조한다", 11, MUTED, KR)
-ddx.node(d, 300, 480, "Service", "백엔드", 260, 72, OK)
-d.path("M 300 282 L 300 220", ACC, 1.5, m="acc")
-d.path("M 300 378 L 300 440", ACC, 1.5, m="acc")
-d.t(316, 256, "parentRefs", 11, ACC, MONO, "start")
-d.t(316, 414, "backendRefs", 11, ACC, MONO, "start")
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 13-02 §1",
+    "참조 실패 방향별 status와 HTTP 응답",
+    "없는 Gateway 이름, 리스너·호스트 불일치, backendRefs 오류, Ready 파드 0개 네 시나리오에서 "
+    "kubectl apply, Gateway status, Route status.parents[], HTTP 응답 코드가 어떻게 갈리는지 비교한 행렬입니다.",
+    lead="네 경우 모두 apply는 성공하며, Accepted는 위쪽(부모)·ResolvedRefs는 아래쪽(백엔드)을 진단합니다",
+)
 
-ddx.matrix(
-    d, x0=456, hdr_y=180, row_h=96, gap=14, focal_col=1,
-    cols=[(200, "조건"), (196, "보는 방향"), (290, "False 일 때 reason")],
-    rows=[
-        ([("Accepted", "붙었는가"), ("위쪽", "부모 Gateway"),
-          ("NoMatchingParent", "NoMatchingListenerHostname")], INFO),
-        ([("ResolvedRefs", "보낼 곳이 있는가"), ("아래쪽", "백엔드"),
-          ("BackendNotFound", "RefNotPermitted · InvalidKind")], OK),
-    ])
+COLS = [
+    (20,  196, "실패 시나리오", "원인 구분"),
+    (228,  84, "apply", "API 서버"),
+    (324, 152, "Gateway status", "listeners[]"),
+    (488, 336, "Route status.parents[]", "conditions"),
+    (836, 104, "HTTP 응답", "클라이언트"),
+]
 
-d.t(24, 546, "그래서 backendRefs 만 오타를 내면 Accepted: True 인데 ResolvedRefs: False 가 된다 — "
-             "부모에는 붙었고 보낼 곳이 없는 상태다.", 11, MUTED, KR, "start")
-d.t(24, 568, "같은 사건이 양쪽에 다르게 적힌다. Gateway 쪽은 attachedRoutes: 0 으로 '붙은 게 없다'를, "
-             "Route 쪽은 Accepted: False 로 '붙을 곳을 못 찾았다'를 남긴다.", 11, MUTED, KR, "start")
-d.legend(596, [("위를 보는 조건", INFO), ("아래를 보는 조건", OK), ("두 방향 참조", ACC)])
+HDR_Y, HDR_H = 100, 48
+for x, w, t1, t2 in COLS:
+    d.box(x, HDR_Y, w, HDR_H, PAPER2, RULE, 1.0, 6)
+    d.t(x + w // 2, HDR_Y + 20, t1, 13, INK, KR if any("가" <= c <= "힣" for c in t1) else MONO, "middle", 600)
+    d.t(x + w // 2, HDR_Y + 38, t2, 12, MUTED, KR if any("가" <= c <= "힣" for c in t2) else MONO, "middle")
+
+# (시나리오1, 시나리오2, [(line1, line2, color, focal), ...])
+ROWS = [
+    ("없는 Gateway 이름", "소유 컨트롤러 없음", [
+        ("성공", None, OK, False),
+        ("attachedRoutes: 0", "기존 Gateway", WARN, False),
+        ("parents: []", "빈 배열 (미기록)", WARN, False),
+        ("404", "Not Found", BAD, False),
+    ]),
+    ("리스너 · 호스트 불일치", "위쪽 결합 거부", [
+        ("성공", None, OK, False),
+        ("attachedRoutes: 0", None, WARN, False),
+        ("Accepted: False", "NoMatchingParent · NoMatchingListenerHostname", WARN, False),
+        ("404", "Not Found", BAD, False),
+    ]),
+    ("backendRefs 오류", "미존재 · 권한 누락", [
+        ("성공", None, OK, False),
+        ("attachedRoutes: 1", None, INFO, False),
+        ("Accepted: True · ResolvedRefs: False", "BackendNotFound · RefNotPermitted", ACC, True),
+        ("500", "내부 오류", BAD, False),
+    ]),
+    ("Ready 파드 0개", "유효 Service · 무엔드포인트", [
+        ("성공", None, OK, False),
+        ("attachedRoutes: 1", None, INFO, False),
+        ("Accepted: True · ResolvedRefs: True", "참조 해석 정상", OK, False),
+        ("503", "엔드포인트 없음", WARN, False),
+    ]),
+]
+
+ROW_Y0, ROW_H, STRIDE = 160, 52, 58
+for idx, (s1, s2, cells) in enumerate(ROWS):
+    y = ROW_Y0 + idx * STRIDE
+    # Label cell
+    x0, w0 = COLS[0][0], COLS[0][1]
+    d.box(x0, y, w0, ROW_H, PAPER2, RULE, 0.9, 4)
+    d.t(x0 + 12, y + 22, s1, 13, INK, KR, "start", 600)
+    d.t(x0 + 12, y + 41, s2, 12, MUTED, KR, "start")
+
+    for cidx, (l1, l2, col, focal) in enumerate(cells):
+        x, w = COLS[cidx + 1][0], COLS[cidx + 1][1]
+        if focal:
+            d.tone(x, y, w, ROW_H, ACC, r=4, op="18", sw=1.5)
+        else:
+            d.tone(x, y, w, ROW_H, col, r=4, op="10", sw=0.9)
+        fam1 = KR if any("가" <= ch <= "힣" for ch in l1) else MONO
+        sz1 = 12 if (cidx == 2 and len(l1) > 20) else 13
+        if l2:
+            d.t(x + w // 2, y + 21, l1, sz1, col if focal else INK, fam1, "middle", 600)
+            fam2 = KR if any("가" <= ch <= "힣" for ch in l2) else MONO
+            d.t(x + w // 2, y + 40, l2, 12, col if focal else MUTED, fam2, "middle")
+        else:
+            d.t(x + w // 2, y + 31, l1, sz1, col, fam1, "middle", 600)
+
+d.legend(396, [
+    ("정상 · 통과", OK),
+    ("부모 결합됨", INFO),
+    ("미결합 · 경고", WARN),
+    ("위·아래 분기 (focal)", ACC),
+    ("404 · 500 오류", BAD),
+])
+
 d.save("13-02-ref-failure-directions.svg")
 print("ok")

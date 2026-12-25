@@ -1,47 +1,93 @@
-# 13-02 §4 — 흐름 구조로 가른 세 갈래
-# 짝 도식이 '무엇을 고치는가'를 맡으므로 이쪽은 흐름 모양만 그린다. 갈래마다 화살표 개수가
-# 달라야 세 갈래라는 말이 눈에 보인다. 부수효과 함정이 이 도식의 focal.
-# 타입 스펙: type-architecture.md — 게이트웨이와 백엔드를 잇는 구성도 셋. 연결의 *모양*(하나 · 복제 · 되돌림)이 갈래다.
-#           2026-08-29 정정: type-data-flow 로 적었으나 그 정본은 역할 레인 1~4 × 단계 열 ×
-#           타입 있는 페이로드 칩이 입력 계약인 데이터 플랫폼 전용 타입이다. 이 그림에 레인은 없다.
-#           type-architecture 의 Best for 에 "data-flow diagrams" 가 그대로 들어 있다.
+# 13-02 §4 — weight 카나리와 RequestMirror의 공유 DB 쓰기 부수효과 비교 시퀀스
+# 타입 스펙: type-sequence
+# ALT 결합 프래그먼트 안에서 카나리(1회 쓰기·신버전 응답 수신)와 미러링(복제본 응답 폐기·이중 쓰기 함정)을 대조한다.
+# 비동기 fire-and-forget 미러 전송은 open arrowhead(arrow-open)와 점선으로 구분했다.
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, WARN, BAD, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
-import ddx
+from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, KR, MONO
 
-d = D(1220, 754, "KUBERNETES IN ACTION · 13-02",
-      "흐름이 하나냐, 둘이냐, 없냐",
-      "필터 여섯은 트래픽 흐름 구조로 세 갈래가 된다. 화살표가 몇 개 나가는지가 그 갈래를 정한다.",
-      "게이트웨이에서 백엔드로 가는 모양")
+W, H = 960, 660
+assert W % 4 == 0 and H % 4 == 0
 
-def lane(y0, h, label, filters, c):
-    ddx.band(d, y0, y0 + h, label, x=24, w=1172)
-    d.t(52, y0 + 52, filters, 10, c, MONO, "start")
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 13-02 §4",
+    "weight 카나리 vs RequestMirror 쓰기 부수효과",
+    "POST /orders 쓰기 요청이 weight 카나리에서는 신버전이 1회만 처리해 응답을 반환하지만, "
+    "RequestMirror에서는 원본과 복제본이 공유 DB에 각각 쓰기를 실행해 주문이 중복 생성되는 차이를 보여 주는 시퀀스 도식입니다.",
+    lead="RequestMirror는 복제본 응답만 버릴 뿐 신버전 앱의 DB 쓰기·외부 호출은 막지 못합니다",
+)
 
-# 갈래 1 — 흐름 하나
-lane(100, 176, "요청 하나 → 목적지 하나", "Header 2 종 · URLRewrite · ExtensionRef", SOFT)
-ddx.node(d, 320, 214, "게이트웨이", "요청을 고친다", 200, 62, INFO)
-ddx.node(d, 700, 214, "백엔드", "응답을 돌려준다", 200, 62, OK)
-d.path("M 422 214 L 596 214", MUTED, 1.5, m="ar")
+# 비동기 fire-and-forget용 open arrowhead 추가
+d.o.insert(
+    d.o.index("</defs>"),
+    f'<marker id="open-acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
+    f'<polyline points="1 1, 7 4, 1 7" fill="none" stroke="{ACC}" stroke-width="1.4"/></marker>',
+)
 
-# 갈래 2 — 흐름 복제
-lane(300, 232, "흐름 복제 — RequestMirror", "복사본 응답은 버려진다", ACC)
-ddx.node(d, 320, 440, "게이트웨이", "복사본을 하나 더 만든다", 200, 62, INFO)
-ddx.node(d, 700, 400, "kiada-stable", "이 응답만 클라이언트로", 200, 62, OK)
-ddx.node(d, 700, 486, "kiada-new", "응답은 버려진다", 200, 62, ACC)
-d.path("M 422 428 L 500 428 L 500 400 L 596 400", MUTED, 1.5, m="ar")
-d.path("M 422 452 L 520 452 L 520 486 L 596 486", ACC, 1.5, m="acc", dash="6 5")
-ddx.focal_tag(d, 1000, 486, "부수효과는 두 번 일어난다", 260)
-d.t(1000, 518, "복사본을 받은 백엔드는 복사본인 줄 모른다", 10, ACC, KR)
+def font(s):
+    return KR if any("가" <= c <= "힣" for c in s) else MONO
 
-# 갈래 3 — 백엔드 없음
-lane(556, 132, "백엔드 없음 — RequestRedirect", "backendRefs 가 필요 없다", WARN)
-ddx.node(d, 320, 634, "게이트웨이", "301 로 직접 답한다", 200, 62, INFO)
-ddx.node(d, 700, 634, "백엔드", "가지 않는다", 200, 62, dim=True)
-d.path("M 422 634 L 596 634", MUTED, 1.4, m="ar", dash="5 5")
-d.path("M 320 604 L 320 588", WARN, 1.5, m="warn")
-d.t(340, 596, "클라이언트로 되돌아간다", 11, WARN, KR, "start")
+LANES = [
+    ("cli",  96, "클라이언트", "POST /orders"),
+    ("gw",  284, "Gateway", "HTTPRoute"),
+    ("st",  472, "kiada-stable", "원본 v1"),
+    ("nw",  660, "kiada-new", "신버전 v2"),
+    ("db",  852, "공유 DB", "orders 테이블"),
+]
+X = {k: x for k, x, _, _ in LANES}
+TOP, BOT = 96, 588
 
-d.legend(706, [("게이트웨이", INFO), ("응답을 주는 쪽", OK), ("복제·함정", ACC), ("되돌린다", WARN)])
+for k, x, name, sub in LANES:
+    d.box(x - 68, TOP, 136, 48, PAPER2, RULE, 1.0, 6)
+    d.t(x, TOP + 21, name, 13, INK, font(name), "middle", 600)
+    d.t(x, TOP + 39, sub, 12, MUTED, font(sub), "middle")
+    d.line(x, TOP + 52, x, BOT, RULE, 1.0, "3 6")
+
+# ALT combined fragment frame
+FX, FY, FW, FH = 24, 164, 912, 412
+DIV_Y = 332
+d.o.append(f'<rect x="{FX}" y="{FY}" width="{FW}" height="{FH}" rx="4" fill="{INK}" fill-opacity="0.03" stroke="{RULE}" stroke-width="1.0"/>')
+# ALT operator tab
+d.o.append(f'<rect x="{FX}" y="{FY}" width="44" height="20" rx="2" fill="{PAPER}" stroke="{RULE}" stroke-width="1.0"/>')
+d.t(FX + 22, FY + 14, "ALT", 10, MUTED, MONO, "middle", 600)
+# Guard 1
+d.t(FX + 56, FY + 15, "[A. weight 카나리 90:10 — 10% 경로]", 13, INFO, KR, "start", 600)
+
+# Divider between ALT regions
+d.line(FX + 8, DIV_Y, FX + FW - 8, DIV_Y, RULE, 1.0, "5 4")
+# Guard 2
+d.t(FX + 16, DIV_Y + 20, "[B. RequestMirror — 응답 0 · 쓰기 2회]", 13, ACC, KR, "start", 600)
+
+def msg(a, b, y, label, c=MUTED, mk="ar", dash=None, lx=None):
+    x1, x2 = X[a], X[b]
+    s = 1 if x2 > x1 else -1
+    d.path(f"M {x1 + 6 * s} {y} L {x2 - 6 * s} {y}", c, 1.5, m=mk, dash=dash)
+    mx = lx if lx is not None else (x1 + x2) / 2
+    d.t(mx, y - 8, label, 13, c if c != MUTED else INK, font(label), "middle", 600)
+
+# ---- Region A: weight 카나리 ----
+msg("cli", "gw", 216, "A1. POST /orders", INFO, "info")
+msg("gw", "nw", 248, "A2. 10% 배정 전달", INFO, "info", lx=378)
+msg("nw", "db", 280, "A3. INSERT 주문 (1회)", OK, "ok")
+msg("nw", "cli", 312, "A4. 201 Created (신버전 응답 수신)", OK, "ok", dash="5 4", lx=378)
+
+# ---- Region B: RequestMirror ----
+msg("cli", "gw", 384, "B1. POST /orders", INFO, "info")
+msg("gw", "st", 416, "B2a. 원본 전달", OK, "ok")
+msg("st", "db", 448, "B3a. INSERT 주문 #1", OK, "ok", lx=756)
+msg("st", "cli", 480, "B4a. 201 Created (원본 응답)", OK, "ok", dash="5 4", lx=378)
+
+# 비동기 복제본 + 중복 쓰기 함정 (focal ACC)
+msg("gw", "nw", 512, "B2b. 비동기 복제본", ACC, "open-acc", dash="5 4", lx=378)
+msg("nw", "db", 544, "B3b. INSERT 주문 #2 (중복 쓰기)", ACC, "acc")
+msg("nw", "gw", 568, "B4b. 복제본 응답 폐기", WARN, "warn", dash="5 4", lx=566)
+
+d.legend(604, [
+    ("요청 · 카나리 경로", INFO),
+    ("원본 처리 · 정상 응답", OK),
+    ("복제 · 중복 쓰기 함정 (focal)", ACC),
+    ("복제본 응답 폐기", WARN),
+])
+
 d.save("13-02-filter-kinds-and-mirror-trap.svg")
 print("ok")

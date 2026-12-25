@@ -1,45 +1,61 @@
-# 13-03 §3 — 다른 층 이야기다
-# "네임스페이스가 달라도 통신은 되잖아"라는 반문이 출발점이라, 같은 두 네임스페이스를 두 층으로
-# 겹쳐 놓고 한 층은 뚫려 있고 한 층은 막혀 있음을 보인다. 막힌 자리가 focal.
-# 타입 스펙: type-layers.md — 네트워크 층과 오브젝트 층을 위아래로 놓고 대조한다 — 파드끼리는 통하는데 오브젝트 참조는
-#           막힌다는 것이 두 층을 나눈 이유다.
+# 13-03 §3 — 네트워크 층(허용)과 오브젝트 참조 층(기본 차단) 분리
+# 타입 스펙: type-layers
+# 같은 두 네임스페이스 사이에서도 파드 네트워크 층은 열려 있고 API 오브젝트 참조 층은 기본 차단됨을 위아래 2개 계층으로 대조한다.
+# 모든 좌표는 4의 배수이며, viewBox 폭 920 으로 본문 가독성을 유지한다.
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, BAD, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
-import ddx
+from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, BAD, INFO, KR, MONO
 
-d = D(1180, 656, "KUBERNETES IN ACTION · 13-03",
-      "통신은 되는데 참조는 막힌다",
-      "트래픽이 안 흐르는 이유는 네트워크가 막혀서가 아니라 참조 권한이 없어서다. "
-      "두 사실이 층이 달라 서로를 설명해 주지 않는다.",
-      "kiada 네임스페이스와 service-namespace 사이")
+W, H = 920, 428
+assert W % 4 == 0 and H % 4 == 0
 
-def layer(y0, label, left, right, arrow_c, verdict, verdict_c, focal, why):
-    ddx.band(d, y0, y0 + 216, label, x=24, w=1132)
-    cy = y0 + 112
-    for x0, (t, s) in ((110, left), (700, right)):
-        d.box(x0, cy - 66, 370, 132, PAPER, RULE, 0.9, 8)
-        d.t(x0 + 185, cy - 42, s, 11, SOFT, KR)
-        if focal and x0 == 700:
-            d.o.append(f'<rect x="{x0+95}" y="{cy-24}" width="180" height="62" rx="6" '
-                       f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-            d.t(x0 + 185, cy + 2, t, 12, ACC, KR, "middle", 600)
-        else:
-            ddx.node(d, x0 + 185, cy + 6, t, "", 180, 62, OK if not focal else INFO)
-    if focal:
-        d.path(f"M 484 {cy+6} L 640 {cy+6}", BAD, 1.5, m="bad", dash="6 5")
-        d.line(562, cy - 14, 562, cy + 26, BAD, 2.0)
-    else:
-        d.path(f"M 484 {cy+6} L 690 {cy+6}", OK, 1.5, m="ok")
-    d.t(587, cy + 52, verdict, 11, verdict_c, KR)
-    d.t(587, y0 + 190, why, 11, SOFT, KR)
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 13-03",
+    "네트워크 층과 오브젝트 참조 층의 분리",
+    "네임스페이스가 달라도 파드 간 네트워크 통신은 기본 허용되지만, Gateway API 오브젝트 참조는 별도 허가 없이 기본 차단되는 두 계층 차이를 보여 줍니다.",
+    lead="트래픽이 막히는 원인은 네트워크 단절이 아니라 상위 API 오브젝트 층의 참조 권한 부재입니다",
+)
 
-layer(100, "네트워크 층 — 파드 사이", ("파드 A", "kiada"), ("파드 B", "service-namespace"),
-      OK, "그냥 된다", OK, False, "11-01 의 flat 네트워크 — FQDN 으로 부르면 닿는다")
-layer(340, "오브젝트 층 — 선언 사이", ("HTTPRoute", "kiada"), ("Service", "service-namespace"),
-      BAD, "기본은 막힌다", BAD, True, "backendRefs 에 적어도 ResolvedRefs 가 RefNotPermitted 로 False")
+# Layer 1: L3·L4 네트워크 층 (허용)
+L1_Y, L_H = 100, 124
+d.box(24, L1_Y, 872, L_H, PAPER2, OK, 1.1, 8)
+d.t(44, L1_Y + 26, "L3/L4 NETWORK", 11, MUTED, MONO, "start")
+d.t(44, L1_Y + 54, "네트워크 층", 15, OK, KR, "start", 600)
+d.t(44, L1_Y + 78, "flat 파드 네트워크", 12, MUTED, KR, "start")
+d.t(44, L1_Y + 100, "FQDN 호출 기본 허용", 12, OK, KR, "start")
 
-d.t(24, 582, "안 막으면 아무 네임스페이스에서 남의 팀 내부 전용 서비스를 backendRefs 에 적어 외부로 노출할 수 있다 — "
-             "그리고 소유자는 그 사실을 모른다.", 11, MUTED, KR, "start")
-d.legend(608, [("뚫려 있다", OK), ("막혀 있다", BAD), ("허가가 필요한 쪽", ACC)])
+d.box(316, L1_Y + 28, 176, 68, PAPER, OK, 1.1, 6)
+d.t(404, L1_Y + 56, "파드 A", 13, INK, KR, "middle", 600)
+d.t(404, L1_Y + 78, "ns: kiada", 12, MUTED, MONO, "middle")
+
+d.path(f"M 492 {L1_Y + 62} L 688 {L1_Y + 62}", OK, 1.6, m="ok")
+d.t(590, L1_Y + 48, "직접 통신 허용", 12, OK, KR, "middle", 600)
+
+d.box(692, L1_Y + 28, 180, 68, PAPER, OK, 1.1, 6)
+d.t(782, L1_Y + 56, "파드 B", 13, INK, KR, "middle", 600)
+d.t(782, L1_Y + 78, "ns: payments", 12, MUTED, MONO, "middle")
+
+# Layer 2: API 오브젝트 참조 층 (focal 1곳)
+L2_Y = 240
+d.tone(24, L2_Y, 872, L_H, ACC, r=8, op="12", sw=1.4)
+d.t(44, L2_Y + 26, "API OBJECT REF", 11, MUTED, MONO, "start")
+d.t(44, L2_Y + 54, "오브젝트 참조 층", 15, ACC, KR, "start", 600)
+d.t(44, L2_Y + 78, "backendRefs · certRefs", 11, MUTED, MONO, "start")
+d.t(44, L2_Y + 100, "소유자 허가 필수", 12, ACC, KR, "start")
+
+d.box(316, L2_Y + 28, 176, 68, PAPER, INFO, 1.1, 6)
+d.t(404, L2_Y + 56, "Route · Gateway", 13, INFO, MONO, "middle", 600)
+d.t(404, L2_Y + 78, "ns: kiada", 12, MUTED, MONO, "middle")
+
+d.path(f"M 492 {L2_Y + 62} L 688 {L2_Y + 62}", BAD, 1.6, m="bad", dash="6 4")
+d.line(590, L2_Y + 48, 590, L2_Y + 76, BAD, 2.2)
+d.t(590, L2_Y + 40, "기본 차단", 12, BAD, KR, "middle", 600)
+d.t(590, L2_Y + 94, "RefNotPermitted", 11, BAD, MONO, "middle")
+
+d.box(692, L2_Y + 28, 180, 68, PAPER, BAD, 1.1, 6)
+d.t(782, L2_Y + 56, "Service · Secret", 13, INK, MONO, "middle", 600)
+d.t(782, L2_Y + 78, "ns: payments", 12, MUTED, MONO, "middle")
+
+d.legend(380, [("네트워크 허용", OK), ("참조 발신", INFO), ("기본 차단", BAD), ("허가 필요 층", ACC)])
 d.save("13-03-network-vs-reference-layers.svg")
 print("ok")

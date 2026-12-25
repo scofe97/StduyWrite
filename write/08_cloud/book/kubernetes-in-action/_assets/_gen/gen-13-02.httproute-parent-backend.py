@@ -1,43 +1,161 @@
-# 13-02 §1 — 위로 붙고 아래로 보낸다
-# HTTPRoute 는 두 방향으로 참조한다는 것이 요점이라, 좌우가 아니라 위아래로 놓아야
-# parentRefs 와 backendRefs 의 방향이 이름 그대로 읽힌다.
-# 타입 스펙: type-architecture.md — 구성요소 셋과 그 사이 연결. 연결의 *종류*가 값이다 — parentRefs 는 위를, backendRefs 는
-#           아래를 가리킨다. 트리는 모든 간선이 같은 뜻이라 이 둘을 구분해 담지 못한다.
-#           2026-08-28 정정: 처음에 dependency 로 적었으나 그 정본은 팬인(부모 둘)이나 순환이 있을 때만
-#           쓰라고 못 박는다. 여기엔 둘 다 없다.
+# 13-02 §1 — HTTPRoute 필드 연결도: parentRefs·hostnames·backendRefs가 Gateway와 Service에 연결되는 구조
+# 타입 스펙: type-er
+# 값 출처: 13-02 §1 본문 YAML(kiada, http, kiada.example.com, *.example.com, port 80, weight 1)
+# 같은 색 테두리가 연결 쌍이며 화살표는 찾는 쪽(HTTPRoute) -> 찾아지는 쪽(Gateway·Service)이다.
+# 선 교차를 없애기 위해 Gateway는 상단 우측, Service는 하단 우측에 두고 연결 통로를 분리했다.
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, KR, MONO
-import ddx
+from dd import D, ACC, OK, WARN, INFO, MUTED, INK, PAPER2, RULE, KR, MONO
 
-d = D(1120, 650, "KUBERNETES IN ACTION · 13-02",
-      "위로 붙고 아래로 보낸다",
-      "HTTPRoute 는 parentRefs 로 게이트웨이에 붙고 backendRefs 로 서비스에 보낸다. 둘 다 배열이라 "
-      "게이트웨이 여럿에 붙을 수도, 서비스 여럿으로 나눌 수도 있다.",
-      "kiada Gateway 와 kiada Service 를 잇는 가장 단순한 Route")
+def mix(c, bg, t):
+    a = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(bg[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x * t + y * (1 - t)):02X}" for x, y in zip(a, b))
 
-ddx.node(d, 560, 180, "Gateway  kiada", "플랫폼 팀이 만든 입구", 300, 76, INFO)
-d.o.append(f'<rect x="380" y="292" width="360" height="112" rx="6" '
-           f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-d.t(560, 322, "HTTPRoute  kiada", 13, ACC, MONO, "middle", 600)
-d.t(560, 346, "hostnames: kiada.example.com", 10, MUTED, MONO)
-d.t(560, 368, "이 호스트로 온 요청만 매칭", 11, MUTED, KR)
-ddx.node(d, 560, 500, "Service  kiada", "port: 80", 300, 76, OK)
+HL_INSET = 8
+TEXT_X = 20
+ROW = 22
+HL_H = ROW - 4      # 18
+HEAD = ROW + 10     # 32
+BOT = 12
+HL_SW = 1.0
+HL_STROKE_MIX = 0.55
+HL_FILL_ALPHA = "18"
+ARROW_SW = 1.4
+FS, CW = 12, 7.2
 
-d.path("M 560 288 L 560 222", ACC, 1.6, m="acc")
-d.t(576, 258, "parentRefs — 이 게이트웨이에 붙는다", 11, ACC, KR, "start")
-d.path("M 560 408 L 560 458", ACC, 1.6, m="acc")
-d.t(576, 438, "backendRefs — 여기로 보낸다", 11, ACC, KR, "start")
+W, H = 920, 664
+assert W % 4 == 0 and H % 4 == 0
 
-d.t(180, 180, "여럿일 수 있다", 11, SOFT, KR)
-d.t(180, 500, "여럿일 수 있다", 11, SOFT, KR)
-d.line(300, 180, 404, 180, MUTED, 0.8, "3 5")
-d.line(300, 500, 404, 500, MUTED, 0.8, "3 5")
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 13-02 §1",
+    "HTTPRoute가 Gateway와 Service를 잇는 필드 구조",
+    "HTTPRoute의 parentRefs.name, sectionName, hostnames, backendRefs.name과 port가 "
+    "Gateway 리스너와 Service 포트에 어떻게 매칭되는지 보여 주는 필드 연결도입니다.",
+    lead="위쪽 parentRefs는 Gateway 리스너를, 아래쪽 backendRefs는 Service와 포트를 가리킵니다",
+)
 
-d.t(24, 560, "만든 뒤 YAML 을 보면 없던 필드가 기본값으로 채워진다 — parentRefs 에 kind: Gateway, "
-             "backendRefs 에 kind: Service·weight: 1, rule 에 모든 요청을 받는 matches 가 붙는다.",
-     11, MUTED, KR, "start")
-d.t(24, 582, "참조가 특정 kind 로 고정되지 않고 가장 흔한 kind 로 기본값이 잡히는 이 패턴이 Gateway API 를 확장 가능하게 한다.",
-     11, MUTED, KR, "start")
-d.legend(602, [("붙는 곳·보낼 곳", INFO), ("Route 와 그 참조", ACC)])
+C_GW, C_SEC, C_HOST, C_SVC = (mix(c, PAPER2, HL_STROKE_MIX) for c in (INFO, WARN, ACC, OK))
+MK = {}
+for _c, _n in ((C_GW, "gw"), (C_SEC, "sec"), (C_HOST, "host"), (C_SVC, "svc")):
+    MK[_c] = "p_" + _n
+    d.o.insert(
+        d.o.index("</defs>"),
+        f'<marker id="p_{_n}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" '
+        f'markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="{_c}"/></marker>',
+    )
+
+def rc(by, n):
+    return by + HEAD + (n - 1) * ROW + ROW // 2
+
+def width(yaml, kind):
+    rows = yaml.strip("\n").split("\n")
+    w = max(len(r) for r in rows) * CW
+    return int(max(w, len(kind) * 7.8) + 2 * TEXT_X)
+
+def hl(bx, cy, bw, col):
+    d.o.append(
+        f'<rect x="{bx + HL_INSET}" y="{cy - HL_H / 2}" width="{bw - 2 * HL_INSET}" '
+        f'height="{HL_H}" rx="3" fill="{col}{HL_FILL_ALPHA}" stroke="{col}" stroke-width="{HL_SW}"/>'
+    )
+
+def res(bx, by, bw, kind, yaml, marks):
+    rows = yaml.strip("\n").split("\n")
+    h = HEAD + len(rows) * ROW + BOT
+    d.box(bx, by, bw, h, PAPER2, RULE, 1.0, 6)
+    fam = KR if any("가" <= c <= "힣" for c in kind) else MONO
+    d.t(bx + TEXT_X, by + 21, kind, 13, INK, fam, "start", 600)
+    for n, txt in enumerate(rows, 1):
+        cy = rc(by, n)
+        col = marks.get(n)
+        if col:
+            hl(bx, cy, bw, col)
+        ind = len(txt) - len(txt.lstrip())
+        s = txt.lstrip()
+        lfam = KR if any("가" <= c <= "힣" for c in s) else MONO
+        d.t(round(bx + TEXT_X + ind * CW, 1), cy + 4, s, FS, INK if col else MUTED, lfam, "start")
+    return h
+
+def link(pts, col):
+    d.arrow(pts, col, MK[col], ARROW_SW)
+
+ROUTE_YAML = """
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: kiada
+spec:
+  parentRefs:
+  - name: kiada
+    sectionName: http
+  hostnames:
+  - kiada.example.com
+  rules:
+  - backendRefs:
+    - name: kiada
+      port: 80
+      weight: 1
+"""
+
+GW_YAML = """
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: kiada
+spec:
+  listeners:
+  - name: http
+    port: 80
+    hostname: "*.example.com"
+"""
+
+SVC_YAML = """
+apiVersion: v1
+kind: Service
+metadata:
+  name: kiada
+spec:
+  ports:
+  - name: http
+    port: 80
+"""
+
+PX, PY = 32, 100
+PW = width(ROUTE_YAML, "HTTPRoute · kiada")
+RX = 520
+RW = max(width(GW_YAML, "Gateway · kiada"), width(SVC_YAML, "Service · kiada"), 360)
+GY = 100
+
+rh = res(PX, PY, PW, "HTTPRoute · kiada", ROUTE_YAML, {7: C_GW, 8: C_SEC, 10: C_HOST, 13: C_SVC, 14: C_SVC})
+gh = res(RX, GY, RW, "Gateway · kiada", GW_YAML, {4: C_GW, 7: C_SEC, 9: C_HOST})
+SY = GY + gh + 28
+sh = res(RX, SY, RW, "Service · kiada", SVC_YAML, {4: C_SVC, 8: C_SVC})
+
+PR, RL = PX + PW, RX
+assert PR + 100 < RL, (PR, RL)
+assert max(PY + rh, SY + sh) + 20 < H - 52, (PY + rh, SY + sh)
+
+# 위쪽 연결 (교차 없음): Gateway name -> sectionName -> hostname 교집합(focal)
+link([(PR - HL_INSET, rc(PY, 7)), (PR + 32, rc(PY, 7)), (PR + 32, rc(GY, 4)), (RL + HL_INSET - 2, rc(GY, 4))], C_GW)
+link([(PR - HL_INSET, rc(PY, 8)), (PR + 64, rc(PY, 8)), (PR + 64, rc(GY, 7)), (RL + HL_INSET - 2, rc(GY, 7))], C_SEC)
+link([(PR - HL_INSET, rc(PY, 10)), (PR + 96, rc(PY, 10)), (PR + 96, rc(GY, 9)), (RL + HL_INSET - 2, rc(GY, 9))], C_HOST)
+
+# 아래쪽 연결 (교차 없음): Service name, Service port (CEL 필수)
+link([(PR - HL_INSET, rc(PY, 13)), (PR + 64, rc(PY, 13)), (PR + 64, rc(SY, 4)), (RL + HL_INSET - 2, rc(SY, 4))], C_SVC)
+link([(PR - HL_INSET, rc(PY, 14)), (PR + 32, rc(PY, 14)), (PR + 32, rc(SY, 8)), (RL + HL_INSET - 2, rc(SY, 8))], C_SVC)
+
+# 카디널리티 표기 (1..N 관계)
+d.t(PR + 16, rc(PY, 7) - 10, "N", 11, INFO, MONO, "middle", 600)
+d.t(RL - 16, rc(GY, 4) - 10, "M", 11, INFO, MONO, "middle", 600)
+d.t(PR + 16, rc(PY, 13) - 10, "N", 11, OK, MONO, "middle", 600)
+d.t(RL - 16, rc(SY, 4) - 10, "M", 11, OK, MONO, "middle", 600)
+
+d.legend(H - 52, [
+    ("Gateway 이름", INFO),
+    ("리스너 선택", WARN),
+    ("호스트 교집합 (focal)", ACC),
+    ("Service · 포트", OK),
+])
+
 d.save("13-02-httproute-parent-backend.svg")
-print("ok")
+print("ok", PW, RW, PR, RL)

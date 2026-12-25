@@ -1,46 +1,102 @@
-# 13-03 §1 — 어디서 푸느냐가 어느 Route 를 쓰는지까지 정한다
-# 12-02 의 termination/passthrough 도식과 겹치지 않게, 여기서는 '그래서 어느 Route 오브젝트를
-# 쓰는가'까지 끌고 간다. listener 프로토콜 이름이 갈리는 이유도 같은 축이다.
-# 타입 스펙: type-architecture.md — 클라이언트 · 게이트웨이 · Route · 백엔드 구성도 두 벌.
-#           2026-08-29 정정: type-data-flow 로 적었으나 그 정본은 역할 레인 1~4 × 단계 열 ×
-#           타입 있는 페이로드 칩이 입력 계약인 데이터 플랫폼 전용 타입이다. 이 그림에 레인은 없다.
-#           type-architecture 의 Best for 에 "data-flow diagrams" 가 그대로 들어 있다.
+# 13-03 §1 — TLS 세 방식(Terminate · Passthrough · Re-encrypt) 경로 비교
+# 타입 스펙: type-flowchart
+# 클라이언트 HTTPS 요청이 리스너 프로토콜과 BackendTLSPolicy 유무에 따라 세 경로로 갈라지는 흐름을 상하 트랙으로 대조한다.
+# 모든 좌표는 4의 배수이며, viewBox 폭 920 으로 본문 가독성을 유지한다.
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, WARN, MUTED, SOFT, INK, KR, MONO
-import ddx
+from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, KR, MONO
 
-d = D(1220, 662, "KUBERNETES IN ACTION · 13-03",
-      "푸는 자리가 Route 종류까지 정한다",
-      "게이트웨이가 복호화하면 안의 HTTP 를 이해하므로 HTTPRoute 로 경로까지 가른다. "
-      "통과시키면 SNI 호스트명만 남아 TLSRoute 로 호스트만 가른다.",
-      "listener 프로토콜 이름이 HTTPS 와 TLS 로 갈리는 이유")
+W, H = 920, 524
+assert W % 4 == 0 and H % 4 == 0
 
-def row(y0, label, proto, gw_sub, route, route_sub, can, c, focal):
-    ddx.band(d, y0, y0 + 216, label, x=24, w=1172)
-    cy = y0 + 116
-    ddx.node(d, 160, cy, "클라이언트", "HTTPS", 200, 84, INFO)
-    ddx.node(d, 470, cy, "게이트웨이", gw_sub, 250, 84, focal=focal)
-    d.path(f"M 262 {cy} L 342 {cy}", ACC, 1.5, m="acc")
-    d.chip(302, cy - 28, proto, SOFT, 9)
-    if focal:
-        d.o.append(f'<rect x="{760-120}" y="{cy-42}" width="240" height="84" rx="6" '
-                   f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-        tc = ACC
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 13-03",
+    "TLS 종료 · 패스스루 · 재암호화 경로 비교",
+    "클라이언트 HTTPS 요청이 Terminate, Passthrough, BackendTLSPolicy Re-encrypt 세 경로에서 어느 지점에 복호화되고 어떤 Route 로 이어지는지 비교합니다.",
+    lead="게이트웨이가 어디서 암호화를 풀고 다시 맺는지에 따라 리스너 프로토콜과 Route · Policy 조합이 갈립니다",
+)
+
+# 시작 트리거
+d.tone(24, 88, 224, 28, INFO, r=14, op="14", sw=1.1)
+d.t(136, 106, "시작: 클라이언트 HTTPS 요청", 12, INFO, KR, "middle", 600)
+
+TRACKS = [
+    (
+        132,
+        "A. Terminate   (protocol: HTTPS · tls.mode: Terminate)",
+        ("A1 TLS", "A2 평문", "A3 HTTP"),
+        ("게이트웨이", "TLS 종료 · HTTP 파싱", OK, False),
+        ("HTTPRoute", "경로 · 헤더 라우팅", OK, False),
+        ("백엔드 파드", "평문 HTTP 수신", OK),
+        "ok",
+    ),
+    (
+        248,
+        "B. Passthrough   (protocol: TLS · tls.mode: Passthrough)",
+        ("B1 TLS", "B2 SNI", "B3 원본 TLS"),
+        ("게이트웨이", "복호화 생략 · SNI 판독", WARN, False),
+        ("TLSRoute", "SNI 호스트 라우팅", WARN, False),
+        ("백엔드 파드", "직접 TLS 종료", WARN),
+        "warn",
+    ),
+    (
+        364,
+        "C. Re-encrypt   (protocol: HTTPS + BackendTLSPolicy)",
+        ("C1 TLS", "C2 L7", "C3 새 TLS"),
+        ("게이트웨이", "1차 종료 · L7 처리", OK, False),
+        ("BackendTLSPolicy", "HTTPRoute · SAN 검증", ACC, True),
+        ("백엔드 파드", "재암호화 TLS 수신", OK),
+        "acc",
+    ),
+]
+
+for ty, header, arrows, gw, route, backend, mk in TRACKS:
+    d.box(24, ty, 872, 100, PAPER, RULE, 0.9, 8)
+    d.t(40, ty + 22, header, 12, MUTED, MONO, "start", 600)
+
+    ny = ty + 34
+    nh = 54
+    cy = ny + nh // 2  # ty + 61
+
+    # 1) 클라이언트 (oval rx=18)
+    d.box(40, ny, 128, nh, PAPER2, INFO, 1.1, 18)
+    d.t(104, ny + 24, "클라이언트", 13, INFO, KR, "middle", 600)
+    d.t(104, ny + 42, "HTTPS", 11, MUTED, MONO, "middle")
+
+    # 화살표 1
+    d.path(f"M 168 {cy} L 236 {cy}", INFO, 1.4, m="info")
+    d.t(202, cy - 8, arrows[0], 11, INFO, MONO, "middle", 600)
+
+    # 2) 게이트웨이
+    gw_t, gw_s, gw_c, _ = gw
+    d.box(240, ny, 184, nh, PAPER2, gw_c, 1.1, 6)
+    d.t(332, ny + 24, gw_t, 13, gw_c, KR, "middle", 600)
+    d.t(332, ny + 42, gw_s, 12, MUTED, KR, "middle")
+
+    # 화살표 2
+    ac2 = OK if mk == "ok" else (WARN if mk == "warn" else ACC)
+    d.path(f"M 424 {cy} L 492 {cy}", ac2, 1.4, m=mk)
+    d.t(458, cy - 8, arrows[1], 11, ac2, KR, "middle", 600)
+
+    # 3) Route / Policy (Track C focal 1곳)
+    rt_t, rt_s, rt_c, rt_focal = route
+    if rt_focal:
+        d.tone(496, ny, 176, nh, ACC, r=6, op="14", sw=1.4)
     else:
-        d.box(640, cy - 42, 240, 84, "#161B22", c, 1.1, 6); tc = c
-    d.t(760, cy - 12, route, 13, tc, MONO, "middle", 600)
-    d.t(760, cy + 12, route_sub, 11, MUTED, KR)
-    d.path(f"M 596 {cy} L 634 {cy}", MUTED, 1.5, m="ar")
-    ddx.node(d, 1050, cy, "백엔드", can, 220, 84, c)
-    d.path(f"M 882 {cy} L 936 {cy}", MUTED, 1.5, m="ar")
+        d.box(496, ny, 176, nh, PAPER2, rt_c, 1.1, 6)
+    d.t(584, ny + 24, rt_t, 13, rt_c, MONO, "middle", 600)
+    d.t(584, ny + 42, rt_s, 12, MUTED, KR, "middle")
 
-row(100, "termination — listener protocol: HTTPS", "TLS", "복호화한다 — 안이 HTTP 임을 안다",
-    "HTTPRoute", "경로 · 헤더까지 가른다", "평문 HTTP 를 받는다", OK, True)
-row(340, "passthrough — listener protocol: TLS", "TLS", "복호화하지 않는다",
-    "TLSRoute", "SNI 호스트만 가른다", "여기서 종료한다 · E2E", WARN, False)
+    # 화살표 3
+    d.path(f"M 672 {cy} L 740 {cy}", ac2, 1.4, m=mk)
+    d.t(706, cy - 8, arrows[2], 11, ac2, KR, "middle", 600)
 
-d.t(24, 596, "HTTPS 와 TLS 라는 이름이 갈리는 것은 게이트웨이가 무엇을 안다고 선언하는가가 다르기 때문이다. "
-             "아는 만큼만 가를 수 있다.", 11, MUTED, KR, "start")
-d.legend(614, [("클라이언트", INFO), ("안까지 안다", OK), ("호스트만 안다", WARN), ("이 자리에서 갈린다", ACC)])
+    # 4) 백엔드 파드
+    bk_t, bk_s, bk_c = backend
+    d.box(744, ny, 136, nh, PAPER2, bk_c, 1.1, 6)
+    d.t(812, ny + 24, bk_t, 13, bk_c, KR, "middle", 600)
+    d.t(812, ny + 42, bk_s, 12, MUTED, KR, "middle")
+
+d.legend(476, [("클라이언트", INFO), ("L7 가시 · 종료", OK), ("SNI만 · 통과", WARN), ("재암호화 정책", ACC)])
 d.save("13-03-tls-terminate-vs-passthrough.svg")
 print("ok")
