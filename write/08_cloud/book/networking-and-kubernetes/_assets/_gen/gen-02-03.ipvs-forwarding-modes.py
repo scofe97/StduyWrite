@@ -1,42 +1,41 @@
-# 02-03.ipvs-forwarding-modes — 세 포워딩 방식이 패킷의 어느 부분을 바꾸는가
-# 본문 요구: "NAT 는 주소 재작성 / DR 은 IP 그대로 목적지 MAC 만 / IP 터널링은 원본을
-#           다른 IP 데이터그램으로 감쌈" — 셋이 건드리는 자리가 다르다는 것이 논점.
-#           책이 DR 과 터널링 설명을 뒤바꿔 인쇄했으므로 focal 은 DR 의 MAC 셀에 건다.
-# 타입 스펙: type-dp-security-matrix.md 의 행 대조 — 행이 포워딩 방식, 열이 패킷의 구성부.
-#           계약이 "'비교 행렬' 처럼 스펙에 없는 이름을 쓰지 말라"고 못박은 자리라 스펙명으로 고쳤다.
-#           평가 대상이 role×component 가 아니라 방식×구성부라 열 폭만 이 내용에 맞춰 stride 로 잡는다.
+# 02-03.ipvs-forwarding-modes — IPVS 세 포워딩 방식이 패킷의 어느 부분을 바꾸는가
+# 본문 요구: NAT 는 IP 주소 재작성, DR 은 IP 그대로 목적지 MAC 만 재작성,
+#           IP 터널링(IPIP)은 원본 IP 데이터그램(IP 헤더·페이로드, MAC 미포함)을 새 IP 헤더로 감싼다.
+# 타입 스펙: type-dp-security-matrix — 행 = 포워딩 방식, 열 = 패킷 구성부.
+import sys; sys.path.insert(0, ".")
 import dd, ddx
 from dd import D, INK, MUTED, SOFT, RULE, ACC, WARN, INFO, PAPER2, KR, MONO
 
-W, H = 1000, 572
+W, H = 920, 572
 d = D(W, H, "IPVS · FORWARDING MODES",
       "세 포워딩 방식은 패킷의 어느 부분을 바꾸는가",
-      "NAT 는 IP 를, DR 은 목적지 MAC 만 바꾸고, IP 터널링은 원본을 그대로 둔 채 새 IP 헤더로 감싼다.",
-      lead="바꾸는 자리가 다르다 — NAT 는 L3, DR 은 L2, 터널링은 겉을 한 겹 더 씌운다")
+      "NAT 는 IP 헤더를, DR 은 목적지 MAC 헤더만 바꾸고, "
+      "IP 터널링(IPIP)은 원본 IP 데이터그램(IP 헤더·페이로드)에 새 IP 헤더를 덧씌운다.",
+      lead="바꾸는 층이 다르다 — NAT 는 L3 IP, DR 은 L2 MAC, IP 터널링은 L3 캡슐화")
 
-X0, TXTX, CELLX = 24, 48, 380      # stride 4 배수
-CW, GAP, CH = 176, 16, 56
-BANDS = [108, 244, 380]            # 높이 120, 간격 16
+X0, TXTX, CELLX = 20, 40, 344
+CW, GAP, CH = 164, 16, 56
+BANDS = [108, 244, 380]
 BH = 120
 
 ROWS = [
-    ("NAT", ["IP 주소 재작성"],
-     [("MAC 헤더", "그대로", INFO, CW),
+    ("NAT (kube-proxy 기본)", ["목적지 IP·포트 재작성", "응답도 로드밸런서 경유"],
+     [("MAC 헤더", "IPVS 직접 변경 없음", INFO, CW),
       ("IP 헤더", "목적지 재작성", WARN, CW),
       ("페이로드", "그대로", INFO, CW)]),
-    ("DR — Direct Routing", ["IP 그대로 · 목적지 MAC 만 재작성", "백엔드로 전달"],
-     [("MAC 헤더", "목적지 재작성", ACC, CW),
+    ("DR — Direct Routing", ["IP 그대로 · 목적지 MAC 만 교체", "응답은 클라이언트로 직행"],
+     [("MAC 헤더", "목적지 MAC 재작성", ACC, CW),
       ("IP 헤더", "그대로", INFO, CW),
       ("페이로드", "그대로", INFO, CW)]),
-    ("IP 터널링", ["원본 패킷을 다른 IP 데이터그램으로", "감싸 전송"],
-     [("새 IP 헤더", "바깥에 씌움", WARN, CW),
-      ("원본 패킷 그대로", "MAC · IP · 페이로드", INFO, CW * 2 + GAP)]),
+    ("IP 터널링 (IPIP)", ["원본 IP 데이터그램에", "새 IP 헤더를 감싸 전송"],
+     [("새 IP 헤더", "바깥에 캡슐화", WARN, CW),
+      ("원본 IP 데이터그램", "IP 헤더 · 페이로드", INFO, CW * 2 + GAP)]),
 ]
 
 for y0, (name, lines, cells) in zip(BANDS, ROWS):
     ddx.band(d, y0, y0 + BH, name, x=X0, w=W - 2 * X0, focal=False)
     for i, ln in enumerate(lines):
-        d.t(TXTX, y0 + 68 + i * 22, ddx.fit(ln, 12, CELLX - TXTX - 24, ln), 12, MUTED, KR, "start")
+        d.t(TXTX, y0 + 64 + i * 24, ddx.fit(ln, 12, CELLX - TXTX - 20, ln), 12, MUTED, KR, "start")
     x = CELLX
     for label, note, c, w in cells:
         y = y0 + 44
@@ -44,13 +43,11 @@ for y0, (name, lines, cells) in zip(BANDS, ROWS):
             d.tone(x, y, w, CH, ACC, 6, "12", 1.4)
         else:
             d.box(x, y, w, CH, PAPER2, c, 1.1, 6)
-        d.t(x + w // 2, y + 24, ddx.fit(label, 12, w - 20, label), 12, c, KR, "middle", 600)
-        d.t(x + w // 2, y + 43, ddx.fit(note, 11, w - 20, note), 11,
-            MUTED if c is not ACC else ACC,
-            MONO if all(ord(ch) < 128 or ch in '·' for ch in note) else KR)
+        d.t(x + w // 2, y + 24, ddx.fit(label, 12, w - 16, label), 12, c, KR, "middle", 600)
+        d.t(x + w // 2, y + 44, ddx.fit(note, 12, w - 16, note), 12,
+            ACC if c is ACC else MUTED, KR)
         x += w + GAP
 
-# 책이 DR·터널링 설명을 뒤바꿔 인쇄한 정오는 본문 인용 블록이 맡는다
-d.legend(516, [("그대로", INFO), ("바뀌는 자리", WARN), ("책이 뒤바꿔 설명한 곳", ACC)])
+d.legend(516, [("IPVS 미변경 · 유지", INFO), ("L3 재작성 · 캡슐화 (NAT · IPIP)", WARN), ("L2 MAC 만 재작성 (DR)", ACC)])
 d.save("02-03.ipvs-forwarding-modes.svg")
 print("ok ipvs-forwarding-modes")

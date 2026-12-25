@@ -1,42 +1,35 @@
-# 02-03.rule-token-gates — 규칙 한 줄을 토큰으로 쪼개면 패킷을 바꾸는 것은 하나뿐
-# 본문 요구: "커널은 규칙을 토큰 단위로 왼쪽에서 오른쪽으로 훑습니다. 위 그림은
-#            `iptables -t nat -S KUBE-SEP-2MJG2J3URJK2NCRL` 이 뱉은 문자열을
-#            그 순서 그대로 늘어놓은 것입니다." → 가로 좌→우 순서가 본문이 정한 규격이다.
-# 타입 스펙: type-flowchart.md — 관문을 한 줄로 세우고 조건 불일치 가지를 아래로 뺀다.
-#           패킷을 실제로 바꾸는 칸 하나에만 focal.
-# 2026-08-28 재작성: 앞 판은 원본 규칙 문자열이 도식에 없어 "무엇을 쪼갠 것인지"가 안 보였다
-#           (학습자 피드백 — "저게 뭘 설명하는지 모르겠다"). 실제 한 줄을 맨 위에 그대로 싣고
-#           번호 칩으로 아래 칸과 잇는다. 연결선을 쓰지 않는 것은 네 갈래가 한 통로에서
-#           겹치고 비스듬해지기 때문 — 번호가 그 일을 대신한다(primitive-annotation).
-# 좌표: Layout conventions 타입이라 공식이 없다 — 칸 stride 240, 전부 4의 배수.
+# 02-03.rule-token-gates — 규칙 한 줄을 1~5 토큰으로 쪼개 관문과 타깃을 보인다
+# 본문 요구: iptables -t nat -S KUBE-SEP-2MJG2J3URJK2NCRL 원본 한 줄을 1~5 번호로 나눠
+#           -p tcp 만 조건 필터링, -m comment·-m tcp 는 항상 참(통과), 마지막 -j DNAT 만 헤더를 바꾼다.
+# 타입 스펙: type-flowchart — 1~5 관문 흐름, 조건 불일치 분기(아래 왼쪽), DNAT 변환 결과(아래 오른쪽).
+import sys; sys.path.insert(0, ".")
 import dd, ddx
 from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, PAPER, PAPER2, KR, MONO
 
-W, H = 1000, 672
+W, H = 1000, 696
 d = D(W, H, "ONE iptables RULE · GATES THEN ONE TARGET",
-      "규칙 한 줄은 관문의 연속 — 조건은 통과 여부만 정하고 타깃 하나가 패킷을 바꾼다",
-      "맨 위가 실제 규칙 한 줄이다. 번호가 그 토막과 아래 칸을 잇는다. "
-      "앞의 셋은 통과 여부만 정하고, 헤더를 고치는 것은 마지막 -j 하나뿐이다.",
-      lead="맨 위 한 줄이 원본 · 번호가 토막과 아래 칸을 잇는다 · 헤더를 고치는 것은 마지막 -j 하나뿐")
+      "규칙 한 줄은 관문의 연속 — 조건 통과 후 타깃 하나만 패킷을 바꾼다",
+      "맨 위 원본 한 줄의 1~5 토막이 아래 1~5 칸과 짝을 이룬다. "
+      "2번만 조건으로 거르고 3·4번은 항상 참으로 통과하며, 5번 -j DNAT 만 목적지를 바꾼다.",
+      lead="위 1~5 토막이 아래 1~5 칸과 대응 · 3·4번은 항상 참(통과) · 헤더 변경은 5번 -j 하나뿐")
 
-BW, BH, GAP = 184, 104, 62   # 코리도어 11px 수용
-CX = [48 + BW // 2 + i * (BW + GAP) for i in range(4)]           # 140 380 620 860
-CY, SKIP_CY = 372, 528
-STRIP_Y = 208                                                     # 원본 한 줄의 baseline
-CHIP_Y = 176                                                      # 번호 칩
-BAR_Y = 220                                                       # 토막 밑줄
+BW, BH, GAP = 160, 100, 28
+CX = [44 + BW // 2 + i * (BW + GAP) for i in range(5)]           # 124 312 500 688 876 (모두 4의 배수)
+CY, SKIP_CY = 376, 552
+STRIP_Y, CHIP_Y, BAR_Y = 204, 172, 216
 
-ddx.band(d, 104, 600, "iptables -t nat -S KUBE-SEP-2MJG2J3URJK2NCRL 출력 한 줄 원본")
+ddx.band(d, 100, 624, "원본: iptables -t nat -S KUBE-SEP-2MJG…")
 
-# ── 원본 한 줄 — 토막마다 (문자열, 번호, 색) ────────────────────────────────
-# mono 13px 기준 라틴 폭 0.62em 예산으로 x 를 누적한다. 토막 사이 18px.
-SEG = [("-A KUBE-SEP-2MJG…",                        "1", SOFT),
-       ("-p tcp",                                    "2", INFO),
-       ('-m comment --comment "…"',                  "3", SOFT),
-       ("-m tcp",                                    "3", SOFT),
-       ("-j DNAT --to-destination 10.244.1.66:8080", "4", ACC)]
+# ── 원본 한 줄 (1~5 중복 없이 분리) ──
+SEG = [
+    ("-A KUBE-SEP-2MJG…",                        "1", SOFT),
+    ("-p tcp",                                    "2", INFO),
+    ('-m comment --comment "…"',                  "3", SOFT),
+    ("-m tcp",                                    "4", SOFT),
+    ("-j DNAT --to-destination 10.244.1.66:8080", "5", ACC),
+]
 
-CW, SEG_GAP, X0 = 13 * 0.62, 18, 56
+CW, SEG_GAP, X0 = 13 * 0.62, 18, 48
 x = X0
 for txt, num, c in SEG:
     w = len(txt) * CW
@@ -44,57 +37,66 @@ for txt, num, c in SEG:
     d.t(x, STRIP_Y, txt, 13, INK if c is ACC else MUTED, MONO, "start")
     d.chip(x + w / 2, CHIP_Y, num, c)
     x += w + SEG_GAP
-assert x < W - 24, f"원본 한 줄이 캔버스를 넘는다: {x:.0f}px"
+assert x < W - 20, f"원본 한 줄 넘침: {x:.0f}px"
 
-d.t(56, 152, "실제 규칙 한 줄", 11, SOFT, KR, "start", 600)
+d.t(48, 148, "실제 규칙 한 줄 (토큰 1~5)", 13, SOFT, KR, "start", 600)
 
-# ── 토막이 하는 일 ──────────────────────────────────────────────────────────
-STAGE = ["어디에 넣을 규칙인가", "이 패킷이 조건에 맞나", "커널이 안 보는 토큰", "패킷을 바꾸는 자리"]
-NODES = [("-A KUBE-SEP-2MJG…", "이 규칙이 놓일 체인", "조건도 동작도 아님", False),
-         ("-p tcp", "통과 여부만 결정", "이 줄의 유일한 조건", False),
-         ("-m comment · -m tcp", "판정 영향 없음", "사람용 메모와 빈 토큰", False),
-         ("-j DNAT", "목적지 교체", "dst → 10.244.1.66:8080", True)]
-EDGE = ["다음 토큰", "TCP 맞음", "조건 충족"]
-
+# ── 1~5 칸 ──
+STAGE = ["속할 체인", "조건 검사", "항상 참(통과)", "항상 참(통과)", "패킷 변경"]
+NODES = [
+    ("-A KUBE-SEP-…", "규칙 배치 위치", "조건·동작 아님", False),
+    ("-p tcp", "프로토콜 대조", "유일한 필터", False),
+    ("-m comment", "사람용 메모", "항상 참(통과)", False),
+    ("-m tcp", "추가 옵션 없음", "항상 참(통과)", False),
+    ("-j DNAT", "목적지 교체", "10.244.1.66:8080", True),
+]
 for cx, s in zip(CX, STAGE):
-    d.t(cx, 288, s, 12, SOFT, KR, "middle", 600)
-for cx, (t, s, tag, focal), (_, num, c) in zip(CX, NODES, [SEG[0], SEG[1], SEG[2], SEG[4]]):
+    d.t(cx, 292, s, 13, SOFT, KR, "middle", 600)
+
+for cx, (t, s, tag, focal), (_, num, c) in zip(CX, NODES, SEG):
     x0, y0 = cx - BW // 2, CY - BH // 2
     if focal:
         d.o.append(f'<rect x="{x0}" y="{y0}" width="{BW}" height="{BH}" rx="6" '
-                   f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>'); tc = ACC
+                   f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
+        tc = ACC
     else:
-        d.box(x0, y0, BW, BH, PAPER2, RULE, 1.1, 6); tc = INK
-    d.chip(x0 + 16, y0 - 12, num, c)                              # 위 토막과 같은 번호 — 테두리 위에 얹지 않고 바깥에 세운다
-    d.t(cx, CY - 20, ddx.fit(t, 12, BW - 16, t), 12, tc, MONO, "middle", 600)
-    d.t(cx, CY + 4, ddx.fit(s, 12, BW - 14, s), 12, MUTED, KR)
-    d.t(cx, CY + 28, ddx.fit(tag, 11, BW - 12, tag), 11, ACC if focal else SOFT,
-        MONO if all(ord(ch) < 128 or ch in '·-.:→' for ch in tag) else KR)
-for i, lab in enumerate(EDGE):
+        d.box(x0, y0, BW, BH, PAPER2, RULE, 1.1, 6)
+        tc = INK
+    d.chip(x0 + 18, y0 - 14, num, c)
+    d.t(cx, CY - 18, ddx.fit(t, 12, BW - 14, t), 12, tc, MONO, "middle", 600)
+    d.t(cx, CY + 6, ddx.fit(s, 13, BW - 12, s), 13, MUTED, KR)
+    is_mono = all(ord(ch) < 128 or ch in '·-.:→' for ch in tag)
+    d.t(cx, CY + 30, ddx.fit(tag, 12 if is_mono else 13, BW - 10, tag),
+        12 if is_mono else 13, ACC if focal else SOFT, MONO if is_mono else KR)
+
+for i in range(4):
     a, b = CX[i] + BW // 2, CX[i + 1] - BW // 2
-    d.path(f"M {a+6} {CY} L {b-10} {CY}", MUTED, 1.5, m="ar")
-    d.t((a + b) // 2, CY - 16, ddx.fit(lab, 11, GAP - 6, f"corridor {lab}"), 11, MUTED, KR)
+    d.path(f"M {a+4} {CY} L {b-6} {CY}", MUTED, 1.4, m="ar")
 
-# ── 조건이 어긋나면 뒤 토큰은 아예 평가되지 않는다 ─────────────────────────
-d.box(CX[1] - 116, SKIP_CY - 44, 232, 88, PAPER2, RULE, 1.1, 6)
-d.t(CX[1], SKIP_CY - 14, "규칙 전체 건너뜀", 13, MUTED, KR, "middle", 600)
-d.t(CX[1], SKIP_CY + 8, "뒤 토큰 미평가", 12, MUTED, KR)
-d.t(CX[1], SKIP_CY + 28, "헤더 불변 · 다음 줄로", 11, SOFT, KR)
-d.path(f"M {CX[1]} {CY+BH//2+6} L {CX[1]} {SKIP_CY-44-10}", MUTED, 1.4, m="ar", dash="6 5")
-d.t(CX[1] + 14, (CY + BH // 2 + SKIP_CY - 44) // 2 + 4, "TCP 아님", 11, MUTED, KR, "start")
+# ── 분기 1: 2번 불일치 시 건너뜀 ──
+d.box(CX[1] - 112, SKIP_CY - 44, 224, 88, PAPER2, RULE, 1.1, 6)
+d.t(CX[1], SKIP_CY - 12, "규칙 전체 건너뜀", 13, MUTED, KR, "middle", 600)
+d.t(CX[1], SKIP_CY + 10, "뒤 토큰 미평가", 13, MUTED, KR)
+d.t(CX[1], SKIP_CY + 32, "헤더 불변 · 다음 줄로", 12, SOFT, KR)
+d.path(f"M {CX[1]} {CY+BH//2+4} L {CX[1]} {SKIP_CY-44-8}", MUTED, 1.4, m="ar", dash="6 5")
+d.t(CX[1] + 12, (CY + BH // 2 + SKIP_CY - 44) // 2 + 4, "TCP 아님", 13, MUTED, KR, "start")
 
-# ── 걸렸을 때 실제로 무엇이 달라지는가 ────────────────────────────────────
-BX, BY, BBW = 552, SKIP_CY, 176
-for i, (lab, val, c) in enumerate((("규칙에 걸리기 전", "dst 10.96.192.224:8080", MUTED),
-                                   ("걸린 뒤", "dst 10.244.1.66:8080", ACC))):
-    x0 = BX + i * (BBW + 72)
-    d.box(x0, BY - 44, BBW, 88, PAPER2, c if c is ACC else RULE, 1.1, 6)
-    d.t(x0 + BBW // 2, BY - 12, lab, 12, c, KR, "middle", 600)
-    d.t(x0 + BBW // 2, BY + 14, val, 11, c, MONO)
-d.path(f"M {BX+BBW+8} {BY} L {BX+BBW+64} {BY}", ACC, 1.6, m="acc")
-d.t(BX + BBW + 36, BY - 12, "-j DNAT", 11, ACC, MONO)
+# ── 분기 2: 5번 DNAT → 패킷 주소 변화 (5번 카드에서 아래 박스로 연결선 명시) ──
+BX, BY, BBW, BGAP = 492, SKIP_CY, 200, 64
+d.path(f"M {CX[4]} {CY+BH//2+4} L {CX[4]} {BY-44-8}", ACC, 1.6, m="acc")
+d.t(CX[4] - 12, (CY + BH // 2 + BY - 44) // 2 + 4, "조건 충족", 13, ACC, KR, "end")
 
-# '패킷을 바꾸는 것은 마지막 -j 하나뿐'과 판정 무관 토큰 설명은 본문 산문이 맡는다
-d.legend(616, [("패킷을 바꾸는 자리", ACC), ("유일한 조건", INFO), ("판정 무관", SOFT)])
+for i, (lab, val, c) in enumerate((
+    ("규칙 적용 전", "dst 10.96.192.224:8080", MUTED),
+    ("5번 DNAT 적용 후", "dst 10.244.1.66:8080", ACC),
+)):
+    x0 = BX + i * (BBW + BGAP)
+    d.box(x0, BY - 44, BBW, 88, PAPER2, c if c is ACC else RULE, 1.2 if c is ACC else 1.1, 6)
+    d.t(x0 + BBW // 2, BY - 12, lab, 13, c, KR, "middle", 600)
+    d.t(x0 + BBW // 2, BY + 16, val, 12, c, MONO)
+d.path(f"M {BX+BBW+6} {BY} L {BX+BBW+BGAP-8} {BY}", ACC, 1.6, m="acc")
+d.t(BX + BBW + BGAP // 2, BY - 12, "-j DNAT", 11, ACC, MONO)
+
+d.legend(644, [("패킷 변경 자리", ACC), ("유일한 조건", INFO), ("항상 참 · 자리 표시", SOFT)])
 d.save("02-03.rule-token-gates.svg")
 print("ok rule-token-gates")

@@ -411,7 +411,7 @@ iptables -F CUSTOM_IN
 iptables -X CUSTOM_IN
 ```
 
-`RETURN` 이 체인 순회를 멈추는 범위와 `ACCEPT` 와의 차이는 [타깃의 종결 범위](../../../../08_cloud/book/networking-and-kubernetes/02-03.iptables%C2%B7IPVS%C2%B7eBPF%20%E2%80%94%20kube-proxy%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20%EC%84%B8%20%EA%B8%B0%EC%88%A0.md#타깃의-종결-범위--다음-줄이-체인이-테이블패킷-전체)에 정리돼 있습니다.
+`RETURN` 이 체인 순회를 멈추는 범위와 `ACCEPT` 와의 차이는 [타깃의 종결 범위](../../../../08_cloud/book/networking-and-kubernetes/02-03.iptables%C2%B7IPVS%C2%B7eBPF%20%E2%80%94%20kube-proxy%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20%EC%84%B8%20%EA%B8%B0%EC%88%A0.md#타깃의-네-가지-종결-범위)에 정리돼 있습니다.
 
 ### 목적지와 출발지 주소 바꾸기
 
@@ -713,7 +713,7 @@ iptables -V                     # iptables v1.8.10 (nf_tables)
 readlink -f /usr/sbin/iptables  # /usr/sbin/xtables-nft-multi
 ```
 
-`(legacy)` 는 `get/setsockopt` 기반 `x_tables` 커널 API 를 씁니다. `(nf_tables)` 는 `nft_compat` 를 거쳐 `nf_tables` 서브시스템에 규칙을 넣습니다. 이 Rocky Linux 9 컨테이너는 `iptables-nft` 만 제공하며 `iptables-legacy` 는 설치돼 있지 않습니다. `iptables-nft` 와 kube-proxy `nftables` 모드의 차이는 [심화 학습](../../../../08_cloud/book/networking-and-kubernetes/02-03.iptables%C2%B7IPVS%C2%B7eBPF%20%E2%80%94%20kube-proxy%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20%EC%84%B8%20%EA%B8%B0%EC%88%A0.md#심화-학습)에 있습니다.
+`(legacy)` 는 `get/setsockopt` 기반 `x_tables` 커널 API 를 씁니다. `(nf_tables)` 는 `nft_compat` 를 거쳐 `nf_tables` 서브시스템에 규칙을 넣습니다. 이 Rocky Linux 9 컨테이너는 `iptables-nft` 만 제공하며 `iptables-legacy` 는 설치돼 있지 않습니다. `iptables-nft` 와 kube-proxy `nftables` 모드의 차이는 [결정 치트시트](../../../../08_cloud/book/networking-and-kubernetes/02-03.iptables%C2%B7IPVS%C2%B7eBPF%20%E2%80%94%20kube-proxy%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20%EC%84%B8%20%EA%B8%B0%EC%88%A0.md#결정-치트시트)에 있습니다.
 
 ### 이름 풀이로 -L 이 느릴 때
 
