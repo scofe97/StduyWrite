@@ -176,6 +176,12 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 | [tcpdump](./net/tcpdump.md) | `tcpdump` | CLI 서버에서 BPF 필터로 SYN·SYN-ACK·RST·ICMP 를 직접 잡아 송수신·드롭 여부를 증명할 때 |
 | [curl](./net/curl.md) | `curl` | HTTP·HTTPS 요청으로 DNS·TCP·TLS·HTTP 구간별 실패와 종료 코드(`6`·`7`·`28`·`35`·`52`·`56`·`60`)를 판독할 때 |
 | [mtr](./net/mtr.md) | `mtr` | 홉별 손실률과 지연을 연속 집계하고, 중간 홉 ICMP rate-limit 허위 손실을 최종 홉 기준으로 가릴 때 |
+| [ip](./net/ip.md) | `ip` | 인터페이스 주소·링크·라우팅 표(`route get`·특수 라우트)·이웃(ARP/NDP)·네임스페이스를 조회·설정할 때 |
+| [ping](./net/ping.md) | `ping` | ICMP 도달·RTT·손실과 DF 크기 시험(`-M do -s`)으로 경로 MTU 한계를 확인하고 Linux·macOS 옵션 차이를 가릴 때 |
+| [conntrack](./net/conntrack.md) | `conntrack` | Netfilter 연결 추적 테이블의 현재 수·CPU별 드롭/실패 카운터(`-S`)·실시간 이벤트(`-E`)·개별 플로우 삭제(`-D`)를 진단할 때 |
+| [tracepath](./net/tracepath.md) | `tracepath` | 비권한으로 홉별 경로와 경로 MTU(`pmtu`) 감소·블랙홀·비대칭 경로를 함께 추적할 때 |
+| [dig](./net/dig.md) | `dig` | `@서버` 분리 질의·레코드 타입·`+trace`·`+tcp`·`+dnssec` 로 DNS 응답 헤더·권한 위임·캐시 잔여 TTL 을 진단할 때 |
+| [nft](./net/nft.md) | `nft` | nftables 테이블·체인·핸들 조회·원자적 검증/적용(`-c -f`/`-f`)·set·`monitor trace` 로 패킷 필터링을 관리할 때 |
 
 
 
