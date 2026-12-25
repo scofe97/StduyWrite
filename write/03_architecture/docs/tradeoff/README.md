@@ -32,7 +32,7 @@ updated: 2026-12-19
 - 변경 용이성·결합도 같은 소프트웨어 모듈의 품질 속성 기초는 [아키텍트의 관점과 품질 속성 트레이드오프](../../01_foundation/01-03.아키텍트의%20관점과%20품질%20속성%20트레이드오프.md)가 맡습니다.
 - AWS DR 토폴로지·비용 최적화·K8s FinOps 구현 절차는 [08_cloud/docs/public-cloud](../../../08_cloud/docs/public-cloud/README.md)에 둡니다.
 - 합의 알고리즘·복제 이론 원리는 [합의 알고리즘 — Raft·Paxos·리더 선출과 쿼럼](../../../05_data/docs/distributed/01-01.합의%20알고리즘%20—%20Raft·Paxos·리더%20선출과%20쿼럼.md)이 맡습니다.
-- SLO·Error Budget 계산과 알림은 [SLO와 알림](../../../06_observability/01_Foundations/01-04.SLO와%20알림%20—%20Error%20Budget%2C%20Burn%20Rate.md)에서, 부하 측정 게이트는 [k6 부하 테스트·성능 회귀 게이트](../../../07_devops/docs/gitops/01-07.k6%20부하%20테스트·성능%20회귀%20게이트.md)에서 다룹니다.
+- SLO·Error Budget 계산과 알림은 [SLO와 알림](../../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md)에서, 부하 측정 게이트는 [k6 부하 테스트·성능 회귀 게이트](../../../07_devops/docs/gitops/01-07.k6%20부하%20테스트·성능%20회귀%20게이트.md)에서 다룹니다.
 
 
 

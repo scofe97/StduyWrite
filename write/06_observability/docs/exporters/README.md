@@ -7,7 +7,7 @@ related:
   - ../../README.md
   - ../../observability-keywords.md
   - ../../book/mastering_prometheus/08-01.Node%20Exporter%20—%20exporter%20의%20해부와%20collector.md
-  - ../../01_Foundations/01-02.관측%20기술스택.md
+  - ../foundations/01-01.관측%20기술스택.md
 updated: 2026-12-19
 ---
 
@@ -33,5 +33,5 @@ updated: 2026-12-19
 - [관측 공식 문서 노트](../README.md) — docs 하위 주제 폴더 전체 지도
 - [06_observability MOC](../../README.md) — 관측성 상위 목차와 폴더 경계 기준
 - [08-01.Node Exporter — exporter 의 해부와 collector](../../book/mastering_prometheus/08-01.Node%20Exporter%20—%20exporter%20의%20해부와%20collector.md) — exporter 세 부품과 collector 병렬 실행 원리
-- [01-02.관측 기술스택](../../01_Foundations/01-02.관측%20기술스택.md) — 신호 생산·수집·저장·시각화 4단계 계층과 신호 흐름
+- [01-01.관측 기술스택](../foundations/01-01.관측%20기술스택.md) — 신호 생산·수집·저장·시각화 4단계 계층과 신호 흐름
 - [01-02.GitOps 시크릿 관리 패턴 비교](../../../07_devops/docs/secrets/01-02.GitOps%20시크릿%20관리%20패턴%20비교.md) — exporter 자격증명의 GitOps·시크릿 볼륨 전달 패턴

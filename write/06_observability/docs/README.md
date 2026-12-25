@@ -1,23 +1,25 @@
 ---
 title: 06_observability/docs — 관측 공식 문서 노트
-tags: [moc, observability, official-docs, audit, exporters, incident-management, opentelemetry, platform]
+tags: [moc, observability, official-docs, audit, exporters, foundations, incident-management, lgtm, opentelemetry, platform]
 status: draft
 related:
   - ../README.md
   - ../observability-keywords.md
   - audit/README.md
   - exporters/README.md
+  - foundations/README.md
   - incident-management/README.md
+  - lgtm/README.md
   - opentelemetry/README.md
   - platform/README.md
-updated: 2026-12-21
+updated: 2026-12-25
 ---
 
 # 관측 공식 문서 노트
 
 ---
 
-> 단행본 정독과 분리해 공식 문서와 1차 자료로 정리한 관측 운영 노트 9편의 지도입니다. 각 폴더의 읽기 순서와 상세 주제는 하위 README에서 확인합니다.
+> 단행본 정독과 분리해 공식 문서와 1차 자료로 정리한 관측 운영 노트 21편의 지도입니다. 각 폴더의 읽기 순서와 상세 주제는 하위 README에서 확인합니다.
 
 ## 폴더별 주제
 
@@ -27,12 +29,16 @@ updated: 2026-12-21
   - 01 감사 로그 수집·불변 보존·이상 탐지 경보
 - [exporters/](exporters/README.md) 2편. 데이터베이스·미들웨어 exporter 운영과 합성 모니터링 프로브를 다룹니다.
   - 01 데이터베이스·미들웨어 exporter / 02 합성 모니터링·프로브 exporter
+- [foundations/](foundations/README.md) 4편. 관측 4단계 계층과 시그널 모델, SLO·Burn Rate 알림 설계, Logback 로그 생산 기초를 다룹니다.
+  - 01 관측 아키텍처·시그널·SLO / 02 애플리케이션 로깅
 - [incident-management/](incident-management/README.md) 4편. 장애 대응 절차와 메트릭·로그 상관 분석, AI 보조 RCA를 다룹니다.
-  - 01 장애 대응 SOP·런북·포스트모템·상관 분석과 AI 보조 RCA
+  - 01 장애 대응 절차·양식 / 02 장애 조사·상관 분석과 AI RCA
+- [lgtm/](lgtm/README.md) 7편. Grafana Alloy·Beyla·Loki·Tempo·Mimir·Core 컴포넌트 아키텍처와 Kubernetes 통합 배포를 다룹니다.
+  - 01 수집·계측 / 02 저장 백엔드 / 03 시각화·통합 배포
 - [opentelemetry/](opentelemetry/README.md) 1편. Kubernetes 환경의 OTel 자동계측과 Collector 샘플링·보호 가드를 다룹니다.
   - 01 자동계측과 Collector 운영
-- [platform/](platform/README.md) 1편. 상용 통합 관측 SaaS와 오픈소스 스택의 아키텍처·비용·종속을 비교합니다.
-  - 01 통합 관측 플랫폼 비교
+- [platform/](platform/README.md) 2편. 상용 통합 관측 SaaS와 오픈소스 스택 비교, 메타 모니터링·Dead Man's Switch와 관측 경로 분리를 다룹니다.
+  - 01 통합 관측 플랫폼 비교 / 02 메타 모니터링
 
 
 

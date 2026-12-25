@@ -32,4 +32,4 @@ updated: 2026-12-19
 - [06_observability MOC](../../README.md) — 관측성 대분류 목차와 폴더 경계 기준
 - [14-01.Prometheus 와 OpenTelemetry 통합](../../book/mastering_prometheus/14-01.Prometheus%20와%20OpenTelemetry%20통합%20—%20규격·Collector·OTLP%20수신구.md) — OTel 명세 구조와 OTLP 프로토콜·Prometheus 수신구 정본
 - [03-01.분산 추적·Baggage·라우팅 헤더](../../../04_messaging/docs/contract/03-01.분산%20추적·Baggage·라우팅%20헤더.md) — Outbox·Kafka 비동기 경계의 W3C `traceparent`·`baggage` 전파 정본
-- [02-06.Grafana Beyla](../../02_LGTMStack/02-06.Grafana%20Beyla.md) — 커널 수준 eBPF 무코드 자동계측과의 역할 비교
+- [01-02.Grafana Beyla](../lgtm/01-02.Grafana%20Beyla.md) — 커널 수준 eBPF 무코드 자동계측과의 역할 비교

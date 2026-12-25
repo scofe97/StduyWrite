@@ -144,7 +144,7 @@ updated: 2026-12-21
 | C-05 | 메시 전체에 사이드카와 mTLS 를 켠 뒤 외부 호스트나 비표준 프로토콜을 쓰는 워크로드의 아웃바운드 연결만 실패합니다 | [Gateway·TLS 종료·ext-authz](../../08_cloud/docs/istio/03-02.Gateway%C2%B7TLS%20%EC%A2%85%EB%A3%8C%C2%B7ext-authz.md) | |
 | C-06 | 하위 서비스가 느려질 때 재시도를 켰는데 전체 지연과 오류율이 함께 치솟습니다 | [실패를 견디는 일을 프록시로 옮겼을 때](../../08_cloud/book/istio-in-action/06-01.%EC%8B%A4%ED%8C%A8%EB%A5%BC%20%EA%B2%AC%EB%94%94%EB%8A%94%20%EC%9D%BC%EC%9D%84%20%ED%94%84%EB%A1%9D%EC%8B%9C%EB%A1%9C%20%EC%98%AE%EA%B2%BC%EC%9D%84%20%EB%95%8C.md) | |
 | C-07 | 자동계측을 켠 뒤 오류가 난 요청의 분산 추적 절반이 조회되지 않습니다 | [OTel Operator 자동계측·Collector 샘플링](../../06_observability/docs/opentelemetry/01-01.OTel%20Operator%20%EC%9E%90%EB%8F%99%EA%B3%84%EC%B8%A1%C2%B7Collector%20%EC%83%98%ED%94%8C%EB%A7%81.md) | |
-| C-08 | 로그 양은 비슷한데 로그 저장소의 쿼리가 느려지고 메모리 사용량이 급증합니다 | [Grafana Loki](../../06_observability/02_LGTMStack/02-03.Grafana%20Loki.md) | |
+| C-08 | 로그 양은 비슷한데 로그 저장소의 쿼리가 느려지고 메모리 사용량이 급증합니다 | [Grafana Loki](../../06_observability/docs/lgtm/02-01.Grafana%20Loki.md) | |
 | C-09 | 네임스페이스에 격리 정책을 적용한 뒤 파드에서 내부·외부 서비스 이름 해석이 모두 타임아웃됩니다 | [NetworkPolicy 트래픽 분할과 CNI 강제](../../08_cloud/docs/kubernetes/networking/04-01.NetworkPolicy%20%ED%8A%B8%EB%9E%98%ED%94%BD%20%EB%B6%84%ED%95%A0%EA%B3%BC%20CNI%20%EA%B0%95%EC%A0%9C.md) | |
 | C-10 | 테스트 헤더와 쿠키를 함께 실은 카나리 검증 요청이 계속 구버전으로 라우팅됩니다 | [Argo CD·Argo Rollouts — 동기화·점진적 배포의 역할 나눔](../../07_devops/docs/gitops/01-02.Argo%20CD%C2%B7Argo%20Rollouts%20%E2%80%94%20%EB%8F%99%EA%B8%B0%ED%99%94%C2%B7%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%EC%9D%98%20%EC%97%AD%ED%95%A0%20%EB%82%98%EB%88%94.md) | |
 

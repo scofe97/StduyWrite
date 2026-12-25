@@ -18,9 +18,9 @@ updated: 2026-07-10
 
 상위 [`06_observability/README.md`](../../README.md) 의 "예정 주제 — 관측 저장소 심화(TBD)" 절이 **Thanos** 를 예고해 두었습니다. "Prometheus 의 한계(단일 노드 보존·수평 확장 부재)를 메우는 장기보존·다중 클러스터 글로벌 쿼리 계층" 이라는 표현입니다. 이 폴더가 그 예고를 실현합니다. 같은 절의 다른 축인 OpenSearch 는 형제 폴더 [`dgos_opensearch/`](../dgos_opensearch/README.md) 가 이미 맡고 있습니다. 둘이 짝을 이룹니다.
 
-핵심 대비는 **"단일 Prometheus 의 한계를 어느 방향으로 푸는가"** 입니다. 이 책은 그 답을 두 갈래로 나눠 보여줍니다. 9장의 원격 저장소(VictoriaMetrics·Mimir)는 메트릭을 *중앙의 큰 저장소로 remote write 해 밀어 넣는* 해법이고, 10장의 Thanos 는 *각 Prometheus 옆에 사이드카를 붙여 오브젝트 스토리지에 블록을 올리고 쿼리 시점에 합치는* 분산형 해법입니다. 이미 정리해 둔 [`02-05.Grafana Mimir`](../../02_LGTMStack/02-05.Grafana%20Mimir.md) 편이 전자에 해당하므로, 10장을 읽을 때 후자와 나란히 놓고 보면 저장·쿼리 비용의 트레이드오프가 선명해집니다.
+핵심 대비는 **"단일 Prometheus 의 한계를 어느 방향으로 푸는가"** 입니다. 이 책은 그 답을 두 갈래로 나눠 보여줍니다. 9장의 원격 저장소(VictoriaMetrics·Mimir)는 메트릭을 *중앙의 큰 저장소로 remote write 해 밀어 넣는* 해법이고, 10장의 Thanos 는 *각 Prometheus 옆에 사이드카를 붙여 오브젝트 스토리지에 블록을 올리고 쿼리 시점에 합치는* 분산형 해법입니다. 이미 정리해 둔 [`02-03.Grafana Mimir`](../../docs/lgtm/02-03.Grafana%20Mimir.md) 편이 전자에 해당하므로, 10장을 읽을 때 후자와 나란히 놓고 보면 저장·쿼리 비용의 트레이드오프가 선명해집니다.
 
-책의 뒷부분은 기존 노트와 직접 이어집니다. 13장(SLO)은 [`01-04.SLO와 알림 — Error Budget, Burn Rate`](../../01_Foundations/01-04.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) 의 개념을 Sloth·Pyrra 라는 실제 도구로 내려보냅니다. 14장(OpenTelemetry)은 [`OTel 자동계측·샘플링`](../../docs/opentelemetry/01-01.OTel%20Operator%20자동계측·Collector%20샘플링.md) 과 짝을 이루어 규격과 Collector 설정을 짚습니다. 노트를 쓸 때 이 지점마다 교차참조를 남깁니다.
+책의 뒷부분은 기존 노트와 직접 이어집니다. 13장(SLO)은 [`01-03.SLO와 알림 — Error Budget, Burn Rate`](../../docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) 의 개념을 Sloth·Pyrra 라는 실제 도구로 내려보냅니다. 14장(OpenTelemetry)은 [`OTel 자동계측·샘플링`](../../docs/opentelemetry/01-01.OTel%20Operator%20자동계측·Collector%20샘플링.md) 과 짝을 이루어 규격과 Collector 설정을 짚습니다. 노트를 쓸 때 이 지점마다 교차참조를 남깁니다.
 
 
 
@@ -91,9 +91,9 @@ updated: 2026-07-10
 | [11-01 Jsonnet — YAML 을 손으로 쓰지 않기 위한 언어](./11-01.Jsonnet%20—%20YAML%20을%20손으로%20쓰지%20않기%20위한%20언어.md) | 11장 앞부분 — 모든 JSON 은 유효한 Jsonnet · 키는 알파벳순 정렬 · 숨은 필드 `::` 와 병합 `+:` 가 언어의 핵심 · `self`/`super`/`$` · 컴프리헨션·함수·에러 · 검증은 `promtool` 에 맡길 것. 책의 `assert.jsonnet` 은 쉼표 누락으로 실행 불가(정오표) |
 | [11-02 모니터링 믹스인 — 규칙과 대시보드를 패키지로](./11-02.모니터링%20믹스인%20—%20규칙과%20대시보드를%20패키지로.md) | 11장 뒷부분 — 필드는 넷, 산출물은 셋(`_config` 는 손잡이) · `jb` 가 의존성까지 vendor/ 로 · 컴포넌트를 `null` 로 지우면 규칙·대시보드가 사라짐 · `kube-prometheus` 는 이미 k8s 믹스인 사용 중. 책의 렌더링 명령은 `-c` 누락으로 실패(정오표) |
 | [12-01 CI 파이프라인으로 Prometheus 검증 — promtool·amtool·Pint](./12-01.CI%20파이프라인으로%20Prometheus%20검증%20—%20promtool·amtool·Pint.md) | 12장 전체 — GitHub Actions 용어(workflow·job·step·runner) · `act` 로 로컬 실행 · `promtool check config/rules`·`test rules` · `amtool check-config`·`config routes test` · Pint 는 살아있는 Prometheus 에 붙어 시계열 존재까지 검사(promtool 은 못 함). 책의 summary 정규식은 `!`·`?` 를 못 막음(실측 정오표) |
-| [13-01 SLO 를 Prometheus 로 정의하고 알림하기 — 요청·윈도우 기반과 Sloth·Pyrra](./13-01.SLO%20를%20Prometheus%20로%20정의하고%20알림하기%20—%20요청·윈도우%20기반과%20Sloth·Pyrra.md) | 13장 전체 — SLI·SLO·SLA 층위 · 요청 기반 vs 윈도우 기반(이상 트래픽 회복: 16일 vs 3.75시간) · `clamp_min` 안전장치와 엣지 케이스 · `>= bool` + `[30d:5m]` 윈도우 구성 · Sloth 17규칙/3그룹(실측)·Pyrra 28일 창. burn rate 이론은 01-04 참조. 책의 알림은 성공비율 `>` 로 부호 뒤집힘(정오표) |
+| [13-01 SLO 를 Prometheus 로 정의하고 알림하기 — 요청·윈도우 기반과 Sloth·Pyrra](./13-01.SLO%20를%20Prometheus%20로%20정의하고%20알림하기%20—%20요청·윈도우%20기반과%20Sloth·Pyrra.md) | 13장 전체 — SLI·SLO·SLA 층위 · 요청 기반 vs 윈도우 기반(이상 트래픽 회복: 16일 vs 3.75시간) · `clamp_min` 안전장치와 엣지 케이스 · `>= bool` + `[30d:5m]` 윈도우 구성 · Sloth 17규칙/3그룹(실측)·Pyrra 28일 창. burn rate 이론은 `docs/foundations/01-03` 참조. 책의 알림은 성공비율 `>` 로 부호 뒤집힘(정오표) |
 | [14-01 Prometheus 와 OpenTelemetry 통합 — 규격·Collector·OTLP 수신구](./14-01.Prometheus%20와%20OpenTelemetry%20통합%20—%20규격·Collector·OTLP%20수신구.md) | 14장 전체 — OTel 은 실행 기술이 아니라 규격(API·SDK·시맨틱 컨벤션+OTLP) · OpenCensus+OpenTracing→2019 CNCF · Collector = receiver·processor·exporter 파이프라인 · prometheus receiver 로 긁고 otlphttp 로 밀기 · push 경로의 `up` 은 전송 성공 아님. 책의 `otlp-write-receiver`(2.47.0 실험)는 3.0 에서 `--web.enable-otlp-receiver` 로 승격(버전 드리프트) |
-| [15-01 Prometheus 너머 — 세 신호를 잇는 관측 가능성과 exemplar](./15-01.Prometheus%20너머%20—%20세%20신호를%20잇는%20관측%20가능성과%20exemplar.md) | 15장 전체(마지막 장) — Prometheus 는 관측의 3분의 1 · unknown unknown · 로그(신호대잡음 최악·최후의 보루)·트레이스(최상·샘플링) · 로그에서 메트릭 추출 금지 · "잇되 의존시키지 않는다" · 라벨 일관성·exemplar(메트릭→트레이스 다리) · Loki/Tempo/LGTM. exemplar 는 아직 실험(승격 안 됨). Loki·Tempo 내부는 02-03·02-04 참조 |
+| [15-01 Prometheus 너머 — 세 신호를 잇는 관측 가능성과 exemplar](./15-01.Prometheus%20너머%20—%20세%20신호를%20잇는%20관측%20가능성과%20exemplar.md) | 15장 전체(마지막 장) — Prometheus 는 관측의 3분의 1 · unknown unknown · 로그(신호대잡음 최악·최후의 보루)·트레이스(최상·샘플링) · 로그에서 메트릭 추출 금지 · "잇되 의존시키지 않는다" · 라벨 일관성·exemplar(메트릭→트레이스 다리) · Loki/Tempo/LGTM. exemplar 는 아직 실험(승격 안 됨). Loki·Tempo 내부는 `docs/lgtm/02-01`·`02-02` 참조 |
 
 
 

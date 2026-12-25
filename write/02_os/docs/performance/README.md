@@ -33,7 +33,7 @@ updated: 2026-12-19
 - 합성 부하·트레이싱 명령 옵션과 실측 예(`fio`, `strace`·`perf`·`bpftrace`, `iostat`): [docs/cmd/](../cmd/README.md)
 - 시스템 성능 분석 방법론 전반: [systems-performance 정독본](../../book/systems-performance/README.md)
 - Open-Loop k6 스크립트 작성과 GitOps 회귀 게이트: [01-07.k6 부하 테스트·성능 회귀 게이트](../../../07_devops/docs/gitops/01-07.k6%20%EB%B6%80%ED%95%98%20%ED%85%8C%EC%8A%A4%ED%8A%B8%C2%B7%EC%84%B1%EB%8A%A5%20%ED%9A%8C%EA%B7%80%20%EA%B2%8C%EC%9D%B4%ED%8A%B8.md)
-- 지연 SLI·SLO·Error Budget 정책: [01-04.SLO와 알림](../../../06_observability/01_Foundations/01-04.SLO%EC%99%80%20%EC%95%8C%EB%A6%BC%20%E2%80%94%20Error%20Budget%2C%20Burn%20Rate.md)
+- 지연 SLI·SLO·Error Budget 정책: [01-03.SLO와 알림](../../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md)
 
 
 

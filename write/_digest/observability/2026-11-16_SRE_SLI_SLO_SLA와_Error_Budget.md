@@ -34,16 +34,16 @@
 
 | 키워드 | 한 줄 | 이미 있음 |
 | :--- | :--- | :--- |
-| SLI | 좋은 이벤트를 유효 이벤트로 나눠 사용자가 겪는 품질을 잰 비율 | [SLO와 알림](../../06_observability/01_Foundations/01-04.SLO와 알림 — Error Budget, Burn Rate.md) |
-| SLO | SLI 에 기간과 함께 건 내부 목표로, 100% 는 목표로 두지 않는 값 | [SLO와 알림](../../06_observability/01_Foundations/01-04.SLO와 알림 — Error Budget, Burn Rate.md) |
-| SLA 와 안전 마진 | 배상이 따르는 외부 계약이라 SLO 보다 낮게 잡아 대응 시간을 버는 간격 | [SLO와 알림](../../06_observability/01_Foundations/01-04.SLO와 알림 — Error Budget, Burn Rate.md) |
-| 증상 기반 지표 | CPU·메모리 대신 사용자 요청의 성공률과 지연으로 장애를 판단하는 기준 | [SLO와 알림](../../06_observability/01_Foundations/01-04.SLO와 알림 — Error Budget, Burn Rate.md) |
-| Error Budget | 100% 에서 SLO 를 뺀, 기간 안에 써도 되는 실패의 양 | [SLO와 알림](../../06_observability/01_Foundations/01-04.SLO와 알림 — Error Budget, Burn Rate.md) |
-| Error Budget 정책 | 예산을 다 쓰면 기능 배포를 멈추고 안정화로 돌린다고 미리 합의한 규칙 | [SLO와 알림](../../06_observability/01_Foundations/01-04.SLO와 알림 — Error Budget, Burn Rate.md) |
+| SLI | 좋은 이벤트를 유효 이벤트로 나눠 사용자가 겪는 품질을 잰 비율 | [SLO와 알림](../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) |
+| SLO | SLI 에 기간과 함께 건 내부 목표로, 100% 는 목표로 두지 않는 값 | [SLO와 알림](../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) |
+| SLA 와 안전 마진 | 배상이 따르는 외부 계약이라 SLO 보다 낮게 잡아 대응 시간을 버는 간격 | [SLO와 알림](../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) |
+| 증상 기반 지표 | CPU·메모리 대신 사용자 요청의 성공률과 지연으로 장애를 판단하는 기준 | [SLO와 알림](../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) |
+| Error Budget | 100% 에서 SLO 를 뺀, 기간 안에 써도 되는 실패의 양 | [SLO와 알림](../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) |
+| Error Budget 정책 | 예산을 다 쓰면 기능 배포를 멈추고 안정화로 돌린다고 미리 합의한 규칙 | [SLO와 알림](../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) |
 | 9 하나당 10배 비용 | 가용성의 자릿수를 하나 올릴 때마다 비용과 복잡도가 크게 느는 경험칙 | |
 | 핵심 사용자 여정 SLO | 결제·탐색·조회처럼 영향이 다른 여정마다 목표를 나누는 방식 | |
 | 합성 SLO | 직렬 의존성은 가용성을 곱해 낮추고 병렬 이중화는 실패 확률을 곱해 줄이는 계산 | [Choreography Saga](../../04_messaging/docs/consistency/01-01.Choreography%20Saga.md) (일부: 2PC 가용성이 참여자 가용성의 곱이라는 언급, 직렬·병렬 계산과 역산 없음) |
-| Burn Rate 다중 창 알람 | 예산이 사라지는 속도를 긴 창과 짧은 창에 함께 걸어 급한 장애에만 호출하는 알람 | [SLO와 알림](../../06_observability/01_Foundations/01-04.SLO와 알림 — Error Budget, Burn Rate.md) |
+| Burn Rate 다중 창 알람 | 예산이 사라지는 속도를 긴 창과 짧은 창에 함께 걸어 급한 장애에만 호출하는 알람 | [SLO와 알림](../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) |
 | 요청 기반·윈도우 기반 SLO | 좋은 요청 비율과 좋은 시간 창 비율의 차이, 저트래픽에서 생기는 왜곡 | [SLO 를 Prometheus 로](../../06_observability/book/mastering_prometheus/13-01.SLO 를 Prometheus 로 정의하고 알림하기 — 요청·윈도우 기반과 Sloth·Pyrra.md) |
 | Sloth·Pyrra | SLO 선언에서 Prometheus 기록 규칙과 소진율 알람을 만들어 주는 도구 | [SLO 를 Prometheus 로](../../06_observability/book/mastering_prometheus/13-01.SLO 를 Prometheus 로 정의하고 알림하기 — 요청·윈도우 기반과 Sloth·Pyrra.md) |
 | 백분위·꼬리 지연 | 평균이 숨기는 느린 요청을 P95·P99 로 드러내는 지연 측정 | [성능 — 응답 시간과 처리량](../../05_data/book/designing-data-intensive-applications/02-02.성능 — 응답 시간과 처리량.md) |
@@ -58,7 +58,7 @@
 ## 자료와 실습
 
 - 자료:
-  - [SRE Book 4장 Service Level Objectives](https://sre.google/sre-book/service-level-objectives/): SLI 정의, 백분위 선택, SLO 와 예산 정책의 원전입니다. 정독 노트는 [SLO와 알림](../../06_observability/01_Foundations/01-04.SLO와 알림 — Error Budget, Burn Rate.md) 입니다.
+  - [SRE Book 4장 Service Level Objectives](https://sre.google/sre-book/service-level-objectives/): SLI 정의, 백분위 선택, SLO 와 예산 정책의 원전입니다. 정독 노트는 [SLO와 알림](../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) 입니다.
   - [SRE Workbook 2장 Implementing SLOs](https://sre.google/workbook/implementing-slos/)·5장 Alerting on SLOs: 임계치 알람을 걷어내고 다중 창 소진율 알람을 설계하는 실무 표준입니다.
   - [OpenSLO 명세](https://openslo.com/): SLO 를 선언형 YAML 로 코드화하는 오픈 표준입니다.
   - [Site Reliability Engineering: Measuring and Managing Reliability (Coursera)](https://www.coursera.org/learn/site-reliability-engineering-slos): SLI 고르기부터 소진율 알람 계산까지 실습하는 강의입니다.
