@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 744" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">조건 분기별 K8s 호스팅 모델 선택 흐름</title><desc id="dd">온프레미스·폐쇄망 필수 여부, API 플래그·etcd 직접 제어 필요 여부, 노드 OS·특권 제어 여부, 전담 SRE 인력 보유, SSH 없는 불변 OS 요구 순서로 질문해 완전 관리형, 표준 관리형, K3s·RKE2, Talos Linux, kubeadm·Kubespray 중 하나를 고르는 의사결정 흐름도.</desc>
+<rect width="984" height="744" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES · HOSTING DECISION FLOW</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">조건 분기별 K8s 호스팅 모델 선택 흐름</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">망·규제 제약 → 제어면 플래그 요구 → 노드 특권·SRE 인력·OS 불변성 순으로 호스팅 모델을 좁힙니다</text>
+<path d="M 492 132 L 492 166" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 388 200 L 264 200 L 264 266" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 596 200 L 720 200 L 720 300" fill="none" stroke="#E3B341" stroke-width="1.5"/>
+<path d="M 368 300 L 720 300" fill="none" stroke="#E3B341" stroke-width="1.5"/>
+<path d="M 720 304 L 720 354" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 264 332 L 264 422" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 168 456 L 108 456 L 108 614" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 264 488 L 264 556 L 300 556 L 300 614" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 824 388 L 876 388 L 876 614" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 720 420 L 720 448 L 608 448 L 608 470" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 520 504 L 492 504 L 492 614" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 608 536 L 608 564 L 684 564 L 684 614" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<rect x="360" y="92" width="264" height="40" rx="20" fill="#F08A5916" stroke="#F08A59" stroke-width="1.5"/>
+<text x="492.0" y="117.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: K8s 호스팅 모델 결정</text>
+<polygon points="492,168 596,200 492,232 388,200" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="492" y="205" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">온프렘·폐쇄망 필수?</text>
+<polygon points="264,268 368,300 264,332 160,300" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="264" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">API·etcd 직접 제어?</text>
+<polygon points="264,424 360,456 264,488 168,456" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="264" y="461" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">노드·특권 제어?</text>
+<polygon points="720,356 824,388 720,420 616,388" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="720" y="393" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">전담 SRE·전면 제어?</text>
+<polygon points="608,472 696,504 608,536 520,504" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="608" y="509" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">SSH 없는 불변 OS?</text>
+<circle cx="720" cy="300" r="4" fill="#8B98A9"/>
+<rect x="20" y="616" width="176" height="60" rx="20" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.4"/>
+<text x="108.0" y="641" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 완전 관리형</text>
+<text x="108.0" y="661" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">Autopilot · Auto</text>
+<rect x="212" y="616" width="176" height="60" rx="20" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="300.0" y="641" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2 표준 관리형</text>
+<text x="300.0" y="661" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">EKS · GKE · AKS</text>
+<rect x="404" y="616" width="176" height="60" rx="20" fill="#E3B34114" stroke="#E3B341" stroke-width="1.4"/>
+<text x="492.0" y="641" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3 경량·규제 배포판</text>
+<text x="492.0" y="661" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">K3s · RKE2</text>
+<rect x="596" y="616" width="176" height="60" rx="20" fill="#E3B34114" stroke="#E3B341" stroke-width="1.4"/>
+<text x="684.0" y="641" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4 불변 API OS</text>
+<text x="684.0" y="661" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">Talos Linux</text>
+<rect x="788" y="616" width="176" height="60" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.4"/>
+<text x="876.0" y="641" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">5 순수 자체 운영</text>
+<text x="876.0" y="661" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="600" fill="#F0616D">kubeadm · Kubespray</text>
+<text x="326" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">아니오 · 클라우드</text>
+<text x="660" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">예 · 자체 인프라</text>
+<text x="540" y="288" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">예 · 제어 필요</text>
+<text x="252" y="384" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">아니오</text>
+<text x="136" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">1 아니오</text>
+<text x="276" y="524" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2 예</text>
+<text x="852" y="376" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">5 예</text>
+<text x="732" y="440" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">아니오</text>
+<text x="480" y="552" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">3 아니오</text>
+<text x="620" y="552" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">4 예</text>
+<line x1="12" y1="696" x2="936" y2="696" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="718" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="707" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="114" y="718" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">결정 진입</text>
+<rect x="190" y="707" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="212" y="718" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">완전 관리형</text>
+<rect x="301" y="707" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="323" y="718" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">표준 관리형</text>
+<rect x="412" y="707" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="434" y="718" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">중간 배포판</text>
+<rect x="523" y="707" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="545" y="718" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">순수 자체 운영</text>
+</svg>

@@ -6,7 +6,7 @@ related:
   - ../../README.md
   - ../jenkins/01-01.Controller·Agent·Executor 와 JENKINS_HOME.md
   - ../../../02_os/docs/virtualization/README.md
-updated: 2026-12-21
+updated: 2026-12-25
 ---
 
 # 빌드 산출물
@@ -23,12 +23,12 @@ updated: 2026-12-21
 
 | 폴더 | 산출물 | 지금 상태 |
 |------|--------|-----------|
-| `container/` | 컨테이너 이미지 | 개념 편 16편 |
+| `container/` | 컨테이너 이미지 | 개념 편 17편 |
 | `package/` | JAR·바이너리 같은 실행 패키지 | 아직 없음. 정본은 아래 「다른 폴더가 맡는 것」 |
 | `vm/` | VM 이미지 | 폴더를 만들지 않았습니다. 아래 「다른 폴더가 맡는 것」 의 fdsd 두 절이 지금의 자리입니다 |
 | `registry/` | 아티팩트·이미지 레지스트리 운영 | 개념 편 3편(01-01 복제·프록시 캐시, 01-02 같은 digest 로 환경 승격, 01-03 Harbor 프로젝트 격리와 접근 제어). 뒤이을 두 편은 「레지스트리 운영」 의 계획 표 |
 
-개념 편은 `{장}-{절}.{제목}.md` 로 번호를 받습니다. 장 번호는 주제 묶음입니다. `container/` 의 1장은 빌드, 2장은 JDK 이미지, 3장은 OCI 이미지, 4장은 조립과 격리입니다. `registry/` 는 장 번호를 따로 매기며 1장이 레지스트리 운영입니다.
+개념 편은 `{장}-{절}.{제목}.md` 로 번호를 받습니다. 장 번호는 주제 묶음입니다. `container/` 의 1장은 빌드, 2장은 JDK 이미지, 3장은 OCI 이미지, 4장은 조립과 격리, 5장은 런타임 스토리지와 디스크 정리입니다. `registry/` 는 장 번호를 따로 매기며 1장이 레지스트리 운영입니다.
 
 장끼리는 서로를 전제하지 않아 필요한 장만 골라 읽어도 됩니다. 한 장 안에서는 절 번호 순서로 읽습니다. 새 편은 맞는 장의 끝 번호로 더하고, 맞는 장이 없으면 장을 새로 엽니다. 여러 도구에 걸친 질문(왜 컨테이너 안 빌드가 어려운가, rootless 는 무엇을 요구하는가)을 장으로 묶어 두기 때문입니다.
 
@@ -83,6 +83,14 @@ JDK 를 담은 이미지가 왜 제각각인지, JDK 배포판이 왜 여럿인�
 | [04-02 cgroup v2 로 자원 직접 제한](container/04-02.cgroup%20v2%20%EB%A1%9C%20%EC%9E%90%EC%9B%90%20%EC%A7%81%EC%A0%91%20%EC%A0%9C%ED%95%9C.md) | 컨테이너 런타임 | 메모리·CPU 상한이 어떤 파일 값이고, 상한에 걸리면 어떤 흔적이 남는지 읽어야 할 때 |
 | [04-03 veth·cgroup·OverlayFS 로 컨테이너 두 대 통합 조립](container/04-03.veth%C2%B7cgroup%C2%B7OverlayFS%20%EB%A1%9C%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%91%90%20%EB%8C%80%20%ED%86%B5%ED%95%A9%20%EC%A1%B0%EB%A6%BD.md) | 컨테이너 런타임 | netns·veth 직결·cgroup v2·다중 lowerdir OverlayFS·pivot_root 로 두 컨테이너를 한 번에 조립하고 통신·자원 상한을 검증할 때 |
 | [04-04 Go 미니 런타임 참고 구현 읽기](container/04-04.Go%20%EB%AF%B8%EB%8B%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%B0%B8%EA%B3%A0%20%EA%B5%AC%ED%98%84%20%EC%9D%BD%EA%B8%B0.md) | 컨테이너 런타임 | Liz Rice Go 참고 구현의 `/proc/self/exe` 재실행·`Cloneflags`·`chroot` 한계와 cgroup 경로를 코드로 확인할 때 |
+
+### 5장 런타임 스토리지와 디스크 정리
+
+컨테이너 삭제 뒤에도 남는 `/var/lib/docker` 의 볼륨·이미지·빌드 캐시·로그 점유 구조와 안전한 정리·예방 기준을 다룹니다.
+
+| 문서 | 산출물 | 언제 |
+|------|--------|------|
+| [05-01 Docker 디스크 점유 구조와 볼륨·로그·캐시 정리](container/05-01.Docker%20%EB%94%94%EC%8A%A4%ED%81%AC%20%EC%A0%90%EC%9C%A0%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%EB%B3%BC%EB%A5%A8%C2%B7%EB%A1%9C%EA%B7%B8%C2%B7%EC%BA%90%EC%8B%9C%20%EC%A0%95%EB%A6%AC.md) | 컨테이너 런타임 | `docker rm` 과 `docker system prune` 뒤에도 호스트 디스크가 차오를 때 익명 볼륨·`json-file` 로그·`volume prune` 경계를 진단하고 예방할 때 |
 
 ### 레지스트리 운영
 

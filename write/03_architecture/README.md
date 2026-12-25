@@ -5,9 +5,10 @@ status: final
 related:
   - ./architecture-keywords.md
   - ./docs/tradeoff/README.md
+  - ./docs/system-design/README.md
   - ./docs/system-design-course/README.md
   - ../09_spring/README.md
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 # 아키텍처 시리즈
@@ -52,9 +53,10 @@ updated: 2026-12-19
 
 ### 주제·강의 정본
 
-`docs/` 아래 2개 폴더에 본문 3편을 둡니다.
+`docs/` 아래 3개 폴더에 본문 4편을 둡니다.
 
 - [`docs/tradeoff/`](docs/tradeoff/README.md) — 가용성·확장성·성능·비용 4축 트레이드오프 정본 1편입니다.
+- [`docs/system-design/`](docs/system-design/README.md) — 대규모 백엔드 핵심 파이프라인 정본 1편입니다. 이미지 업로드·변환·격리·서빙 파이프라인 설계를 다룹니다.
 - [`docs/system-design-course/`](docs/system-design-course/README.md) — 시니어 시스템 설계 강의 지도와 빈 주제 보강 2편입니다. 호텔 예약 이중 예약 방지와 메시징 서버 장애 복원을 다룹니다.
 
 ### 01번대 — 아키텍처 기초

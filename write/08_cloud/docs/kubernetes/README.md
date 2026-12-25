@@ -7,7 +7,7 @@ related:
   - ../../README.md
   - ../cmd/README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-21
+updated: 2026-12-25
 ---
 
 # 쿠버네티스 공식문서 정독
@@ -76,6 +76,7 @@ updated: 2026-12-21
     - HPA·`kubectl top` 이 읽는 지표
 - 04 — 멀티 클러스터 관리: [멀티 클러스터 관리·Rancher·K9s·프록시 접근과 GitOps 전환](operations/04-01.%EB%A9%80%ED%8B%B0%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EA%B4%80%EB%A6%AC%C2%B7Rancher%C2%B7K9s%C2%B7%ED%94%84%EB%A1%9D%EC%8B%9C%20%EC%A0%91%EA%B7%BC%EA%B3%BC%20GitOps%20%EC%A0%84%ED%99%98.md) — 네 계층 비교, 프록시·ACE 경로, GitOps 전환
   - 세 모델 분류는 [멀티클러스터 세 모델](../../book/kubernetes-up-and-running/21-01.Multicluster%20%E2%80%94%20%EB%8A%98%EB%A6%AC%EA%B8%B0%20%EC%A0%84%EC%97%90%20%EA%B0%96%EC%B6%9C%20%EA%B2%83%EA%B3%BC%20%EB%8A%98%EB%A6%B0%20%EB%92%A4%20%EA%B0%88%EB%A6%AC%EB%8A%94%20%EC%84%B8%20%EB%AA%A8%EB%8D%B8.md) 가 정본이라 여기서는 관리 도구 비교와 접근·전환 흐름만 다룹니다
+- 05 — 배포 모델 선택: [관리형 K8s 대 자체 운영 선택 기준](operations/05-01.%EA%B4%80%EB%A6%AC%ED%98%95%20K8s%20%EB%8C%80%20%EC%9E%90%EC%B2%B4%20%EC%9A%B4%EC%98%81%20%EC%84%A0%ED%83%9D%20%EA%B8%B0%EC%A4%80.md)
 
 ### API (`api/`)
 
@@ -107,11 +108,11 @@ updated: 2026-12-21
 ### 네트워킹 (`networking/`)
 
 - 01 — Service·Ingress 운영과 진단: [Ingress TLS 와 Secret 갱신](networking/01-01.Ingress%20TLS%C2%B7Secret%20%EA%B0%B1%EC%8B%A0.md), [Service·Ingress 접속 불가 진단](networking/01-02.Service%C2%B7Ingress%20%EC%A0%91%EC%86%8D%20%EB%B6%88%EA%B0%80%20%EC%A7%84%EB%8B%A8.md)
-  - 후보 · 우선순위 중 · [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/)
 - 02 — CNI 와 가상화 네트워크: [포트 보안·CNI 오버레이 선택](networking/02-01.%ED%8F%AC%ED%8A%B8%20%EB%B3%B4%EC%95%88%C2%B7CNI%20%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%20%EC%84%A0%ED%83%9D.md) — 포트 보안 차단 원리, 해결 세 갈래, Calico 오버레이·BGP 와 MTU 계산
 - 03 — Ingress 이전과 외부 연결: [Ingress·Istio·Gateway API 전환](networking/03-01.Ingress%C2%B7Istio%C2%B7Gateway%20API%20%EC%A0%84%ED%99%98.md) — NGINX 어노테이션 1:1 매핑, 라우트·인증 정책 이관, 병행 LB 무중단 전환
   - 후보 · 우선순위 중 · selector 없는 Service 와 EndpointSlice 로 클러스터 밖 VM 을 Ingress 뒤에 두기
 - 04 — 트래픽 분할과 NetworkPolicy: [NetworkPolicy 트래픽 분할과 CNI 강제](networking/04-01.NetworkPolicy%20%ED%8A%B8%EB%9E%98%ED%94%BD%20%EB%B6%84%ED%95%A0%EA%B3%BC%20CNI%20%EA%B0%95%EC%A0%9C.md) — 기본 거부·DNS 예외·셀렉터 AND/OR·상위 L7 보완
+- 05 — CoreDNS와 DNS 디버깅: [CoreDNS 운영과 DNS 디버깅](networking/05-01.CoreDNS%20%EC%9A%B4%EC%98%81%EA%B3%BC%20DNS%20%EB%94%94%EB%B2%84%EA%B9%85.md)
 - 후보 — CNI
   - 후보 · 우선순위 상 · [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)
     - 근거 [CNI와 kube-proxy — Pod 네트워크의 배선공과 로드밸런서](../../book/networking-and-kubernetes/04-02.CNI%EC%99%80%20kube-proxy.md) · [쿠버네티스 CNI 깊게 공부하는 순서](../../../99_ETC/2026-11-24_%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20CNI%20%EA%B9%8A%EA%B2%8C%20%EA%B3%B5%EB%B6%80%ED%95%98%EB%8A%94%20%EC%88%9C%EC%84%9C.md)
