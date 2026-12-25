@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 416" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Jenkins Cold 복원 6단계 실행 순서와 핵심 확인 값</title><desc id="dd">Controller 중지·PVC 준비, JENKINS_HOME 복원·1000:1000 권한 정합, 분리 보관 secrets/master.key·hudson.util.Secret 배치, 동일·호환 LTS 및 플러그인 정리, 기동 후 4축 검증, 트래픽 재개 순서</desc>
+<rect width="960" height="416" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">JENKINS · COLD RESTORE EXECUTION SEQUENCE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Jenkins Cold 복원 6단계 실행 순서와 핵심 확인 값</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Controller 를 내린 뒤 홈·권한·분리 키·LTS 플러그인을 맞춘 다음 기동해 4축 검증을 통과하면 트래픽을 엽니다</text>
+<text x="24" y="104" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: Controller 중지 상태와 동일·호환 LTS 대상 환경</text>
+<rect x="24" y="176" width="152" height="48" fill="#F5F5F30A"/>
+<line x1="24" y1="176" x2="176" y2="176" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="24" y1="224" x2="176" y2="224" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="176" y="176" width="152" height="48" fill="#F5F5F314"/>
+<line x1="176" y1="176" x2="328" y2="176" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="176" y1="224" x2="328" y2="224" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="328" y="176" width="152" height="48" fill="#F08A591C"/>
+<line x1="328" y1="176" x2="480" y2="176" stroke="#F08A59" stroke-width="1.4"/>
+<line x1="328" y1="224" x2="480" y2="224" stroke="#F08A59" stroke-width="1.4"/>
+<rect x="480" y="176" width="152" height="48" fill="#F5F5F314"/>
+<line x1="480" y1="176" x2="632" y2="176" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="480" y1="224" x2="632" y2="224" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="632" y="176" width="152" height="48" fill="#F5F5F30A"/>
+<line x1="632" y1="176" x2="784" y2="176" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="632" y1="224" x2="784" y2="224" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="784" y="176" width="152" height="48" fill="#F5F5F314"/>
+<line x1="784" y1="176" x2="936" y2="176" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="784" y1="224" x2="936" y2="224" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="100" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">01</text>
+<line x1="100" y1="148" x2="100" y2="172" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="100" cy="200" r="24" fill="#0D1117"/>
+<circle cx="100" cy="200" r="24" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="100" y="205" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="15" font-weight="600" fill="#6A95D8">1</text>
+<text x="100" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">중지·경로 준비</text>
+<text x="100" y="284" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#6A95D8">stop / replicas=0</text>
+<text x="100" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">mkdir JENKINS_HOME</text>
+<text x="100" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">쓰기 충돌 차단</text>
+<text x="252" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">02</text>
+<line x1="252" y1="148" x2="252" y2="172" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="252" cy="200" r="24" fill="#0D1117"/>
+<circle cx="252" cy="200" r="24" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="252" y="205" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="15" font-weight="600" fill="#6A95D8">2</text>
+<text x="252" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">홈·권한 복원</text>
+<text x="252" y="284" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#6A95D8">tar xzf backup.tgz</text>
+<text x="252" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">chown 1000:1000</text>
+<text x="252" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">실행 계정 정합</text>
+<text x="404" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">03</text>
+<line x1="404" y1="148" x2="404" y2="172" stroke="#F08A59" stroke-width="1.2"/>
+<circle cx="404" cy="200" r="24" fill="#0D1117"/>
+<circle cx="404" cy="200" r="24" fill="#F08A591C" stroke="#F08A59" stroke-width="1.8"/>
+<text x="404" y="205" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="15" font-weight="600" fill="#F08A59">3</text>
+<text x="404" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">분리 키 배치</text>
+<text x="404" y="284" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#F08A59">secrets/master.key</text>
+<text x="404" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">hudson.util.Secret</text>
+<text x="404" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">자격증명 복호화</text>
+<text x="556" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">04</text>
+<line x1="556" y1="148" x2="556" y2="172" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="556" cy="200" r="24" fill="#0D1117"/>
+<circle cx="556" cy="200" r="24" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="556" y="205" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="15" font-weight="600" fill="#6A95D8">4</text>
+<text x="556" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">LTS·플러그인</text>
+<text x="556" y="284" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#6A95D8">same / newer LTS</text>
+<text x="556" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">clean plugins/</text>
+<text x="556" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ref 충돌 정리</text>
+<text x="708" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">05</text>
+<line x1="708" y1="148" x2="708" y2="172" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="708" cy="200" r="24" fill="#0D1117"/>
+<circle cx="708" cy="200" r="24" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="708" y="205" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="15" font-weight="600" fill="#6A95D8">5</text>
+<text x="708" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">기동·4축 검증</text>
+<text x="708" y="284" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#6A95D8">Secret · Plugin</text>
+<text x="708" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">JCasC · Agent</text>
+<text x="708" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">오류 로그 0건</text>
+<text x="860" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">06</text>
+<line x1="860" y1="148" x2="860" y2="172" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="860" cy="200" r="24" fill="#0D1117"/>
+<circle cx="860" cy="200" r="24" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="860" y="205" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="15" font-weight="600" fill="#6A95D8">6</text>
+<text x="860" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">운영 재개</text>
+<text x="860" y="284" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#6A95D8">open traffic</text>
+<text x="860" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">Webhook · UI</text>
+<text x="860" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">트래픽 재개</text>
+<line x1="12" y1="368" x2="912" y2="368" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="390" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="380" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="390" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">순차 복원 단계</text>
+<rect x="248" y="380" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="270" y="390" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">핵심 암호화 키 복원</text>
+</svg>

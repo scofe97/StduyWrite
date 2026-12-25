@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 672" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Jenkins 서버·배포 형태 이관 컷오버 6단계</title><desc id="dd">구 환경(VM·패키지), 이관 파이프라인(rsync·PVC·JCasC), 신 환경(Docker·Helm), 외부 연동(GitLab·Agent) 4레인에서 동일 LTS·플러그인 고정, quietDown 동결, JENKINS_HOME·secrets/ 적재와 fsGroup:1000 정렬, 신 환경 4축 검증, URL·Webhook·Agent 전환, 구 인스턴스 차단과 롤백 창 마감까지 실행하는 순서</desc>
+<rect width="1000" height="672" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">JENKINS · SERVER &amp; PLATFORM MIGRATION CUTOVER</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Jenkins 서버·배포 형태 이관 컷오버 6단계</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">동일 LTS·플러그인을 먼저 고정하고 quietDown 뒤 데이터·키 적재, 4축 검증, 연동 전환 순으로 컷오버합니다</text>
+<text x="16" y="104" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: 구 환경 LTS·플러그인 목록 추출 및 1차 증분 동기화</text>
+<rect x="16" y="120" width="968" height="120" fill="#F5F5F305"/>
+<line x1="16" y1="120" x2="984" y2="120" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="16" y1="240" x2="984" y2="240" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="16" y="360" width="968" height="120" fill="#F5F5F305"/>
+<line x1="16" y1="360" x2="984" y2="360" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="16" y1="480" x2="984" y2="480" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="16" y1="600" x2="984" y2="600" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="120" y1="120" x2="120" y2="600" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="68" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">구 환경</text>
+<text x="68" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VM · 패키지</text>
+<text x="68" y="206" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">systemd</text>
+<text x="68" y="288" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">이관 계층</text>
+<text x="68" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">rsync · PVC</text>
+<text x="68" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">JCasC</text>
+<text x="68" y="408" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">신 환경</text>
+<text x="68" y="428" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Docker</text>
+<text x="68" y="446" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">K8s · Helm</text>
+<text x="68" y="528" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">외부 연동</text>
+<text x="68" y="548" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">GitLab</text>
+<text x="68" y="566" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Agent · DNS</text>
+<circle cx="204" cy="136" r="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="204" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1</text>
+<path d="M 276 188 L 304 188" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<circle cx="290" cy="166" r="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.4"/>
+<text x="290" y="170" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">2</text>
+<path d="M 448 188 L 548 188 L 548 272" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<circle cx="526" cy="256" r="9" fill="#0D1117" stroke="#F08A59" stroke-width="1.4"/>
+<text x="526" y="260" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">3</text>
+<text x="560" y="260" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">최종 델타 복사</text>
+<path d="M 548 344 L 548 392" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<circle cx="526" cy="376" r="9" fill="#0D1117" stroke="#3FB98C" stroke-width="1.4"/>
+<text x="526" y="380" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">4</text>
+<text x="560" y="380" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">PVC·JCasC 기동</text>
+<path d="M 620 428 L 720 428 L 720 512" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<circle cx="698" cy="496" r="9" fill="#0D1117" stroke="#3FB98C" stroke-width="1.4"/>
+<text x="698" y="500" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">5</text>
+<text x="732" y="500" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">검증 통과</text>
+<path d="M 792 548 L 892 548 L 892 224" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<circle cx="870" cy="308" r="9" fill="#0D1117" stroke="#F0616D" stroke-width="1.4"/>
+<text x="870" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">6</text>
+<text x="904" y="312" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">전환 완료</text>
+<rect x="132" y="152" width="144" height="72" rx="6" fill="#0D1117"/>
+<rect x="132" y="152" width="144" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="204" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">LTS·플러그인 고정</text>
+<text x="204" y="195" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">동일 LTS · jpm</text>
+<text x="204" y="213" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">1차 증분 rsync</text>
+<rect x="304" y="152" width="144" height="72" rx="6" fill="#0D1117"/>
+<rect x="304" y="152" width="144" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="376" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">quietDown 동결</text>
+<text x="376" y="195" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">quiet-down -block</text>
+<text x="376" y="213" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">실행 빌드 정리</text>
+<rect x="820" y="152" width="144" height="72" rx="6" fill="#0D1117"/>
+<rect x="820" y="152" width="144" height="72" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="892" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">구 서버 차단·폐기</text>
+<text x="892" y="195" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">프로세스 중지</text>
+<text x="892" y="213" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">롤백 창 마감</text>
+<rect x="476" y="272" width="144" height="72" rx="6" fill="#0D1117"/>
+<rect x="476" y="272" width="144" height="72" rx="6" fill="#F08A591C" stroke="#F08A59" stroke-width="1.5"/>
+<text x="548" y="294" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">데이터·키 적재</text>
+<text x="548" y="315" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">rsync · secrets/</text>
+<text x="548" y="333" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">UID·fsGroup:1000</text>
+<rect x="476" y="392" width="144" height="72" rx="6" fill="#0D1117"/>
+<rect x="476" y="392" width="144" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="548" y="414" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">신 환경 4축 검증</text>
+<text x="548" y="435" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">복호화 · 플러그인</text>
+<text x="548" y="453" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">JCasC · 스모크 빌드</text>
+<rect x="648" y="512" width="144" height="72" rx="6" fill="#0D1117"/>
+<rect x="648" y="512" width="144" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="720" y="534" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">연동·Agent 전환</text>
+<text x="720" y="555" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">location.url</text>
+<text x="720" y="573" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">Webhook · Agent</text>
+<line x1="12" y1="624" x2="952" y2="624" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="646" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="636" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">사전 고정</text>
+<rect x="209" y="636" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="231" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">쓰기 동결</text>
+<rect x="318" y="636" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="340" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">데이터·키 적재 (핵심)</text>
+<rect x="531" y="636" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="553" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">검증·전환</text>
+<rect x="640" y="636" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="662" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">구 서버 차단</text>
+</svg>

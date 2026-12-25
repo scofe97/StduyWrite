@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 652" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Jenkins 백업 산출물 구성과 암호화 키·JCasC 분리 보관 경계</title><desc id="dd">JENKINS_HOME 설정·잡·사용자·플러그인 일반 백업 아카이브, secrets/master.key·hudson.util.Secret 별도 암호화 금고, JCasC·plugins.txt Git 선언 저장소, workspace·caches·war 제외 경로의 분기</desc>
+<rect width="960" height="652" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">JENKINS · BACKUP ARTIFACTS &amp; SEPARATION BOUNDARY</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Jenkins 백업 산출물 구성과 암호화 키·JCasC 분리 보관 경계</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">일반 백업 아카이브에서 암호화 키를 분리하고, 선언형 코드는 Git 에 보관하며 복원에 필요 없는 디렉터리는 제외합니다</text>
+<rect x="16" y="124" width="928" height="204" fill="#F5F5F305"/>
+<line x1="16" y1="124" x2="944" y2="124" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="16" y1="328" x2="944" y2="328" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="16" y="412" width="928" height="84" fill="#F5F5F305"/>
+<line x1="16" y1="412" x2="944" y2="412" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="16" y1="496" x2="944" y2="496" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="16" y1="580" x2="944" y2="580" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="140" y1="124" x2="140" y2="580" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="274" y="108" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">01 SOURCE DATA</text>
+<text x="548" y="108" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">02 BACKUP METHOD</text>
+<text x="824" y="108" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">03 ARCHIVE / STORE</text>
+<text x="78" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">일반 백업 포함</text>
+<text x="78" y="230" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">시작: quietDown</text>
+<text x="78" y="248" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">JENKINS_HOME</text>
+<text x="78" y="364" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">키 분리 보관</text>
+<text x="78" y="384" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">일반 tar 제외</text>
+<text x="78" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">선언형 코드</text>
+<text x="78" y="468" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Git 형상 관리</text>
+<text x="78" y="532" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">백업 제외</text>
+<text x="78" y="552" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">복원에 불필요</text>
+<line x1="392" y1="162" x2="420" y2="162" stroke="#6A95D8" stroke-width="1.5"/>
+<line x1="392" y1="226" x2="420" y2="226" stroke="#6A95D8" stroke-width="1.5"/>
+<line x1="392" y1="290" x2="420" y2="290" stroke="#6A95D8" stroke-width="1.5"/>
+<line x1="420" y1="162" x2="420" y2="290" stroke="#6A95D8" stroke-width="1.5"/>
+<path d="M 420 226 L 448 226" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="434" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">1</text>
+<path d="M 648 226 L 704 226" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="676" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">2 tar</text>
+<path d="M 392 370 L 448 370" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="420" y="358" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">3</text>
+<path d="M 648 370 L 704 370" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 392 454 L 448 454" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="420" y="442" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">4</text>
+<path d="M 648 454 L 704 454" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 392 538 L 448 538" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="420" y="526" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">5</text>
+<rect x="156" y="136" width="236" height="52" rx="6" fill="#0D1117"/>
+<rect x="156" y="136" width="236" height="52" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="274" y="158" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#F5F5F3">config.xml · credentials.xml</text>
+<text x="274" y="177" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">전역 설정 · 암호화 자격증명</text>
+<rect x="156" y="200" width="236" height="52" rx="6" fill="#0D1117"/>
+<rect x="156" y="200" width="236" height="52" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="274" y="222" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#F5F5F3">jobs/*/config.xml · builds/</text>
+<text x="274" y="241" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">잡 정의 · 빌드 이력(선택)</text>
+<rect x="156" y="264" width="236" height="52" rx="6" fill="#0D1117"/>
+<rect x="156" y="264" width="236" height="52" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="274" y="286" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">users/ · nodes/ · *.jpi</text>
+<text x="274" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">사용자 · 노드 · 플러그인</text>
+<rect x="448" y="196" width="200" height="60" rx="6" fill="#0D1117"/>
+<rect x="448" y="196" width="200" height="60" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="548" y="222" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">tar · rsync · Snapshot</text>
+<text x="548" y="241" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">quietDown 뒤 수집</text>
+<rect x="704" y="192" width="240" height="68" rx="6" fill="#0D1117"/>
+<rect x="704" y="192" width="240" height="68" rx="6" fill="#F08A591C" stroke="#F08A59" stroke-width="1.5"/>
+<text x="824" y="222" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="600" fill="#F08A59">jenkins-home-&lt;ts&gt;.tar.gz</text>
+<text x="824" y="241" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">VolumeSnapshot (키 포함)</text>
+<rect x="156" y="344" width="236" height="52" rx="6" fill="#0D1117"/>
+<rect x="156" y="344" width="236" height="52" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="274" y="366" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">secrets/master.key</text>
+<text x="274" y="385" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">hudson.util.Secret</text>
+<rect x="448" y="344" width="200" height="52" rx="6" fill="#0D1117"/>
+<rect x="448" y="344" width="200" height="52" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="548" y="366" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">별도 추출 · 암호화</text>
+<text x="548" y="385" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">chmod 600</text>
+<rect x="704" y="344" width="240" height="52" rx="6" fill="#0D1117"/>
+<rect x="704" y="344" width="240" height="52" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="824" y="366" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">Vault · KMS 금고</text>
+<text x="824" y="385" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">아카이브 분리 보관</text>
+<rect x="156" y="428" width="236" height="52" rx="6" fill="#0D1117"/>
+<rect x="156" y="428" width="236" height="52" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="274" y="450" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">jenkins.yaml · plugins.txt</text>
+<text x="274" y="469" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">values.yaml · Jenkinsfile</text>
+<rect x="448" y="428" width="200" height="52" rx="6" fill="#0D1117"/>
+<rect x="448" y="428" width="200" height="52" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="548" y="450" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Git 커밋 · 버전 태그</text>
+<text x="548" y="469" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">JCasC · Helm 선언</text>
+<rect x="704" y="428" width="240" height="52" rx="6" fill="#0D1117"/>
+<rect x="704" y="428" width="240" height="52" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="824" y="450" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Git 원격 저장소</text>
+<text x="824" y="469" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">동일 구성 재현</text>
+<rect x="156" y="512" width="236" height="52" rx="6" fill="#0D1117"/>
+<rect x="156" y="512" width="236" height="52" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="274" y="534" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#F0616D">workspace/ · caches/ · war/</text>
+<text x="274" y="553" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">logs/ · plugins/&lt;dir&gt;/</text>
+<rect x="448" y="512" width="200" height="52" rx="6" fill="#0D1117"/>
+<rect x="448" y="512" width="200" height="52" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="548" y="534" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">--exclude 제외</text>
+<text x="548" y="553" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">재생성 파일 · 로그</text>
+<line x1="12" y1="604" x2="912" y2="604" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="626" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="616" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">일반 백업 포함</text>
+<rect x="248" y="616" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="270" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">백업 아카이브</text>
+<rect x="383" y="616" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="405" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">키 분리 보관</text>
+<rect x="518" y="616" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="540" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Git 선언 코드</text>
+<rect x="679" y="616" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="701" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">백업 제외</text>
+</svg>
