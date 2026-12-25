@@ -12,31 +12,31 @@ ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
 from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-# 스펙 §2 결정론적 좌표 공식 (4레인 × 5단계, W=960)
-W = 960
-LABEL_W = 104
-STEP_W = 168
-RIGHT_PAD = 16
+# 스펙 §2 결정론적 좌표 공식 (4레인 × 5단계, W=1000)
+W = 1000
+LABEL_W = 100
+STEP_W = 176
+RIGHT_PAD = 20
 N_STEPS = 5
 N_LANES = 4
 assert LABEL_W + N_STEPS * STEP_W + RIGHT_PAD == W
 
 HEADER_Y = 92
-HEADER_H = 52
-LANE_Y0 = HEADER_Y + HEADER_H  # 144
+HEADER_H = 68
+LANE_Y0 = HEADER_Y + HEADER_H  # 160
 LANE_H = 88
-NODE_W = 148
+NODE_W = 160
 NODE_H = 60
-LEGEND_Y = LANE_Y0 + N_LANES * LANE_H + 20  # 516
-H = LEGEND_Y + 48  # 564
+LEGEND_Y = LANE_Y0 + N_LANES * LANE_H + 20  # 532
+H = LEGEND_Y + 48  # 580
 assert W % 4 == 0 and H % 4 == 0
 
 STEPS = [
-    ("01", "시작", False),
-    ("02", "FlowSchema", False),
-    ("03", "좌석·큐", True),
-    ("04", "실행", False),
-    ("05", "결과", False),
+    ("01", "시작", "", False),
+    ("02", "FlowSchema", "순위(작을수록 우선)", False),
+    ("03", "좌석·큐", "", True),
+    ("04", "실행", "", False),
+    ("05", "결과", "", False),
 ]
 
 LANES = [
@@ -50,18 +50,18 @@ LANES = [
 NODES = [
     (0, 0, "kubelet", "PUT leases", "info"),
     (0, 1, "system-node-high", "순위 400", "info"),
-    (0, 2, "node-high", "shares 40·64q", "ok"),
-    (0, 3, "보장된 몫", "1 seat", "ok"),
+    (0, 2, "node-high", "지분 40·64큐", "ok"),
+    (0, 3, "보장된 몫", "요청당 1 seat", "ok"),
     (0, 4, "200 OK", "생존 유지", "ok"),
     (1, 0, "다른 SA 파드", "GET /pods", "info"),
-    (1, 3, "다른 큐(확률)", "해시 배정", "ok"),
-    (1, 4, "200 OK", "정상 통과", "ok"),
+    (1, 3, "다른 큐(해시 배정)", "충돌 시 지연 가능", "ok"),
+    (1, 4, "200 OK", "대부분 통과", "ok"),
     (2, 0, "폭주 파드", "LIST /pods", "warn"),
-    (2, 1, "service-accounts", "순위 9000", "warn"),
-    (2, 2, "workload-low", "128q·hand 6", "focal"),
-    (2, 3, "6개 큐 적체", "10 seats", "warn"),
+    (2, 1, "service-accounts", "순위 9000", "info"),
+    (2, 2, "workload-low", "128큐·6개 배정", "focal"),
+    (2, 3, "6개 큐 적체", "예: 10 seats", "warn"),
     (2, 4, "지연 실행", "큐 대기", "warn"),
-    (3, 3, "큐 상한 초과", "6×50=300", "bad"),
+    (3, 3, "대기 한도 초과", "큐 상한 6×50=300", "bad"),
     (3, 4, "429 거절", "queue-full", "bad"),
 ]
 
@@ -89,10 +89,10 @@ d = D(
     H,
     "KUBERNETES · APF · FAN-IN QUEUE & ISOLATION",
     "APF 요청 격리와 셔플 샤딩 큐 흐름",
-    "kubelet Lease 요청은 node-high 보장된 몫으로 격리되고, 같은 workload-low 안에서 폭주하는 파드의 대량 LIST 요청은 6개 큐에 갇혀 429 queue-full 로 거절되는 동안 다른 ServiceAccount 파드는 해시로 다른 큐에 배정될 확률이 높아 통과하는 흐름을 보인다.",
+    "kubelet Lease 요청은 순위 400(작을수록 우선)으로 node-high 보장된 몫(요청당 1 seat)에 격리되고, 같은 workload-low(128큐·6개 배정) 안에서 폭주하는 파드의 대량 LIST(예: 10 seats)는 6개 큐에 갇혀 큐 상한 6×50=300 초과 시 429 queue-full 로 거절되는 동안, 다른 ServiceAccount 파드는 해시 배정으로 대부분 통과하되 큐 충돌 시 지연될 수 있는 흐름을 보인다.",
     lead=None,
 )
-d.t(12, 74, "인스턴스당 총 좌석 600(400+200)을 PriorityLevel 로 나누고, 셔플 샤딩으로 폭주 흐름만 격리합니다", 13, MUTED, KR, "start")
+d.t(12, 74, "총 600좌석(400+200)을 PriorityLevel 로 나누고, 순위가 작은 FlowSchema 부터 매칭해 격리합니다", 13, MUTED, KR, "start")
 
 # Lane stripes and dividers (x1=16 so legend_band matches only bottom legend divider at x1=12)
 for k in range(N_LANES):
@@ -105,7 +105,7 @@ d.line(16, LANE_Y0 + N_LANES * LANE_H, W - 16, LANE_Y0 + N_LANES * LANE_H, RULE,
 d.line(LABEL_W, HEADER_Y, LABEL_W, LANE_Y0 + N_LANES * LANE_H, RULE, 0.8)
 
 # Step header chips
-for j, (num, label, is_focal) in enumerate(STEPS):
+for j, (num, label, sub_hdr, is_focal) in enumerate(STEPS):
     cx = step_cx(j)
     col = ACC if is_focal else MUTED
     fill = f"{ACC}24" if is_focal else PAPER2
@@ -113,15 +113,17 @@ for j, (num, label, is_focal) in enumerate(STEPS):
     d.box(cx - 20, HEADER_Y + 2, 40, 18, fill, stroke, sw=1.1 if is_focal else 0.8, r=9)
     d.t(cx, HEADER_Y + 15, num, 11, ACC if is_focal else INK, MONO, weight=600)
     fam = KR if has_kr(label) else MONO
-    d.t(cx, HEADER_Y + 38, label, 13 if fam == KR else 12, col if is_focal else MUTED, fam, weight=600 if is_focal else 400)
+    d.t(cx, HEADER_Y + 36, label, 13 if fam == KR else 12, col if is_focal else MUTED, fam, weight=600 if is_focal else 400)
+    if sub_hdr:
+        d.t(cx, HEADER_Y + 54, sub_hdr, 13, MUTED, KR)
 
 # Lane labels
 for k, (l1, l2) in enumerate(LANES):
     my = LANE_Y0 + k * LANE_H + LANE_H // 2
     f1 = KR if has_kr(l1) else MONO
     f2 = KR if has_kr(l2) else MONO
-    d.t(58, my - 4, l1, 13 if f1 == KR else 12, INK, f1, weight=600)
-    d.t(58, my + 16, l2, 13 if f2 == KR else 12, MUTED, f2)
+    d.t(54, my - 4, l1, 13 if f1 == KR else 12, INK, f1, weight=600)
+    d.t(54, my + 16, l2, 13 if f2 == KR else 12, MUTED, f2)
 
 # Arrows (drawn before nodes per z-order rule; 100% orthogonal)
 # Lane 0 (A: kubelet Lease -> node-high -> 200 OK)

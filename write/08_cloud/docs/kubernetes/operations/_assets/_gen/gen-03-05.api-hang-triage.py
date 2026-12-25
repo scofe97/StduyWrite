@@ -12,8 +12,8 @@ ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
 from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-W = 984
-H = 700
+W = 1000
+H = 720
 assert W % 4 == 0 and H % 4 == 0
 
 d = D(
@@ -21,10 +21,10 @@ d = D(
     H,
     "KUBERNETES · API HANG · TRIAGE FLOW",
     "API 서버 무응답·타임아웃 구간별 진단 분기",
-    "TLS handshake timeout(10s) 또는 API 응답 지연이 났을 때 오류 호스트(API 주소 대 레지스트리), VIP 실패·마스터 직결(<master-ip>:6443) 대조, 직결 연결 여부, APF 429 편중 순으로 레지스트리·앞단 LB·apiserver 프로세스·APF 과부하·뒷단(etcd·웹훅) 구간을 가른다.",
+    "TLS handshake timeout(10s) 또는 API 응답 지연이 났을 때 프록시(NO_PROXY) 선확인 후 오류 호스트(API 주소 대 레지스트리), VIP 실패·마스터 직결(<master-ip>:6443) 대조, 직결 연결 여부, APF 429 편중 순으로 레지스트리·앞단 LB·apiserver 프로세스·APF 과부하·뒷단(etcd·웹훅, 전 레벨 지연·429) 구간을 가른다.",
     lead=None,
 )
-d.t(12, 74, "오류 호스트 → VIP·마스터 직결(<master-ip>:6443) → 직결 연결 여부 → APF 429 편중 순으로 구간을 좁힙니다", 13, MUTED, KR, "start")
+d.t(12, 74, "프록시 선확인 → 오류 호스트 → VIP·마스터 직결(<master-ip>:6443) → 직결 연결 → APF 429 순으로 가릅니다", 13, MUTED, KR, "start")
 
 
 def has_kr(txt):
@@ -79,26 +79,26 @@ def legend13(y, items):
 
 
 # 좌표 (4의 배수, 100% 직각 화살표, 역주행·변 관통·교차 0)
-# 종료 타원 5개 (y=576..636, 폭 176, 간격 16, 좌우 여백 20)
-END_Y = 576
-END_W = 176
+# 종료 타원 5개 (y=592..652, 폭 184, 간격 12, 좌우 여백 16)
+END_Y = 592
+END_W = 184
 END_H = 60
-E1X, E2X, E3X, E4X, E5X = 20, 212, 404, 596, 788
+E1X, E2X, E3X, E4X, E5X = 16, 212, 408, 604, 800
 E1CX = E1X + END_W // 2  # 108
-E2CX = E2X + END_W // 2  # 300
-E3CX = E3X + END_W // 2  # 492
-E4CX = E4X + END_W // 2  # 684
-E5CX = E5X + END_W // 2  # 876
+E2CX = E2X + END_W // 2  # 304
+E3CX = E3X + END_W // 2  # 500
+E4CX = E4X + END_W // 2  # 696
+E5CX = E5X + END_W // 2  # 892
 
 # 결정 다이아몬드 4개 (좌우 꼭짓점이 바깥쪽 타겟보다 항상 안쪽에 위치)
-D1X, D1Y, D1RX, D1RY = 296, 200, 104, 32  # 좌 192 > E1CX(108), 우 400 < D2X(468)
-D2X, D2Y, D2RX, D2RY = 468, 296, 104, 32  # 좌 364 > E2CX(300), 우 572 < D3X(628)
-D3X, D3Y, D3RX, D3RY = 628, 392, 104, 32  # 좌 524 > E3CX(492), 우 732 < D4X(780)
-D4X, D4Y, D4RX, D4RY = 780, 488, 76, 32   # 좌 704 > E4CX(684), 우 856 < E5CX(876)
+D1X, D1Y, D1RX, D1RY = 300, 216, 104, 32  # 좌 196 > E1CX(108), 우 404 < D2X(476)
+D2X, D2Y, D2RX, D2RY = 476, 312, 104, 32  # 좌 372 > E2CX(304), 우 580 < D3X(640)
+D3X, D3Y, D3RX, D3RY = 640, 408, 104, 32  # 좌 536 > E3CX(500), 우 744 < D4X(796)
+D4X, D4Y, D4RX, D4RY = 796, 504, 76, 32   # 좌 720 > E4CX(696), 우 872 < E5CX(892)
 
-# 시작 타원: D1X 중앙 정렬 (152..440)
-SW, SH = 288, 40
-SX, SY = D1X - SW // 2, 96
+# 시작 타원: D1X 중앙 정렬 (152..448, y=92..152)
+SW, SH = 296, 60
+SX, SY = D1X - SW // 2, 92
 
 # 1. 화살표 (노드보다 먼저 그림 — z-order 규칙)
 # 시작 -> 결정 1
@@ -129,32 +129,33 @@ d.arrow([(D4X - D4RX, D4Y), (E4CX, D4Y), (E4CX, END_Y - 2)], BAD, "bad", 1.5)
 d.arrow([(D4X + D4RX, D4Y), (E5CX, D4Y), (E5CX, END_Y - 2)], BAD, "bad", 1.5)
 
 # 2. 도형
-oval(SX, SY, SW, SH, "시작: TLS timeout(10s)·지연", None, ACC, "16", 1.5)
+oval(SX, SY, SW, SH, "시작: TLS timeout(10s)·지연", "프록시(NO_PROXY) 선확인", ACC, "16", 1.5)
 
 diamond(D1X, D1Y, D1RX, D1RY, "호스트가 API 주소?", MUTED)
 diamond(D2X, D2Y, D2RX, D2RY, "VIP 실패·직결 정상?", MUTED)
 diamond(D3X, D3Y, D3RX, D3RY, "직결 TLS·연결 실패?", MUTED)
 diamond(D4X, D4Y, D4RX, D4RY, "특정 흐름 429?", MUTED)
 
-oval(E1X, END_Y, END_W, END_H, "1 레지스트리 구간", "crictl pull · 프록시", INFO)
-oval(E2X, END_Y, END_W, END_H, "2 앞단 LB 포화", "maxconn · scur=slim", WARN)
+oval(E1X, END_Y, END_W, END_H, "1 레지스트리 구간", "crictl pull · ImagePull", INFO)
+oval(E2X, END_Y, END_W, END_H, "2 LB maxconn 포화", "scur=slim(포화)", WARN)
 oval(E3X, END_Y, END_W, END_H, "3 프로세스·호스트", "/livez·crictl ps·CPU", BAD)
 oval(E4X, END_Y, END_W, END_H, "4 API 과부하·APF", "429 · dump_queues", BAD)
-oval(E5X, END_Y, END_W, END_H, "5 뒷단 etcd·웹훅", "fsync · webhook 10s", BAD)
+oval(E5X, END_Y, END_W, END_H, "5 뒷단 etcd·웹훅", "fsync · 웹훅 10s", BAD)
 
 # 3. 분기 라벨 (선에서 충분히 띄우고 viewBox 안쪽 여백 확보)
-alabel(188, D1Y - 12, "1 아니오 · 레지스트리", INFO, "end")
-alabel(472, D1Y - 12, "예 · API 주소", MUTED, "middle")
-alabel(360, D2Y - 12, "2 예 · VIP만 실패", WARN, "end")
-alabel(638, D2Y + 36, "아니오", MUTED, "start")
-alabel(480, D3Y + 52, "3 예 · 연결 불가", BAD, "end")
-alabel(792, D3Y + 36, "아니오 · 느림·429", MUTED, "start")
-alabel(672, D4Y + 52, "4 예 · 특정 429", BAD, "end")
-alabel(864, D4Y + 56, "5 아니오 · 전 레벨 지연", BAD, "end")
+alabel(192, D1Y - 12, "1 아니오 · 레지스트리", INFO, "end")
+alabel(480, D1Y - 12, "예 · API 주소", MUTED, "middle")
+alabel(368, D2Y - 12, "2 예 · VIP만 실패", WARN, "end")
+alabel(652, D2Y + 36, "아니오 · 직결도 이상", MUTED, "start")
+alabel(488, D3Y + 52, "3 예 · 연결 불가", BAD, "end")
+alabel(808, D3Y + 36, "아니오 · 느림·429", MUTED, "start")
+alabel(684, D4Y + 52, "4 예 · 특정 429", BAD, "end")
+alabel(878, D4Y + 44, "5 아니오", BAD, "end")
+alabel(878, D4Y + 62, "전 레벨 지연·429", BAD, "end")
 
-# 4. 범례 (y=656, 하단 여유 700 - (656+22) = 22px >= 16px)
+# 4. 범례 (y=672, 하단 여유 720 - (672+22) = 26px >= 16px)
 legend13(
-    656,
+    672,
     [
         ("증상 진입", ACC),
         ("비-API 구간", INFO),
