@@ -1,48 +1,91 @@
-# 13-01 §2 — 관문이 둘이고 보는 것이 다르다
-# 본문이 "스키마는 모양을 강제해도 행동은 강제하지 못한다"를 요점으로 둔다. 그러니 한 필드가
-# 지나는 경로 위에 관문 둘을 세우고, 둘째 관문에서 조용히 사라지는 갈래를 focal 로 잡는다.
-# 타입 스펙: type-flowchart.md — 관문 둘을 지나 갈리는 판단 — 스키마는 모양만 보고 통과시키고, 컨트롤러가 구현하지 않으면
-#           에러 없이 조용히 지나간다.
+# 13-01 §2 — 관문 1(CRD 스키마·CEL)과 관문 2(컨트롤러 런타임 지원) 분기 흐름도
+# 타입 스펙: type-flowchart
+# 근거: Gateway API v1.7.1 gateways.yaml (16개 CEL 검증 블록) · conformance.md (release channel vs support level)
+# 모든 좌표는 4의 배수, viewBox 폭 920, 본문 한글 라벨 12px 이상으로 가독성을 확보한다.
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, BAD, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
-import ddx
+from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-d = D(1240, 640, "KUBERNETES IN ACTION · 13-01",
-      "스키마는 모양을 보고, 컨트롤러는 행동을 한다",
-      "지원하지 않는 필드를 적어도 예외가 나지 않는다. 스키마 관문은 그 필드가 있는지와 타입이 맞는지까지 "
-      "보고, 그대로 행동하는지는 검사 범위 밖이다.",
-      "구현이 지원하지 않는 필터를 하나 적었다고 하자")
+W, H = 920, 520
+assert W % 4 == 0 and H % 4 == 0
 
-ddx.node(d, 150, 300, "apply 한 필드", "filters: - type: ...", 210, 84, INFO)
-d.box(370, 236, 230, 128, PAPER2, RULE, 1.2, 8)
-d.t(485, 268, "관문 1 — CRD 스키마", 12, INK, KR, "middle", 600)
-d.t(485, 294, "그 필드가 있는가", 11, MUTED, KR)
-d.t(485, 314, "타입이 맞는가", 11, MUTED, KR)
-d.t(485, 344, "행동은 보지 않는다", 10, SOFT, KR)
-d.path("M 258 300 L 364 300", MUTED, 1.5, m="ar")
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 13-01",
+    "CRD·CEL 스키마 관문과 컨트롤러 관문",
+    "kubectl apply 시 API 서버가 CRD 스키마와 CEL 검증 규칙으로 1차 검사한 뒤 저장하면, "
+    "컨트롤러가 2차 관문에서 지원 등급에 따라 프록시에 반영하거나 미지원 필드를 조용히 무시·거부하는 흐름도입니다.",
+    lead="release channel은 관문 1(스키마·CEL 안정성), support level은 관문 2(컨트롤러 구현 이식성)를 맡습니다",
+)
 
-ddx.node(d, 720, 300, "저장된다", "get 으로 조회해도 정상", 210, 84, OK)
-d.path("M 606 300 L 608 300 L 608 300 L 610 300", MUTED, 1.5)
-d.path("M 606 300 L 610 300", MUTED, 1.5, m="ar")
+def diamond(cx, cy, hw, hh, l1, l2, c=INFO):
+    pts = f"{cx},{cy-hh} {cx+hw},{cy} {cx},{cy+hh} {cx-hw},{cy}"
+    d.o.append(f'<polygon points="{pts}" fill="{PAPER2}" stroke="{c}" stroke-width="1.2"/>')
+    d.t(cx, cy - 4, l1, 12, INK, KR, "middle", 600)
+    d.t(cx, cy + 16, l2, 12, MUTED, KR, "middle")
 
-d.box(850, 236, 230, 128, PAPER2, RULE, 1.2, 8)
-d.t(965, 268, "관문 2 — 컨트롤러", 12, INK, KR, "middle", 600)
-d.t(965, 294, "이 구현이", 11, MUTED, KR)
-d.t(965, 314, "그 필드를 구현했는가", 11, MUTED, KR)
-d.path("M 828 300 L 844 300", MUTED, 1.5, m="ar")
+# 시작 oval
+d.o.append(f'<rect x="24" y="148" width="140" height="56" rx="28" fill="{INFO}14" stroke="{INFO}" stroke-width="1.2"/>')
+d.t(94, 172, "시작: apply", 12, INFO, KR, "middle", 600)
+d.t(94, 192, "YAML 제출", 12, INK, KR, "middle")
 
-d.path("M 1082 276 L 1102 276 L 1102 216 L 1120 216", OK, 1.5, m="ok")
-ddx.tag(d, 1160, 200, "프록시 설정에 반영", OK, 150)
-d.path("M 1082 324 L 1102 324 L 1102 384 L 1120 384", ACC, 1.5, m="acc")
-ddx.focal_tag(d, 1160, 400, "조용히 지나간다", 150)
-d.t(1160, 434, "예외도 에러 로그도 없다", 10, ACC, KR)
+# Arrow 1
+d.arrow([(164, 176), (204, 176)], INFO, "info")
+d.t(184, 164, "1", 12, INFO, MONO, "middle", 600)
 
-d.t(24, 486, "그래서 두 축이 각각 다른 관문을 보장한다.", 11, MUTED, KR, "start")
-for i, (t, s) in enumerate((("release channel", "내가 쓴 YAML 이 다음 버전에서도 유효한가 — 첫 관문을 계속 통과하는가"),
-                            ("support level", "구현을 바꿔도 같게 동작하는가 — 둘째 관문을 통과하는가"))):
-    d.t(24, 512 + i * 22, f"· {t} — {s}", 11, MUTED, KR, "start")
-d.t(24, 566, "헷갈리는 자리는 standard + extended 다. 채널이 같으니 스키마 검사는 똑같이 통과시키지만, "
-             "이 구현이 지원하는지는 여전히 별개다.", 11, SOFT, KR, "start")
-d.legend(586, [("통과한 상태", OK), ("사라지는 갈래", ACC)])
+# Decision 1: 관문 1 (CRD + CEL)
+diamond(288, 176, 82, 46, "관문 1: API 서버", "CRD 스키마 · CEL?", INFO)
+
+# Gate 1 FAIL (down -> BAD)
+d.arrow([(288, 222), (288, 278)], BAD, "bad")
+d.t(300, 254, "2a 거부", 12, BAD, KR, "start", 600)
+d.tone(184, 282, 208, 68, BAD, r=6, op="14", sw=1.2)
+d.t(288, 308, "apply 즉시 실패", 13, BAD, KR, "middle", 600)
+d.t(288, 330, "예: HTTP 리스너에 tls 금지", 12, MUTED, KR, "middle")
+
+# Gate 1 PASS (right -> etcd 저장)
+d.arrow([(370, 176), (424, 176)], OK, "ok")
+d.t(396, 164, "2b 통과", 12, OK, KR, "middle", 600)
+
+d.tone(428, 144, 128, 64, OK, r=6, op="12", sw=1.1)
+d.t(492, 170, "etcd 저장", 13, OK, KR, "middle", 600)
+d.t(492, 192, "get 조회 정상", 12, MUTED, KR, "middle")
+
+# Arrow 3 -> Decision 2: 관문 2 (컨트롤러)
+d.arrow([(556, 176), (596, 176)], INFO, "info")
+d.t(576, 164, "3", 12, INFO, MONO, "middle", 600)
+
+diamond(680, 176, 82, 46, "관문 2: 컨트롤러", "해당 필드 구현?", WARN)
+
+# Gate 2 PASS (up/right -> OK)
+d.arrow([(680, 130), (680, 108), (748, 108)], OK, "ok")
+d.t(714, 98, "4a 구현됨", 12, OK, KR, "middle", 600)
+d.tone(752, 84, 144, 48, OK, r=6, op="14", sw=1.2)
+d.t(824, 104, "프록시 반영", 13, OK, KR, "middle", 600)
+d.t(824, 122, "Accepted: True", 11, MUTED, MONO, "middle")
+
+# Gate 2 FAIL (down -> focal ACC)
+d.arrow([(680, 222), (680, 278)], ACC, "acc")
+d.t(692, 254, "4b 미지원 (Extended 등)", 12, ACC, KR, "start", 600)
+d.tone(548, 282, 348, 68, ACC, r=6, op="16", sw=1.5)
+d.t(722, 308, "조용히 무시 · status 조건 기록", 13, ACC, KR, "middle", 600)
+d.t(722, 330, "apply 예외 없음 · status 직접 점검 필요", 12, INK, KR, "middle")
+
+# 하단 두 축 대응 스트립 (y=380..448)
+d.box(24, 380, 424, 68, PAPER2, INFO, 1.0, 6)
+d.t(236, 406, "release channel (standard · experimental)", 12, INFO, MONO, "middle", 600)
+d.t(236, 430, "관문 1 보장 · API 스키마와 CEL 안정성", 12, MUTED, KR, "middle")
+
+d.box(472, 380, 424, 68, PAPER2, WARN, 1.0, 6)
+d.t(684, 406, "support level (Core · Extended · 구현별)", 12, WARN, KR, "middle", 600)
+d.t(684, 430, "관문 2 보장 · 컨트롤러 간 동작 이식성", 12, MUTED, KR, "middle")
+
+d.legend(472, [
+    ("제출 · 관문 1", INFO),
+    ("통과 · 반영", OK),
+    ("관문 2 · 등급", WARN),
+    ("CEL 거부", BAD),
+    ("미지원 함정 (focal)", ACC),
+])
+
 d.save("13-01-schema-shape-not-behavior.svg")
 print("ok")

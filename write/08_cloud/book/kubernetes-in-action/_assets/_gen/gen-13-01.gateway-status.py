@@ -1,53 +1,93 @@
-# 13-01 §5 — 누가 채우는지가 갈린다
-# 캡션이 "채워 가는 순서"와 "attachedRoutes 만 Route 가 채운다"를 함께 요구한다. 그러니 단계
-# 순서 위에 채우는 주체를 표시해야 하고, 주체가 다른 마지막 칸이 focal 이다.
-# 타입 스펙: type-architecture.md — 상자에 든 것은 status 의 필드이고, 그 칸을 누가 채우는지가 단계 머리에 있다.
-#           38개 메뉴에 이 형태(주체 레인 없는 값·단계 사슬)를 담을 타입이 없다 —
-#           layout 문법만 architecture 를 따르고 그 사실을 여기 적어 둔다.
-#           2026-08-29 정정: type-data-flow 로 적었으나 그 정본은 역할 레인 1~4 × 단계 열 ×
-#           타입 있는 페이로드 칩이 입력 계약인 데이터 플랫폼 전용 타입이다. 이 그림에 레인은 없다.
-#           type-architecture 의 Best for 에 "data-flow diagrams" 가 그대로 들어 있다.
+# 13-01 §5 — Gateway status 3층(addresses·conditions·listeners[]) 구성과 갱신 주체
+# 타입 스펙: type-architecture
+# 근거: Gateway API v1.7.1 apis/v1/gateway_types.go (GatewayStatus · ListenerStatus · AttachedRoutes)
+# 모든 좌표는 4의 배수, viewBox 폭 920, 본문 한글 라벨 12px 이상으로 가독성을 확보한다.
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, OK, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO
-import ddx
+from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, INFO, KR, MONO
 
-d = D(1240, 600, "KUBERNETES IN ACTION · 13-01",
-      "마지막 한 칸만 다른 주체가 채운다",
-      "apply 한 직후에는 spec 만 있고 status 는 비어 있다. 컨트롤러가 위에서부터 채워 나가지만, "
-      "attachedRoutes 는 Route 오브젝트가 이 Gateway 를 참조해야 비로소 오른다.",
-      "kubectl apply -f gateway.yaml 직후부터")
+W, H = 920, 432
+assert W % 4 == 0 and H % 4 == 0
 
-STEP = [("status 가 비어 있다", "spec 만 있다", "—", None),
-        ("addresses", "닿을 수 있는 주소", "컨트롤러", None),
-        ("conditions", "Accepted · Programmed", "컨트롤러", None),
-        ("listeners", "supportedKinds · conditions", "컨트롤러", None),
-        ("attachedRoutes", "붙은 Route 수", "Route 오브젝트", ACC)]
-BW, GP = 216, 26
-X0 = (1240 - (5 * BW + 4 * GP)) // 2
-CX = [X0 + BW // 2 + i * (BW + GP) for i in range(5)]
-for cx, (t, s, who, c) in zip(CX, STEP):
-    d.t(cx, 168, who, 10, ACC if c is ACC else SOFT, KR)
-    if c is ACC:
-        d.o.append(f'<rect x="{cx-BW//2}" y="188" width="{BW}" height="88" rx="6" '
-                   f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>'); tc = ACC
-    else:
-        d.box(cx - BW // 2, 188, BW, 88, PAPER2, RULE, 1.1, 6); tc = INK
-    d.t(cx, 222, ddx.fit(t, 13, BW - 18, t), 13, tc, KR if any('가' <= ch <= '힣' for ch in t) else MONO,
-        "middle", 600)
-    d.t(cx, 248, ddx.fit(s, 11, BW - 16, s), 11, MUTED, KR)
-for a, b in zip(CX, CX[1:]):
-    d.path(f"M {a+BW//2+5} 232 L {b-BW//2-9} 232", MUTED, 1.5, m="ar")
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 13-01",
+    "Gateway status 3층 구성과 갱신 주체",
+    "Gateway를 apply한 뒤 컨트롤러가 1층 addresses, 2층 conditions, "
+    "3층 listeners[]를 기록하고, 마지막 attachedRoutes만 Route 결합으로 갱신되는 아키텍처 구조입니다.",
+    lead="컨트롤러가 1~3층 기본 상태를 모두 채워도 Route가 붙기 전에는 attachedRoutes가 0이라 404가 납니다",
+)
 
-d.t(CX[4], 310, "컨트롤러가 채우지 못한다", 11, ACC, KR)
-d.t(CX[4], 332, "Route 를 안 만들었으면 0 이다", 11, ACC, KR)
-d.t(CX[4], 366, "그리고 접속하면 404 가 난다", 11, ACC, KR)
+def zone_box(x, y, w, h, label, c=MUTED):
+    d.o.append(
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" '
+        f'fill="{INK}05" stroke="{INK}33" stroke-width="1" stroke-dasharray="4 4"/>'
+    )
+    d.t(x + 14, y + 22, label, 12, c, KR, "start", 600)
 
-d.t(24, 440, "conditions 에서 먼저 볼 것은 Accepted(게이트웨이가 받아들였는가)와 "
-             "Programmed(설정이 생성돼 접근 가능해질지)다. Ready 는 예약이고 Scheduled 는 deprecated 다.",
-     11, MUTED, KR, "start")
-d.t(24, 462, "listener 의 conditions 다섯 중 ResolvedRefs 가 12-02 의 아픈 곳을 덮는다 — "
-             "TLS Secret 이름을 잘못 적으면 접속이 아니라 배포 시점 status 에 False 로 남는다.",
-     11, MUTED, KR, "start")
-d.legend(500, [("Route 가 채운다", ACC)])
+# 시작 트리거
+d.tone(24, 92, 260, 28, INFO, r=14, op="14", sw=1.1)
+d.t(154, 110, "시작: kubectl apply -f gtw.kiada.yaml", 11, INFO, MONO, "middle", 600)
+
+# 주체 존 2개 (y=136..356)
+zone_box(24, 136, 624, 220, "istiod 자동 기록", INFO)
+zone_box(672, 136, 224, 220, "Route 결합 시 갱신", ACC)
+
+BY, BH = 180, 112
+MIDY = BY + BH // 2  # 236
+
+# 화살표 (본문 1~3 번호와 화살표가 들어가는 상자를 1:1 일치시킴)
+# 1: 시작 타원 -> 1층 addresses (Zone 1 제목 오른쪽 여백 x=188 통과)
+d.arrow([(188, 120), (188, 178)], INFO, "info")
+d.t(200, 156, "1", 12, INFO, MONO, "start", 600)
+
+# 2: 1층 addresses -> 2층 conditions
+d.arrow([(212, MIDY), (242, MIDY)], OK, "ok")
+d.t(228, MIDY - 12, "2", 12, OK, MONO, "middle", 600)
+
+# 3: 2층 conditions -> 3층 listeners[]
+d.arrow([(416, MIDY), (446, MIDY)], INFO, "info")
+d.t(432, MIDY - 12, "3", 12, INFO, MONO, "middle", 600)
+
+# 3층 listeners[] -> 3층 attachedRoutes (Route 결합 시 갱신, 번호 없음)
+d.arrow([(636, MIDY), (684, MIDY)], ACC, "acc")
+
+# Box 1: 1층 addresses (x=36, w=176)
+d.tone(36, BY, 176, BH, INFO, r=6, op="12", sw=1.1)
+d.t(124, BY + 26, "1층 · addresses", 12, INFO, KR, "middle", 600)
+d.t(124, BY + 52, "172.18.255.200", 12, INK, MONO, "middle", 600)
+d.t(124, BY + 76, "IPAddress · Hostname", 11, MUTED, MONO, "middle")
+d.t(124, BY + 98, "외부 진입 주소 배정", 12, MUTED, KR, "middle")
+
+# Box 2: 2층 conditions (x=244, w=172)
+d.tone(244, BY, 172, BH, OK, r=6, op="12", sw=1.1)
+d.t(330, BY + 26, "2층 · conditions", 12, OK, KR, "middle", 600)
+d.t(330, BY + 52, "Accepted: True", 12, INK, MONO, "middle", 600)
+d.t(330, BY + 74, "Programmed: True", 12, OK, MONO, "middle")
+d.t(330, BY + 98, "Gateway 전체 상태", 12, MUTED, KR, "middle")
+
+# Box 3: 3층 listeners[] (x=448, w=188)
+d.tone(448, BY, 188, BH, INFO, r=6, op="12", sw=1.1)
+d.t(542, BY + 26, "3층 · listeners[]", 12, INFO, KR, "middle", 600)
+d.t(542, BY + 52, "supportedKinds", 11, INK, MONO, "middle", 600)
+d.t(542, BY + 74, "Accepted · Conflicted", 11, MUTED, MONO, "middle")
+d.t(542, BY + 96, "ResolvedRefs · Programmed", 10, MUTED, MONO, "middle")
+
+# Box 4: attachedRoutes (focal ACC, x=688, w=192)
+d.tone(688, BY, 192, BH, ACC, r=6, op="16", sw=1.5)
+d.t(784, BY + 26, "3층 · attachedRoutes", 12, ACC, KR, "middle", 600)
+d.t(784, BY + 54, "0  ->  1+", 14, ACC, MONO, "middle", 600)
+d.t(784, BY + 78, "미연결(0) 시 HTTP 404", 12, INK, KR, "middle")
+d.t(784, BY + 100, "Route 결합 뒤 증가", 12, MUTED, KR, "middle")
+
+# 하단 보조 라벨 (존 안, 40자 이하)
+d.t(336, 332, "get gtw 출력: 1층 ADDRESS · 2층 PROGRAMMED", 12, MUTED, KR, "middle")
+d.t(784, 332, "HTTPRoute 적용 필요", 12, ACC, KR, "middle", 600)
+
+d.legend(384, [
+    ("1·3층 컨트롤러 기록", INFO),
+    ("2층 Gateway 요약", OK),
+    ("Route 결합 필요 (focal)", ACC),
+])
+
 d.save("13-01-gateway-status.svg")
 print("ok")
