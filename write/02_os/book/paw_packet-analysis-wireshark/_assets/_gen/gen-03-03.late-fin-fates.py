@@ -1,73 +1,116 @@
 # 03-03 §3 — 서버가 먼저 닫고 고아가 된 뒤, 클라이언트의 FIN 이 언제 오느냐로 갈리는 세 갈래.
-# 타입 스펙: type-sequence — 주체 둘 사이의 시간순 메시지. 세 시나리오를 구분선으로 나눠 쌓고,
-#           갈림의 기준은 그 연결의 서버 FIN 으로부터 잰 60초(tcp_fin_timeout)다.
-#           프리미티브의 Seq.msg 가 한글 라벨을 MONO 로 하드코딩하므로 계약대로 서브클래스로 감싼다.
+# 타입 스펙: type-sequence — 클라이언트·서버 두 레인의 시간순 메시지 교환.
+#           좌측 거터(x=20..228)에 구획 제목을 분리해 레일 점선과 겹치지 않게 하고,
+#           Band A(a2b 단일 기준)·Band B(a2c 둘째 연결, 단독 ACK 포함)·Band C(a2e, 단독 ACK + 60초 소멸 경계 focal)를
+#           실측 프레임 번호·시각으로 대조한다. Seq.msg 의 MONO 하드코딩은 서브클래스로 감싼다.
 import sys; sys.path.insert(0, ".")
-from dd import Seq, MUTED, SOFT, OK, BAD, INFO, PAPER, RULE, KR, MONO
+from dd import Seq, ACC, MUTED, SOFT, INK, OK, BAD, INFO, PAPER, PAPER2, RULE, KR, MONO
 
 
-def _kr(t): return KR if any("가" <= c <= "힣" for c in str(t)) else MONO
+def _kr(t):
+    return KR if any("가" <= c <= "힣" for c in str(t)) else MONO
 
 
-def _w(t):
-    # 한글은 11px 에서 ASCII 보다 넓다. 칩 바탕이 글자보다 좁아지지 않게 폭을 따로 잰다
-    return sum(10.6 if "가" <= c <= "힣" else 6.4 for c in str(t)) + 20
+def _w(t, size=12):
+    return sum(size if "가" <= c <= "힣" else size * 0.62 for c in str(t)) + 24
 
 
 class SeqKR(Seq):
+    def lanes_custom(s, items, y0=104, lane_w=208):
+        s.LX = {}
+        for nm, sub, cx in items:
+            s.LX[nm] = cx
+            s.box(cx - lane_w / 2, y0, lane_w, 44, PAPER2, RULE, 1.0)
+            s.t(cx, y0 + 20, nm, 13, INK, KR, "middle", 600)
+            s.t(cx, y0 + 38, sub, 12, MUTED, _kr(sub))
+        s.lane_top = y0 + 44
+
     def msg(s, a, b, label, y, c=MUTED, mk="ar", dash=None, sub=None):
-        x1, x2 = s.LX[a], s.LX[b]; dd = 1 if x2 > x1 else -1
+        x1, x2 = s.LX[a], s.LX[b]
+        dd = 1 if x2 > x1 else -1
         s.path(f"M {x1 + 10 * dd} {y} L {x2 - 12 * dd} {y}", c, 1.5, m=mk, dash=dash)
         mx = (x1 + x2) / 2
-        s.t(mx, y - 9, label, 11, c, _kr(label), "middle", 600)
-        if sub: s.t(mx, y + 17, sub, 11, MUTED, KR)
+        s.t(mx, y - 9, label, 12, c, _kr(label), "middle", 600)
+        if sub:
+            s.t(mx, y + 18, sub, 12, MUTED, _kr(sub))
 
-    def state(s, a, txt, y, c):
-        # 레일 점선이 반투명 칩의 글자를 관통하지 않게, 같은 자리에 불투명 바탕을 먼저 깐다
-        x = s.LX[a]; w = _w(txt)
-        s.o.append(f'<rect x="{x - w / 2}" y="{y - 10}" width="{w}" height="20" rx="4" fill="{PAPER}"/>')
-        s.o.append(f'<rect x="{x - w / 2}" y="{y - 10}" width="{w}" height="20" rx="4" '
-                   f'fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
-        s.t(x, y + 4, txt, 11, c, _kr(txt))
+    def pill(s, cx, y, txt, c, focal=False):
+        w = _w(txt, 12)
+        fill = f"{c}18" if focal else f"{c}22"
+        sw = 1.4 if focal else 1.1
+        # 레일 점선이 칩 글자를 통과하지 않게 배경 PAPER 를 먼저 깔고 칩을 올린다
+        s.o.append(f'<rect x="{cx - w / 2}" y="{y - 12}" width="{w}" height="24" rx="12" fill="{PAPER}"/>')
+        s.o.append(
+            f'<rect x="{cx - w / 2}" y="{y - 12}" width="{w}" height="24" rx="12" '
+            f'fill="{fill}" stroke="{c}" stroke-width="{sw}"/>'
+        )
+        s.t(cx, y + 4, txt, 12, c, _kr(txt), "middle", 600)
 
 
-W, H = 940, 812
-d = SeqKR(W, H, "PACKET ANALYSIS WITH WIRESHARK · 03-03 §3",
-          "뒤늦은 FIN 의 세 갈래",
-          "서버가 먼저 닫아 고아가 된 소켓은 60초를 셉니다. 그 안에 클라이언트의 FIN 이 오면 정상 확인을 받고, "
-          "늦게 오면 RST 를 받고, 아예 오지 않으면 소켓이 조용히 사라집니다.",
-          "기준 시각은 캡처의 0초가 아니라 그 연결의 서버 FIN 입니다")
+W, H = 900, 924
+d = SeqKR(
+    W, H,
+    "PACKET ANALYSIS WITH WIRESHARK · 03-03 §3",
+    "뒤늦은 FIN 의 세 갈래",
+    "서버가 먼저 닫아 고아가 된 소켓은 tcp_fin_timeout(60초)을 센다. "
+    "A(a2b)는 끝내 닫지 않아 60초 뒤 0장으로 소멸하고, B(a2c)는 33.08초 뒤 정상 ACK 를 받으며, "
+    "C(a2e)는 60초 소멸 뒤 86.00초(85.995초)에 온 FIN 에 ack=0 RST 로 답한다.",
+    "기준 시각은 캡처 0초가 아니라 각 연결의 서버 FIN 입니다",
+)
 
-d.lanes([("클라이언트", "close() 시점이 갈린다"), ("서버", "먼저 닫고 FIN_WAIT_2")], y0=104, lane_w=290)
-d.rails(718)
-# 구획 머리글 세 줄이 클라이언트 레일 위에 앉는다 — 그 높이만큼 레일 점선을 불투명 바탕으로 가린다
-for top in (170, 364, 562):
-    d.o.append(f'<rect x="{d.LX["클라이언트"] - 8}" y="{top}" width="16" height="42" fill="{PAPER}"/>')
+# 레인을 오른쪽(368, 760)으로 배치해 좌측 거터(20..244)에 구획 제목을 완전히 분리한다
+d.lanes_custom([
+    ("클라이언트", "tcp-client", 368),
+    ("서버", "tcp-server :8082", 760),
+], y0=104, lane_w=208)
+d.rails(848)
 
-# A — 끝내 닫지 않음
-d.t(24, 184, "A · 끝내 닫지 않음", 12, SOFT, KR, "start", 600)
-d.t(24, 202, "a2b-fin-wait2.pcap · a2d-orphan.pcap · 7프레임", 11, MUTED, MONO, "start")
-d.msg("서버", "클라이언트", "FIN, ACK", 238, INFO, "info", sub="t=0.003 · 서버가 먼저 닫음")
-d.msg("클라이언트", "서버", "ACK", 282, MUTED, sub="t=0.044 · 캡처의 마지막 프레임")
-d.state("서버", "60초 뒤 소켓 소멸 · 프레임 0장", 322, BAD)
+# ── A: 끝내 닫지 않음 (a2b 단일 기준)
+d.t(20, 192, "A · 끝내 닫지 않음", 13, INK, KR, "start", 600)
+d.t(20, 212, "a2b-fin-wait2.pcap", 12, MUTED, MONO, "start")
+d.t(20, 232, "7프레임 (포트 57944)", 12, MUTED, KR, "start")
 
-d.line(24, 350, W - 48, 350, RULE, 0.8, "4 6")
+d.msg("서버", "클라이언트", "A1 f6 FIN, ACK", 196, INFO, "info", sub="t=0.003s · 서버 선종료")
+d.msg("클라이언트", "서버", "A2 f7 ACK", 248, MUTED, "ar", dash="5 3", sub="t=0.044s · +40.6ms · FIN_WAIT_2 시작")
+d.pill(760, 296, "A3 60초 만료 · 소켓 소멸 · 0장", BAD)
 
-# B — 60초 안에 닫음
-d.t(24, 378, "B · 60초 안에 닫음", 12, SOFT, KR, "start", 600)
-d.t(24, 396, "a2c-late-fin.pcap · 19프레임 · 두 번째 연결", 11, MUTED, MONO, "start")
-d.msg("서버", "클라이언트", "FIN, ACK", 432, INFO, "info", sub="t=32.700")
-d.msg("클라이언트", "서버", "FIN, ACK", 476, OK, "ok", sub="t=65.781 · 서버 FIN 에서 33.08초")
-d.msg("서버", "클라이언트", "ACK", 520, OK, "ok", sub="정상 확인 · 서버는 TIME_WAIT 로")
+d.line(20, 332, W - 24, 332, RULE, 0.8, "4 6")
 
-d.line(24, 548, W - 48, 548, RULE, 0.8, "4 6")
+# ── B: 60초 이내 닫음 (a2c 둘째 연결)
+d.t(20, 368, "B · 60초 이내 닫음", 13, OK, KR, "start", 600)
+d.t(20, 388, "a2c-late-fin.pcap", 12, MUTED, MONO, "start")
+d.t(20, 408, "둘째 연결 (포트 38954)", 12, MUTED, KR, "start")
 
-# C — 60초를 넘겨 닫음
-d.t(24, 576, "C · 60초를 넘겨 닫음", 12, SOFT, KR, "start", 600)
-d.t(24, 594, "a2e-orphan.pcap · 9프레임", 11, MUTED, MONO, "start")
-d.msg("서버", "클라이언트", "FIN, ACK", 630, INFO, "info", sub="t=0.003")
-d.msg("클라이언트", "서버", "FIN, ACK", 674, MUTED, sub="t=85.998 · 서버 FIN 에서 86.00초")
-d.msg("서버", "클라이언트", "RST", 718, BAD, "bad", sub="ack = 0 · 그런 연결이 없음")
+d.msg("서버", "클라이언트", "B1 f16 FIN, ACK", 372, INFO, "info", sub="t=32.700s")
+d.msg("클라이언트", "서버", "B2 f17 ACK", 424, MUTED, "ar", dash="5 3", sub="t=32.742s · +41.6ms · FIN_WAIT_2 시작")
+d.msg("클라이언트", "서버", "B3 f18 FIN, ACK", 476, OK, "ok", sub="t=65.781s · 서버 FIN 후 33.08초")
+d.msg("서버", "클라이언트", "B4 f19 ACK", 528, OK, "ok", dash="5 3", sub="t=65.781s · 정상 확인 · TIME_WAIT")
 
-d.legend(H - 56, [("정상 확인", OK), ("끊거나 사라짐", BAD), ("종료를 시작하는 FIN", INFO)])
+d.line(20, 568, W - 24, 568, RULE, 0.8, "4 6")
+
+# ── C: 60초 초과 닫음 (a2e)
+d.t(20, 604, "C · 60초 초과 닫음", 13, BAD, KR, "start", 600)
+d.t(20, 624, "a2e-orphan.pcap", 12, MUTED, MONO, "start")
+d.t(20, 644, "9프레임 (포트 48946)", 12, MUTED, KR, "start")
+
+d.msg("서버", "클라이언트", "C1 f6 FIN, ACK", 608, INFO, "info", sub="t=0.003s")
+d.msg("클라이언트", "서버", "C2 f7 ACK", 660, MUTED, "ar", dash="5 3", sub="t=0.046s · +42.8ms · FIN_WAIT_2 시작")
+
+# 60초 만료 경계선 (focal 1곳) — 알약 좌우로 나눠 그려 글자·선 닿음 회피
+pill_txt = "60초 만료 · 서버 TCB 소멸 · 프레임 0장"
+pw = _w(pill_txt, 12)
+d.line(264, 712, 564 - pw / 2 - 4, 712, ACC, 1.2, "6 4")
+d.line(564 + pw / 2 + 4, 712, 864, 712, ACC, 1.2, "6 4")
+d.pill(564, 712, pill_txt, ACC, focal=True)
+
+d.msg("클라이언트", "서버", "C3 f8 FIN, ACK", 764, MUTED, "ar", sub="t=85.998s · 서버 FIN 후 86.00초(85.995s)")
+d.msg("서버", "클라이언트", "C4 f9 RST", 816, BAD, "bad", sub="t=85.999s · seq=31 · ack=0 (연결 없음)")
+
+d.legend(872, [
+    ("FIN 시작", INFO),
+    ("단독 ACK·늦은 FIN", MUTED),
+    ("60초 만료 경계", ACC),
+    ("정상 확인", OK),
+    ("소멸·RST", BAD),
+])
 d.save("03-03.late-fin-fates.svg")

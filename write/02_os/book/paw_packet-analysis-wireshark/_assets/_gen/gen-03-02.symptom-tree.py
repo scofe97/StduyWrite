@@ -5,30 +5,30 @@ import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
 
 BRANCHES = [
-    ("연결이 안 됨", [("SYN 에 RST 가 돌아옴", "§1 · 서버 미기동"),
-                    ("handshake 뒤 RST", "§1 · 연결 위조·중단")]),
-    ("연결이 안 닫힘", [("CLOSE_WAIT 가 늘기만 함", "§2 · 애플리케이션 코드"),
-                     ("TIME_WAIT 가 많음", "§3 · 대개 정상")]),
-    ("느림", [("네트워크가 느린가", "§4 · ping·traceroute"),
-             ("수신 측이 느린가", "§4 · window_size")]),
-    ("전송이 이상함", [("같은 세그먼트가 반복", "§5 · 재전송"),
-                   ("윈도우가 0 이 됨", "§5 · ZeroWindow"),
+    ("연결이 안 됨", [("첫 SYN 에 RST 응답", "§1 · 닫힌 포트·방화벽"),
+                    ("handshake 뒤 RST", "§1 · 앞단·앱 조기 종료")]),
+    ("연결이 안 닫힘", [("CLOSE_WAIT 단조 증가", "§2 · ss·앱 close() 누락"),
+                     ("TIME_WAIT 다수", "§3 · 정상 대기·2×MSL")]),
+    ("응답이 느림", [("handshake 구간 지연", "§4 · 경로·SYN 큐"),
+                  ("수신 창이 작게 고정", "§4 · tcp.window_size")]),
+    ("전송이 이상함", [("같은 SEQ 세그먼트 반복", "§5 · Retransmission"),
+                   ("수신 창이 0 으로 고정", "§5 · ZeroWindow"),
                    ("ZeroWindow 뒤 1바이트", "§5 · ZeroWindowProbe"),
-                   ("같은 ACK 가 반복", "§5 · 중복 ACK")]),
+                   ("같은 ACK 번호 반복", "§5 · Dup ACK")]),
 ]
 
 LEAF_STRIDE, LEAF_H = 48, 40
-ROOT_W, BR_W, LEAF_W = 176, 176, 400
-X_ROOT, X_BR, X_LEAF = 24, 244, 456
+ROOT_W, BR_W, LEAF_W = 168, 168, 432
+X_ROOT, X_BR, X_LEAF = 24, 232, 436
 Y0 = 112
 n = sum(len(v) for _, v in BRANCHES)
-W = X_LEAF + LEAF_W + 32
+W = X_LEAF + LEAF_W + 24
 H = Y0 + n * LEAF_STRIDE + 76
 
 d = D(W, H, "PACKET ANALYSIS WITH WIRESHARK · 03-02",
       "증상에서 절로",
       "TCP 가 어긋날 때 겉으로 보이는 증상을 네 갈래로 나누고, 각 증상이 이 편의 어느 절에서 다뤄지는지 잇는다.",
-      "증상은 넷이지만 원인의 주인은 둘입니다 — 커널이 아니라 애플리케이션이거나, 경로입니다")
+      "증상은 넷이지만 원인은 애플리케이션 · 경로 · 정상 상태 중 하나입니다")
 
 def leaf_y(i): return Y0 + i * LEAF_STRIDE
 
@@ -37,7 +37,7 @@ for name, leaves in BRANCHES:
     ys = [leaf_y(idx + j) + LEAF_H / 2 for j in range(len(leaves))]
     mid = (ys[0] + ys[-1]) / 2
     br_mid.append(mid)
-    bus = X_BR + BR_W + 24
+    bus = X_BR + BR_W + 18
     if len(ys) > 1:
         d.line(bus, ys[0], bus, ys[-1], RULE, 1.0)
     d.line(X_BR + BR_W, mid, bus, mid, RULE, 1.0)
@@ -46,28 +46,29 @@ for name, leaves in BRANCHES:
     idx += len(leaves)
 
 root_mid = (br_mid[0] + br_mid[-1]) / 2
-root_bus = X_ROOT + ROOT_W + 24
+root_bus = X_ROOT + ROOT_W + 20
 d.line(root_bus, br_mid[0], root_bus, br_mid[-1], RULE, 1.0)
 d.line(X_ROOT + ROOT_W, root_mid, root_bus, root_mid, RULE, 1.0)
 for m in br_mid:
     d.line(root_bus, m, X_BR - 4, m, RULE, 1.0)
 
-d.o.append(f'<rect x="{X_ROOT}" y="{root_mid - 26}" width="{ROOT_W}" height="52" rx="6" '
+d.o.append(f'<rect x="{X_ROOT}" y="{root_mid - 28}" width="{ROOT_W}" height="56" rx="6" '
            f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-d.t(X_ROOT + ROOT_W / 2, root_mid - 2, "TCP 가 어긋났다", 14, ACC, KR, "middle", 600)
-d.t(X_ROOT + ROOT_W / 2, root_mid + 16, "ss · Wireshark", 10, MUTED, MONO)
+d.t(X_ROOT + ROOT_W / 2, root_mid - 3, "TCP 이상 증상", 14, ACC, KR, "middle", 600)
+d.t(X_ROOT + ROOT_W / 2, root_mid + 16, "ss · Wireshark", 11, MUTED, MONO)
 
 idx = 0
 for bi, (name, leaves) in enumerate(BRANCHES):
     m = br_mid[bi]
     d.box(X_BR, m - 22, BR_W, 44, PAPER2, RULE, 1.0, 6)
-    d.t(X_BR + BR_W / 2, m + 4, name, 13, INK, KR, "middle", 600)
+    d.t(X_BR + BR_W / 2, m + 5, name, 13, INK, KR, "middle", 600)
     for j, (sym, where) in enumerate(leaves):
         y = leaf_y(idx + j)
         d.box(X_LEAF, y, LEAF_W, LEAF_H, PAPER, RULE, 0.8, 6)
         d.t(X_LEAF + 14, y + 25, sym, 12, INK, KR, "start")
-        d.t(X_LEAF + LEAF_W - 14, y + 25, where, 11, MUTED, MONO, "end")
+        fam = KR if any("가" <= c <= "힣" for c in where) else MONO
+        d.t(X_LEAF + LEAF_W - 14, y + 25, where, 12, MUTED, fam, "end")
     idx += len(leaves)
 
-d.legend(H - 52, [("여기서 시작합니다", ACC)])
+d.legend(H - 52, [("진단 시작점", ACC)])
 d.save("03-02.symptom-tree.svg")
