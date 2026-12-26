@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# 타입 스펙: type-data-flow — 3개 요청 경로(A: 앱 파드 NFSv3, B: 앱 파드 NFSv4 sec=sys, C: initContainer·kubelet UID 0)가 신원 전달을 거쳐 단일 focal NFS 서버 판정으로 수렴한 뒤 허용·UID 불일치 거부·표시만 nobody·마운트 실패·쓰기 실패로 갈리는 데이터 흐름도.
+# 타입 스펙: type-data-flow — 3개 요청 경로(A: 앱 파드 NFSv3, B: 앱 파드 NFSv4 sec=sys, C: initContainer·kubelet UID 0)가 신원 전달을 거쳐 단일 focal NFS 서버 판정으로 수렴한 뒤 허용·UID 불일치 거부·idmap 끔 정상·idmap 활성 도메인 불일치 nobody·최상위 0700 마운트 실패·0755 마운트 후 쓰기 거부로 갈리는 데이터 흐름도.
 """NFSv3·v4 신원 전달과 root_squash 권한 판정 흐름도 생성기.
 
 선언이 SSOT 다. 생성된 SVG 를 손으로 고치지 않는다.
@@ -47,8 +47,8 @@ class D13(D):
 
 
 # ── 파라미터 격자 (모든 좌표·간격은 4의 배수) ──────────────────────────────
-W = 976
-LABEL_W = 104
+W = 996
+LABEL_W = 100
 HDR_Y, HDR_H = 92, 40
 LANE_Y0 = 140
 LANE_H = 136
@@ -63,13 +63,13 @@ LEG_Y = LANES_BOT + 16                  # 564
 H = LEG_Y + 48                          # 612 (하단 여유 24px >= 16px)
 assert W % 4 == 0 and H % 4 == 0 and H - (LEG_Y + 24) >= 16
 
-# 4열(Steps): x=116..956
-# Col 0→1, Col 1→2 간격 40px 균일 / Col 2→3 분기 화살표 간격 72px
+# 4열(Steps): x=112..980
+# Col 0→1, Col 1→2 간격 32px 균일 / Col 2→3 분기 화살표 간격 64px
 COLS = [
-    (116, 136, "1 요청 주체", False),
-    (292, 168, "2 신원 전달", False),
-    (500, 164, "3 서버 판정", True),   # focal step
-    (736, 220, "4 권한 결과", False),
+    (112, 136, "1 요청 주체", False),
+    (280, 176, "2 신원 전달", False),
+    (488, 172, "3 서버 판정", True),   # focal step
+    (724, 256, "4 권한 결과", False),
 ]
 LANE_YS = [LANE_Y0 + k * LANE_H for k in range(N_LANES)]          # 140, 276, 412
 NODE_YS = [y + NODE_PAD for y in LANE_YS]                         # 152, 288, 424
@@ -80,19 +80,19 @@ d = D13(
     H,
     "DATA-FLOW · 01-01 §3",
     "NFSv3·v4 신원 전달과 root_squash 권한 판정",
-    "앱 파드의 NFSv3(A)와 NFSv4 sec=sys(B) 요청이 모두 AUTH_SYS 숫자 UID·GID로 전달되어 서버 판정을 거친 뒤 일치 허용·불일치 거부·도메인 불일치 시 표시만 nobody로 갈리고, initContainer·kubelet의 UID 0 요청(C)은 root_squash로 65534 강등돼 초기화·마운트 실패와 마운트 후 쓰기 실패로 나뉘는 흐름도.",
-    lead="시작: 파드 쓰기·chown 요청이 AUTH_SYS 숫자 신원 판정과 root_squash로 갈립니다",
+    "앱 파드의 NFSv3(A)와 NFSv4 sec=sys(B) 요청이 모두 AUTH_SYS 숫자 UID·GID로 전달되어 서버 판정을 거친 뒤, 기본 idmap 끔에서는 숫자 문자열로 정상 처리되고 idmap 활성·폴백 시 도메인 불일치면 표시만 nobody와 chown 거부가 발생하며, initContainer·kubelet의 UID 0 요청(C)은 root_squash로 강등돼 최상위 0700 마운트 실패와 0755 마운트 후 쓰기 거부로 갈리는 흐름도.",
+    lead="시작: 파드 쓰기·chown 요청이 AUTH_SYS 숫자 판정, idmap 조건, root_squash 로 갈립니다",
 )
 
 # ── 1. 레인 구분선 및 배경 띠 (stroke-width 0.9로 범례 구분선 0.8과 분리) ──
 for k in range(N_LANES):
     if k % 2 == 0:
         d.o.append(
-            f'<rect x="12" y="{LANE_YS[k]}" width="{W - 32}" height="{LANE_H}" '
+            f'<rect x="12" y="{LANE_YS[k]}" width="{W - 28}" height="{LANE_H}" '
             f'fill="{INK}" fill-opacity="0.02"/>'
         )
-    d.line(12, LANE_YS[k], W - 20, LANE_YS[k], RULE, 0.9)
-d.line(12, LANES_BOT, W - 20, LANES_BOT, RULE, 0.9)
+    d.line(12, LANE_YS[k], W - 16, LANE_YS[k], RULE, 0.9)
+d.line(12, LANES_BOT, W - 16, LANES_BOT, RULE, 0.9)
 d.line(LABEL_W, HDR_Y, LABEL_W, LANES_BOT, RULE, 0.9)
 
 # ── 2. 상단 단계 헤더 (Col 2 = focal ACC) ──────────────────────────────────
@@ -112,7 +112,7 @@ LANE_LABELS = [
     ("C · UID 0", "root 요청", BAD),
 ]
 for k, (top_txt, sub_txt, col) in enumerate(LANE_LABELS):
-    cx = (12 + LABEL_W) // 2  # 58
+    cx = (12 + LABEL_W) // 2  # 56
     my = MID_YS[k]
     is_ko_sub = any("가" <= ch <= "힣" for ch in sub_txt)
     d.t(cx, my - 4, top_txt, 13, col, MONO, "middle", 700)
@@ -120,7 +120,6 @@ for k, (top_txt, sub_txt, col) in enumerate(LANE_LABELS):
 
 # ── 4. 직각 화살표 (노드보다 먼저 그려 z-order 확보) ────────────────────────
 STRAIGHT_ARROWS = [
-    # (row_idx, col_from, col_to, color, marker, step_tag)
     (0, 0, 1, INFO, "info", "A1"),
     (0, 1, 2, INFO, "info", "A2"),
     (1, 0, 1, INFO, "info", "B1"),
@@ -137,14 +136,13 @@ for r_idx, c_from, c_to, col, mk, tag in STRAIGHT_ARROWS:
 
 # Col 2 → Col 3 직각 분기 화살표 (각 레인의 상단 a / 하단 b 결과 카드로 분기)
 FORK_ARROWS = [
-    # (row_idx, top_col, top_mk, top_tag, bot_col, bot_mk, bot_tag)
     (0, OK,   "ok",   "A3a", BAD,  "bad",  "A3b"),
     (1, OK,   "ok",   "B3a", WARN, "warn", "B3b"),
     (2, BAD,  "bad",  "C3a", WARN, "warn", "C3b"),
 ]
-X_SRC = COLS[2][0] + COLS[2][1]  # 664
-X_MID = X_SRC + 24               # 688
-X_DST = COLS[3][0] - 2           # 734
+X_SRC = COLS[2][0] + COLS[2][1]  # 660
+X_MID = X_SRC + 20               # 680
+X_DST = COLS[3][0] - 2           # 722
 for r_idx, t_col, t_mk, t_tag, b_col, b_mk, b_tag in FORK_ARROWS:
     my = MID_YS[r_idx]
     ty = NODE_YS[r_idx] + SUB_H // 2
@@ -196,7 +194,7 @@ draw_card(0, 2, "init · kubelet", [("UID 0 · chown", BAD, True)], BAD, tinted=
 
 # Col 1: 프로토콜 · 신원 전달
 draw_card(1, 0, "AUTH_SYS", [("숫자 UID · GID", INK, False), ("보조 그룹 ≤16", MUTED, False)], INFO, tinted=False)
-draw_card(1, 1, "NFSv4 · sec=sys", [("AUTH_SYS 숫자 UID", INK, False), ("속성: user@domain", WARN, False)], WARN, tinted=True)
+draw_card(1, 1, "NFSv4 · sec=sys", [("AUTH_SYS 숫자 UID", INK, False), ("속성: 숫자 문자열 (기본)", MUTED, False)], INFO, tinted=False)
 draw_card(1, 2, "v3 · v4 공통", [("UID 0 (root)", BAD, True)], BAD, tinted=True)
 
 # Col 2: 단일 Focal 노드 (NFS 서버 판정, 3개 레인 수렴)
@@ -210,24 +208,24 @@ d.tone(FX, FY, FW, FH, ACC, r=8, op="14", sw=1.6)
 d.t(FCX, MID_YS[0] - 12, "export 1000 대조", 13, INK, KR, "middle", 600)
 d.t(FCX, MID_YS[0] + 12, "POSIX · ACL 검사", 13, MUTED, KR, "middle", 400)
 
-# Track B 영역 (y=344) — sec=sys 도 AUTH_SYS 숫자로 권한 판정
+# Track B 영역 (y=344) — sec=sys 도 AUTH_SYS 숫자로 권한 판정, idmap 조건 명시
 d.t(FCX, MID_YS[1] - 24, "NFS 서버 판정", 14, ACC, KR, "middle", 700)
-d.t(FCX, MID_YS[1] + 0,  "숫자 UID 권한 판정", 13, INK, KR, "middle", 600)
-d.t(FCX, MID_YS[1] + 24, "속성만 idmap 처리", 13, MUTED, KR, "middle", 400)
+d.t(FCX, MID_YS[1] + 0,  "숫자 UID 로 쓰기 판정", 13, INK, KR, "middle", 600)
+d.t(FCX, MID_YS[1] + 24, "idmap 켤 때만 이름 매핑", 13, MUTED, KR, "middle", 400)
 
 # Track C 영역 (y=480) — root_squash 기본을 C 행으로 배치
 d.t(FCX, MID_YS[2] - 12, "root_squash 기본", 13, BAD, KR, "middle", 700)
 d.t(FCX, MID_YS[2] + 12, "UID 0 → 65534 강등", 13, MUTED, KR, "middle", 500)
 
-# Col 3: 분기 권한 결과 (A: 일치 허용 / 불일치 거부, B: 정상 / 표시만 nobody, C: 마운트 실패 / 쓰기 실패)
+# Col 3: 분기 권한 결과 (인과가 바로 읽히는 라벨)
 draw_sub_card(0, 0, "쓰기 허용", "UID 1000 일치", OK, MUTED)
 draw_sub_card(0, 1, "쓰기 거부", "UID 불일치 · 16그룹 초과", BAD, MUTED)
 
-draw_sub_card(1, 0, "쓰기 · 표시 정상", "disable=1 숫자 일치", OK, MUTED)
-draw_sub_card(1, 1, "표시만 nobody · chown 거부", "도메인 불일치 · 쓰기 유지", WARN, MUTED)
+draw_sub_card(1, 0, "쓰기 · 표시 정상", "idmap 끔 (기본) · 숫자 일치", OK, MUTED)
+draw_sub_card(1, 1, "표시 nobody · chown 거부", "idmap 활성·폴백 + 도메인 불일치", WARN, MUTED)
 
-draw_sub_card(2, 0, "초기화 · 마운트 실패", "init · uid/gid · 0700 막힘", BAD, MUTED)
-draw_sub_card(2, 1, "마운트 후 쓰기 실패", "0755 fsGroup EPERM 무시", WARN, MUTED)
+draw_sub_card(2, 0, "최상위 0700 → 마운트 실패", "init · uid/gid 차단도 즉시 실패", BAD, MUTED)
+draw_sub_card(2, 1, "0755 → 마운트 후 쓰기 거부", "fsGroup EPERM 로그만 남김", WARN, MUTED)
 
 # ── 6. 범례 (하단 여유 24px >= 16px) ───────────────────────────────────────
 d.legend(

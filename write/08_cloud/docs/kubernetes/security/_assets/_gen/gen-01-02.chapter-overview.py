@@ -12,7 +12,7 @@ ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
 from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, KR, MONO
 
-W, H = 992, 464
+W, H = 972, 464
 assert W % 4 == 0 and H % 4 == 0
 
 
@@ -20,25 +20,50 @@ def has_kr(s):
     return any("가" <= c <= "힣" for c in str(s))
 
 
+def text_w(s, size):
+    return sum(size if "가" <= c <= "힣" else size * 0.62 for c in str(s))
+
+
 def fit(s, size, limit):
-    w = sum(size if "가" <= c <= "힣" else size * 0.62 for c in str(s))
+    w = text_w(s, size)
     assert w <= limit, f"overflow: {s!r} ({w:.1f} > {limit})"
 
 
-d = D(
+class LegibleD(D):
+    """공용 dd.py 를 건드리지 않고 lead·legend 한글을 13px 로 올려 1.3% 비율을 확보한다."""
+
+    def __init__(self, w, h, eyebrow, title, desc, lead=None):
+        super().__init__(w, h, eyebrow, title, desc, lead=None)
+        if lead:
+            self.t(12, 74, lead, 13, MUTED, KR, "start")
+
+    def legend(self, y, items):
+        self.line(12, y, self.w - 48, y, RULE, 0.8)
+        self.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 88
+        for lab, c in items:
+            self.o.append(
+                f'<rect x="{x}" y="{y + 12}" width="14" height="12" rx="2" '
+                f'fill="{c}22" stroke="{c}" stroke-width="1.1"/>'
+            )
+            self.t(x + 22, y + 22, lab, 13, MUTED, KR, "start")
+            x += 22 + int(text_w(lab, 13)) + 28
+
+
+d = LegibleD(
     W,
     H,
     "PROCESS · K8S WORKLOAD IDENTITY & RBAC",
-    "파드 신원 부여에서 검증·RBAC·하드닝까지 5단계 지도",
-    "1절 파드 신원 부여, 2절 Bound Projected 토큰 투사, 3절 API 및 외부 신원 검증, "
-    "4절 RBAC 최소 권한 판정, 5절 자동 마운트 차단과 단기 토큰 하드닝의 입력·처리·산출을 5단계로 정리한다.",
-    lead="다섯 절의 흐름을 입력 · 처리 · 산출 세 슬롯으로 나란히 잇습니다",
+    "ServiceAccount(SA) 신원 부여에서 RBAC·하드닝까지 5단계 지도",
+    "1절 파드 신원 부여, 2절 Bound Projected 토큰 투사, 3절 API 및 외부 신원 검증(IRSA·Pod Identity·GKE), "
+    "4절 RBAC 최소 권한 판정, 5절 자동 마운트 차단과 단기 토큰 하드닝의 학습 순서를 입력·처리·산출 슬롯으로 정리한다.",
+    lead="다섯 절의 학습 순서를 입력 · 처리 · 산출 슬롯으로 정리합니다 (3→4·4→5 점선은 읽기 순서)",
 )
 
 # 결정론적 격자 좌표 (모두 4의 배수)
 LX, LW, LGAP = 12, 72, 12
 X0 = LX + LW + LGAP  # 96
-CW, GAP = 160, 20
+CW, GAP = 156, 20
 HY, HH = 104, 56
 SLOT_Y0, SLOT_H, SLOT_STRIDE = 180, 64, 76
 
@@ -49,24 +74,24 @@ STAGES = [
         "01", "신원 부여", "§1", INFO, False,
         [
             ("serviceAccountName", "미지정 시 default"),
-            ("SA Admission", "imagePullSecrets"),
-            ("app:api 신원", "NS 단위 계정"),
+            ("어드미션 · SA 주입", "imagePullSecrets"),
+            ("NS 단위 SA 계정", "app:api 신원"),
         ],
     ),
     (
         "02", "토큰 투사", "§2", ACC, True,
         [
-            ("TokenRequest API", "aud · exp=3600s"),
-            ("kubelet 투사", "80% · 24h 갱신"),
-            ("projected /token", "Pod 삭제 시 폐기"),
+            ("TokenRequest API", "대상 aud · 3600s"),
+            ("kubelet 투사", "80%·24h 중 먼저"),
+            ("projected 토큰", "API 검증 기준 폐기"),
         ],
     ),
     (
         "03", "신원 검증", "§3", INFO, False,
         [
-            ("Bearer JWT", "sub · iss · aud"),
-            ("TokenReview · JWKS", "IRSA · Pod Identity"),
-            ("인증 통과 · STS 키", "클라우드 임시 자격"),
+            ("Bearer JWT", "대상(aud) · 서명"),
+            ("TokenReview · JWKS", "IRSA · Pod ID · GKE"),
+            ("API 인증 · 임시 자격", "클라우드 키 교환"),
         ],
     ),
     (
@@ -82,14 +107,14 @@ STAGES = [
         [
             ("automount: false", "--duration 15m"),
             ("Pod 설정 우선", "--bound-object"),
-            ("토큰 볼륨 미생성", "객체 삭제로 폐기"),
+            ("토큰 볼륨 미생성", "객체 삭제(API 폐기)"),
         ],
     ),
 ]
 
 assert X0 + len(STAGES) * CW + (len(STAGES) - 1) * GAP + 16 == W
 
-# 1) Connectors first (z-order: 헤더 단계 간 직교 수평 화살표)
+# 1) Connectors first (z-order: 1~3절은 실선 토큰 흐름, 3→4·4→5는 점선 읽기 순서)
 ym_head = HY + HH // 2
 for j in range(len(STAGES) - 1):
     x1 = X0 + j * (CW + GAP) + CW
@@ -97,7 +122,8 @@ for j in range(len(STAGES) - 1):
     is_focal_edge = STAGES[j][4] or STAGES[j + 1][4]
     col = ACC if is_focal_edge else MUTED
     mk = "acc" if is_focal_edge else "ar"
-    d.arrow([(x1 + 2, ym_head), (x2 - 2, ym_head)], col, mk, 1.4)
+    dash = "4 3" if j >= 2 else None
+    d.arrow([(x1 + 2, ym_head), (x2 - 2, ym_head)], col, mk, 1.4, dash=dash)
 
 # 2) Left semantic-slot labels
 for r, sname in enumerate(SLOTS):
