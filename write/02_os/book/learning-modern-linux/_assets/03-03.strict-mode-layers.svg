@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 608" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">엄격 모드 4층 방어와 구멍·부작용</title><desc id="dd">set -e, set -o pipefail, set -u + ${VAR:?}, set -E + trap ERR/EXIT 네 방어층이 막는 침묵 실패와 통과 구멍·과잉 차단 부작용, 남는 위험을 계층으로 보인다.</desc>
+<rect width="880" height="608" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">LEARNING MODERN LINUX · 03-03 §4</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">엄격 모드 4층 방어와 구멍·부작용</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">앞 층이 놓친 실패를 뒤 층이 막지만, 층마다 통과 구멍이나 과잉 차단 부작용이 남습니다</text>
+<rect x="88" y="96" width="768" height="36" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="472.0" y="119" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">침묵 실패 입력: 비0 종료 · 파이프 실패 · 빈 변수 · 함수 오류</text>
+<line x1="44" y1="156" x2="44" y2="286" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="44" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">방어</text>
+<text x="44" y="326" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">심화 ↓</text>
+<line x1="44" y1="340" x2="44" y2="480" stroke="#8B98A9" stroke-width="1.1"/>
+<path d="M 712 132 L 712 150" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<rect x="88" y="152" width="768" height="68" rx="6" fill="#F08A5912" stroke="#F08A59" stroke-width="1.4"/>
+<line x1="328" y1="162" x2="328" y2="210" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="568" y1="162" x2="568" y2="210" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="100" y="172" width="28" height="28" rx="14" fill="#0D1117" stroke="#F08A59" stroke-width="1.1"/>
+<text x="114" y="191" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">1</text>
+<text x="140" y="182" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F08A59">set -e</text>
+<text x="140" y="204" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">errexit · 기본 중단</text>
+<text x="342" y="180" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">막음 · 단일 명령 비0 중단</text>
+<text x="342" y="202" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">비정상 종료 시 즉시 멈춤</text>
+<text x="582" y="180" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">구멍 · 파이프 앞 · 조건문 · local</text>
+<text x="582" y="202" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">if·&amp;&amp;/||·! 안 함수도 set -e 무시</text>
+<path d="M 712 220 L 712 238" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<rect x="88" y="240" width="768" height="68" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="328" y1="250" x2="328" y2="298" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="568" y1="250" x2="568" y2="298" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="100" y="260" width="28" height="28" rx="14" fill="#0D1117" stroke="#5E6B7E" stroke-width="1.1"/>
+<text x="114" y="279" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#5E6B7E">2</text>
+<text x="140" y="270" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">set -o pipefail</text>
+<text x="140" y="292" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">파이프 오른쪽 비0 전파</text>
+<text x="342" y="268" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">막음 · 파이프 중간 실패 전파</text>
+<text x="342" y="290" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">false | true → $? = 1</text>
+<text x="582" y="268" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">과잉 차단 · SIGPIPE 141 · grep 1</text>
+<text x="582" y="290" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">|| 에서 PIPESTATUS·$? 분기 필요</text>
+<path d="M 712 308 L 712 326" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<rect x="88" y="328" width="768" height="68" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="328" y1="338" x2="328" y2="386" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="568" y1="338" x2="568" y2="386" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="100" y="348" width="28" height="28" rx="14" fill="#0D1117" stroke="#5E6B7E" stroke-width="1.1"/>
+<text x="114" y="367" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#5E6B7E">3</text>
+<text x="140" y="358" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">set -u + ${VAR:?}</text>
+<text x="140" y="380" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">미정의 · 빈 값 차단</text>
+<text x="342" y="356" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">막음 · 미정의·빈 값("") 차단</text>
+<text x="342" y="378" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">rm -rf /* 삭제 사고 선차단</text>
+<text x="582" y="356" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">구멍 · 따옴표 누락 분리·글로브</text>
+<text x="582" y="378" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">"$VAR" 로 방어 (IFS 는 분리만)</text>
+<path d="M 712 396 L 712 414" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<rect x="88" y="416" width="768" height="68" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="328" y1="426" x2="328" y2="474" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="568" y1="426" x2="568" y2="474" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="100" y="436" width="28" height="28" rx="14" fill="#0D1117" stroke="#5E6B7E" stroke-width="1.1"/>
+<text x="114" y="455" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#5E6B7E">4</text>
+<text x="140" y="446" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">set -E + trap</text>
+<text x="140" y="468" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">ERR 추적 · EXIT 정리</text>
+<text x="342" y="444" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">막음 · 함수·서브셸 오류 추적</text>
+<text x="342" y="466" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">$LINENO 기록 · 임시 파일 정리</text>
+<text x="582" y="444" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">구멍 · SIGKILL(9) 트랩 불가</text>
+<text x="582" y="466" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">외부 API·락은 별도 검증 필요</text>
+<path d="M 712 484 L 712 502" fill="none" stroke="#F0616D" stroke-width="1.3" marker-end="url(#bad)"/>
+<rect x="88" y="504" width="768" height="36" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="472.0" y="527" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">남는 위험: 조건문 예외 · SIGKILL(9) · 따옴표 누락 · 외부 장애 — 각각 명시 방어 필요</text>
+<line x1="12" y1="560" x2="860" y2="560" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="582" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="88" y="572" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="110" y="582" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">핵심 기반층</text>
+<rect x="204" y="572" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="226" y="582" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">차단 범위</text>
+<rect x="307" y="572" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="329" y="582" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">구멍 · 과잉 차단</text>
+<rect x="458" y="572" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="480" y="582" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">남는 위험</text>
+</svg>

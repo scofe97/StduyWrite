@@ -1,76 +1,111 @@
-# 03-03 §7 — gh-user-info.sh 가 실제로 밟는 경로와 저자가 남긴 숙제.
-# 원문("End-to-End Example: GitHub User Info Script"): 스크립트는 기본값을 두고
-#       `targetuser="${1:-mhausenblas}"`, 의존성을 검사하고 `if ! [ -x "$(command -v jq)" ]` 이면
-#       "jq is not installed" 를 stderr 로 내고 `exit 1`, 그다음 curl 로 GitHub API 를 받아 임시 파일에
-#       담고, jq 로 .name 과 .created_at 을 뽑고, cut 으로 연도를 잘라 한 줄을 출력한다.
-#       실행 결과는 "Michael Hausenblas joined GitHub in 2009".
-#       저자가 마지막에 남긴 개선점 넷 — JSON 이 유효하지 않거나 500 이 오는 경우, 네트워크가 없는 경우,
-#       curl 이 설치돼 있다고 암묵적으로 가정한 점, -h/--help 로 사용법을 보이는 것.
-# 타입 스펙: type-flowchart — 조건에 따라 갈라지는 판단 논리. accent 는 저자가 유일하게 넣어 둔 검사.
+# 03-03 §7 — gh-user-info.sh 의 실행 경로(1~5)와 남겨진 실무 과제 넷.
+# 타입 스펙: type-flowchart — 조건에 따라 갈라지는 판단 논리. accent 는 유일한 사전 검사(jq).
 import sys; sys.path.insert(0, ".")
-from dd import D, ACC, MUTED, SOFT, INK, OK, BAD, WARN, PAPER, PAPER2, RULE, KR, MONO
-
-W, H = 880, 712
-d = D(W, H, "LEARNING MODERN LINUX · 03-03 §7",
-      "예제 스크립트가 밟는 길과 밟지 않는 길",
-      "저자의 gh-user-info.sh 를 흐름으로 편 것. 왼쪽이 실제 구현된 경로이고, "
-      "오른쪽 회색 칸이 저자가 스스로 남겨 둔 네 가지 숙제다.",
-      "핵심 관찰: 의존성 검사(jq) 하나에 의존하는 스크립트 구조")
+from dd import D, esc, ACC, MUTED, SOFT, INK, OK, BAD, WARN, PAPER, PAPER2, RULE, KR, MONO
 
 
-def oval(x, y, w, h, txt, c=MUTED):
-    d.box(x, y, w, h, PAPER2, c, 1.1, r=20)
-    d.t(x + w / 2, y + h / 2 + 5, txt, 13, INK)
+class LD(D):
+    """공용 dd.py 를 수정하지 않고 lead·legend 한글 12px(폭 880 기준 1.36%)를 적용한다."""
+    def __init__(s, w, h, eyebrow, title, desc, lead=None):
+        super().__init__(w, h, eyebrow, title, desc, lead=None)
+        if lead:
+            s.o.append(f'<text x="12" y="74" font-family="{KR}" font-size="12" fill="{MUTED}">{esc(lead)}</text>')
+
+    def legend(s, y, items):
+        s.line(12, y, s.w - 20, y, RULE, 0.8)
+        s.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 88
+        for lab, c in items:
+            s.o.append(f'<rect x="{x}" y="{y + 12}" width="14" height="12" rx="2" fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
+            s.t(x + 22, y + 22, lab, 12, MUTED, KR, "start")
+            lw = sum(12.5 if "가" <= ch <= "힣" else 7.6 for ch in lab)
+            x += int(lw) + 46
+
+
+W, H = 880, 704
+d = LD(W, H, "LEARNING MODERN LINUX · 03-03 §7",
+       "예제 스크립트가 밟는 길과 밟지 않는 길",
+       "보강된 gh-user-info.sh 의 실행·실패 경로(1~5, 2a·3a)와 남겨진 실무 과제 넷을 대조한다. "
+       "왼쪽이 구현된 정상 경로, 오른쪽 위가 실패 중단 분기, 오른쪽 아래가 추가 확장 과제다.",
+       "jq 검사·curl --fail·mktemp·EXIT 트랩을 반영했고, 응답 내용·타임아웃 등은 확장 과제로 남습니다")
+
+
+def oval(x, y, w, h, txt, sub=None, c=MUTED, fill=PAPER2):
+    d.box(x, y, w, h, fill, c, 1.1, r=20)
+    if sub:
+        d.t(x + w / 2, y + 24, txt, 13, INK, KR, "middle", 600)
+        is_ascii = all(ord(ch) < 128 or ch in " ·-/" for ch in sub)
+        d.t(x + w / 2, y + 44, sub, 12, MUTED, MONO if is_ascii else KR)
+    else:
+        is_ascii = all(ord(ch) < 128 or ch in " []/.-_" for ch in txt)
+        d.t(x + w / 2, y + h / 2 + 5, txt, 13, INK, MONO if is_ascii else KR, "middle", 600)
 
 
 def step(x, y, w, h, txt, sub=None, c=RULE):
     d.box(x, y, w, h, PAPER2, c, 1.0, r=6)
-    d.t(x + w / 2, y + (24 if sub else h / 2 + 5), txt, 13, INK)
+    d.t(x + w / 2, y + (24 if sub else h / 2 + 5), txt, 13, INK, KR, "middle", 600)
     if sub:
-        d.t(x + w / 2, y + 44, sub, 12, MUTED, MONO)
+        is_ascii = all(ord(ch) < 128 or ch in " ·-/$:{}*.→" for ch in sub)
+        d.t(x + w / 2, y + 44, sub, 12, MUTED, MONO if is_ascii else KR)
 
 
 def dia(cx, cy, w, h, txt):
     d.o.append(f'<path d="M {cx} {cy - h / 2} L {cx + w / 2} {cy} '
                f'L {cx} {cy + h / 2} L {cx - w / 2} {cy} Z" '
                f'fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
-    d.t(cx, cy + 5, txt, 13, ACC)
+    d.t(cx, cy + 5, txt, 13, ACC, KR, "middle", 600)
 
 
-CX = 268
-oval(CX - 140, 100, 280, 40, "./gh-user-info.sh [handle]")
+CX = 236
+BW = 288
+RX, RW = 492, 356
 
-step(CX - 140, 168, 280, 60, "기본값을 채운다", '${1:-mhausenblas}', RULE)
-d.arrow([(CX, 140), (CX, 168)], MUTED, "ar", 1.2)
+# 시작 요청
+oval(CX - BW / 2, 96, BW, 40, "시작: ./gh-user-info.sh [user]")
 
-dia(CX, 288, 300, 68, "jq 가 있나")
-d.arrow([(CX, 228), (CX, 254)], MUTED, "ar", 1.2)
+# 1단계: 기본값
+step(CX - BW / 2, 172, BW, 56, "1 기본값 채움", '${1:-mhausenblas}', RULE)
+d.arrow([(CX, 136), (CX, 170)], MUTED, "ar", 1.3)
 
-step(600, 258, 248, 60, "메시지 내고 종료", 'exit 1', BAD)
-d.arrow([(CX + 150, 288), (596, 288)], BAD, "bad", 1.4)
-d.t(480, 278, "없다", 12, BAD, KR)
+# 2단계: jq 검사 (focal)
+dia(CX, 296, 276, 64, "2 jq 설치 확인")
+d.arrow([(CX, 228), (CX, 262)], MUTED, "ar", 1.3)
 
-step(CX - 140, 372, 280, 60, "curl 로 API 를 받는다", "/tmp 에 담는다", OK)
-d.arrow([(CX, 322), (CX, 372)], OK, "ok", 1.2)
-d.t(CX + 14, 354, "있다", 12, OK, KR, "start")
+# 2a 실패 분기
+step(RX, 268, RW, 56, "2a 오류 출력 · 종료", "stderr · exit 1", BAD)
+d.arrow([(CX + 138, 296), (RX - 4, 296)], BAD, "bad", 1.4)
+d.t(430, 286, "없음", 12, BAD, KR)
 
-step(CX - 140, 460, 280, 60, "jq 로 두 필드를 뽑는다", ".name · .created_at", OK)
-d.arrow([(CX, 432), (CX, 460)], OK, "ok", 1.2)
+# 3단계: API 호출
+step(CX - BW / 2, 368, BW, 56, "3 API 호출 · 임시 저장", "curl -sS --fail → mktemp", OK)
+d.arrow([(CX, 328), (CX, 366)], OK, "ok", 1.3)
+d.t(CX + 16, 352, "있음", 12, OK, KR, "start")
 
-step(CX - 140, 548, 280, 60, "cut 으로 연도를 자른다", "2009-02-07T16:07:32Z", OK)
-d.arrow([(CX, 520), (CX, 548)], OK, "ok", 1.2)
+# 3a API/연결 실패 분기
+step(RX, 368, RW, 56, "3a API · 연결 실패 종료", "HTTP 4xx·5xx(22) · 연결(7)", BAD)
+d.arrow([(CX + BW / 2, 396), (RX - 4, 396)], BAD, "bad", 1.4)
+d.t(434, 386, "실패", 12, BAD, KR)
 
-d.box(600, 372, 248, 236, PAPER, WARN, 1.0, 6)
-d.t(724, 400, "저자가 남긴 숙제 넷", 13, WARN, KR, "middle", 600)
-for k, line in enumerate(["JSON 이 깨졌거나 500 이면",
-                          "네트워크가 없으면",
-                          "curl 이 없으면 wget 으로",
-                          "-h 로 사용법 보이기"]):
-    d.t(620, 432 + k * 26, line, 12, MUTED, KR, "start")
-d.t(620, 560, "예제 코드 미구현 방어 항목", 12, SOFT, KR, "start")
+# 4단계: JSON 추출
+step(CX - BW / 2, 460, BW, 56, "4 JSON 필드 추출", "jq -r .name · .created_at", OK)
+d.arrow([(CX, 424), (CX, 458)], OK, "ok", 1.3)
 
-d.t(20, 640, "실행 결과: Michael Hausenblas joined GitHub in 2009", 12, SOFT, KR, "start")
-d.legend(660, [("검사가 있는 자리", ACC), ("실패 경로", BAD),
-               ("정상 경로", OK), ("빠진 검사", WARN)])
+# 5단계: 연도 절단 · 출력 · 정리
+oval(CX - BW / 2, 552, BW, 60, "5 연도 출력 · 파일 정리", "cut -f1 -d'-' · EXIT 트랩", OK, PAPER2)
+d.arrow([(CX, 516), (CX, 550)], OK, "ok", 1.3)
+
+# 오른쪽 남겨진 실무 과제 넷
+d.box(RX, 448, RW, 176, PAPER, WARN, 1.0, 6)
+d.t(RX + RW / 2, 474, "남겨진 실무 과제 넷", 13, WARN, KR, "middle", 600)
+for k, line in enumerate([
+    "1) HTTP 200 깨진 JSON · null 검증",
+    "2) --connect-timeout · --max-time",
+    "3) curl 사전 검사 · wget 대체 분기",
+    "4) -h · --help 사용법 안내",
+]):
+    d.t(RX + 24, 504 + k * 26, line, 12, MUTED, KR, "start")
+d.t(RX + 24, 608, "보강 예제에도 남는 확장 과제", 12, SOFT, KR, "start")
+
+d.legend(656, [("사전 검사", ACC), ("실패 종료", BAD), ("정상 경로", OK), ("남은 과제", WARN)])
 d.save("03-03.script-flow.svg")
 print("ok 03-03.script-flow")

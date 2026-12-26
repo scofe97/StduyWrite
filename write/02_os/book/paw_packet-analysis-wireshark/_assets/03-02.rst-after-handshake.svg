@@ -8,11 +8,11 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">세 번째 자리에 RST 가 오면</title><desc id="dd">SYN 과 SYN,ACK 뒤 ACK 자리에 RST 가 온 흐름이다. 앞단 장비·스캐너·RAW 소켓뿐 아니라 클라이언트 조기 종료(connect 타임아웃 뒤 늦은 SYN, ACK)도 원인 후보가 된다. 연결 성립 직후(ESTABLISHED)에는 SO_LINGER {1,0}·미읽음 버퍼 close() 도 RST 를 만든다.</desc>
+<title id="dt">세 번째 자리에 RST 가 오면</title><desc id="dd">SYN 과 SYN,ACK 뒤 ACK 자리에 RST 가 온 흐름이다. 원인은 커널 미등록·번호 변조, 앞단·스캐너·비대칭 NAT, 클라이언트 조기 종료 세 갈래로 나뉜다. ESTABLISHED 직후 SO_LINGER {1,0}·미읽음 close() 에서는 Linux 가 RST, ACK 를 보낸다.</desc>
 <rect width="900" height="640" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PACKET ANALYSIS WITH WIRESHARK · 03-02 §1</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">세 번째 자리에 RST 가 오면</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">앞단 개입뿐 아니라 클라이언트 조기 종료(정상 소켓 API 포함)도 함께 의심합니다</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">앞단 개입뿐 아니라 클라이언트 조기 종료(정상 소켓 API 포함)도 함께 의심합니다</text>
 <rect x="24.0" y="104" width="272" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
 <text x="160.0" y="124" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">클라이언트</text>
 <text x="160.0" y="141" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">122.167.84.137</text>
@@ -34,23 +34,23 @@
 <line x1="24" y1="404" x2="852" y2="404" stroke="rgba(191,192,192,0.22)" stroke-width="0.8" stroke-dasharray="4 6"/>
 <text x="24" y="430" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">주요 원인 후보 세 갈래</text>
 <rect x="24" y="444" width="264" height="72" rx="8" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="156.0" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">RAW 소켓 · 스캐너</text>
-<text x="156.0" y="496" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">커널 미등록 연결 · 번호 변조</text>
+<text x="156.0" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">커널 미등록 · 번호 변조</text>
+<text x="156.0" y="496" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">RAW 소켓 · 시퀀스 위조</text>
 <rect x="318" y="444" width="264" height="72" rx="8" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="450.0" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">앞단 · 비대칭 NAT</text>
+<text x="450.0" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">앞단 · 스캐너 · 비대칭 NAT</text>
 <text x="450.0" y="496" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">프록시 · LB · 주소 불일치</text>
 <rect x="612" y="444" width="264" height="72" rx="8" fill="#F08A5912" stroke="#F08A59" stroke-width="1.4"/>
 <text x="744.0" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">클라이언트 조기 종료</text>
 <text x="744.0" y="496" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">connect 타임아웃 뒤 늦은 SYN, ACK</text>
-<text x="24" y="546" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">ESTABLISHED 직후 SO_LINGER {1,0} · 미읽음 버퍼 close() 도 RST 발생</text>
+<text x="24" y="546" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">ESTABLISHED 직후 SO_LINGER {1,0} · 미읽음 close() → Linux 는 RST, ACK 송신</text>
 <line x1="12" y1="592" x2="852" y2="592" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <text x="12" y="614" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
 <rect x="100" y="604" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
-<text x="122" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">실제 RST 패킷</text>
+<text x="122" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">실제 RST 패킷</text>
 <rect x="261" y="604" width="14" height="12" rx="2" fill="#5E6B7E22" stroke="#5E6B7E" stroke-width="1.1"/>
-<text x="283" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">정상 예상 ACK</text>
+<text x="283" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">정상 예상 ACK</text>
 <rect x="422" y="604" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="444" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">정상 handshake</text>
+<text x="444" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">정상 handshake</text>
 <rect x="622" y="604" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="644" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">정상 소켓 API 경로</text>
+<text x="644" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">정상 소켓 API 경로</text>
 </svg>

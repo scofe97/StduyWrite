@@ -5,8 +5,22 @@
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, OK, WARN, BAD, INFO, PAPER, PAPER2, RULE, KR, MONO
 
+class D12(D):
+    def __init__(s, w, h, eyebrow, title, desc, lead=None):
+        super().__init__(w, h, eyebrow, title, desc, lead=None)
+        if lead:
+            s.t(12, 74, lead, 12, MUTED, KR, "start")
+    def legend(s, y, items):
+        s.line(12, y, s.w - 48, y, RULE, 0.8)
+        s.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 100
+        for lab, c in items:
+            s.o.append(f'<rect x="{x}" y="{y + 12}" width="14" height="12" rx="2" fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
+            s.t(x + 22, y + 22, lab, 12, MUTED, KR, "start")
+            x += 44 + len(lab) * 13
+
 W, H = 900, 560
-d = D(W, H, "PACKET ANALYSIS WITH WIRESHARK · 03-02 §2",
+d = D12(W, H, "PACKET ANALYSIS WITH WIRESHARK · 03-02 §2",
       "CLOSE_WAIT — 커널과 앱의 경계",
       "서버가 FIN(Seq=2131384057)을 보내면 클라이언트 커널이 자동으로 ACK(Ack=2131384058)를 답하고 CLOSE_WAIT 로 들어간다. 이후 앱이 close() 를 부르지 않으면 만료 타이머 없이 소켓이 고착된다.",
       "커널은 ACK 로 할 일을 마쳤고, 남은 일은 앱의 close() 호출 하나입니다")

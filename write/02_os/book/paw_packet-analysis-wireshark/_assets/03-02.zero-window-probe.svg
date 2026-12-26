@@ -8,11 +8,11 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">창이 열린 소식이 사라져도 풀리는 이유</title><desc id="dd">Window Update 는 데이터 없는 ACK 라 유실돼도 재전송되지 않는다. 보내는 쪽이 1바이트 프로브를 되풀이해 win=0 이면 재탐침, win&gt;0 이면 송신을 재개한다.</desc>
+<title id="dt">창이 열린 소식이 사라져도 풀리는 이유</title><desc id="dd">Window Update 는 데이터 없는 ACK 라 유실돼도 재전송되지 않는다. 보내는 쪽이 창 탐침(1바이트 ZeroWindowProbe 또는 Linux 0바이트 SND.UNA-1 Keep-Alive)을 되풀이해 win=0 이면 재탐침, win&gt;0 이면 송신을 재개한다.</desc>
 <rect width="900" height="772" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PACKET ANALYSIS WITH WIRESHARK · 03-02 §5</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">창이 열린 소식이 사라져도 풀리는 이유</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">알림에 기대지 않고 보내는 쪽이 1바이트로 떠보아 win&gt;0 일 때 재개합니다</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">알림에 기대지 않고 보내는 쪽이 탐침(1B 또는 Linux 0B)으로 떠보아 win&gt;0 일 때 재개합니다</text>
 <rect x="24.0" y="104" width="272" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
 <text x="160.0" y="124" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">보내는 쪽</text>
 <text x="160.0" y="141" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">SND</text>
@@ -43,8 +43,8 @@
 <text x="716.0" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#E3B341">데이터 대기</text>
 <text x="438.0" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">상호 대기 (교착)</text>
 <path d="M 170.0 484 L 704.0 484" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
-<text x="438.0" y="475" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">4  ZeroWindowProbe (Len=1)</text>
-<text x="438.0" y="502" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">RTO 후 시작 · 간격 지수 증가(권장)</text>
+<text x="438.0" y="475" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">4  창 탐침 (1B Probe / Linux 0B)</text>
+<text x="438.0" y="502" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">1B→ZeroWindowProbe · Linux SND.UNA-1→Keep-Alive</text>
 <path d="M 706.0 548 L 172.0 548" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
 <text x="438.0" y="539" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">5  ACK · 현재 창 응답</text>
 <text x="438.0" y="566" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">창이 0 이어도 현재 창으로 반드시 응답</text>
@@ -59,11 +59,11 @@
 <line x1="12" y1="724" x2="852" y2="724" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <text x="12" y="746" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
 <rect x="100" y="736" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="122" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">교착 해소 탐침</text>
+<text x="122" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">교착 해소 탐침</text>
 <rect x="248" y="736" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
-<text x="270" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">송신 중단·유실</text>
+<text x="270" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">송신 중단·유실</text>
 <rect x="396" y="736" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
-<text x="418" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">대기·재탐침</text>
+<text x="418" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">대기·재탐침</text>
 <rect x="518" y="736" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="540" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">정상 재개</text>
+<text x="540" y="746" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">정상 재개</text>
 </svg>

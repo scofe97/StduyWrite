@@ -1,5 +1,5 @@
 # 03-02 §1 「드문 쪽」 — SYN 과 SYN,ACK 뒤 세 번째 자리에 ACK 대신 RST 가 오는 흐름.
-# 정상 소켓 API 에서도 connect() 타임아웃 및 수립 직후 LINGER{1,0}·미읽음 close() 로 발생 가능.
+# 하단 원인 3갈래를 본문 분류와 일치시키고 Linux ESTABLISHED 직후 RST, ACK 구분을 적는다.
 # 타입 스펙: type-sequence — 주체 둘 사이의 시간순 메시지 + 하단 원인 3갈래.
 import sys; sys.path.insert(0, ".")
 from dd import Seq, ACC, MUTED, SOFT, INK, BAD, INFO, PAPER, PAPER2, RULE, KR, MONO
@@ -7,6 +7,18 @@ from dd import Seq, ACC, MUTED, SOFT, INK, BAD, INFO, PAPER, PAPER2, RULE, KR, M
 def _kr(t): return KR if any("가" <= c <= "힣" for c in str(t)) else MONO
 
 class SeqKR(Seq):
+    def __init__(s, w, h, eyebrow, title, desc, lead=None):
+        super().__init__(w, h, eyebrow, title, desc, lead=None)
+        if lead:
+            s.t(12, 74, lead, 12, MUTED, KR, "start")
+    def legend(s, y, items):
+        s.line(12, y, s.w - 48, y, RULE, 0.8)
+        s.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 100
+        for lab, c in items:
+            s.o.append(f'<rect x="{x}" y="{y + 12}" width="14" height="12" rx="2" fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
+            s.t(x + 22, y + 22, lab, 12, MUTED, KR, "start")
+            x += 44 + len(lab) * 13
     def msg(s, a, b, label, y, c=MUTED, mk="ar", dash=None, sub=None):
         x1, x2 = s.LX[a], s.LX[b]; dd = 1 if x2 > x1 else -1
         s.path(f"M {x1 + 10 * dd} {y} L {x2 - 12 * dd} {y}", c, 1.5, m=mk, dash=dash)
@@ -17,7 +29,7 @@ class SeqKR(Seq):
 W, H = 900, 640
 d = SeqKR(W, H, "PACKET ANALYSIS WITH WIRESHARK · 03-02 §1",
           "세 번째 자리에 RST 가 오면",
-          "SYN 과 SYN,ACK 뒤 ACK 자리에 RST 가 온 흐름이다. 앞단 장비·스캐너·RAW 소켓뿐 아니라 클라이언트 조기 종료(connect 타임아웃 뒤 늦은 SYN, ACK)도 원인 후보가 된다. 연결 성립 직후(ESTABLISHED)에는 SO_LINGER {1,0}·미읽음 버퍼 close() 도 RST 를 만든다.",
+          "SYN 과 SYN,ACK 뒤 ACK 자리에 RST 가 온 흐름이다. 원인은 커널 미등록·번호 변조, 앞단·스캐너·비대칭 NAT, 클라이언트 조기 종료 세 갈래로 나뉜다. ESTABLISHED 직후 SO_LINGER {1,0}·미읽음 close() 에서는 Linux 가 RST, ACK 를 보낸다.",
           "앞단 개입뿐 아니라 클라이언트 조기 종료(정상 소켓 API 포함)도 함께 의심합니다")
 
 d.lanes([("클라이언트", "122.167.84.137"), ("서버", "LISTEN :8082")], y0=104, lane_w=272)
@@ -33,8 +45,8 @@ d.t(24, 430, "주요 원인 후보 세 갈래", 12, MUTED, KR, "start", 600)
 
 BW, GAP = 264, 30
 CARDS = [
-    ("RAW 소켓 · 스캐너", "커널 미등록 연결 · 번호 변조", False),
-    ("앞단 · 비대칭 NAT", "프록시 · LB · 주소 불일치", False),
+    ("커널 미등록 · 번호 변조", "RAW 소켓 · 시퀀스 위조", False),
+    ("앞단 · 스캐너 · 비대칭 NAT", "프록시 · LB · 주소 불일치", False),
     ("클라이언트 조기 종료", "connect 타임아웃 뒤 늦은 SYN, ACK", True),
 ]
 for i, (title, sub, foc) in enumerate(CARDS):
@@ -47,7 +59,7 @@ for i, (title, sub, foc) in enumerate(CARDS):
     d.t(x + BW / 2, 472, title, 13, ACC if foc else INK, KR, "middle", 600)
     d.t(x + BW / 2, 496, sub, 12, MUTED, KR)
 
-d.t(24, 546, "ESTABLISHED 직후 SO_LINGER {1,0} · 미읽음 버퍼 close() 도 RST 발생", 12, ACC, KR, "start", 600)
+d.t(24, 546, "ESTABLISHED 직후 SO_LINGER {1,0} · 미읽음 close() → Linux 는 RST, ACK 송신", 12, ACC, KR, "start", 600)
 
 d.legend(H - 48, [("실제 RST 패킷", BAD), ("정상 예상 ACK", SOFT), ("정상 handshake", INFO), ("정상 소켓 API 경로", ACC)])
 d.save("03-02.rst-after-handshake.svg")

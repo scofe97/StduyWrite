@@ -10,9 +10,23 @@ STEPS = [("1", "송신"), ("2", "전달"), ("3", "버퍼 포화"), ("4", "앱 �
 LANES = [("송신자", "SND"), ("네트워크", "NET"), ("수신자", "RCV")]
 NODE_W, NODE_H = 166, 78
 
+class D12(D):
+    def __init__(s, w, h, eyebrow, title, desc, lead=None):
+        super().__init__(w, h, eyebrow, title, desc, lead=None)
+        if lead:
+            s.t(12, 74, lead, 12, MUTED, KR, "start")
+    def legend(s, y, items):
+        s.line(12, y, s.w - 48, y, RULE, 0.8)
+        s.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 100
+        for lab, c in items:
+            s.o.append(f'<rect x="{x}" y="{y + 12}" width="14" height="12" rx="2" fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
+            s.t(x + 22, y + 22, lab, 12, MUTED, KR, "start")
+            x += 44 + len(lab) * 13
+
 W = LABEL_W + len(STEPS) * SLOT_W + RIGHT_PAD
 H = HEADER_TOP + HEADER_H + len(LANES) * LANE_H + LEGEND_H
-d = D(W, H, "PACKET ANALYSIS WITH WIRESHARK · 03-02 §5",
+d = D12(W, H, "PACKET ANALYSIS WITH WIRESHARK · 03-02 §5",
       "ZeroWindow 가 생기는 자리",
       "세그먼트가 수신 버퍼에 적재되는 속도가 앱의 read() 속도보다 빠르면 버퍼가 찬다. 그때 수신 커널이 tcp.window_size=0 을 광고해 송신을 멈춘다.",
       "막힌 곳은 네트워크가 아니라 수신자의 읽기 속도입니다")

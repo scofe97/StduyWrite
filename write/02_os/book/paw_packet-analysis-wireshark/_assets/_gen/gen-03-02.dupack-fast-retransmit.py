@@ -10,6 +10,18 @@ def _w(txt, sz=12):
     return sum(sz * 1.0 if "가" <= c <= "힣" else sz * 0.62 for c in str(txt)) + 20
 
 class SeqKR(Seq):
+    def __init__(s, w, h, eyebrow, title, desc, lead=None):
+        super().__init__(w, h, eyebrow, title, desc, lead=None)
+        if lead:
+            s.t(12, 74, lead, 12, MUTED, KR, "start")
+    def legend(s, y, items):
+        s.line(12, y, s.w - 48, y, RULE, 0.8)
+        s.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 100
+        for lab, c in items:
+            s.o.append(f'<rect x="{x}" y="{y + 12}" width="14" height="12" rx="2" fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
+            s.t(x + 22, y + 22, lab, 12, MUTED, KR, "start")
+            x += 44 + len(lab) * 13
     def msg(s, a, b, label, y, c=MUTED, mk="ar", dash=None, sub=None):
         x1, x2 = s.LX[a], s.LX[b]; dd = 1 if x2 > x1 else -1
         s.path(f"M {x1 + 10 * dd} {y} L {x2 - 12 * dd} {y}", c, 1.5, m=mk, dash=dash)
