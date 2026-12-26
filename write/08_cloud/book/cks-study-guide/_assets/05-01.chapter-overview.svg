@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 564" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">파드 보안 3층 방어와 CI 사전 검사 지도</title><desc id="dd">클러스터 안의 파드 보안은 매니페스트 securityContext 선언, 내장 Pod Security Admission, OPA Gatekeeper 조직 정책 세 층이 앞 층의 구멍을 차례로 메우고, 클러스터 밖의 CI 워크플로우 파일은 별도 경계에서 Conftest 로 PR 병합 전에 검사한다.</desc>
+<rect width="920" height="564" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CKS STUDY GUIDE · 05-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">파드 보안 3층 방어와 CI 사전 검사 지도</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">파드 보안은 선언(§1) · 내장 PSA(§2) · Gatekeeper(§3) 3층이 메우고, CI 파일은 별도 경계에서 검사합니다</text>
+<rect x="24" y="92" width="872" height="296" rx="8" fill="#5E6B7E08" stroke="#5E6B7E" stroke-width="0.9"/>
+<text x="40" y="114" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">클러스터 파드 보안 3층 (앞 층의 구멍 보완)</text>
+<path d="M 460 190 L 460 214" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="472" y="206" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#E3B341">설정 누락 · 위험값 잔존</text>
+<path d="M 460 278 L 460 302" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="472" y="294" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#E3B341">조직 규칙 · 비-Pod 미지원</text>
+<rect x="40" y="128" width="840" height="60" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<rect x="52" y="146" width="76" height="24" rx="4" fill="#6A95D822" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="90" y="162" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#6A95D8">1층 · §1</text>
+<text x="144" y="153" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">securityContext 선언</text>
+<text x="144" y="174" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">runAsNonRoot: true · drop: [ALL]</text>
+<text x="864" y="162" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">구멍: 개발자 누락</text>
+<rect x="40" y="216" width="840" height="60" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<rect x="52" y="234" width="76" height="24" rx="4" fill="#F08A5922" stroke="#F08A59" stroke-width="0.9"/>
+<text x="90" y="250" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#F08A59">2층 · §2</text>
+<text x="144" y="241" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">PSA 네임스페이스 기준</text>
+<text x="144" y="262" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">enforce: restricted · warn · audit</text>
+<text x="864" y="250" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">구멍: 3수준 고정</text>
+<rect x="40" y="304" width="840" height="60" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<rect x="52" y="322" width="76" height="24" rx="4" fill="#3FB98C22" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="90" y="338" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#3FB98C">3층 · §3</text>
+<text x="144" y="329" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">OPA Gatekeeper 조직 정책</text>
+<text x="144" y="350" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ConstraintTemplate · Rego · ReplicaLimits</text>
+<text x="864" y="338" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">잔여: 일반 Ignore · 네임스페이스 Fail</text>
+<rect x="24" y="404" width="872" height="96" rx="8" fill="#6A95D808" stroke="#6A95D8" stroke-width="0.9" stroke-dasharray="5 4"/>
+<text x="40" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">별도 경계 · CI 파이프라인 파일 사전 검사 (파드 YAML 이 아닌 워크플로우 대상)</text>
+<rect x="40" y="436" width="840" height="52" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<rect x="52" y="450" width="76" height="24" rx="4" fill="#6A95D822" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="90" y="466" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#6A95D8">별도 · §3</text>
+<text x="144" y="459" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">Conftest 워크플로우 검사 (PR 병합 전)</text>
+<text x="144" y="478" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">jobs.*.container: docker.sock · --privileged</text>
+<text x="864" y="466" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">한계: 직접 apply 우회</text>
+<line x1="12" y1="516" x2="872" y2="516" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="538" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="528" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="118" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">내장 핵심 관문(PSA)</text>
+<rect x="264" y="528" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="286" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">선언 · CI 별도 검사</text>
+<rect x="432" y="528" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="454" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">조직 정책 보완</text>
+<rect x="563" y="528" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="585" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">구멍 · 잔여 위험</text>
+</svg>
